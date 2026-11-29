@@ -115,8 +115,8 @@ const date = (iso: string) =>
 
     <main class="features-shell">
       <section class="page-intro">
-        <p class="eyebrow">What TAOM Adds</p>
         <h1>Features</h1>
+        <span class="ring-rule" aria-hidden="true"></span>
         <p class="intro-copy">
           The systems that make TAOM's campaign, battles and world play differently from the base game. Most of them can
           be switched off or tuned in the game's Mod Options; the default for each is shown on its card.
@@ -165,24 +165,20 @@ const date = (iso: string) =>
 
       {
         BUILDS.map((build) => (
-          <section class="features-summary" aria-label="Features page summary" data-build-only={build}>
-            <article class="summary-card">
-              <span class="summary-label">Feature Areas</span>
-              <strong>{sections.length}</strong>
-            </article>
-            <article class="summary-card">
-              <span class="summary-label">Features</span>
-              <strong>{featureCount(build)}</strong>
-            </article>
-            <article class="summary-card">
-              <span class="summary-label">Careers</span>
-              <strong>{builds[build].careerCount}</strong>
-            </article>
-            <article class="summary-card">
-              <span class="summary-label">Mod Options</span>
-              <strong>{builds[build].modOptionsCount}</strong>
-            </article>
-          </section>
+          <p class="stat-line" aria-label="Features page summary" data-build-only={build}>
+            <span>
+              <strong>{sections.length}</strong> feature areas
+            </span>
+            <span>
+              <strong>{featureCount(build)}</strong> features
+            </span>
+            <span>
+              <strong>{builds[build].careerCount}</strong> careers
+            </span>
+            <span>
+              <strong>{builds[build].modOptionsCount}</strong> Mod Options
+            </span>
+          </p>
         ))
       }
 
@@ -365,7 +361,7 @@ const date = (iso: string) =>
           <section class="section-block coming-block" id="coming-soon" data-feature-section>
             <div class="section-heading">
               <div>
-                <p class="coming-kicker">In development</p>
+                <p class="coming-kicker">Not in a release yet</p>
                 <h2>Coming soon</h2>
               </div>
               <p class="section-copy">
@@ -462,7 +458,6 @@ const date = (iso: string) =>
     min-height: 100vh;
     background:
       linear-gradient(180deg, rgba(7, 5, 5, 0.74), rgba(7, 5, 5, 0.98)),
-      radial-gradient(circle at 14% 12%, rgba(81, 134, 173, 0.14), transparent 24%),
       radial-gradient(circle at 84% 18%, rgba(138, 92, 58, 0.14), transparent 24%),
       linear-gradient(180deg, #15100f 0%, #0d0908 48%, #080606 100%);
     /* Gradients cover the top screen only, then the page continues in their last colour: stretched over
@@ -518,27 +513,17 @@ const date = (iso: string) =>
     max-width: 56rem;
   }
 
-  .eyebrow,
-  .summary-label,
   .setting-label {
     font-family: 'Cinzel', 'Times New Roman', serif;
   }
 
-  .eyebrow {
-    color: #c19748;
-    font-size: 0.86rem;
-    letter-spacing: 0.34em;
-    text-transform: uppercase;
-  }
-
   .page-intro h1 {
     margin: 0;
-    color: #f2ece4;
+    color: var(--text-1);
     font-family: 'Cinzel', 'Times New Roman', serif;
-    font-size: clamp(3.7rem, 8vw, 6rem);
-    line-height: 0.92;
-    font-weight: 600;
-    text-transform: uppercase;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.05;
+    font-weight: 500;
   }
 
   .intro-copy {
@@ -566,39 +551,14 @@ const date = (iso: string) =>
     text-decoration: underline;
   }
 
-  .features-summary {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.95rem;
+  .features-toolbar {
+    border: 1px solid var(--hairline-gold);
+    background: var(--surface-deep);
   }
 
-  .summary-card,
-  .features-toolbar,
+  /* Feature areas sit on the page; only the cards inside are boxes. */
   .section-block {
-    border: 1px solid rgba(120, 89, 38, 0.55);
-    background: rgba(12, 10, 9, 0.935);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
-  }
-
-  .summary-card {
-    padding: 1.15rem 1.25rem;
-    display: grid;
-    gap: 0.45rem;
-  }
-
-  .summary-label {
-    color: rgba(207, 182, 132, 0.85);
-    font-size: 0.82rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-  }
-
-  .summary-card strong {
-    color: #f6f0e6;
-    font-family: 'Cinzel', 'Times New Roman', serif;
-    font-size: 2.2rem;
-    font-weight: 600;
-    line-height: 1;
+    border-top: 1px solid var(--hairline);
   }
 
   /* Jump links and search */
@@ -679,26 +639,27 @@ const date = (iso: string) =>
   .build-switch {
     display: inline-grid;
     grid-template-columns: 1fr 1fr;
-    padding: 0.3rem;
-    border: 1px solid rgba(209, 154, 51, 0.55);
-    border-radius: 999px;
-    background: rgba(12, 10, 9, 0.935);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border: 1px solid var(--hairline-gold);
+    border-radius: 4px;
+    background: var(--surface-deep);
     cursor: pointer;
     font: inherit;
   }
 
   .build-switch:focus-visible {
-    outline: 2px solid #e7bd62;
+    outline: 2px solid var(--accent-hover);
     outline-offset: 3px;
   }
 
   .build-option {
     display: grid;
     gap: 0.1rem;
-    padding: 0.55rem 1.4rem;
-    border-radius: 999px;
-    color: rgba(224, 213, 198, 0.62);
+    padding: 0.5rem 1.5rem;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    color: var(--text-3);
     text-align: center;
     transition:
       background 160ms ease,
@@ -708,7 +669,7 @@ const date = (iso: string) =>
   .build-name {
     font-family: 'Cinzel', 'Times New Roman', serif;
     font-size: 1rem;
-    font-weight: 600;
+    font-weight: 500;
   }
 
   .build-game {
@@ -716,13 +677,14 @@ const date = (iso: string) =>
   }
 
   .build-switch:hover .build-option {
-    color: rgba(240, 230, 215, 0.85);
+    color: var(--text-2);
   }
 
   .features-page[data-build='public'] .build-option[data-option='public'],
   .features-page[data-build='supporter'] .build-option[data-option='supporter'] {
-    background: linear-gradient(180deg, #d9a640, #b07d24);
-    color: #160f08;
+    border-color: var(--accent);
+    background: var(--surface-raised);
+    color: var(--accent-hover);
   }
 
   .build-note {
@@ -747,30 +709,29 @@ const date = (iso: string) =>
       padding-inline: 0.6rem;
     }
   }
-  /* Coming soon: dashed frame and its own colour so it never reads as a released feature. */
+  /* Coming soon: a dashed parchment frame so it never reads as a released feature. */
   .coming-block {
-    border-style: dashed;
-    border-color: rgba(190, 140, 220, 0.55);
-    background: rgba(16, 11, 18, 0.935);
+    padding: 1.25rem;
+    border: 1px dashed rgba(214, 197, 178, 0.35);
   }
 
   .coming-kicker {
-    margin: 0 0 0.3rem;
-    color: #c9a3e3;
+    margin: 0 0 0.25rem;
+    color: var(--text-3);
     font-family: 'Cinzel', 'Times New Roman', serif;
-    font-size: 0.82rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
+    font-size: 0.875rem;
+    letter-spacing: 0.02em;
   }
 
   .coming-card {
     border-style: dashed;
-    border-color: rgba(190, 140, 220, 0.3);
+    border-color: rgba(214, 197, 178, 0.25);
+    background: transparent;
   }
 
   .coming-badge {
-    background: rgba(190, 140, 220, 0.16);
-    color: #d3b0ec;
+    background: rgba(214, 197, 178, 0.1);
+    color: var(--text-2);
   }
 
   .coming-area {
@@ -781,8 +742,8 @@ const date = (iso: string) =>
 
   .section-links .coming-link {
     border-style: dashed;
-    border-color: rgba(190, 140, 220, 0.55);
-    color: #d3b0ec;
+    border-color: rgba(214, 197, 178, 0.35);
+    color: var(--text-2);
   }
   .category-stack {
     display: grid;
@@ -794,7 +755,7 @@ const date = (iso: string) =>
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
-    padding: 1.35rem;
+    padding: 1.5rem 0 0;
     /* Room for the fixed top bar when a jump link scrolls here. */
     scroll-margin-top: 8rem;
   }
@@ -847,8 +808,9 @@ const date = (iso: string) =>
 
   .feature-card {
     padding: 1.2rem;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--hairline);
+    border-radius: 2px;
+    background: var(--surface-card);
   }
 
   .feature-header {
@@ -865,12 +827,10 @@ const date = (iso: string) =>
   }
 
   .status-badge {
-    font-size: 0.66rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    padding: 0.16rem 0.52rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.125rem 0.5rem;
     border-radius: 3px;
-    letter-spacing: 0.5px;
     white-space: nowrap;
     background: rgba(209, 154, 51, 0.16);
     color: #e7bd62;
@@ -917,10 +877,9 @@ const date = (iso: string) =>
   }
 
   .setting-label {
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    color: var(--text-3);
     margin-right: 0.25rem;
   }
 
@@ -1063,10 +1022,6 @@ const date = (iso: string) =>
   }
 
   @media (max-width: 1180px) {
-    .features-summary {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .features-grid {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -1101,8 +1056,11 @@ const date = (iso: string) =>
       padding-inline: 0.4rem;
     }
 
-    .section-block {
+    .coming-block {
       padding: 1rem;
+    }
+
+    .section-block {
       scroll-margin-top: 6.5rem;
     }
   }
