@@ -18,8 +18,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <main class="page-shell">
       <section class="hero-panel">
         <div class="hero-copy">
-          <p class="eyebrow">Cookie Policy</p>
           <h1>What TAOM stores, what it does not, and where third parties come in.</h1>
+          <span class="ring-rule" aria-hidden="true"></span>
           <p class="intro-copy">
             This site is intentionally light. Based on the current codebase, TAOM does not run analytics, advertising
             trackers, account logins, or on-site contact forms. The only browser-side storage used by the site itself is
@@ -28,7 +28,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
 
         <div class="hero-summary-card">
-          <p class="card-kicker">At a Glance</p>
           <div class="summary-list">
             <div class="summary-item">
               <span class="summary-label">Tracking cookies</span>
@@ -48,7 +47,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
       <section class="policy-grid">
         <article class="policy-card policy-card-featured">
-          <p class="card-kicker">Local Storage</p>
           <h2>What the site stores in your browser</h2>
           <p>
             TAOM stores one temporary browser session entry to remember that you dismissed the cookie notice. This is
@@ -63,7 +61,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </article>
 
         <article class="policy-card">
-          <p class="card-kicker">What We Did Not Find</p>
           <h2>No visitor tracking stack in the site code</h2>
           <ul class="policy-list">
             <li>No analytics or advertising cookies.</li>
@@ -74,7 +71,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </article>
 
         <article class="policy-card">
-          <p class="card-kicker">Third-Party Services</p>
           <h2>External platforms may apply their own policies</h2>
           <p>
             Some pages, especially the news mirror, can load Patreon-hosted images or link out to Patreon, Discord,
@@ -84,7 +80,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </article>
 
         <article class="policy-card">
-          <p class="card-kicker">Hosting</p>
           <h2>Standard web delivery still involves request data</h2>
           <p>
             Like any publicly hosted static site, normal web infrastructure may process technical request information
@@ -93,7 +88,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </article>
 
         <article class="policy-card policy-card-wide">
-          <p class="card-kicker">Future Changes</p>
           <h2>If TAOM adds more features later</h2>
           <p>
             If the site later adds analytics, embedded widgets, forms, or persistent preference storage, this policy
@@ -112,17 +106,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <style>
   :global(body.taom-policy-body) {
     min-height: 100vh;
-    background:
-      linear-gradient(180deg, rgba(7, 5, 5, 0.64), rgba(7, 5, 5, 0.96)),
-      radial-gradient(circle at 16% 18%, rgba(128, 72, 34, 0.18), transparent 25%),
-      radial-gradient(circle at 84% 14%, rgba(98, 44, 26, 0.16), transparent 24%),
-      linear-gradient(180deg, #17100e 0%, #0d0908 48%, #080606 100%);
-    /* Gradients cover the top screen only, then the page continues in their last colour: stretched over
-       the whole page they made Firefox redraw them while scrolling on large screens. */
-    background-size: 100% 100vh;
-    background-repeat: no-repeat;
-    background-color: #080606;
-    color: #ece4db;
+    background-color: var(--surface-deep);
+    color: var(--text-2);
   }
 
   :global(body.taom-policy-body::before) {
@@ -154,132 +139,58 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     margin: 0 auto;
     padding: 4rem 0 5rem;
     display: grid;
-    gap: 1.5rem;
+    gap: 2.5rem;
   }
 
   .hero-panel {
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 0.8fr);
-    gap: 1.5rem;
-  }
-
-  .hero-copy,
-  .hero-summary-card,
-  .policy-card {
-    position: relative;
-    overflow: hidden;
-    border: 1px solid rgba(151, 110, 51, 0.44);
-    background: rgba(14, 11, 10, 0.9);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.34);
-  }
-
-  .hero-copy::before,
-  .hero-summary-card::before,
-  .policy-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      135deg,
-      rgba(214, 168, 89, 0.08),
-      transparent 40%,
-      transparent 70%,
-      rgba(214, 168, 89, 0.04)
-    );
-    pointer-events: none;
+    gap: 2rem;
+    align-items: start;
   }
 
   .hero-copy {
-    background:
-      linear-gradient(180deg, rgba(12, 9, 8, 0.42), rgba(8, 7, 7, 0.7)),
-      url('/images/community/block-background.webp') center / cover no-repeat;
-    padding: 3rem;
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
   }
 
-  .hero-copy::before {
-    background: url('/images/community/block-overlay.webp') center / 100% 100% no-repeat;
-  }
-
-  .hero-copy::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: url('/images/community/block-border.webp') center / 100% 100% no-repeat;
-    pointer-events: none;
-    z-index: 2;
-  }
-
-  .hero-copy > * {
-    position: relative;
-    z-index: 3;
-  }
-
-  .hero-summary-card,
   .policy-card {
-    padding: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--hairline);
   }
 
-  .eyebrow,
-  .card-kicker,
   .summary-label,
   .policy-action {
     font-family: 'Cinzel', 'Times New Roman', serif;
   }
 
-  .eyebrow,
-  .card-kicker {
-    margin: 0 0 0.8rem;
-    font-size: 0.78rem;
-    letter-spacing: 0.34em;
-    text-transform: uppercase;
-    color: rgba(214, 176, 106, 0.84);
-  }
-
   .hero-copy h1,
   .policy-card h2 {
     margin: 0;
-    color: #f5eee5;
+    color: var(--text-1);
+    font-family: 'Cinzel', 'Times New Roman', serif;
   }
 
   .hero-copy h1 {
-    max-width: 13ch;
-    font-size: clamp(2.4rem, 4vw, 4.2rem);
-    line-height: 0.95;
+    max-width: 16ch;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 500;
+    line-height: 1.05;
   }
 
   .intro-copy,
   .policy-card p,
   .policy-card li,
   .summary-item strong {
-    color: rgba(231, 222, 214, 0.82);
+    color: var(--text-2);
   }
 
   .intro-copy {
     max-width: 44rem;
-    margin: 1.15rem 0 0;
+    margin: 0;
     font-size: 1.04rem;
     line-height: 1.7;
-  }
-
-  .summary-list {
-    display: grid;
-    gap: 0.9rem;
-    margin-top: 1rem;
-  }
-
-  .summary-item {
-    display: grid;
-    gap: 0.32rem;
-    padding: 1rem 1.05rem;
-    border: 1px solid rgba(151, 110, 51, 0.32);
-    background: rgba(15, 11, 10, 0.91);
-  }
-
-  .summary-label {
-    color: rgba(214, 176, 106, 0.82);
-    font-size: 0.72rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
   }
 
   .summary-item code,
@@ -288,15 +199,34 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     color: #f3dfb2;
   }
 
+  .summary-list {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .summary-item {
+    display: grid;
+    gap: 0.32rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .summary-label {
+    color: var(--text-3);
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+  }
+
   .policy-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
+    gap: 2.5rem;
   }
 
   .policy-card h2 {
     font-size: clamp(1.35rem, 2vw, 1.9rem);
-    line-height: 1.05;
+    font-weight: 600;
+    line-height: 1.1;
   }
 
   .policy-card p {
@@ -311,6 +241,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     gap: 0.55rem;
   }
 
+  .policy-card a {
+    color: var(--link);
+  }
+
   .policy-card-featured,
   .policy-card-wide {
     grid-column: 1 / -1;
@@ -323,35 +257,43 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     margin-top: 1.35rem;
   }
 
-  .policy-action {
+  .policy-card a.policy-action {
     display: inline-grid;
     place-items: center;
     min-width: 12rem;
     padding: 0.9rem 1.2rem;
-    border: 1px solid rgba(205, 153, 52, 0.46);
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
     transition:
-      transform 180ms ease,
+      color 180ms ease,
       border-color 180ms ease,
       background 180ms ease;
   }
 
-  .policy-action:hover {
+  .policy-card a.policy-action:hover,
+  .policy-card a.policy-action:focus-visible {
     text-decoration: none;
-    transform: translateY(-1px);
-    border-color: rgba(205, 153, 52, 0.86);
+    border-color: var(--hairline-gold);
+    background: var(--surface-raised);
   }
 
-  .policy-action-primary {
-    color: #fff5e3;
-    background: rgba(57, 41, 32, 0.94);
+  .policy-card a.policy-action-primary {
+    color: #15120b;
+    background: var(--accent);
+    border-color: var(--accent);
   }
 
-  .policy-action-secondary {
-    color: #d9cdbd;
-    background: rgba(19, 15, 13, 0.72);
-    border-color: rgba(128, 101, 62, 0.4);
+  .policy-card a.policy-action-primary:hover,
+  .policy-card a.policy-action-primary:focus-visible {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  .policy-card a.policy-action-secondary {
+    color: var(--text-1);
+    background: var(--surface-card);
   }
 
   @media (max-width: 1080px) {
@@ -375,20 +317,52 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       padding: 2.5rem 0 3.5rem;
     }
 
-    .hero-copy,
-    .hero-summary-card,
-    .policy-card {
-      padding: 1.5rem;
-    }
-
     .hero-copy h1 {
       max-width: none;
-      font-size: clamp(2rem, 10vw, 2.8rem);
     }
 
     .policy-action {
       width: 100%;
       min-width: 0;
+    }
+  }
+
+  /* Framed hero: the mod's own frame art around the page title. */
+  .hero-copy {
+    position: relative;
+    overflow: hidden;
+    padding: 3rem;
+    border: 1px solid rgba(151, 110, 51, 0.44);
+    background:
+      linear-gradient(180deg, rgba(12, 9, 8, 0.42), rgba(8, 7, 7, 0.7)),
+      url('/images/community/block-background.webp') center / cover no-repeat;
+  }
+
+  .hero-copy::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('/images/community/block-overlay.webp') center / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+
+  .hero-copy::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('/images/community/block-border.webp') center / 100% 100% no-repeat;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .hero-copy > * {
+    position: relative;
+    z-index: 3;
+  }
+
+  @media (max-width: 760px) {
+    .hero-copy {
+      padding: 1.5rem;
     }
   }
 </style>

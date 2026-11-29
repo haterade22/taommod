@@ -180,8 +180,8 @@ const headerCols = [
     <main class="weaponry-shell">
       <div class="weaponry-overview">
         <section class="page-intro">
-          <p class="eyebrow">Arms of Middle-earth</p>
           <h1>Weaponry</h1>
+          <span class="ring-rule" aria-hidden="true"></span>
           <p class="intro-copy">
             Browse the full TAOM arsenal through one searchable ledger. Compare blades, missile weapons, and shields by
             culture, handling, reach, and estimated damage without bouncing between separate sections.
@@ -189,35 +189,25 @@ const headerCols = [
           <nav class="page-breadcrumb"><a href="/database/">Database</a> / Weaponry</nav>
         </section>
 
-        <section class="weaponry-summary" aria-label="Weapon database summary">
-          <article class="summary-card">
-            <span class="summary-label">Total Arms</span>
-            <strong>{totalItems}</strong>
-          </article>
-          <article class="summary-card">
-            <span class="summary-label">Realms Covered</span>
-            <strong>{cultures.length}</strong>
-          </article>
-          <article class="summary-card">
-            <span class="summary-label">Merchant Stock</span>
-            <strong>{merchantCount}</strong>
-          </article>
-        </section>
+        <p class="stat-line" aria-label="Weapon database summary">
+          <span><strong>{totalItems}</strong> weapons</span>
+          <span><strong>{cultures.length}</strong> realms</span>
+          <span><strong>{merchantCount}</strong> in merchant stock</span>
+        </p>
 
         <section class="utility-panel">
           <div class="balance-callout">
-            <p class="balance-kicker">Balance Notes</p>
-            <h2>See How the Arsenal Was Tuned</h2>
+            <h2>See how the arsenal was tuned</h2>
             <p>
               Want the design logic behind faction quality, damage curves, and culture-specific weapon identities? The
               balancing notes break down the current approach in detail.
             </p>
-            <a href="/mod-info/weapon-balancing/">Open Weapon Balancing</a>
+            <a href="/mod-info/weapon-balancing/">Open weapon balancing</a>
           </div>
 
           <div class="controls-card">
             <div class="controls-heading">
-              <p class="controls-kicker">Filter the Arsenal</p>
+              <p class="page-label">Filter the arsenal</p>
               <span class="result-count" id="result-count">{totalItems} items</span>
             </div>
 
@@ -497,10 +487,6 @@ const headerCols = [
     max-width: 54rem;
   }
 
-  .eyebrow,
-  .summary-label,
-  .controls-kicker,
-  .balance-kicker,
   .result-count,
   .roster-panel-title,
   .roster-panel-subtitle,
@@ -508,23 +494,13 @@ const headerCols = [
     font-family: 'Cinzel', 'Times New Roman', serif;
   }
 
-  .eyebrow,
-  .controls-kicker,
-  .balance-kicker {
-    color: #c49245;
-    font-size: 0.88rem;
-    letter-spacing: 0.34em;
-    text-transform: uppercase;
-  }
-
   .page-intro h1 {
     margin: 0;
-    color: #f2ece4;
+    color: var(--text-1);
     font-family: 'Cinzel', 'Times New Roman', serif;
-    font-size: clamp(3.8rem, 8vw, 6.1rem);
-    line-height: 0.92;
-    font-weight: 600;
-    text-transform: uppercase;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.05;
+    font-weight: 500;
   }
 
   .page-breadcrumb {
@@ -549,40 +525,12 @@ const headerCols = [
     line-height: 1.44;
   }
 
-  .weaponry-summary {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.95rem;
-  }
-
-  .summary-card,
   .controls-card,
   .roster-panel,
   .realm-header {
-    border: 1px solid rgba(120, 89, 38, 0.55);
-    background: rgba(12, 10, 9, 0.935);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
-  }
-
-  .summary-card {
-    padding: 1.15rem 1.25rem;
-    display: grid;
-    gap: 0.45rem;
-  }
-
-  .summary-label {
-    color: rgba(207, 182, 132, 0.85);
-    font-size: 0.82rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-  }
-
-  .summary-card strong {
-    color: #f6f0e6;
-    font-family: 'Cinzel', 'Times New Roman', serif;
-    font-size: 2.25rem;
-    font-weight: 600;
-    line-height: 1;
+    border: 1px solid var(--hairline);
+    border-radius: 2px;
+    background: var(--surface-card);
   }
 
   .utility-panel {
@@ -593,19 +541,18 @@ const headerCols = [
   }
 
   .balance-callout {
-    padding: 1.35rem 1.4rem;
-    border: 1px solid rgba(129, 90, 43, 0.5);
-    background: rgba(23, 17, 13, 0.955);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.24);
+    padding: 1.35rem 0 0;
+    border-top: 1px solid var(--hairline);
     display: grid;
     gap: 0.85rem;
   }
 
   .balance-callout h2 {
     margin: 0;
-    color: #f4ede3;
+    color: var(--text-1);
     font-family: 'Cinzel', 'Times New Roman', serif;
     font-size: 1.75rem;
+    font-weight: 600;
     line-height: 1.08;
   }
 
@@ -622,25 +569,23 @@ const headerCols = [
     width: fit-content;
     min-height: 2.9rem;
     padding: 0.7rem 1.2rem;
-    border: 1px solid rgba(190, 141, 57, 0.5);
-    background: rgba(45, 34, 20, 0.925);
-    color: #f7e7c7;
+    border: 1px solid var(--hairline-gold);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--link);
     font-family: 'Cinzel', 'Times New Roman', serif;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
     text-decoration: none;
     transition:
       border-color 180ms ease,
       color 180ms ease,
-      background 180ms ease,
-      transform 180ms ease;
+      background 180ms ease;
   }
 
   .balance-callout a:hover {
-    color: #fff4df;
-    border-color: rgba(235, 186, 83, 0.72);
-    background: rgba(63, 44, 23, 0.945);
-    transform: translateY(-1px);
+    color: var(--accent-hover);
+    border-color: var(--accent);
+    background: var(--surface-raised);
     text-decoration: none;
   }
 
@@ -660,7 +605,7 @@ const headerCols = [
   .result-count {
     color: rgba(240, 227, 206, 0.92);
     font-size: 0.95rem;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.02em;
   }
 
   .table-controls {
@@ -676,9 +621,8 @@ const headerCols = [
 
   .control-field span {
     color: rgba(207, 182, 132, 0.8);
-    font-size: 0.82rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
   }
 
   .control-field input,
@@ -769,14 +713,12 @@ const headerCols = [
     color: rgba(243, 236, 229, 0.84);
     font-size: 0.95rem;
     font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
     cursor: pointer;
     transition:
       border-color 180ms ease,
       background 180ms ease,
-      color 180ms ease,
-      transform 180ms ease;
+      color 180ms ease;
   }
 
   .realm-tab small {
@@ -788,9 +730,8 @@ const headerCols = [
   .realm-tab:hover,
   .realm-tab.is-selected {
     border-color: rgba(209, 154, 51, 0.62);
-    background: linear-gradient(180deg, rgba(67, 47, 24, 0.8), rgba(16, 13, 10, 0.88)), rgba(12, 10, 9, 0.9);
+    background: var(--surface-raised);
     color: #f2ddac;
-    transform: translateY(-1px);
   }
 
   .realm-tab.is-selected small,
@@ -815,23 +756,22 @@ const headerCols = [
     margin: 0;
     color: #f4ece2;
     font-size: 1.15rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.02em;
   }
 
   .roster-panel-subtitle {
     margin: 0.2rem 0 0;
     color: rgba(203, 184, 158, 0.8);
     font-size: 0.85rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
   }
 
   .section-count {
     color: rgba(244, 231, 205, 0.86);
     font-family: 'Cinzel', 'Times New Roman', serif;
     font-size: 1rem;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.02em;
   }
 
   .data-table-wrapper {
@@ -865,8 +805,7 @@ const headerCols = [
     white-space: nowrap;
     font-family: 'Cinzel', 'Times New Roman', serif;
     font-size: 0.86rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
   }
 
   /* Id header (the Id cells are styled in the global block below). */
@@ -885,10 +824,6 @@ const headerCols = [
   }
 
   @media (max-width: 1180px) {
-    .weaponry-summary {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .utility-panel {
       grid-template-columns: 1fr;
     }
@@ -915,10 +850,6 @@ const headerCols = [
 
     .weaponry-overview {
       padding: 0 0.4rem;
-    }
-
-    .weaponry-summary {
-      grid-template-columns: 1fr;
     }
 
     .table-controls {

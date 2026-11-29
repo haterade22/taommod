@@ -245,12 +245,9 @@ const galleryItems: GalleryItem[] = readdirSync(galleryDirectory, { withFileType
 
     <main class="page-shell">
       <section class="page-intro">
-        <p class="eyebrow">Scenes From Middle-earth</p>
         <h1>Gallery</h1>
-        <p class="intro-copy">
-          A visual showcase pulled straight from the site gallery folder. Each frame keeps the original image
-          proportions so sweeping landscapes and taller character shots both feel at home.
-        </p>
+        <span class="ring-rule" aria-hidden="true"></span>
+        <p class="intro-copy">Screenshots and artwork from the mod.</p>
       </section>
 
       <section class="gallery-grid" aria-label="TAOM gallery">
@@ -303,16 +300,8 @@ const galleryItems: GalleryItem[] = readdirSync(galleryDirectory, { withFileType
 <style>
   :global(body.taom-gallery-body) {
     min-height: 100vh;
-    background:
-      radial-gradient(circle at top right, rgba(80, 28, 16, 0.18), transparent 28%),
-      radial-gradient(circle at left center, rgba(69, 30, 19, 0.2), transparent 34%),
-      linear-gradient(180deg, #120a09 0%, #0b0908 40%, #0a0707 100%);
-    /* Gradients cover the top screen only, then the page continues in their last colour: stretched over
-       the whole page they made Firefox redraw them while scrolling on large screens. */
-    background-size: 100% 100vh;
-    background-repeat: no-repeat;
-    background-color: #0a0707;
-    color: #e9e2db;
+    background-color: var(--surface-deep);
+    color: var(--text-2);
   }
 
   :global(body.taom-gallery-body::before) {
@@ -339,104 +328,9 @@ const galleryItems: GalleryItem[] = readdirSync(galleryDirectory, { withFileType
     font-family: Georgia, 'Times New Roman', serif;
   }
 
-  .topbar {
-    position: sticky;
-    top: 2rem;
-    z-index: 100;
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    gap: 1.75rem;
-    padding: 1.15rem 1.6rem;
-    border: 1px solid rgba(58, 48, 30, 0.7);
-    background:
-      linear-gradient(90deg, rgba(16, 12, 10, 0.97), rgba(9, 13, 10, 0.96) 45%, rgba(16, 11, 8, 0.97)),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.42);
-  }
-
-  .brand {
-    display: inline-grid;
-    gap: 0;
-    justify-items: center;
-    text-align: center;
-    color: #d19a33;
-    text-transform: uppercase;
-    line-height: 0.9;
-  }
-
-  .brand:hover {
-    color: #f7f2ec;
-    text-decoration: none;
-  }
-
-  .brand-small,
-  .brand-large,
-  .main-nav a,
-  .side-link,
-  .eyebrow,
   .page-intro h1,
   .gallery-meta {
     font-family: 'Cinzel', 'Times New Roman', serif;
-  }
-
-  .brand-small {
-    font-size: 0.95rem;
-    letter-spacing: 0.06em;
-  }
-
-  .brand-large {
-    font-size: 2rem;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-  }
-
-  .main-nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1rem 1.1rem;
-  }
-
-  .main-nav a,
-  .side-link {
-    position: relative;
-    padding: 0.35rem 0.35rem 0.5rem;
-    color: #d19a33;
-    font-size: 1rem;
-    font-weight: 600;
-    transition: color 180ms ease;
-  }
-
-  .main-nav a:hover,
-  .main-nav a.is-active,
-  .side-link:hover {
-    color: #f7f2ec;
-    text-decoration: none;
-  }
-
-  .main-nav a::after,
-  .side-link::after {
-    content: '';
-    position: absolute;
-    left: 0.35rem;
-    right: 0.35rem;
-    bottom: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(205, 153, 52, 0.88), transparent);
-    transform: scaleX(0);
-    transform-origin: center;
-    transition: transform 180ms ease;
-  }
-
-  .main-nav a:hover::after,
-  .main-nav a.is-active::after,
-  .side-link:hover::after {
-    transform: scaleX(1);
-  }
-
-  .side-link {
-    color: #e9e2db;
   }
 
   .page-shell {
@@ -450,20 +344,12 @@ const galleryItems: GalleryItem[] = readdirSync(galleryDirectory, { withFileType
     margin-bottom: 2rem;
   }
 
-  .eyebrow {
-    margin: 0 0 0.75rem;
-    font-size: 0.82rem;
-    letter-spacing: 0.42em;
-    text-transform: uppercase;
-    color: #b98a35;
-  }
-
   .page-intro h1 {
     margin: 0;
-    font-size: clamp(3rem, 6vw, 4.8rem);
-    line-height: 0.95;
-    text-transform: uppercase;
-    color: #f7f2ec;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 500;
+    line-height: 1.05;
+    color: var(--text-1);
   }
 
   .intro-copy {
@@ -471,7 +357,7 @@ const galleryItems: GalleryItem[] = readdirSync(galleryDirectory, { withFileType
     max-width: 44ch;
     font-size: 1.2rem;
     line-height: 1.45;
-    color: rgba(233, 226, 219, 0.76);
+    color: var(--text-2);
   }
 
   .gallery-grid {
@@ -485,15 +371,18 @@ const galleryItems: GalleryItem[] = readdirSync(galleryDirectory, { withFileType
     margin: 0 0 1.25rem;
     color: inherit;
     --media-max-height: 20rem;
-    transition:
-      transform 180ms ease,
-      filter 180ms ease;
+  }
+
+  .gallery-card figure {
+    transition: border-color 180ms ease;
   }
 
   .gallery-card:hover {
-    transform: translateY(-3px);
     text-decoration: none;
-    filter: brightness(1.03);
+  }
+
+  .gallery-card:hover figure {
+    border-color: var(--hairline-gold);
   }
 
   .gallery-card-square {
@@ -509,9 +398,9 @@ const galleryItems: GalleryItem[] = readdirSync(galleryDirectory, { withFileType
     display: grid;
     row-gap: 0.85rem;
     overflow: hidden;
-    border: 1px solid rgba(151, 110, 51, 0.44);
-    background: rgba(14, 11, 10, 0.92);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.34);
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
+    background: var(--surface-card);
   }
 
   .gallery-media {
@@ -520,9 +409,6 @@ const galleryItems: GalleryItem[] = readdirSync(galleryDirectory, { withFileType
     width: 100%;
     min-height: 12rem;
     padding: 0.85rem 0.85rem 0;
-    background:
-      radial-gradient(circle at top, rgba(214, 176, 106, 0.06), transparent 58%),
-      linear-gradient(180deg, rgba(31, 25, 23, 0.94), rgba(14, 11, 10, 0.98));
   }
 
   .gallery-media-link {
@@ -540,7 +426,7 @@ const galleryItems: GalleryItem[] = readdirSync(galleryDirectory, { withFileType
     height: auto;
     max-height: var(--media-max-height);
     object-fit: contain;
-    background: rgba(12, 8, 8, 0.75);
+    background: var(--surface-deep);
   }
 
   .gallery-video {
@@ -553,7 +439,7 @@ const galleryItems: GalleryItem[] = readdirSync(galleryDirectory, { withFileType
     justify-content: space-between;
     gap: 1rem;
     padding: 0 0.85rem 0.85rem;
-    color: rgba(233, 226, 219, 0.86);
+    color: var(--text-2);
   }
 
   .gallery-title {
@@ -561,28 +447,13 @@ const galleryItems: GalleryItem[] = readdirSync(galleryDirectory, { withFileType
   }
 
   .gallery-meta {
-    color: rgba(214, 176, 106, 0.82);
+    color: var(--text-3);
     font-size: 0.8rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
     white-space: nowrap;
   }
 
   @media (max-width: 980px) {
-    .topbar {
-      grid-template-columns: 1fr;
-      justify-items: start;
-    }
-
-    .brand {
-      justify-items: start;
-      text-align: left;
-    }
-
-    .main-nav {
-      justify-content: flex-start;
-    }
-
     .gallery-grid {
       column-width: 22rem;
     }
@@ -591,25 +462,6 @@ const galleryItems: GalleryItem[] = readdirSync(galleryDirectory, { withFileType
   @media (max-width: 760px) {
     .gallery-page {
       padding: 1rem;
-    }
-
-    .topbar {
-      top: 1rem;
-      gap: 1rem;
-      padding: 1rem;
-    }
-
-    .brand-large {
-      font-size: 1.6rem;
-    }
-
-    .main-nav {
-      gap: 0.6rem 0.9rem;
-    }
-
-    .main-nav a,
-    .side-link {
-      font-size: 0.92rem;
     }
 
     .page-shell {

@@ -469,26 +469,26 @@ const troopHeaderCols = [
         <div class="hero-overlay"></div>
         <div class="hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">Faction Archive</p>
             <h1>{displayName}</h1>
+            <span class="ring-rule" aria-hidden="true"></span>
             <p class="hero-subtitle">{kingdom.title || kingdom.rulerTitle}</p>
             <p class="hero-description">
               {
                 kingdom.description ||
-                  `${displayName} now carries both the military roster and noble record in one place: upgrade lines, troop classes, clans, and the lords who command them.`
+                  `${displayName}: troop upgrade lines, troop classes, clans and the lords who command them.`
               }
             </p>
 
             <nav class="page-breadcrumb"><a href="/factions/">Faction</a> / {displayName}</nav>
 
             <div class="hero-links">
-              <a href="#troop-tree">Troop Tree</a>
-              <a href="#military-roster">Military Roster</a>
-              <a href="#clan-archive">Clan Archive</a>
+              <a href="#troop-tree">Troop tree</a>
+              <a href="#military-roster">Military roster</a>
+              <a href="#clan-archive">Clans and lords</a>
               {
                 nextFaction && (
                   <a class="hero-next-link" href={nextFactionHref}>
-                    <span>Next Faction</span>
+                    <span>Next faction</span>
                     <strong>{nextFactionName}</strong>
                   </a>
                 )
@@ -522,80 +522,27 @@ const troopHeaderCols = [
                 <dt>Ruler</dt>
                 <dd>{leaderName || 'Unknown'}</dd>
               </div>
+              <div>
+                <dt>Ruler title</dt>
+                <dd>{kingdom.rulerTitle || 'Unknown'}</dd>
+              </div>
             </dl>
           </div>
         </div>
       </section>
 
-      <section class="summary-grid" aria-label="Faction summary">
-        <article class="summary-card">
-          <span class="summary-label">Fielded Units</span>
-          <strong>{allTroops.length}</strong>
-          <small>Across {troopGroups.length || 0} battlefield classes</small>
-        </article>
-        <article class="summary-card">
-          <span class="summary-label">Level Spread</span>
-          <strong>{troopLevelRange}</strong>
-          <small>Tracks the current troop progression ladder</small>
-        </article>
-        <article class="summary-card">
-          <span class="summary-label">Clans</span>
-          <strong>{clansWithLords.length}</strong>
-          <small>Major houses tied to this realm</small>
-        </article>
-        <article class="summary-card">
-          <span class="summary-label">Named Lords</span>
-          <strong>{totalLordCount}</strong>
-          <small>Clan leaders, heirs, and household members</small>
-        </article>
-      </section>
-
-      <section class="utility-panel">
-        <article class="dossier-card">
-          <p class="panel-kicker">Realm Dossier</p>
-          <h2>Military and Noble Records in One Archive</h2>
-          <p>
-            This page folds the old faction and kingdom views together, so you can read the military structure and noble
-            hierarchy of {displayName} without jumping between routes.
-          </p>
-
-          <dl class="dossier-grid">
-            <div>
-              <dt>Troop Culture</dt>
-              <dd>{getCultureDisplayName(troopCulture)}</dd>
-            </div>
-            <div>
-              <dt>Ruler Title</dt>
-              <dd>{kingdom.rulerTitle || 'Unknown'}</dd>
-            </div>
-            <div>
-              <dt>Primary Color</dt>
-              <dd class="color-chip">
-                <span class="color-swatch" style={`background:${primaryColor}`}></span>
-                <span>{primaryColor}</span>
-              </dd>
-            </div>
-            <div>
-              <dt>Secondary Color</dt>
-              <dd class="color-chip">
-                <span class="color-swatch" style={`background:${secondaryColor}`}></span>
-                <span>{secondaryColor}</span>
-              </dd>
-            </div>
-          </dl>
-        </article>
-      </section>
+      <p class="stat-line">
+        <span><strong>{allTroops.length}</strong> troops in {troopGroups.length || 0} classes</span>
+        <span>levels <strong>{troopLevelRange}</strong></span>
+        <span><strong>{clansWithLords.length}</strong> clans</span>
+        <span><strong>{totalLordCount}</strong> named lords</span>
+      </p>
 
       {
         troopBranches.length > 0 && (
           <section class="branches-section">
             <div class="section-heading">
-              <p class="section-kicker">Branch Overview</p>
-              <h2>Military Traditions</h2>
-              <p>
-                Each branch summary preserves the faction flavor notes from the older page while sitting alongside the
-                actual troop data.
-              </p>
+              <h2>Military traditions</h2>
             </div>
 
             <div class="branch-grid">
@@ -620,8 +567,7 @@ const troopHeaderCols = [
 
       <section class="section-card troop-tree-card" id="troop-tree">
         <div class="section-heading">
-          <p class="section-kicker">Military Structure</p>
-          <h2>Troop Tree</h2>
+          <h2>Troop tree</h2>
           <p>
             {
               hasGondorRegionSelector
@@ -684,19 +630,14 @@ const troopHeaderCols = [
 
       <section class="section-card" id="military-roster">
         <div class="section-heading">
-          <p class="section-kicker">Field Ledger</p>
-          <h2>Military Roster</h2>
-          <p>
-            The old per-class tables are preserved as tabs here, with sortable columns so infantry, cavalry, and missile
-            branches can still be reviewed separately.
-          </p>
+          <h2>Military roster</h2>
+          <p>Every troop of {displayName}, sortable by any column.</p>
         </div>
 
         <article class="controls-card">
           <div class="controls-heading">
             <div>
-              <p class="panel-kicker">Filter the Muster</p>
-              <h2>Search the Military Roster</h2>
+              <h2>Search the roster</h2>
             </div>
             <span class="result-count" id="troop-result-count">{allTroops.length} units</span>
           </div>
@@ -704,22 +645,17 @@ const troopHeaderCols = [
           <div class="control-grid">
             <label class="control-field control-search">
               <span>Search</span>
-              <input type="text" id="troop-search" placeholder="Search by troop name, ID, or class..." />
+              <input type="text" id="troop-search" placeholder="Search troops" />
             </label>
 
             <label class="control-field">
               <span>Class</span>
               <select id="troop-group-filter">
-                <option value="">All Classes</option>
+                <option value="">All classes</option>
                 {troopGroups.map((group) => <option value={group}>{GROUP_LABELS[group] || group}</option>)}
               </select>
             </label>
           </div>
-
-          <p class="controls-note">
-            Troop tabs below still mirror the old class split, but the table now lives in one searchable ledger so it is
-            easier to compare units across the whole faction.
-          </p>
         </article>
 
         <div class="tab-strip" role="tablist" aria-label="Select troop class">
@@ -742,8 +678,7 @@ const troopHeaderCols = [
         <div class="table-shell">
           <div class="table-head">
             <div>
-              <p class="table-title">Faction Troops</p>
-              <p class="table-subtitle">{displayName} roster pulled directly from the troop XML data.</p>
+              <p class="table-title">Faction troops</p>
             </div>
             <span class="table-count" id="troop-table-count">({allTroops.length})</span>
           </div>
@@ -778,12 +713,8 @@ const troopHeaderCols = [
 
       <section class="section-card clan-archive" id="clan-archive">
         <div class="section-heading">
-          <p class="section-kicker">House Records</p>
-          <h2>Clans and Lords</h2>
-          <p>
-            Select a clan to switch the visible lord roster below. The membership is resolved from the same clan and
-            hero XML data already used elsewhere in the site.
-          </p>
+          <h2>Clans and lords</h2>
+          <p>Select a clan to see its lords.</p>
         </div>
 
         {
@@ -1166,10 +1097,6 @@ const troopHeaderCols = [
     max-width: 80ch;
   }
 
-  .eyebrow,
-  .summary-label,
-  .panel-kicker,
-  .section-kicker,
   .table-title,
   .table-subtitle,
   .result-count,
@@ -1183,17 +1110,25 @@ const troopHeaderCols = [
   }
 
   .hero-panel,
-  .summary-card,
-  .dossier-card,
   .controls-card,
   .section-card,
   .clan-button,
   .clan-panel {
-    border: 1px solid rgba(140, 108, 55, 0.46);
-    background: rgba(12, 10, 9, 0.935);
-    /* Small shadow: large blurred shadows on many cards made Firefox scrolling stutter. */
-    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
     min-width: 0;
+  }
+
+  .hero-panel,
+  .clan-button {
+    border: 1px solid var(--hairline-gold);
+    background: var(--surface-card);
+  }
+
+  /* Plain sections: no box, a hairline on top. */
+  .section-card,
+  .controls-card,
+  .clan-panel {
+    border-top: 1px solid var(--hairline);
+    padding-top: 1.3rem;
   }
 
   .hero-panel {
@@ -1244,30 +1179,19 @@ const troopHeaderCols = [
     max-width: 44rem;
   }
 
-  .eyebrow,
-  .panel-kicker,
-  .section-kicker {
-    margin: 0;
-    color: #c9984a;
-    font-size: 0.84rem;
-    letter-spacing: 0.34em;
-    text-transform: uppercase;
-  }
-
   .hero-copy h1 {
     margin: 0;
     color: #f6f0e8;
-    font-size: clamp(3.7rem, 8vw, 5.8rem);
-    line-height: 0.92;
-    text-transform: uppercase;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 500;
+    line-height: 1.05;
   }
 
   .hero-subtitle {
     margin: 0;
     color: rgba(241, 229, 210, 0.8);
     font-size: 1.05rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
   }
 
   .hero-description {
@@ -1286,8 +1210,6 @@ const troopHeaderCols = [
   }
 
   .hero-links a,
-  .dossier-card dd,
-  .controls-note,
   .pending-state,
   .empty-state {
     color: rgba(236, 226, 214, 0.82);
@@ -1299,23 +1221,21 @@ const troopHeaderCols = [
     justify-content: center;
     min-height: 2.75rem;
     padding: 0.65rem 1rem;
-    border: 1px solid rgba(201, 152, 74, 0.4);
+    border: 1px solid var(--hairline-gold);
+    border-radius: 4px;
     background: rgba(8, 7, 7, 0.46);
     font-family: 'Cinzel', 'Times New Roman', serif;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
     text-decoration: none;
     transition:
-      transform 180ms ease,
       border-color 180ms ease,
       color 180ms ease,
       background 180ms ease;
   }
 
   .hero-links a:hover {
-    transform: translateY(-1px);
-    border-color: rgba(233, 189, 100, 0.62);
-    background: rgba(24, 18, 14, 0.72);
+    border-color: var(--accent);
+    background: var(--surface-raised);
     color: #fff0d6;
     text-decoration: none;
   }
@@ -1324,14 +1244,12 @@ const troopHeaderCols = [
     display: inline-grid;
     gap: 0.18rem;
     padding: 0.95rem 1.15rem;
-    border: 1px solid rgba(196, 154, 71, 0.34);
-    background:
-      linear-gradient(180deg, rgba(20, 15, 13, 0.86), rgba(10, 8, 8, 0.92)),
-      linear-gradient(120deg, rgba(var(--realm-primary-rgb), 0.14), transparent 58%);
+    border: 1px solid var(--hairline-gold);
+    border-radius: 4px;
+    background: var(--surface-card);
     color: #f5e8d0;
     text-decoration: none;
     transition:
-      transform 180ms ease,
       border-color 180ms ease,
       color 180ms ease,
       background 180ms ease;
@@ -1339,9 +1257,8 @@ const troopHeaderCols = [
 
   .hero-next-link span {
     color: rgba(209, 183, 129, 0.8);
-    font-size: 0.72rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.02em;
   }
 
   .hero-next-link strong {
@@ -1349,14 +1266,12 @@ const troopHeaderCols = [
     font-family: 'Cinzel', 'Times New Roman', serif;
     font-size: 1.05rem;
     font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
   }
 
   .hero-next-link:hover {
-    transform: translateY(-1px);
-    border-color: rgba(233, 189, 100, 0.62);
-    background: rgba(20, 15, 12, 0.94);
+    border-color: var(--accent);
+    background: var(--surface-raised);
     color: #fff3dc;
     text-decoration: none;
   }
@@ -1367,7 +1282,7 @@ const troopHeaderCols = [
   }
 
   .page-breadcrumb a {
-    color: #d7b26c;
+    color: var(--link);
     text-decoration: none;
   }
 
@@ -1412,22 +1327,18 @@ const troopHeaderCols = [
     margin: 0;
   }
 
-  .seal-meta div,
-  .dossier-grid div {
+  .seal-meta div {
     display: grid;
     gap: 0.2rem;
   }
 
-  .seal-meta dt,
-  .dossier-grid dt {
-    color: rgba(205, 183, 149, 0.72);
-    font-size: 0.76rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+  .seal-meta dt {
+    color: var(--text-3);
+    font-size: 0.8rem;
+    letter-spacing: 0.02em;
   }
 
-  .seal-meta dd,
-  .dossier-grid dd {
+  .seal-meta dd {
     margin: 0;
     color: #f2eadf;
     font-size: 0.98rem;
@@ -1435,85 +1346,24 @@ const troopHeaderCols = [
     overflow-wrap: anywhere;
   }
 
-  .color-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-  }
-
-  .color-swatch {
-    width: 0.95rem;
-    height: 0.95rem;
-    border: 1px solid rgba(255, 255, 255, 0.26);
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.24);
-    flex: 0 0 auto;
-  }
-
-  .summary-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.95rem;
-  }
-
-  .summary-card {
-    display: grid;
-    gap: 0.45rem;
-    padding: 1.2rem;
-  }
-
-  .summary-label {
-    color: rgba(209, 183, 129, 0.88);
-    font-size: 0.8rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-  }
-
-  .summary-card strong {
-    color: #f7f1e8;
-    font-size: 2.15rem;
-    line-height: 1;
-  }
-
-  .summary-card small {
-    color: rgba(217, 204, 186, 0.7);
-    font-size: 0.9rem;
-    line-height: 1.4;
-  }
-
-  .utility-panel {
-    display: grid;
-    grid-template-columns: minmax(0, 24rem);
-    gap: 1rem;
-  }
-
-  .dossier-card,
   .controls-card {
-    padding: 1.35rem;
     display: grid;
     gap: 0.85rem;
   }
 
-  .dossier-card h2,
   .controls-card h2,
   .section-heading h2 {
     margin: 0;
-    color: #f4ede4;
+    color: var(--text-1);
     font-size: 1.7rem;
+    font-weight: 500;
     line-height: 1.08;
   }
 
-  .dossier-card p,
-  .section-heading p:not(.section-kicker) {
+  .section-heading p {
     margin: 0;
     color: rgba(229, 218, 205, 0.86);
     line-height: 1.6;
-  }
-
-  .dossier-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.85rem 1rem;
-    margin: 0;
   }
 
   .controls-heading,
@@ -1529,7 +1379,7 @@ const troopHeaderCols = [
   .table-count {
     color: rgba(245, 234, 211, 0.9);
     font-size: 0.95rem;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.02em;
     white-space: nowrap;
   }
 
@@ -1546,9 +1396,8 @@ const troopHeaderCols = [
 
   .control-field span {
     color: rgba(207, 182, 132, 0.8);
-    font-size: 0.8rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
   }
 
   .control-field input,
@@ -1578,11 +1427,9 @@ const troopHeaderCols = [
   .control-field input:focus,
   .control-field select:focus {
     border-color: rgba(209, 154, 51, 0.72);
-    box-shadow: 0 0 0 1px rgba(209, 154, 51, 0.18);
     background: rgba(13, 10, 10, 0.94);
   }
 
-  .controls-note,
   .pending-state,
   .empty-state,
   .bio-hint {
@@ -1592,7 +1439,6 @@ const troopHeaderCols = [
   }
 
   .section-card {
-    padding: 1.3rem;
     display: grid;
     gap: 1rem;
     min-width: 0;
@@ -1629,9 +1475,8 @@ const troopHeaderCols = [
   .region-tree-label {
     margin: 0;
     color: rgba(214, 199, 175, 0.78);
-    font-size: 0.84rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
   }
 
   .section-heading {
@@ -1652,10 +1497,8 @@ const troopHeaderCols = [
   }
 
   .branch-card {
-    padding: 1rem;
-    border: 1px solid rgba(140, 108, 55, 0.42);
+    padding: 0.2rem 0 0.2rem 1rem;
     border-left: 3px solid var(--branch-color);
-    background: rgba(13, 11, 10, 0.92);
   }
 
   .branch-header {
@@ -1668,15 +1511,15 @@ const troopHeaderCols = [
 
   .branch-header h3 {
     margin: 0;
-    color: #f6efe4;
+    color: var(--text-1);
     font-size: 1rem;
+    font-weight: 600;
   }
 
   .branch-type {
     color: var(--branch-color);
-    font-size: 0.74rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.82rem;
+    letter-spacing: 0.02em;
   }
 
   .branch-meta {
@@ -1685,9 +1528,8 @@ const troopHeaderCols = [
     gap: 0.45rem 0.7rem;
     margin-bottom: 0.65rem;
     color: rgba(206, 192, 168, 0.72);
-    font-size: 0.76rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-size: 0.82rem;
+    letter-spacing: 0.02em;
   }
 
   .branch-card p {
@@ -1710,18 +1552,17 @@ const troopHeaderCols = [
     min-width: 8rem;
     min-height: 3.2rem;
     padding: 0.7rem 1rem;
-    border: 1px solid rgba(124, 93, 47, 0.38);
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
     background: rgba(9, 8, 8, 0.78);
     color: rgba(243, 236, 229, 0.84);
     font-size: 0.9rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
     cursor: pointer;
     transition:
       border-color 180ms ease,
       background 180ms ease,
-      color 180ms ease,
-      transform 180ms ease;
+      color 180ms ease;
   }
 
   .tab-button small {
@@ -1734,10 +1575,9 @@ const troopHeaderCols = [
   .tab-button.is-selected,
   .clan-button:hover,
   .clan-button.is-selected {
-    border-color: rgba(209, 154, 51, 0.62);
-    background: linear-gradient(180deg, rgba(67, 47, 24, 0.8), rgba(16, 13, 10, 0.88)), rgba(12, 10, 9, 0.9);
+    border-color: var(--accent);
+    background: var(--surface-raised);
     color: #f2ddac;
-    transform: translateY(-1px);
   }
 
   .tab-button.is-selected small,
@@ -1753,18 +1593,16 @@ const troopHeaderCols = [
 
   .table-title {
     margin: 0;
-    color: #f4ece2;
+    color: var(--text-1);
     font-size: 1.1rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
   }
 
   .table-subtitle {
     margin: 0.18rem 0 0;
     color: rgba(203, 184, 158, 0.8);
-    font-size: 0.84rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.88rem;
+    letter-spacing: 0.02em;
   }
 
   .data-table-wrapper {
@@ -1796,8 +1634,7 @@ const troopHeaderCols = [
     border-bottom: 1px solid rgba(164, 124, 62, 0.45);
     white-space: nowrap;
     font-size: 0.84rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
   }
 
   .faction-troop-section th.section-start {
@@ -1821,19 +1658,18 @@ const troopHeaderCols = [
     gap: 0.2rem;
     padding: 0.95rem 1rem;
     text-align: left;
+    border-radius: 4px;
     cursor: pointer;
     transition:
       border-color 180ms ease,
       background 180ms ease,
-      color 180ms ease,
-      transform 180ms ease;
+      color 180ms ease;
   }
 
   .clan-button-name {
     color: #f1e9de;
     font-size: 0.95rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
   }
 
   .clan-button-meta {
@@ -1847,7 +1683,6 @@ const troopHeaderCols = [
 
   .clan-panel {
     display: none;
-    padding: 1rem;
   }
 
   .clan-panel.is-selected {
@@ -1867,16 +1702,15 @@ const troopHeaderCols = [
 
   .clan-summary article {
     padding: 0.8rem;
-    border: 1px solid rgba(156, 124, 70, 0.3);
-    background: rgba(9, 8, 8, 0.54);
+    border: 1px solid var(--hairline);
+    background: transparent;
   }
 
   .clan-summary span {
     display: block;
-    color: rgba(205, 183, 149, 0.72);
-    font-size: 0.72rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    color: var(--text-3);
+    font-size: 0.8rem;
+    letter-spacing: 0.02em;
   }
 
   .clan-summary strong {
@@ -1894,11 +1728,6 @@ const troopHeaderCols = [
   }
 
   @media (max-width: 1180px) {
-    .summary-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .utility-panel,
     .clan-layout,
     .hero-grid {
       grid-template-columns: 1fr;
@@ -1922,20 +1751,10 @@ const troopHeaderCols = [
       padding-top: 1.75rem;
     }
 
-    .hero-grid,
-    .dossier-card,
-    .controls-card,
-    .section-card,
-    .clan-panel {
+    .hero-grid {
       padding: 1rem;
     }
 
-    .hero-copy h1 {
-      font-size: clamp(2.9rem, 13vw, 4rem);
-    }
-
-    .summary-grid,
-    .dossier-grid,
     .control-grid,
     .clan-summary,
     .clan-archive :global(.lord-skill-grid) {
@@ -2015,8 +1834,9 @@ const troopHeaderCols = [
     display: grid;
     gap: 1rem;
     padding: 1rem;
-    border: 1px solid rgba(156, 124, 70, 0.3);
-    background: rgba(12, 10, 9, 0.93);
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
+    background: var(--surface-card);
   }
 
   .clan-archive .lord-card h3 {
@@ -2049,9 +1869,8 @@ const troopHeaderCols = [
   .clan-archive .lord-card-role {
     margin: 0.35rem 0 0;
     color: rgba(214, 199, 175, 0.78);
-    font-size: 0.84rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    font-size: 0.88rem;
+    letter-spacing: 0.02em;
   }
 
   .clan-archive .lord-skill-grid {
@@ -2074,9 +1893,8 @@ const troopHeaderCols = [
 
   .clan-archive .skill-meter-top span {
     color: rgba(214, 199, 175, 0.74);
-    font-size: 0.72rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.02em;
   }
 
   .clan-archive .skill-meter-top strong {
@@ -2131,9 +1949,8 @@ const troopHeaderCols = [
     cursor: pointer;
     color: #f0dfb7;
     font-family: 'Cinzel', 'Times New Roman', serif;
-    font-size: 0.84rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
   }
 
   .clan-archive .lord-biography p {
@@ -2152,10 +1969,9 @@ const troopHeaderCols = [
     border: 1px solid rgba(216, 182, 115, 0.3);
     background: rgba(196, 154, 71, 0.12);
     color: #f9e6bc;
-    font-size: 0.66rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
     white-space: nowrap;
   }
 

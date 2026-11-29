@@ -82,6 +82,7 @@ for (const [kingdom, entries] of sortedKingdoms) {
 <BaseLayout title="Clans" description="All clans in TAOM organized by kingdom">
   <div class="page-content" style="max-width: 900px;">
     <h1 class="page-title">Clans of Middle-earth</h1>
+    <span class="ring-rule" aria-hidden="true"></span>
 
     {
       sortedKingdoms.map(([kingdom, entries]) => (
@@ -138,6 +139,14 @@ for (const [kingdom, entries] of sortedKingdoms) {
 </BaseLayout>
 
 <style>
+  .page-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+    text-transform: none;
+  }
+
   .clan-section {
     margin-bottom: 2rem;
   }
@@ -145,17 +154,17 @@ for (const [kingdom, entries] of sortedKingdoms) {
   .clan-section h2 {
     color: var(--accent);
     font-size: 1.3rem;
-    font-weight: 700;
+    font-weight: 600;
     margin-bottom: 0.75rem;
     padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--hairline);
   }
 
   .clan-banner {
     display: block;
     width: 100%;
     height: auto;
-    border-radius: 6px;
+    border-radius: 4px;
     margin-bottom: 1rem;
   }
 

@@ -233,11 +233,10 @@ const stageLayer = (src: string) => ({ src, srcset: srcsetFor(src), sizes: STAGE
 
     <main class="page-shell">
       <section class="page-intro">
-        <p class="eyebrow">Realms of Middle-earth</p>
         <h1>Factions</h1>
+        <span class="ring-rule" aria-hidden="true"></span>
         <p class="intro-copy">
-          Explore the major powers shaping the Age of Men. Select a realm below to swap the showcase and read a short
-          overview pulled from the mod kingdom data.
+          Explore the major powers of the Age of Men. Select a realm below to read a short overview.
         </p>
       </section>
 
@@ -306,7 +305,7 @@ const stageLayer = (src: string) => ({ src, srcset: srcsetFor(src), sizes: STAGE
           </div>
         </section>
 
-        <a class="panel-link" id="region-link" href={initialKingdom.href}> View Kingdom </a>
+        <a class="panel-link" id="region-link" href={initialKingdom.href}> View kingdom </a>
       </section>
 
       <section class="carousel-panel" aria-label="Faction carousel">
@@ -575,109 +574,6 @@ const stageLayer = (src: string) => ({ src, srcset: srcsetFor(src), sizes: STAGE
     font-family: Georgia, 'Times New Roman', serif;
   }
 
-  .topbar {
-    position: sticky;
-    top: 2rem;
-    z-index: 100;
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    gap: 1.75rem;
-    padding: 1.15rem 1.6rem;
-    border: 1px solid rgba(58, 48, 30, 0.7);
-    background:
-      linear-gradient(90deg, rgba(16, 12, 10, 0.97), rgba(9, 13, 10, 0.96) 45%, rgba(16, 11, 8, 0.97)),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.42);
-  }
-
-  .brand {
-    display: inline-grid;
-    gap: 0;
-    justify-items: center;
-    text-align: center;
-    color: #d19a33;
-    text-transform: uppercase;
-    line-height: 0.9;
-  }
-
-  .brand:hover {
-    color: #f7f2ec;
-    text-decoration: none;
-  }
-
-  .brand-small,
-  .brand-large,
-  .main-nav a,
-  .side-link,
-  .eyebrow,
-  .page-intro h1,
-  .panel-kicker,
-  #region-title,
-  .panel-link,
-  :global(.faction-chip) {
-    font-family: 'Cinzel', 'Times New Roman', serif;
-  }
-
-  .brand-small {
-    font-size: 0.95rem;
-    letter-spacing: 0.06em;
-  }
-
-  .brand-large {
-    font-size: 2rem;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-  }
-
-  .main-nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1rem 1.1rem;
-  }
-
-  .main-nav a,
-  .side-link {
-    position: relative;
-    padding: 0.35rem 0.35rem 0.5rem;
-    color: #d19a33;
-    font-size: 1rem;
-    font-weight: 600;
-    transition: color 180ms ease;
-  }
-
-  .main-nav a:hover,
-  .main-nav a.is-active,
-  .side-link:hover {
-    color: #f7f2ec;
-    text-decoration: none;
-  }
-
-  .main-nav a::after,
-  .side-link::after {
-    content: '';
-    position: absolute;
-    left: 0.35rem;
-    right: 0.35rem;
-    bottom: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(205, 153, 52, 0.88), transparent);
-    transform: scaleX(0);
-    transform-origin: center;
-    transition: transform 180ms ease;
-  }
-
-  .main-nav a:hover::after,
-  .main-nav a.is-active::after,
-  .side-link:hover::after {
-    transform: scaleX(1);
-  }
-
-  .side-link {
-    color: #e9e2db;
-  }
-
   .page-shell {
     max-width: 82.5rem;
     margin: 0 auto;
@@ -689,20 +585,12 @@ const stageLayer = (src: string) => ({ src, srcset: srcsetFor(src), sizes: STAGE
     margin-bottom: 1.5rem;
   }
 
-  .eyebrow {
-    margin: 0 0 0.75rem;
-    font-size: 0.82rem;
-    letter-spacing: 0.42em;
-    text-transform: uppercase;
-    color: #b98a35;
-  }
-
   .page-intro h1 {
     margin: 0;
-    font-size: clamp(3rem, 6vw, 4.8rem);
-    line-height: 0.95;
-    text-transform: uppercase;
-    color: #f7f2ec;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 500;
+    line-height: 1.05;
+    color: var(--text-1);
   }
 
   .intro-copy {
@@ -823,9 +711,8 @@ const stageLayer = (src: string) => ({ src, srcset: srcsetFor(src), sizes: STAGE
 
   .panel-kicker {
     margin: 0;
-    font-size: 0.72rem;
-    letter-spacing: 0.32em;
-    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.02em;
     color: rgba(214, 176, 106, 0.76);
   }
 
@@ -861,8 +748,7 @@ const stageLayer = (src: string) => ({ src, srcset: srcsetFor(src), sizes: STAGE
     color: #f7f2ec;
     font-family: 'Cinzel', 'Times New Roman', serif;
     font-size: clamp(0.72rem, 1.3vw, 1rem);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
   }
 
   .is-hidden {
@@ -873,9 +759,8 @@ const stageLayer = (src: string) => ({ src, srcset: srcsetFor(src), sizes: STAGE
     margin: 0;
     font-size: clamp(1.12rem, 1.5vw, 1.7rem);
     font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #f7f2ec;
+    letter-spacing: 0.02em;
+    color: var(--text-1);
     text-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
   }
 
@@ -899,22 +784,20 @@ const stageLayer = (src: string) => ({ src, srcset: srcsetFor(src), sizes: STAGE
     place-items: center;
     min-width: 10.5rem;
     padding: 0.7rem 1.1rem;
-    border: 1px solid rgba(205, 153, 52, 0.5);
-    color: #f7f2ec;
-    font-size: 0.78rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    border: 1px solid var(--hairline-gold);
+    border-radius: 4px;
+    color: var(--text-1);
+    font-size: 0.82rem;
+    letter-spacing: 0.02em;
     background: rgba(10, 8, 8, 0.42);
     transition:
-      transform 180ms ease,
       border-color 180ms ease,
       background 180ms ease;
   }
 
   .panel-link:hover {
-    transform: translateX(-50%) translateY(-1px);
-    background: rgba(10, 8, 8, 0.64);
-    border-color: rgba(205, 153, 52, 0.88);
+    background: var(--surface-raised);
+    border-color: var(--accent);
     text-decoration: none;
   }
 
@@ -938,9 +821,7 @@ const stageLayer = (src: string) => ({ src, srcset: srcsetFor(src), sizes: STAGE
     border: 0;
     background: transparent;
     cursor: pointer;
-    transition:
-      transform 180ms ease,
-      opacity 180ms ease;
+    transition: opacity 180ms ease;
   }
 
   .carousel-arrow[hidden] {
@@ -960,7 +841,6 @@ const stageLayer = (src: string) => ({ src, srcset: srcsetFor(src), sizes: STAGE
   }
 
   .carousel-arrow:hover {
-    transform: translateY(-1px);
     opacity: 0.88;
   }
 
@@ -989,12 +869,9 @@ const stageLayer = (src: string) => ({ src, srcset: srcsetFor(src), sizes: STAGE
     color: #e9e2db;
     font-size: 1rem;
     font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
     cursor: pointer;
-    transition:
-      transform 180ms ease,
-      color 180ms ease;
+    transition: color 180ms ease;
   }
 
   :global(.faction-chip::after) {
@@ -1011,7 +888,6 @@ const stageLayer = (src: string) => ({ src, srcset: srcsetFor(src), sizes: STAGE
   }
 
   :global(.faction-chip:hover) {
-    transform: translateY(-1px);
     color: #f7f2ec;
   }
 
@@ -1024,44 +900,9 @@ const stageLayer = (src: string) => ({ src, srcset: srcsetFor(src), sizes: STAGE
     transform: scaleX(1);
   }
 
-  @media (max-width: 980px) {
-    .topbar {
-      grid-template-columns: 1fr;
-      justify-items: start;
-    }
-
-    .brand {
-      justify-items: start;
-      text-align: left;
-    }
-
-    .main-nav {
-      justify-content: flex-start;
-    }
-  }
-
   @media (max-width: 760px) {
     .factions-page {
       padding: 1rem;
-    }
-
-    .topbar {
-      top: 1rem;
-      padding: 1.125rem;
-      gap: 1.125rem;
-    }
-
-    .brand-large {
-      font-size: 1.65rem;
-    }
-
-    .main-nav {
-      gap: 0.625rem 0.875rem;
-    }
-
-    .main-nav a,
-    .side-link {
-      font-size: 0.92rem;
     }
 
     .page-shell {
@@ -1094,7 +935,7 @@ const stageLayer = (src: string) => ({ src, srcset: srcsetFor(src), sizes: STAGE
 
     .panel-kicker {
       font-size: clamp(0.34rem, 0.85vw, 0.46rem);
-      letter-spacing: 0.22em;
+      letter-spacing: 0.02em;
     }
 
     .crest {
@@ -1164,7 +1005,7 @@ const stageLayer = (src: string) => ({ src, srcset: srcsetFor(src), sizes: STAGE
 
     .panel-kicker {
       font-size: clamp(0.28rem, 0.95vw, 0.38rem);
-      letter-spacing: 0.18em;
+      letter-spacing: 0.02em;
     }
 
     .crest {

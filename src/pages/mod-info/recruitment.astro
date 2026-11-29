@@ -83,8 +83,8 @@ const tacticalNotes = [
 
     <main class="recruitment-shell">
       <section class="page-intro">
-        <p class="eyebrow">Campaign Flow Briefing</p>
         <h1>Recruitment System</h1>
+        <span class="ring-rule" aria-hidden="true"></span>
         <p class="intro-copy">
           TAOM replaces the old two-lane troop pipeline with a broader four-tier structure. Recruitment now reflects
           homeland identity, regional control, and faction depth rather than treating every settlement as the same pool
@@ -93,30 +93,16 @@ const tacticalNotes = [
         <nav class="page-breadcrumb"><a href="/mod-info/">Mod Info</a> / Recruitment System</nav>
       </section>
 
-      <section class="recruitment-summary" aria-label="Recruitment overview summary">
-        <article class="summary-card">
-          <span class="summary-label">Recruitment Tiers</span>
-          <strong>{tiers.length}</strong>
-        </article>
-        <article class="summary-card">
-          <span class="summary-label">Standard Pool</span>
-          <strong>3</strong>
-        </article>
-        <article class="summary-card">
-          <span class="summary-label">Rare Tier</span>
-          <strong>1</strong>
-        </article>
-        <article class="summary-card">
-          <span class="summary-label">Faction Scope</span>
-          <strong>All</strong>
-        </article>
-      </section>
+      <p class="stat-line">
+        <span><strong>{tiers.length}</strong> recruitment tiers</span>
+        <span><strong>3</strong> in the standard pool</span>
+        <span><strong>1</strong> rare tier</span>
+      </p>
 
       <section class="overview-grid">
         <article class="system-panel">
           <div class="panel-heading">
             <div>
-              <p class="panel-kicker">System Premise</p>
               <h2>A New Four-Tier Structure</h2>
             </div>
             <p class="panel-copy">
@@ -152,7 +138,6 @@ const tacticalNotes = [
         <article class="notes-panel">
           <div class="panel-heading">
             <div>
-              <p class="panel-kicker">Why It Matters</p>
               <h2>Campaign Consequences</h2>
             </div>
             <p class="panel-copy">Recruitment is now part of map strategy, not just a background numbers system.</p>
@@ -177,7 +162,6 @@ const tacticalNotes = [
       <section class="section-block">
         <div class="section-heading">
           <div>
-            <p class="section-kicker">Tier Dossiers</p>
             <h2>Recruitment Layers</h2>
           </div>
           <p class="section-copy">
@@ -192,7 +176,6 @@ const tacticalNotes = [
               <article class={`tier-card is-${tier.id}`}>
                 <div class={`tier-card-header is-${tier.id}`}>
                   <div>
-                    <p class="tier-card-kicker">{tier.id}</p>
                     <h3>{tier.title}</h3>
                   </div>
                   <span class="tier-pct">{tier.share}</span>
@@ -207,7 +190,6 @@ const tacticalNotes = [
       <section class="section-block">
         <div class="section-heading">
           <div>
-            <p class="section-kicker">Settlement Example</p>
             <h2>Typical Recruit Composition</h2>
           </div>
           <p class="section-copy">
@@ -313,33 +295,13 @@ const tacticalNotes = [
     max-width: 54rem;
   }
 
-  .eyebrow,
-  .summary-label,
-  .panel-kicker,
-  .section-kicker,
-  .tier-card-kicker,
-  .note-number {
-    font-family: 'Cinzel', 'Times New Roman', serif;
-  }
-
-  .eyebrow,
-  .panel-kicker,
-  .section-kicker,
-  .tier-card-kicker {
-    color: #c19748;
-    font-size: 0.86rem;
-    letter-spacing: 0.34em;
-    text-transform: uppercase;
-  }
-
   .page-intro h1 {
     margin: 0;
-    color: #f2ece4;
+    color: var(--text-1);
     font-family: 'Cinzel', 'Times New Roman', serif;
-    font-size: clamp(3.7rem, 8vw, 6rem);
-    line-height: 0.92;
-    font-weight: 600;
-    text-transform: uppercase;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.05;
+    font-weight: 500;
   }
 
   .intro-copy {
@@ -356,49 +318,12 @@ const tacticalNotes = [
   }
 
   .page-breadcrumb a {
-    color: #d7b26c;
+    color: var(--link);
     text-decoration: none;
   }
 
   .page-breadcrumb a:hover {
     text-decoration: underline;
-  }
-
-  .recruitment-summary {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.95rem;
-  }
-
-  .summary-card,
-  .system-panel,
-  .notes-panel,
-  .section-block,
-  .composition-card {
-    border: 1px solid rgba(120, 89, 38, 0.55);
-    background: rgba(12, 10, 9, 0.935);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
-  }
-
-  .summary-card {
-    padding: 1.15rem 1.25rem;
-    display: grid;
-    gap: 0.45rem;
-  }
-
-  .summary-label {
-    color: rgba(207, 182, 132, 0.85);
-    font-size: 0.82rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-  }
-
-  .summary-card strong {
-    color: #f6f0e6;
-    font-family: 'Cinzel', 'Times New Roman', serif;
-    font-size: 2.2rem;
-    font-weight: 600;
-    line-height: 1;
   }
 
   .overview-grid {
@@ -411,7 +336,8 @@ const tacticalNotes = [
   .notes-panel,
   .section-block,
   .composition-card {
-    padding: 1.35rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--hairline);
   }
 
   .panel-heading,
@@ -427,7 +353,8 @@ const tacticalNotes = [
   .tier-card h3,
   .note-card h3 {
     margin: 0;
-    color: #f4ede3;
+    color: var(--text-1);
+    font-weight: 500;
     font-family: 'Cinzel', 'Times New Roman', serif;
   }
 
@@ -443,7 +370,7 @@ const tacticalNotes = [
   .tier-card p,
   .note-card p,
   .composition-copy p {
-    color: rgba(224, 213, 198, 0.8);
+    color: var(--text-2);
     line-height: 1.58;
   }
 
@@ -490,37 +417,20 @@ const tacticalNotes = [
     margin-top: 1rem;
   }
 
-  .tier-ledger-card,
+  .tier-ledger-card {
+    display: grid;
+    gap: 0.75rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--hairline);
+  }
+
   .tier-card {
     display: grid;
     gap: 0.75rem;
     padding: 1rem;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    background: rgba(255, 255, 255, 0.03);
-  }
-
-  .tier-ledger-card.is-regular,
-  .tier-card.is-regular {
-    border-color: rgba(76, 175, 80, 0.28);
-    background: rgba(10, 14, 10, 0.92);
-  }
-
-  .tier-ledger-card.is-noble,
-  .tier-card.is-noble {
-    border-color: rgba(171, 71, 188, 0.28);
-    background: rgba(13, 10, 15, 0.92);
-  }
-
-  .tier-ledger-card.is-regional,
-  .tier-card.is-regional {
-    border-color: rgba(66, 165, 245, 0.28);
-    background: rgba(9, 12, 16, 0.92);
-  }
-
-  .tier-ledger-card.is-unique,
-  .tier-card.is-unique {
-    border-color: rgba(255, 167, 38, 0.28);
-    background: rgba(16, 12, 9, 0.92);
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
+    background: var(--surface-card);
   }
 
   .tier-ledger-topline,
@@ -534,9 +444,8 @@ const tacticalNotes = [
   .tier-ledger-name,
   .tier-pct {
     font-family: 'Cinzel', 'Times New Roman', serif;
-    font-size: 0.9rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
   }
 
   .tier-card-grid {
@@ -547,13 +456,7 @@ const tacticalNotes = [
 
   .tier-card-header {
     padding-bottom: 0.75rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  }
-
-  .tier-card-kicker {
-    margin: 0 0 0.2rem;
-    font-size: 0.74rem;
-    letter-spacing: 0.16em;
+    border-bottom: 1px solid var(--hairline);
   }
 
   .tier-card h3 {
@@ -576,7 +479,7 @@ const tacticalNotes = [
     grid-template-columns: auto minmax(0, 1fr);
     gap: 0.85rem;
     padding: 0.85rem 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid var(--hairline);
   }
 
   .note-card:last-child {
@@ -589,11 +492,13 @@ const tacticalNotes = [
     place-items: center;
     width: 2.9rem;
     aspect-ratio: 1;
-    border: 1px solid rgba(196, 149, 71, 0.34);
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.03);
-    color: #f4e5c3;
+    color: var(--text-1);
+    font-family: 'Cinzel', 'Times New Roman', serif;
     font-size: 0.84rem;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.02em;
   }
 
   .note-card h3 {
@@ -610,7 +515,7 @@ const tacticalNotes = [
     display: flex;
     min-height: 4rem;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--hairline);
   }
 
   .bar-segment {
@@ -650,7 +555,6 @@ const tacticalNotes = [
   }
 
   @media (max-width: 1180px) {
-    .recruitment-summary,
     .tier-card-grid,
     .tier-ledger {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -690,7 +594,6 @@ const tacticalNotes = [
       padding-inline: 0.4rem;
     }
 
-    .recruitment-summary,
     .tier-card-grid,
     .tier-ledger {
       grid-template-columns: 1fr;
