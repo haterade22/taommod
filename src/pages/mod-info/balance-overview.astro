@@ -964,8 +964,8 @@ const detailedPages = [
 
     <main class="balance-shell">
       <section class="page-intro">
-        <p class="eyebrow">Master Ledger of Middle-earth</p>
         <h1>Balance Overview</h1>
+        <span class="ring-rule" aria-hidden="true"></span>
         <p class="intro-copy">
           This archive compares how TAOM factions are tuned across troop skill, armor, and weapon quality. Use it as the
           top-level briefing before diving into the dedicated balancing pages for the full formulas and supporting data.
@@ -973,30 +973,16 @@ const detailedPages = [
         <nav class="page-breadcrumb"><a href="/mod-info/">Mod Info</a> / Balance Overview</nav>
       </section>
 
-      <section class="balance-summary" aria-label="Balance overview summary">
-        <article class="summary-card">
-          <span class="summary-label">Total Cultures</span>
-          <strong>{totalCultures}</strong>
-        </article>
-        <article class="summary-card">
-          <span class="summary-label">Standard Realms</span>
-          <strong>{cultures.length}</strong>
-        </article>
-        <article class="summary-card">
-          <span class="summary-label">Elven Exceptions</span>
-          <strong>{elvenCultures.length}</strong>
-        </article>
-        <article class="summary-card">
-          <span class="summary-label">Balance Axes</span>
-          <strong>{axisCards.length}</strong>
-        </article>
-      </section>
+      <p class="stat-line" aria-label="Balance overview summary">
+        <span><strong>{totalCultures}</strong> cultures</span>
+        <span><strong>{cultures.length}</strong> standard realms</span>
+        <span><strong>{elvenCultures.length}</strong> elven exceptions</span>
+      </p>
 
       <section class="overview-grid">
         <article class="triangle-panel">
           <div class="panel-heading">
             <div>
-              <p class="panel-kicker">The Balance Triangle</p>
               <h2>Three Forces Shape Every Faction</h2>
             </div>
             <p class="panel-copy">
@@ -1021,7 +1007,6 @@ const detailedPages = [
         <article class="briefing-panel">
           <div class="panel-heading">
             <div>
-              <p class="panel-kicker">How To Read It</p>
               <h2>Use The Overview Like A Dossier</h2>
             </div>
             <p class="panel-copy">
@@ -1049,7 +1034,6 @@ const detailedPages = [
       <section class="section-block">
         <div class="section-heading">
           <div>
-            <p class="section-kicker">Faction Ledger</p>
             <h2>Power Comparison</h2>
           </div>
           <p class="section-copy">
@@ -1061,7 +1045,7 @@ const detailedPages = [
         <div class="comparison-layout">
           <article class="table-card">
             <div class="table-card-head">
-              <p class="table-kicker">Standard Realms</p>
+              <p class="table-label">Standard Realms</p>
               <span class="table-count">{cultures.length} cultures</span>
             </div>
 
@@ -1111,7 +1095,7 @@ const detailedPages = [
 
           <div class="elven-note">
             <div class="table-card-head">
-              <p class="table-kicker">Elven Exception</p>
+              <p class="table-label">Elven Exception</p>
               <span class="table-count">{elvenCultures.length} cultures</span>
             </div>
             <h3>Elite By Design</h3>
@@ -1166,7 +1150,6 @@ const detailedPages = [
       <section class="section-block">
         <div class="section-heading">
           <div>
-            <p class="section-kicker">Role Archives</p>
             <h2>Battlefield Rankings</h2>
           </div>
           <p class="section-copy">
@@ -1179,7 +1162,6 @@ const detailedPages = [
           <section class="details-panel">
             <details open>
               <summary>
-                <p class="details-kicker">Primary Ladder</p>
                 <h3>Infantry Power Rankings</h3>
               </summary>
               <p class="section-desc">
@@ -1215,7 +1197,6 @@ const detailedPages = [
           <section class="details-panel">
             <details>
               <summary>
-                <p class="details-kicker">Role Breakdown</p>
                 <h3>Infantry Subcategories</h3>
               </summary>
               <p class="section-desc">
@@ -1328,7 +1309,6 @@ const detailedPages = [
           <section class="details-panel">
             <details>
               <summary>
-                <p class="details-kicker">Mounted Archives</p>
                 <h3>Cavalry Power Rankings</h3>
               </summary>
               <p class="section-desc">
@@ -1362,7 +1342,6 @@ const detailedPages = [
           <section class="details-panel">
             <details>
               <summary>
-                <p class="details-kicker">Missile Archives</p>
                 <h3>Ranged Power Rankings</h3>
               </summary>
               <p class="section-desc">
@@ -1398,7 +1377,6 @@ const detailedPages = [
       <section class="section-block">
         <div class="section-heading">
           <div>
-            <p class="section-kicker">Deep Reads</p>
             <h2>Detailed Balancing Pages</h2>
           </div>
           <p class="section-copy">
@@ -1481,42 +1459,25 @@ const detailedPages = [
     max-width: 54rem;
   }
 
-  .eyebrow,
-  .summary-label,
-  .panel-kicker,
-  .section-kicker,
-  .details-kicker,
-  .table-kicker,
+  .table-label,
   .table-count,
   .reading-step-number {
     font-family: 'Cinzel', 'Times New Roman', serif;
   }
 
-  .eyebrow,
-  .panel-kicker,
-  .section-kicker,
-  .details-kicker,
-  .table-kicker {
-    color: #c19748;
-    font-size: 0.86rem;
-    letter-spacing: 0.34em;
-    text-transform: uppercase;
-  }
-
   .page-intro h1 {
     margin: 0;
-    color: #f2ece4;
+    color: var(--text-1);
     font-family: 'Cinzel', 'Times New Roman', serif;
-    font-size: clamp(3.7rem, 8vw, 6rem);
-    line-height: 0.92;
-    font-weight: 600;
-    text-transform: uppercase;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.05;
+    font-weight: 500;
   }
 
   .intro-copy {
     margin: 0;
     max-width: 47rem;
-    color: rgba(238, 228, 219, 0.9);
+    color: var(--text-1);
     font-size: 1.18rem;
     line-height: 1.5;
   }
@@ -1527,7 +1488,7 @@ const detailedPages = [
   }
 
   .page-breadcrumb a {
-    color: #d7b26c;
+    color: var(--link);
     text-decoration: none;
   }
 
@@ -1535,43 +1496,17 @@ const detailedPages = [
     text-decoration: underline;
   }
 
-  .balance-summary {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.95rem;
+  .table-card,
+  .elven-note {
+    border: 1px solid var(--hairline);
+    background: var(--surface-card);
   }
 
-  .summary-card,
   .triangle-panel,
   .briefing-panel,
   .section-block,
-  .details-panel details,
-  .table-card,
-  .elven-note {
-    border: 1px solid rgba(120, 89, 38, 0.55);
-    background: rgba(12, 10, 9, 0.935);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
-  }
-
-  .summary-card {
-    padding: 1.15rem 1.25rem;
-    display: grid;
-    gap: 0.45rem;
-  }
-
-  .summary-label {
-    color: rgba(207, 182, 132, 0.85);
-    font-size: 0.82rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-  }
-
-  .summary-card strong {
-    color: #f6f0e6;
-    font-family: 'Cinzel', 'Times New Roman', serif;
-    font-size: 2.2rem;
-    font-weight: 600;
-    line-height: 1;
+  .details-panel details {
+    border-top: 1px solid var(--hairline);
   }
 
   .overview-grid,
@@ -1581,12 +1516,15 @@ const detailedPages = [
     gap: 1rem;
   }
 
+  .table-card,
+  .elven-note {
+    padding: 1.35rem;
+  }
+
   .triangle-panel,
   .briefing-panel,
-  .table-card,
-  .elven-note,
   .section-block {
-    padding: 1.35rem;
+    padding: 1.35rem 0 0;
   }
 
   .panel-heading,
@@ -1604,8 +1542,9 @@ const detailedPages = [
   .reading-step h3,
   .elven-note h3 {
     margin: 0;
-    color: #f4ede3;
+    color: var(--text-1);
     font-family: 'Cinzel', 'Times New Roman', serif;
+    font-weight: 600;
   }
 
   .panel-heading h2,
@@ -1618,7 +1557,7 @@ const detailedPages = [
   .section-copy {
     margin: 0;
     max-width: 32rem;
-    color: rgba(219, 208, 193, 0.8);
+    color: var(--text-2);
     line-height: 1.58;
     text-align: right;
   }
@@ -1634,8 +1573,8 @@ const detailedPages = [
     display: grid;
     gap: 0.6rem;
     padding: 1rem;
-    border: 1px solid rgba(203, 160, 89, 0.18);
-    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--hairline);
+    background: var(--surface-card);
   }
 
   .axis-icon {
@@ -1649,8 +1588,7 @@ const detailedPages = [
     background: rgba(255, 255, 255, 0.05);
     color: #f4ddb0;
     font-size: 0.74rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
   }
 
   .triangle-axis strong {
@@ -1665,7 +1603,7 @@ const detailedPages = [
   .tier-reason,
   .link-card span {
     margin: 0;
-    color: rgba(224, 213, 198, 0.78);
+    color: var(--text-2);
     line-height: 1.58;
   }
 
@@ -1697,7 +1635,7 @@ const detailedPages = [
     background: rgba(255, 255, 255, 0.03);
     color: #f4e5c3;
     font-size: 0.86rem;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.02em;
   }
 
   .reading-step h3 {
@@ -1710,12 +1648,12 @@ const detailedPages = [
     gap: 1rem;
   }
 
-  .table-kicker,
+  .table-label,
   .table-count {
-    color: rgba(246, 230, 203, 0.82);
-    font-size: 0.8rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    margin: 0;
+    color: var(--text-2);
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
   }
 
   .table-wrapper {
@@ -1745,8 +1683,7 @@ const detailedPages = [
     color: #f5dfb6;
     font-family: 'Cinzel', 'Times New Roman', serif;
     font-size: 0.82rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
   }
 
   .power-table tbody tr:hover {
@@ -1792,7 +1729,6 @@ const detailedPages = [
 
   .elven-note {
     border-color: rgba(126, 200, 227, 0.22);
-    background: rgba(10, 14, 16, 0.95);
   }
 
   .elven-note h3 {
@@ -1838,10 +1774,6 @@ const detailedPages = [
     content: '-';
   }
 
-  .details-kicker {
-    margin: 0;
-  }
-
   .details-panel h3 {
     font-size: 1.75rem;
     line-height: 1.05;
@@ -1868,8 +1800,7 @@ const detailedPages = [
     background: rgba(255, 255, 255, 0.05);
     color: rgba(241, 228, 198, 0.75);
     font-size: 0.68rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
     vertical-align: middle;
   }
 
@@ -1905,8 +1836,7 @@ const detailedPages = [
 
   .tier-desc {
     font-size: 0.65rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.02em;
     opacity: 0.78;
     margin-top: 0.18rem;
   }
@@ -1955,32 +1885,28 @@ const detailedPages = [
     gap: 0.75rem;
     padding: 1.2rem;
     border: 1px solid var(--lc-color);
-    background: rgba(11, 9, 8, 0.93);
+    background: var(--surface-card);
     color: inherit;
     text-decoration: none;
     transition:
-      transform 180ms ease,
-      border-color 180ms ease,
-      box-shadow 180ms ease;
+      background-color 180ms ease,
+      border-color 180ms ease;
   }
 
-  .link-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+  .link-card:hover,
+  .link-card:focus-visible {
+    background: var(--surface-raised);
+    border-color: var(--accent);
     text-decoration: none;
   }
 
   .link-card strong {
-    color: #f5ebdd;
+    color: var(--text-1);
     font-family: 'Cinzel', 'Times New Roman', serif;
     font-size: 1.3rem;
   }
 
   @media (max-width: 1180px) {
-    .balance-summary {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .overview-grid,
     .comparison-layout {
       grid-template-columns: 1fr;
@@ -2017,10 +1943,6 @@ const detailedPages = [
 
     .balance-shell {
       padding-inline: 0.4rem;
-    }
-
-    .balance-summary {
-      grid-template-columns: 1fr;
     }
 
     .reading-step,

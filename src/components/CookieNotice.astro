@@ -4,7 +4,6 @@ const policyHref = '/cookie-policy/';
 
 <aside class="cookie-notice" data-cookie-notice hidden aria-live="polite">
   <div class="cookie-notice__panel" role="dialog" aria-modal="false" aria-labelledby="cookie-notice-title">
-    <p class="cookie-notice__eyebrow">Cookie Policy</p>
     <h2 class="cookie-notice__title" id="cookie-notice-title">A small note before you explore Middle-earth</h2>
     <p class="cookie-notice__copy">
       TAOM does not use ad or analytics cookies. We only keep a temporary browser session flag so this notice stays
@@ -87,34 +86,23 @@ const policyHref = '/cookie-policy/';
 
   .cookie-notice__panel {
     border: 1px solid rgba(201, 164, 74, 0.45);
-    border-radius: 1rem;
-    padding: 1rem 1rem 0.95rem;
-    background: rgba(23, 21, 18, 0.98);
-    box-shadow:
-      0 4px 10px rgba(0, 0, 0, 0.45),
-      inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  }
-
-  .cookie-notice__eyebrow {
-    margin: 0 0 0.4rem;
-    color: rgba(226, 192, 112, 0.9);
-    font-family: 'Cinzel', serif;
-    font-size: 0.72rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
+    border-radius: 4px;
+    padding: 1rem;
+    background: var(--surface-card);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
   }
 
   .cookie-notice__title {
     margin: 0;
-    color: #f2e7ca;
+    color: var(--text-1);
     font-family: 'Cinzel', serif;
-    font-size: 1.15rem;
+    font-size: 1.125rem;
     line-height: 1.25;
   }
 
   .cookie-notice__copy {
     margin: 0.7rem 0 0;
-    color: rgba(224, 224, 224, 0.88);
+    color: var(--text-2);
     font-size: 0.9rem;
     line-height: 1.6;
   }
@@ -125,7 +113,7 @@ const policyHref = '/cookie-policy/';
     justify-content: space-between;
     gap: 0.75rem;
     flex-wrap: wrap;
-    margin-top: 0.95rem;
+    margin-top: 1rem;
   }
 
   .cookie-notice__link {
@@ -135,21 +123,23 @@ const policyHref = '/cookie-policy/';
 
   .cookie-notice__button {
     padding: 0.6rem 1rem;
-    border: 1px solid rgba(201, 164, 74, 0.5);
-    border-radius: 999px;
-    background: linear-gradient(180deg, #d8b76a, #b78d34);
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    background: var(--accent);
     color: #15120b;
     font: inherit;
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
-    transition:
-      transform 0.15s ease,
-      filter 0.15s ease;
+    transition: background-color 0.15s ease;
   }
 
   .cookie-notice__button:hover {
-    filter: brightness(1.05);
-    transform: translateY(-1px);
+    background: var(--accent-hover);
+  }
+
+  .cookie-notice__button:focus-visible {
+    outline: 2px solid var(--text-1);
+    outline-offset: 2px;
   }
 
   @media (max-width: 640px) {
@@ -166,11 +156,10 @@ const policyHref = '/cookie-policy/';
       flex-wrap: wrap;
       align-items: center;
       gap: 0.5rem 0.75rem;
-      border-radius: 0.75rem;
+      border-radius: 4px;
       padding: 0.7rem 0.85rem;
     }
 
-    .cookie-notice__eyebrow,
     .cookie-notice__copy {
       display: none;
     }

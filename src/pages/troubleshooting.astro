@@ -6,6 +6,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <BaseLayout title="Troubleshooting" description="Troubleshooting guide for TAOM - Tales From the Age of Men">
   <div class="page-content">
     <h1>Troubleshooting</h1>
+    <span class="ring-rule" aria-hidden="true"></span>
     <p class="intro">Having issues with TAOM? Check the guides below for common problems and solutions.</p>
 
     <section class="load-order-section">
@@ -185,7 +186,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         We are actively working on a custom soundtrack. Unfortunately, Bannerlord requires replacing the <em>entire</em> soundtrack
         to add custom music — there's no way to add tracks individually.
       </p>
-      <p>For now, the mod ships without custom music. Stay tuned for updates.</p>
+      <p>For now, the mod ships without custom music.</p>
     </section>
 
     <div class="topics-grid">
@@ -198,14 +199,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <style>
   h1 {
-    color: var(--accent);
-    font-size: 2rem;
+    color: var(--text-1);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: 0;
+    text-transform: none;
     margin-bottom: 0.5rem;
   }
 
   .intro {
-    color: rgba(255, 255, 255, 0.7);
+    color: var(--text-2);
     font-size: 1rem;
+    margin-top: 1.25rem;
     margin-bottom: 2rem;
   }
 
@@ -223,13 +229,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .load-order-section h2 {
     color: var(--accent);
     font-size: 1.4rem;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0.02em;
     margin-bottom: 0.5rem;
     border-bottom: 1px solid var(--border-color);
     padding-bottom: 0.5rem;
   }
 
   .version-note {
-    color: rgba(255, 255, 255, 0.7);
+    color: var(--text-2);
     font-size: 0.9rem;
     margin-bottom: 1rem;
   }
@@ -240,7 +249,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     padding: 0;
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
-    border-radius: 8px;
+    border-radius: 4px;
     overflow: hidden;
   }
 
@@ -275,13 +284,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   /* 0.65 rather than 0.4: the fainter grey failed the readability check at this small size. */
   .mod-version {
-    color: rgba(255, 255, 255, 0.65);
+    color: var(--text-3);
     font-size: 0.8rem;
     font-family: monospace;
   }
 
   .mod-note {
-    color: rgba(255, 255, 255, 0.65);
+    color: var(--text-3);
     font-size: 0.8rem;
     font-style: italic;
   }
@@ -291,22 +300,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
 
   .warning-section {
-    background: rgba(212, 162, 76, 0.08);
-    border: 1px solid rgba(212, 162, 76, 0.25);
-    border-radius: 8px;
+    background: var(--surface-card);
+    border: 1px solid var(--hairline-gold);
+    border-radius: 4px;
     padding: 1.25rem 1.5rem;
   }
 
   .tip-section h2 {
     color: var(--accent);
     font-size: 1.4rem;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0.02em;
     margin-bottom: 0.5rem;
     border-bottom: 1px solid var(--border-color);
     padding-bottom: 0.5rem;
   }
 
   .tip-section p {
-    color: rgba(255, 255, 255, 0.7);
+    color: var(--text-2);
     font-size: 0.9rem;
     margin-bottom: 0.75rem;
   }
@@ -314,7 +326,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .path-block {
     background: rgba(0, 0, 0, 0.4);
     border: 1px solid var(--border-color);
-    border-radius: 6px;
+    border-radius: 4px;
     padding: 0.75rem 1rem;
     margin-bottom: 0.75rem;
     overflow-x: auto;
@@ -346,7 +358,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
 
   .steps-list {
-    color: rgba(255, 255, 255, 0.7);
+    color: var(--text-2);
     font-size: 0.9rem;
     padding-left: 1.5rem;
     margin-bottom: 0.75rem;
@@ -357,13 +369,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
 
   .tip-note {
-    color: rgba(255, 255, 255, 0.5);
+    color: var(--text-3);
     font-size: 0.85rem;
     font-style: italic;
   }
 
   .still-stuck {
-    color: rgba(255, 255, 255, 0.6);
+    color: var(--text-2);
     font-size: 0.9rem;
     margin-top: 2rem;
   }

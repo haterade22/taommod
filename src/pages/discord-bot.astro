@@ -103,8 +103,8 @@ const retention = [
 
     <main class="page-shell">
       <section class="hero-copy">
-        <p class="eyebrow">The Great Eye</p>
         <h1>Discord bot terms &amp; privacy</h1>
+        <span class="ring-rule" aria-hidden="true"></span>
         <p class="intro-copy">
           The Great Eye is the moderation and help bot of the Tales from the Age of Men Discord server. This page holds
           its Terms of Service and its Privacy Policy.
@@ -120,7 +120,6 @@ const retention = [
       </section>
 
       <article class="policy-card" id="terms" aria-labelledby="terms-heading">
-        <p class="card-kicker">Terms of Service</p>
         <h2 id="terms-heading">The Great Eye: Terms of Service</h2>
         <p class="updated">Last updated {termsUpdated}</p>
         <p class="lead">
@@ -219,7 +218,6 @@ const retention = [
       </article>
 
       <article class="policy-card" id="privacy" aria-labelledby="privacy-heading">
-        <p class="card-kicker">Privacy Policy</p>
         <h2 id="privacy-heading">The Great Eye: Privacy Policy</h2>
         <p class="updated">Last updated {privacyUpdated}</p>
         <p class="lead">
@@ -343,17 +341,8 @@ const retention = [
 <style>
   :global(body.taom-policy-body) {
     min-height: 100vh;
-    background:
-      linear-gradient(180deg, rgba(7, 5, 5, 0.64), rgba(7, 5, 5, 0.96)),
-      radial-gradient(circle at 16% 18%, rgba(128, 72, 34, 0.18), transparent 25%),
-      radial-gradient(circle at 84% 14%, rgba(98, 44, 26, 0.16), transparent 24%),
-      linear-gradient(180deg, #17100e 0%, #0d0908 48%, #080606 100%);
-    /* Gradients cover the top screen only, then the page continues in their last colour: stretched over
-       the whole page they made Firefox redraw them while scrolling on large screens. */
-    background-size: 100% 100vh;
-    background-repeat: no-repeat;
-    background-color: #080606;
-    color: #ece4db;
+    background-color: var(--surface-deep);
+    color: var(--text-2);
   }
 
   :global(body.taom-policy-body::before) {
@@ -385,115 +374,62 @@ const retention = [
     margin: 0 auto;
     padding: 4rem 0 5rem;
     display: grid;
-    gap: 1.5rem;
-  }
-
-  .hero-copy,
-  .policy-card {
-    position: relative;
-    overflow: hidden;
-    border: 1px solid rgba(151, 110, 51, 0.44);
-    background: rgba(14, 11, 10, 0.9);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.34);
-    scroll-margin-top: 2rem;
-  }
-
-  .policy-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      135deg,
-      rgba(214, 168, 89, 0.08),
-      transparent 40%,
-      transparent 70%,
-      rgba(214, 168, 89, 0.04)
-    );
-    pointer-events: none;
+    gap: 2.5rem;
   }
 
   .hero-copy {
-    background:
-      linear-gradient(180deg, rgba(12, 9, 8, 0.42), rgba(8, 7, 7, 0.7)),
-      url('/images/community/block-background.webp') center / cover no-repeat;
-    padding: 3rem;
-  }
-
-  .hero-copy::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: url('/images/community/block-overlay.webp') center / 100% 100% no-repeat;
-    pointer-events: none;
-  }
-
-  .hero-copy::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: url('/images/community/block-border.webp') center / 100% 100% no-repeat;
-    pointer-events: none;
-    z-index: 2;
-  }
-
-  .hero-copy > *,
-  .policy-card > * {
-    position: relative;
-    z-index: 3;
+    display: grid;
+    justify-items: start;
+    gap: 0.5rem;
   }
 
   .policy-card {
-    padding: 2.5rem 2.75rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--hairline);
+    scroll-margin-top: 2rem;
   }
 
-  .eyebrow,
-  .card-kicker,
   .jump-links a,
+  h1,
+  h2,
   h3,
   th {
     font-family: 'Cinzel', 'Times New Roman', serif;
-  }
-
-  .eyebrow,
-  .card-kicker {
-    margin: 0 0 0.8rem;
-    font-size: 0.78rem;
-    letter-spacing: 0.34em;
-    text-transform: uppercase;
-    color: rgba(214, 176, 106, 0.84);
   }
 
   h1,
   h2,
   h3 {
     margin: 0;
-    color: #f5eee5;
+    color: var(--text-1);
   }
 
   h1 {
     max-width: 16ch;
-    font-size: clamp(2.2rem, 4vw, 3.6rem);
-    line-height: 1;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 500;
+    line-height: 1.05;
   }
 
   h2 {
     font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+    font-weight: 600;
     line-height: 1.1;
   }
 
   h3 {
     margin-top: 2rem;
     padding-bottom: 0.45rem;
-    border-bottom: 1px solid rgba(151, 110, 51, 0.32);
+    border-bottom: 1px solid var(--hairline);
     font-size: 1.05rem;
-    letter-spacing: 0.08em;
-    color: #e8cf9a;
+    font-weight: 600;
+    letter-spacing: 0.02em;
   }
 
   p,
   li,
   td {
-    color: rgba(231, 222, 214, 0.84);
+    color: var(--text-2);
     line-height: 1.7;
   }
 
@@ -510,12 +446,12 @@ const retention = [
   .updated {
     margin-top: 0.5rem;
     font-size: 0.9rem;
-    color: rgba(214, 176, 106, 0.75);
+    color: var(--text-3);
   }
 
   .lead {
     font-size: 1.06rem;
-    color: #f0e7db;
+    color: var(--text-1);
   }
 
   ul {
@@ -528,21 +464,21 @@ const retention = [
   }
 
   li::marker {
-    color: rgba(214, 176, 106, 0.8);
+    color: var(--accent);
   }
 
   strong {
-    color: #f5eee5;
+    color: var(--text-1);
   }
 
   a {
-    color: #e2b867;
+    color: var(--link);
   }
 
   .table-scroll {
     margin-top: 1rem;
     overflow-x: auto;
-    border: 1px solid rgba(151, 110, 51, 0.32);
+    border: 1px solid var(--hairline);
   }
 
   table {
@@ -556,19 +492,18 @@ const retention = [
     padding: 0.75rem 0.9rem;
     text-align: left;
     vertical-align: top;
-    border-bottom: 1px solid rgba(151, 110, 51, 0.22);
+    border-bottom: 1px solid var(--hairline);
   }
 
   thead th {
-    background: rgba(70, 50, 39, 0.55);
-    color: #f5eee5;
-    font-size: 0.8rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    background: var(--surface-raised);
+    color: var(--text-1);
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
   }
 
   tbody th {
-    color: #e8cf9a;
+    color: var(--text-1);
     font-size: 0.9rem;
     font-weight: 600;
     white-space: nowrap;
@@ -587,17 +522,22 @@ const retention = [
 
   .jump-links a {
     padding: 0.85rem 1.2rem;
-    border: 1px solid rgba(205, 153, 52, 0.46);
-    background: rgba(57, 41, 32, 0.94);
-    color: #fff5e3;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    font-size: 0.85rem;
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
+    background: var(--surface-card);
+    color: var(--text-1);
+    letter-spacing: 0.02em;
+    font-size: 0.95rem;
+    transition:
+      border-color 180ms ease,
+      background 180ms ease;
   }
 
-  .jump-links a:hover {
+  .jump-links a:hover,
+  .jump-links a:focus-visible {
     text-decoration: none;
-    border-color: rgba(205, 153, 52, 0.86);
+    border-color: var(--hairline-gold);
+    background: var(--surface-raised);
   }
 
   @media (max-width: 760px) {
@@ -607,11 +547,6 @@ const retention = [
 
     .page-shell {
       padding: 2.5rem 0 3.5rem;
-    }
-
-    .hero-copy,
-    .policy-card {
-      padding: 1.5rem;
     }
 
     h1 {
@@ -636,7 +571,7 @@ const retention = [
     tbody tr {
       display: block;
       padding: 0.85rem 0.9rem;
-      border-bottom: 1px solid rgba(151, 110, 51, 0.22);
+      border-bottom: 1px solid var(--hairline);
     }
 
     tbody th,
@@ -654,15 +589,53 @@ const retention = [
       content: attr(data-label);
       display: block;
       font-family: 'Cinzel', 'Times New Roman', serif;
-      font-size: 0.7rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: rgba(214, 176, 106, 0.75);
+      font-size: 0.85rem;
+      letter-spacing: 0.02em;
+      color: var(--text-3);
     }
   }
 
   .appeal-note {
     margin-top: 1.25rem;
     font-size: 0.95rem;
+  }
+
+  /* Framed hero: the mod's own frame art around the page title. */
+  .hero-copy {
+    position: relative;
+    overflow: hidden;
+    padding: 3rem;
+    border: 1px solid rgba(151, 110, 51, 0.44);
+    background:
+      linear-gradient(180deg, rgba(12, 9, 8, 0.42), rgba(8, 7, 7, 0.7)),
+      url('/images/community/block-background.webp') center / cover no-repeat;
+  }
+
+  .hero-copy::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('/images/community/block-overlay.webp') center / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+
+  .hero-copy::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('/images/community/block-border.webp') center / 100% 100% no-repeat;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .hero-copy > * {
+    position: relative;
+    z-index: 3;
+  }
+
+  @media (max-width: 760px) {
+    .hero-copy {
+      padding: 1.5rem;
+    }
   }
 </style>

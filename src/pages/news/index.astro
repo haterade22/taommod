@@ -73,7 +73,7 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
 
 <BaseLayout
   title="News"
-  description="Recent TAOM development posts mirrored from Patreon in a feed-style news hub."
+  description="Recent TAOM development posts from Patreon."
   hideNav={true}
   hideFooter={true}
   bodyClass="taom-news-body"
@@ -87,8 +87,8 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
     <main class="news-shell">
       <section class="feed-header">
         <div class="feed-heading">
-          <p class="eyebrow">Patreon Mirror</p>
           <h1>Recent posts</h1>
+          <span class="ring-rule" aria-hidden="true"></span>
         </div>
 
         <div class="feed-tools"></div>
@@ -198,7 +198,6 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
               </div>
 
               <section class="empty-state" hidden data-news-empty>
-                <p class="eyebrow">No Results</p>
                 <h2>No posts match that search yet.</h2>
                 <p>Try a different title keyword or switch back to all years.</p>
               </section>
@@ -206,7 +205,6 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
 
             <div class="feed-sidebar">
               <section class="sidebar-card community-card">
-                <p class="sidebar-label">Community</p>
                 <h2>Join the fellowship</h2>
                 <a class="community-link" href="https://discord.gg/taom" target="_blank" rel="noreferrer">
                   <span>Get support, previews, and team updates on Discord</span>
@@ -218,7 +216,6 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
 
               <section class="sidebar-card popular-card" data-popular-card>
                 <div class="sidebar-heading">
-                  <p class="sidebar-label">Trending mirror</p>
                   <h2>Popular posts</h2>
                 </div>
 
@@ -248,17 +245,14 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
               </section>
 
               <section class="sidebar-card sync-card">
-                <p class="sidebar-label">Build sync</p>
-                <h2>{syncLabel}</h2>
-                <p>{posts.length} public posts currently mirrored from Patreon to the website feed.</p>
+                <h2>Updated {syncLabel}</h2>
+                <p>{posts.length} posts from Patreon.</p>
               </section>
             </div>
           </section>
         ) : (
           <section class="empty-state empty-state-static">
-            <p class="eyebrow">Awaiting Sync</p>
-            <h2>No Patreon posts have been mirrored yet.</h2>
-            <p>Once the Patreon sync runs successfully, public posts will appear here automatically.</p>
+            <h2>No posts yet</h2>
           </section>
         )
       }
@@ -269,16 +263,8 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
 <style>
   :global(body.taom-news-body) {
     min-height: 100vh;
-    background:
-      radial-gradient(circle at top, rgba(112, 75, 30, 0.18), transparent 26%),
-      radial-gradient(circle at 86% 16%, rgba(87, 87, 87, 0.12), transparent 22%),
-      linear-gradient(180deg, #090909 0%, #050505 100%);
-    /* Gradients cover the top screen only, then the page continues in their last colour: stretched over
-       the whole page they made Firefox redraw them while scrolling on large screens. */
-    background-size: 100% 100vh;
-    background-repeat: no-repeat;
-    background-color: #050505;
-    color: #f4f2ee;
+    background-color: var(--surface-deep);
+    color: var(--text-1);
   }
 
   :global(body.taom-news-body::before) {
@@ -331,22 +317,6 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
     gap: 0.55rem;
   }
 
-  .eyebrow,
-  .sidebar-label,
-  .filter-chip,
-  .filter-toggle {
-    font-family: 'Cinzel', 'Times New Roman', serif;
-  }
-
-  .eyebrow,
-  .sidebar-label {
-    margin: 0;
-    color: rgba(211, 164, 81, 0.84);
-    font-size: 0.78rem;
-    letter-spacing: 0.26em;
-    text-transform: uppercase;
-  }
-
   .feed-heading h1,
   .featured-body h2,
   .post-copy h3,
@@ -357,25 +327,26 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
   }
 
   .feed-heading h1 {
-    font-size: clamp(2.6rem, 5vw, 4rem);
-    line-height: 0.96;
-    font-weight: 800;
-    letter-spacing: -0.04em;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.05;
+    font-weight: 500;
+    letter-spacing: 0;
   }
 
   .feed-tools {
     display: none;
   }
 
-  .sidebar-card,
   .featured-post,
   .post-card,
   .empty-state {
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    background: rgba(19, 19, 19, 0.94);
-    box-shadow:
-      0 4px 10px rgba(0, 0, 0, 0.34),
-      inset 0 1px 0 rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--hairline);
+    background: var(--surface-card);
+  }
+
+  .sidebar-card {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--hairline);
   }
 
   .feed-layout {
@@ -391,9 +362,8 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
   }
 
   .featured-post,
-  .post-card,
-  .sidebar-card {
-    border-radius: 1rem;
+  .post-card {
+    border-radius: 4px;
     overflow: hidden;
   }
 
@@ -420,7 +390,7 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
     display: grid;
     gap: 1rem;
     padding: 1.5rem 1.6rem 1.2rem;
-    background: rgba(30, 30, 30, 0.965);
+    background: var(--surface-card);
   }
 
   .post-meta-line {
@@ -433,8 +403,8 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
 
   .featured-body h2 {
     font-size: clamp(2rem, 3.6vw, 3rem);
-    line-height: 0.98;
-    letter-spacing: -0.04em;
+    line-height: 1.05;
+    letter-spacing: 0;
   }
 
   .featured-body h2 a,
@@ -518,7 +488,7 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
   .post-copy h3 {
     font-size: 1.55rem;
     line-height: 1.05;
-    letter-spacing: -0.03em;
+    letter-spacing: 0;
   }
 
   .feed-sidebar {
@@ -529,7 +499,6 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
   }
 
   .sidebar-card {
-    padding: 1.4rem;
     display: grid;
     gap: 0.9rem;
   }
@@ -537,7 +506,7 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
   .sidebar-card h2 {
     font-size: 1.5rem;
     line-height: 1.05;
-    letter-spacing: -0.03em;
+    letter-spacing: 0;
   }
 
   .community-link {
@@ -546,10 +515,18 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
     justify-content: space-between;
     gap: 1rem;
     padding: 1rem 1.1rem;
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: 0.9rem;
-    background: #090909;
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
+    background: var(--surface-card);
     font-weight: 700;
+    transition:
+      border-color 180ms ease,
+      background 180ms ease;
+  }
+
+  .community-link:hover {
+    border-color: var(--hairline-gold);
+    background: var(--surface-raised);
   }
 
   .community-arrow {
@@ -557,7 +534,7 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
     place-items: center;
     width: 2.4rem;
     aspect-ratio: 1;
-    border-radius: 999px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.16);
     color: #ffffff;
     font-size: 1.25rem;
@@ -587,7 +564,7 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
 
   .popular-item img {
     aspect-ratio: 1.1 / 1;
-    border-radius: 0.75rem;
+    border-radius: 4px;
     background: #0b0b0b;
   }
 
@@ -609,7 +586,7 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
 
   .empty-state {
     padding: 1.4rem;
-    border-radius: 1rem;
+    border-radius: 4px;
     display: grid;
     gap: 0.7rem;
   }
@@ -655,7 +632,6 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
 
     .featured-body,
     .post-copy,
-    .sidebar-card,
     .empty-state {
       padding: 1.15rem;
     }

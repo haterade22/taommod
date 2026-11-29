@@ -153,8 +153,8 @@ const rowItems = itemsWithTurntables.map((item) => ({
     <main class="armour-shell">
       <div class="armour-overview">
         <section class="page-intro">
-          <p class="eyebrow">Forge Ledger of Middle-earth</p>
           <h1>Armoury</h1>
+          <span class="ring-rule" aria-hidden="true"></span>
           <p class="intro-copy">
             Survey every armour piece in TAOM through one searchable archive. Filter by realm, slot, material, and
             market availability, then compare protection values, weight, and modifier groups side by side.
@@ -162,29 +162,15 @@ const rowItems = itemsWithTurntables.map((item) => ({
           <nav class="page-breadcrumb"><a href="/database/">Database</a> / Armoury</nav>
         </section>
 
-        <section class="armour-summary" aria-label="Armour database summary">
-          <article class="summary-card">
-            <span class="summary-label">Total Pieces</span>
-            <strong>{allItems.length}</strong>
-          </article>
-          <article class="summary-card">
-            <span class="summary-label">Cultures Covered</span>
-            <strong>{cultures.length}</strong>
-          </article>
-          <article class="summary-card">
-            <span class="summary-label">Merchant Stock</span>
-            <strong>{merchantItemCount}</strong>
-          </article>
-          <article class="summary-card">
-            <span class="summary-label">Videos Loaded</span>
-            <strong>{turntableVideoCount}</strong>
-          </article>
-        </section>
+        <p class="stat-line" aria-label="Armour database summary">
+          <span><strong>{allItems.length}</strong> pieces</span>
+          <span><strong>{cultures.length}</strong> cultures</span>
+          <span><strong>{merchantItemCount}</strong> in merchant stock</span>
+        </p>
 
         <section class="utility-panel">
           <div class="balance-callout">
-            <p class="balance-kicker">Forge Notes</p>
-            <h2>See How Every Armour Tier Was Rebalanced</h2>
+            <h2>See how every armour tier was rebalanced</h2>
             <p>
               The current archive peaks at <strong>{strongestBody?.bodyArmor || 0}</strong> body armour on{' '}
               <strong>{strongestBody?.name || 'the top cuirass'}</strong>, while{' '}
@@ -193,12 +179,12 @@ const rowItems = itemsWithTurntables.map((item) => ({
               <strong>{heaviestItem?.name || 'the heaviest armour'}</strong> at{' '}
               <strong>{heaviestItem?.weight || 0}</strong> weight.
             </p>
-            <a href="/mod-info/armour-balancing/">Open Armour Balancing</a>
+            <a href="/mod-info/armour-balancing/">Open armour balancing</a>
           </div>
 
           <div class="controls-card">
             <div class="controls-heading">
-              <p class="controls-kicker">Filter the Archive</p>
+              <p class="page-label">Filter the archive</p>
               <span class="result-count" id="result-count">{allItems.length} items</span>
             </div>
 
@@ -315,7 +301,6 @@ const rowItems = itemsWithTurntables.map((item) => ({
       <div class="turntable-frame">
         <div class="turntable-head">
           <div>
-            <p class="turntable-kicker">Armour Turntable</p>
             <h2 id="turntable-title">Armour Preview</h2>
             <p id="turntable-subtitle"></p>
           </div>
@@ -597,10 +582,6 @@ const rowItems = itemsWithTurntables.map((item) => ({
     max-width: 54rem;
   }
 
-  .eyebrow,
-  .controls-kicker,
-  .balance-kicker,
-  .summary-label,
   .roster-panel-title,
   .roster-panel-subtitle,
   .slot-tab,
@@ -608,23 +589,13 @@ const rowItems = itemsWithTurntables.map((item) => ({
     font-family: 'Cinzel', 'Times New Roman', serif;
   }
 
-  .eyebrow,
-  .controls-kicker,
-  .balance-kicker {
-    color: #c19748;
-    font-size: 0.88rem;
-    letter-spacing: 0.34em;
-    text-transform: uppercase;
-  }
-
   .page-intro h1 {
     margin: 0;
-    color: #f2ece4;
+    color: var(--text-1);
     font-family: 'Cinzel', 'Times New Roman', serif;
-    font-size: clamp(3.8rem, 8vw, 6rem);
-    line-height: 0.92;
-    font-weight: 600;
-    text-transform: uppercase;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.05;
+    font-weight: 500;
   }
 
   .page-breadcrumb {
@@ -649,40 +620,12 @@ const rowItems = itemsWithTurntables.map((item) => ({
     line-height: 1.48;
   }
 
-  .armour-summary {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.95rem;
-  }
-
-  .summary-card,
   .controls-card,
   .roster-panel,
   .slot-header {
-    border: 1px solid rgba(120, 89, 38, 0.55);
-    background: rgba(12, 10, 9, 0.935);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
-  }
-
-  .summary-card {
-    padding: 1.15rem 1.25rem;
-    display: grid;
-    gap: 0.45rem;
-  }
-
-  .summary-label {
-    color: rgba(207, 182, 132, 0.85);
-    font-size: 0.82rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-  }
-
-  .summary-card strong {
-    color: #f6f0e6;
-    font-family: 'Cinzel', 'Times New Roman', serif;
-    font-size: 2.25rem;
-    font-weight: 600;
-    line-height: 1;
+    border: 1px solid var(--hairline);
+    border-radius: 2px;
+    background: var(--surface-card);
   }
 
   .utility-panel {
@@ -693,19 +636,18 @@ const rowItems = itemsWithTurntables.map((item) => ({
   }
 
   .balance-callout {
-    padding: 1.35rem 1.4rem;
-    border: 1px solid rgba(129, 90, 43, 0.5);
-    background: rgba(20, 17, 15, 0.96);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.24);
+    padding: 1.35rem 0 0;
+    border-top: 1px solid var(--hairline);
     display: grid;
     gap: 0.85rem;
   }
 
   .balance-callout h2 {
     margin: 0;
-    color: #f4ede3;
+    color: var(--text-1);
     font-family: 'Cinzel', 'Times New Roman', serif;
     font-size: 1.75rem;
+    font-weight: 600;
     line-height: 1.08;
   }
 
@@ -727,25 +669,23 @@ const rowItems = itemsWithTurntables.map((item) => ({
     width: fit-content;
     min-height: 2.9rem;
     padding: 0.7rem 1.2rem;
-    border: 1px solid rgba(190, 141, 57, 0.5);
-    background: rgba(45, 34, 20, 0.925);
-    color: #f7e7c7;
+    border: 1px solid var(--hairline-gold);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--link);
     font-family: 'Cinzel', 'Times New Roman', serif;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
     text-decoration: none;
     transition:
       border-color 180ms ease,
       color 180ms ease,
-      background 180ms ease,
-      transform 180ms ease;
+      background 180ms ease;
   }
 
   .balance-callout a:hover {
-    color: #fff4df;
-    border-color: rgba(235, 186, 83, 0.72);
-    background: rgba(63, 44, 23, 0.945);
-    transform: translateY(-1px);
+    color: var(--accent-hover);
+    border-color: var(--accent);
+    background: var(--surface-raised);
     text-decoration: none;
   }
 
@@ -764,7 +704,7 @@ const rowItems = itemsWithTurntables.map((item) => ({
   .result-count {
     color: rgba(240, 227, 206, 0.92);
     font-size: 0.95rem;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.02em;
   }
 
   .table-controls {
@@ -780,9 +720,8 @@ const rowItems = itemsWithTurntables.map((item) => ({
 
   .control-field span {
     color: rgba(207, 182, 132, 0.8);
-    font-size: 0.82rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
   }
 
   .control-field input,
@@ -853,14 +792,12 @@ const rowItems = itemsWithTurntables.map((item) => ({
     color: rgba(243, 236, 229, 0.84);
     font-size: 0.95rem;
     font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
     cursor: pointer;
     transition:
       border-color 180ms ease,
       background 180ms ease,
-      color 180ms ease,
-      transform 180ms ease;
+      color 180ms ease;
   }
 
   .slot-tab small {
@@ -872,9 +809,8 @@ const rowItems = itemsWithTurntables.map((item) => ({
   .slot-tab:hover,
   .slot-tab.is-selected {
     border-color: rgba(209, 154, 51, 0.62);
-    background: linear-gradient(180deg, rgba(67, 47, 24, 0.8), rgba(16, 13, 10, 0.88)), rgba(12, 10, 9, 0.9);
+    background: var(--surface-raised);
     color: #f2ddac;
-    transform: translateY(-1px);
   }
 
   .slot-tab.is-selected small,
@@ -899,23 +835,22 @@ const rowItems = itemsWithTurntables.map((item) => ({
     margin: 0;
     color: #f4ece2;
     font-size: 1.15rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.02em;
   }
 
   .roster-panel-subtitle {
     margin: 0.2rem 0 0;
     color: rgba(203, 184, 158, 0.8);
     font-size: 0.85rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
   }
 
   .section-count {
     color: rgba(244, 231, 205, 0.86);
     font-family: 'Cinzel', 'Times New Roman', serif;
     font-size: 1rem;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.02em;
   }
 
   .turntable-note {
@@ -956,8 +891,7 @@ const rowItems = itemsWithTurntables.map((item) => ({
     white-space: nowrap;
     font-family: 'Cinzel', 'Times New Roman', serif;
     font-size: 0.82rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
   }
 
   .empty-state {
@@ -1012,15 +946,6 @@ const rowItems = itemsWithTurntables.map((item) => ({
     min-width: 0;
   }
 
-  .turntable-kicker {
-    margin: 0 0 0.35rem;
-    color: #c19748;
-    font-family: 'Cinzel', 'Times New Roman', serif;
-    font-size: 0.78rem;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-  }
-
   .turntable-head h2 {
     margin: 0;
     color: #fff2df;
@@ -1046,9 +971,8 @@ const rowItems = itemsWithTurntables.map((item) => ({
     background: rgba(255, 255, 255, 0.06);
     color: #f8e6bd;
     font-family: 'Cinzel', 'Times New Roman', serif;
-    font-size: 0.76rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.02em;
     cursor: pointer;
   }
 
@@ -1069,10 +993,6 @@ const rowItems = itemsWithTurntables.map((item) => ({
   }
 
   @media (max-width: 1180px) {
-    .armour-summary {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
     .utility-panel {
       grid-template-columns: 1fr;
     }
@@ -1094,10 +1014,6 @@ const rowItems = itemsWithTurntables.map((item) => ({
     .table-controls {
       grid-template-columns: 1fr;
     }
-
-    .armour-summary {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
   }
 
   @media (max-width: 760px) {
@@ -1107,10 +1023,6 @@ const rowItems = itemsWithTurntables.map((item) => ({
 
     .armour-overview {
       padding: 0 0.4rem;
-    }
-
-    .armour-summary {
-      grid-template-columns: 1fr;
     }
 
     .controls-heading,

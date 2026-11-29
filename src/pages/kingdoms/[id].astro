@@ -126,6 +126,7 @@ const colors = KINGDOM_COLORS[kingdom.id];
     {emblem && <img src={emblem} alt={`${kingdom.name} emblem`} class="header-emblem" />}
     <div class="header-content">
       <h1>{kingdom.name}</h1>
+      <span class="ring-rule" aria-hidden="true"></span>
       <p class="kingdom-title">{kingdom.title}</p>
       <div class="kingdom-info">
         <span><strong>Ruler:</strong> {kingdom.rulerTitle}</span>
@@ -200,7 +201,7 @@ const colors = KINGDOM_COLORS[kingdom.id];
     overflow: hidden;
     padding: 3rem 2rem;
     background: var(--kc2, #1a1a1a);
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--hairline);
   }
 
   .header-emblem {
@@ -222,8 +223,10 @@ const colors = KINGDOM_COLORS[kingdom.id];
   }
 
   .header-content h1 {
-    color: var(--accent);
-    font-size: 2.2rem;
+    color: var(--text-1);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 500;
+    line-height: 1.05;
     margin-bottom: 0.25rem;
     text-shadow: 0 2px 3px rgba(0, 0, 0, 0.8);
   }
@@ -276,8 +279,9 @@ const colors = KINGDOM_COLORS[kingdom.id];
   .clans-section h2 {
     color: var(--accent);
     font-size: 1.5rem;
+    font-weight: 600;
     margin-bottom: 1rem;
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--hairline);
     padding-bottom: 0.5rem;
   }
 
@@ -293,19 +297,19 @@ const colors = KINGDOM_COLORS[kingdom.id];
   }
 
   .clan-card {
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
+    background: var(--surface-card);
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
     padding: 1.25rem;
     transition:
       border-color 0.2s,
-      transform 0.2s;
+      background 0.2s;
     height: 100%;
   }
 
   .clan-card:hover {
-    border-color: var(--accent-dim);
-    transform: translateY(-2px);
+    border-color: var(--hairline-gold);
+    background: var(--surface-raised);
   }
 
   .clan-header {
@@ -343,9 +347,8 @@ const colors = KINGDOM_COLORS[kingdom.id];
 
   .lord-role {
     color: var(--accent);
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
     background: rgba(218, 165, 32, 0.1);
     padding: 0.1rem 0.4rem;
     border-radius: 3px;

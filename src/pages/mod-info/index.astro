@@ -5,84 +5,52 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 type ModInfoCard = {
   href: string;
   title: string;
-  kicker: string;
   desc: string;
   group: 'world' | 'balance';
-  stat: string;
-  color: string;
-  border: string;
 };
 
 const sections: ModInfoCard[] = [
   {
     href: '/mod-info/races/',
     title: 'Races & Creatures',
-    kicker: 'World Primer',
     desc: 'Playable races, Orc breeds, faction-bound elites, and planned creatures including trolls, wargs, spiders, and war beasts.',
     group: 'world',
-    stat: 'Biology',
-    color: 'rgba(98, 153, 95, 0.22)',
-    border: 'rgba(120, 182, 116, 0.36)',
   },
   {
     href: '/mod-info/recruitment/',
     title: 'Recruitment System',
-    kicker: 'Campaign Flow',
     desc: 'How troop recruitment works across factions, including culture-specific mechanics, access rules, and progression.',
     group: 'world',
-    stat: 'Progression',
-    color: 'rgba(170, 126, 58, 0.22)',
-    border: 'rgba(212, 162, 76, 0.4)',
   },
   {
     href: '/mod-info/features/',
     title: 'Coding Features',
-    kicker: 'Systems Layer',
     desc: 'Technical features and custom systems built for TAOM, including AI behaviors, battle mechanics, and campaign logic.',
     group: 'world',
-    stat: 'Engineering',
-    color: 'rgba(86, 122, 154, 0.22)',
-    border: 'rgba(126, 200, 227, 0.38)',
   },
   {
     href: '/mod-info/balance-overview/',
     title: 'Balance Overview',
-    kicker: 'Master Ledger',
     desc: 'Faction power rankings across all three balance axes - troop skills, armour, and weapons - with role-based tier lists.',
     group: 'balance',
-    stat: 'Overview',
-    color: 'rgba(184, 140, 72, 0.24)',
-    border: 'rgba(222, 173, 85, 0.44)',
   },
   {
     href: '/mod-info/troop-balancing/',
     title: 'Troop Balancing',
-    kicker: 'Unit Identity',
     desc: 'Detailed breakdown of troop skill balancing across all cultures, including baselines, modifiers, and faction role design.',
     group: 'balance',
-    stat: 'Skills',
-    color: 'rgba(118, 84, 126, 0.22)',
-    border: 'rgba(184, 136, 196, 0.36)',
   },
   {
     href: '/mod-info/armour-balancing/',
     title: 'Armour Balancing',
-    kicker: 'Protection Curves',
     desc: 'Comprehensive armour rebalancing across cultures - six tiers from civilian to lord, protection modifiers, and weight tuning.',
     group: 'balance',
-    stat: 'Defence',
-    color: 'rgba(160, 124, 84, 0.22)',
-    border: 'rgba(212, 176, 116, 0.36)',
   },
   {
     href: '/mod-info/weapon-balancing/',
     title: 'Weapon Balancing',
-    kicker: 'Combat Output',
     desc: 'Weapon damage analysis across cultures using TaleWorlds physics, per-culture percentages, and balance assessment.',
     group: 'balance',
-    stat: 'Damage',
-    color: 'rgba(160, 86, 86, 0.22)',
-    border: 'rgba(220, 130, 130, 0.36)',
   },
 ];
 
@@ -103,8 +71,8 @@ const balanceSections = sections.filter((section) => section.group === 'balance'
 
     <main class="modinfo-shell">
       <section class="page-intro">
-        <p class="eyebrow">Field Manual of Middle-earth</p>
         <h1>Mod Info</h1>
+        <span class="ring-rule" aria-hidden="true"></span>
         <p class="intro-copy">
           Read the design thinking behind TAOM in one place. This hub gathers the setting primers, campaign systems,
           technical features, and balance dossiers that explain how the mod is built and why each faction plays the way
@@ -112,25 +80,14 @@ const balanceSections = sections.filter((section) => section.group === 'balance'
         </p>
       </section>
 
-      <section class="modinfo-summary" aria-label="Mod info summary">
-        <article class="summary-card">
-          <span class="summary-label">Total Briefings</span>
-          <strong>{sections.length}</strong>
-        </article>
-        <article class="summary-card">
-          <span class="summary-label">World & Systems</span>
-          <strong>{worldSections.length}</strong>
-        </article>
-        <article class="summary-card">
-          <span class="summary-label">Balance Reports</span>
-          <strong>{balanceSections.length}</strong>
-        </article>
-      </section>
+      <p class="stat-line">
+        <span><strong>{worldSections.length}</strong> world and systems pages</span>
+        <span><strong>{balanceSections.length}</strong> balance reports</span>
+      </p>
 
       <section class="section-block" id="world-systems" aria-labelledby="world-systems-title">
         <div class="section-heading">
           <div>
-            <p class="section-kicker">Primer Track</p>
             <h2 id="world-systems-title">World & Systems</h2>
           </div>
           <p class="section-copy">
@@ -141,18 +98,10 @@ const balanceSections = sections.filter((section) => section.group === 'balance'
         <div class="card-grid">
           {
             worldSections.map((section) => (
-              <a
-                href={section.href}
-                class="info-card"
-                style={`--card-bg:${section.color}; --card-border:${section.border};`}
-              >
-                <div class="card-topline">
-                  <span class="card-kicker">{section.kicker}</span>
-                  <span class="card-stat">{section.stat}</span>
-                </div>
+              <a href={section.href} class="info-card">
                 <h3>{section.title}</h3>
                 <p>{section.desc}</p>
-                <span class="card-link">Open Briefing</span>
+                <span class="card-link">Read more</span>
               </a>
             ))
           }
@@ -162,7 +111,6 @@ const balanceSections = sections.filter((section) => section.group === 'balance'
       <section class="section-block" id="balance-archives" aria-labelledby="balance-archives-title">
         <div class="section-heading">
           <div>
-            <p class="section-kicker">Analysis Track</p>
             <h2 id="balance-archives-title">Balance Archives</h2>
           </div>
           <p class="section-copy">
@@ -174,18 +122,10 @@ const balanceSections = sections.filter((section) => section.group === 'balance'
         <div class="card-grid">
           {
             balanceSections.map((section) => (
-              <a
-                href={section.href}
-                class="info-card"
-                style={`--card-bg:${section.color}; --card-border:${section.border};`}
-              >
-                <div class="card-topline">
-                  <span class="card-kicker">{section.kicker}</span>
-                  <span class="card-stat">{section.stat}</span>
-                </div>
+              <a href={section.href} class="info-card">
                 <h3>{section.title}</h3>
                 <p>{section.desc}</p>
-                <span class="card-link">Open Briefing</span>
+                <span class="card-link">Read more</span>
               </a>
             ))
           }
@@ -250,31 +190,13 @@ const balanceSections = sections.filter((section) => section.group === 'balance'
     max-width: 52rem;
   }
 
-  .eyebrow,
-  .summary-label,
-  .section-kicker,
-  .card-kicker,
-  .card-stat,
-  .card-link {
-    font-family: 'Cinzel', 'Times New Roman', serif;
-  }
-
-  .eyebrow,
-  .section-kicker {
-    color: #c19748;
-    font-size: 0.86rem;
-    letter-spacing: 0.34em;
-    text-transform: uppercase;
-  }
-
   .page-intro h1 {
     margin: 0;
-    color: #f2ece4;
+    color: var(--text-1);
     font-family: 'Cinzel', 'Times New Roman', serif;
-    font-size: clamp(3.7rem, 8vw, 6rem);
-    line-height: 0.92;
-    font-weight: 600;
-    text-transform: uppercase;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.05;
+    font-weight: 500;
   }
 
   .intro-copy {
@@ -285,50 +207,17 @@ const balanceSections = sections.filter((section) => section.group === 'balance'
     line-height: 1.48;
   }
 
-  .modinfo-summary {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.95rem;
-  }
-
-  .summary-card,
-  .section-block {
-    border: 1px solid rgba(120, 89, 38, 0.55);
-    background: rgba(12, 10, 9, 0.935);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
-  }
-
-  .summary-card {
-    padding: 1.15rem 1.25rem;
-    display: grid;
-    gap: 0.45rem;
-  }
-
-  .summary-label {
-    color: rgba(207, 182, 132, 0.85);
-    font-size: 0.82rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-  }
-
-  .summary-card strong {
-    color: #f6f0e6;
-    font-family: 'Cinzel', 'Times New Roman', serif;
-    font-size: 2.25rem;
-    font-weight: 600;
-    line-height: 1;
-  }
-
-  .feature-panel h2,
   .section-heading h2,
   .info-card h3 {
     margin: 0;
-    color: #f4ede3;
+    color: var(--text-1);
+    font-weight: 500;
     font-family: 'Cinzel', 'Times New Roman', serif;
   }
 
   .section-block {
-    padding: 1.3rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--hairline);
     display: grid;
     gap: 1.1rem;
   }
@@ -348,7 +237,7 @@ const balanceSections = sections.filter((section) => section.group === 'balance'
   .section-copy {
     margin: 0;
     max-width: 32rem;
-    color: rgba(219, 208, 193, 0.8);
+    color: var(--text-2);
     line-height: 1.55;
     text-align: right;
   }
@@ -363,47 +252,20 @@ const balanceSections = sections.filter((section) => section.group === 'balance'
     display: grid;
     gap: 0.95rem;
     padding: 1.2rem;
-    border: 1px solid var(--card-border);
-    background: rgba(11, 9, 8, 0.93);
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
+    background: var(--surface-card);
     color: inherit;
     text-decoration: none;
     transition:
-      transform 180ms ease,
       border-color 180ms ease,
-      box-shadow 180ms ease,
       background 180ms ease;
   }
 
   .info-card:hover {
-    transform: translateY(-2px);
-    border-color: rgba(232, 188, 104, 0.5);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+    border-color: var(--hairline-gold);
+    background: var(--surface-raised);
     text-decoration: none;
-  }
-
-  .card-topline {
-    display: flex;
-    justify-content: space-between;
-    gap: 0.8rem;
-    align-items: center;
-  }
-
-  .card-kicker,
-  .card-stat {
-    display: inline-flex;
-    align-items: center;
-    min-height: 1.9rem;
-    padding: 0.18rem 0.55rem;
-    border: 1px solid rgba(218, 192, 149, 0.18);
-    background: rgba(255, 255, 255, 0.05);
-    color: rgba(246, 238, 222, 0.86);
-    font-size: 0.74rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  .card-stat {
-    color: #f4ddb0;
   }
 
   .info-card h3 {
@@ -413,21 +275,15 @@ const balanceSections = sections.filter((section) => section.group === 'balance'
 
   .info-card p {
     margin: 0;
-    color: rgba(227, 217, 203, 0.82);
+    color: var(--text-2);
     line-height: 1.58;
   }
 
   .card-link {
-    color: #f3ddb1;
-    font-size: 0.82rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-
-  @media (max-width: 1180px) {
-    .modinfo-summary {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    color: var(--link);
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
   }
 
   @media (max-width: 980px) {
@@ -457,10 +313,6 @@ const balanceSections = sections.filter((section) => section.group === 'balance'
 
     .modinfo-shell {
       padding-inline: 0.4rem;
-    }
-
-    .modinfo-summary {
-      grid-template-columns: 1fr;
     }
 
     .card-grid {

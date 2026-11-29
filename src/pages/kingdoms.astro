@@ -93,6 +93,7 @@ const KINGDOM_COLORS: Record<string, [string, string]> = {
     <div class="banner-overlay"></div>
     <div class="banner-content">
       <h1>Kingdoms of Middle-earth</h1>
+      <span class="ring-rule ring-rule--center" aria-hidden="true"></span>
     </div>
   </section>
   <div class="page-content">
@@ -192,8 +193,10 @@ const KINGDOM_COLORS: Record<string, [string, string]> = {
   }
 
   .banner-content h1 {
-    color: var(--accent);
-    font-size: 2.2rem;
+    color: var(--text-1);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 500;
+    line-height: 1.05;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
   }
 
@@ -213,19 +216,16 @@ const KINGDOM_COLORS: Record<string, [string, string]> = {
 
   .kingdom-card {
     position: relative;
-    border-radius: 8px;
+    border-radius: 4px;
     overflow: hidden;
     height: 100%;
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    transition:
-      transform 0.2s,
-      box-shadow 0.2s;
+    background: var(--surface-card);
+    border: 1px solid var(--hairline);
+    transition: border-color 0.2s;
   }
 
   .kingdom-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    border-color: var(--hairline-gold);
   }
 
   .kingdom-card.has-bg {
@@ -233,7 +233,7 @@ const KINGDOM_COLORS: Record<string, [string, string]> = {
   }
 
   .kingdom-card.has-emblem {
-    background: var(--bg-secondary);
+    background: var(--surface-card);
   }
 
   .kingdom-emblem {
@@ -279,6 +279,7 @@ const KINGDOM_COLORS: Record<string, [string, string]> = {
   .kingdom-content h2 {
     color: var(--accent);
     font-size: 1.3rem;
+    font-weight: 600;
     margin-bottom: 0.5rem;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
   }
@@ -323,26 +324,27 @@ const KINGDOM_COLORS: Record<string, [string, string]> = {
   .full-map {
     margin-top: 3rem;
     padding-top: 2rem;
-    border-top: 1px solid var(--border-color);
+    border-top: 1px solid var(--hairline);
   }
 
   .full-map h2 {
     color: var(--accent);
     font-size: 1.3rem;
+    font-weight: 600;
     margin-bottom: 1rem;
   }
 
   .map-link {
     display: block;
     position: relative;
-    border-radius: 8px;
+    border-radius: 4px;
     overflow: hidden;
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--hairline);
     transition: border-color 0.2s;
   }
 
   .map-link:hover {
-    border-color: var(--accent-dim);
+    border-color: var(--hairline-gold);
     text-decoration: none;
   }
 

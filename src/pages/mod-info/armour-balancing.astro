@@ -327,8 +327,8 @@ const masterworkCultures = cultures.filter((culture) => culture.protection === '
 
     <main class="armour-shell">
       <section class="page-intro">
-        <p class="eyebrow">Master Ledger of Middle-earth</p>
         <h1>Armour Balancing</h1>
+        <span class="ring-rule" aria-hidden="true"></span>
         <p class="intro-copy">
           This archive explains how TAOM armour is tuned across every culture, from tier baselines and material rules to
           the faction modifiers that make elven plate feel masterworked and orc gear feel crude.
@@ -336,24 +336,12 @@ const masterworkCultures = cultures.filter((culture) => culture.protection === '
         <nav class="page-breadcrumb"><a href="/mod-info/">Mod Info</a> / Armour Balancing</nav>
       </section>
 
-      <section class="armour-summary" aria-label="Armour balancing summary">
-        <article class="summary-card">
-          <span class="summary-label">Total Cultures</span>
-          <strong>{totalCultures}</strong>
-        </article>
-        <article class="summary-card">
-          <span class="summary-label">Implemented Sets</span>
-          <strong>{implementedCultures}</strong>
-        </article>
-        <article class="summary-card">
-          <span class="summary-label">Planned Sets</span>
-          <strong>{plannedCultures}</strong>
-        </article>
-        <article class="summary-card">
-          <span class="summary-label">Masterwork Realms</span>
-          <strong>{masterworkCultures}</strong>
-        </article>
-      </section>
+      <p class="stat-line">
+        <span><strong>{totalCultures}</strong> cultures</span>
+        <span><strong>{implementedCultures}</strong> sets implemented</span>
+        <span><strong>{plannedCultures}</strong> sets planned</span>
+        <span><strong>{masterworkCultures}</strong> masterwork realms</span>
+      </p>
 
       <nav class="section-links" aria-label="Armour balancing sections">
         <a href="#overview">Overview</a>
@@ -752,29 +740,19 @@ const masterworkCultures = cultures.filter((culture) => culture.protection === '
     margin-bottom: 0.5rem;
   }
 
-  .eyebrow,
-  .summary-label,
   .section-links a,
   .culture-badge,
   .mod-section h4 {
     font-family: 'Cinzel', 'Times New Roman', serif;
   }
 
-  .eyebrow {
-    margin: 0;
-    color: #c19748;
-    font-size: 0.86rem;
-    letter-spacing: 0.34em;
-    text-transform: uppercase;
-  }
-
   .page-intro h1 {
     margin: 0;
-    color: #f2ece4;
+    color: var(--text-1);
     font-family: 'Cinzel', 'Times New Roman', serif;
-    font-size: clamp(3.4rem, 7vw, 5.4rem);
-    line-height: 0.92;
-    text-transform: uppercase;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.05;
+    font-weight: 500;
   }
 
   .intro-copy,
@@ -783,7 +761,7 @@ const masterworkCultures = cultures.filter((culture) => culture.protection === '
   .detail-card p,
   .culture-notes {
     margin: 0;
-    color: rgba(238, 228, 219, 0.86);
+    color: var(--text-2);
     line-height: 1.7;
   }
 
@@ -793,7 +771,7 @@ const masterworkCultures = cultures.filter((culture) => culture.protection === '
   }
 
   .page-breadcrumb a {
-    color: #d7b26c;
+    color: var(--link);
     text-decoration: none;
   }
 
@@ -803,41 +781,16 @@ const masterworkCultures = cultures.filter((culture) => culture.protection === '
     text-decoration: underline;
   }
 
-  .armour-summary {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.95rem;
-  }
-
-  .summary-card,
-  .info-section,
-  .detail-card,
   .table-wrapper,
   .mod-section {
-    border: 1px solid rgba(120, 89, 38, 0.55);
-    background: rgba(12, 10, 9, 0.935);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.24);
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
+    background: var(--surface-card);
   }
 
-  .summary-card {
-    padding: 1.15rem 1.25rem;
-    display: grid;
-    gap: 0.45rem;
-  }
-
-  .summary-label {
-    color: rgba(207, 182, 132, 0.85);
-    font-size: 0.82rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-  }
-
-  .summary-card strong {
-    color: #f6f0e6;
-    font-family: 'Cinzel', 'Times New Roman', serif;
-    font-size: 1.7rem;
-    font-weight: 600;
-    line-height: 1.15;
+  .info-section,
+  .detail-card {
+    border-top: 1px solid var(--hairline);
   }
 
   .section-links {
@@ -848,19 +801,19 @@ const masterworkCultures = cultures.filter((culture) => culture.protection === '
   }
 
   .section-links a {
-    color: #f1e2c1;
+    color: var(--link);
     text-decoration: none;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    font-size: 0.78rem;
-    padding: 0.62rem 0.85rem;
-    border: 1px solid rgba(120, 89, 38, 0.45);
-    background: rgba(17, 13, 11, 0.82);
+    letter-spacing: 0.02em;
+    font-size: 0.9rem;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
+    background: var(--surface-card);
   }
 
   .info-section {
     margin-bottom: 0;
-    padding: 1.15rem 1.25rem 1.3rem;
+    padding: 1.3rem 0 0.4rem;
   }
 
   .section-toggle {
@@ -870,11 +823,12 @@ const masterworkCultures = cultures.filter((culture) => culture.protection === '
     align-items: center;
     gap: 0.7rem;
     margin: 0;
-    color: #f1e6d7;
+    color: var(--text-1);
     font-family: 'Cinzel', 'Times New Roman', serif;
     font-size: 1.45rem;
+    font-weight: 500;
     padding-bottom: 0.9rem;
-    border-bottom: 1px solid rgba(212, 162, 76, 0.22);
+    border-bottom: 1px solid var(--hairline);
   }
 
   .section-toggle:hover {
@@ -901,8 +855,9 @@ const masterworkCultures = cultures.filter((culture) => culture.protection === '
   }
 
   .formula-box {
-    background: rgba(212, 162, 76, 0.08);
-    border: 1px solid rgba(212, 162, 76, 0.28);
+    background: transparent;
+    border: 1px solid var(--hairline-gold);
+    border-radius: 4px;
     padding: 1.25rem;
     margin-bottom: 1.5rem;
     text-align: center;
@@ -923,13 +878,14 @@ const masterworkCultures = cultures.filter((culture) => culture.protection === '
   }
 
   .detail-card {
-    padding: 1.25rem;
+    padding: 1rem 0 0;
   }
 
   .detail-card h3 {
-    color: #f3e1b9;
+    color: var(--text-1);
     font-family: 'Cinzel', 'Times New Roman', serif;
-    font-size: 1rem;
+    font-size: 1.05rem;
+    font-weight: 500;
     margin-bottom: 0.5rem;
   }
 
@@ -951,7 +907,7 @@ const masterworkCultures = cultures.filter((culture) => culture.protection === '
   .baseline-table th,
   .baseline-table td {
     padding: 0.7rem 0.8rem;
-    border: 1px solid rgba(120, 89, 38, 0.22);
+    border: 1px solid var(--hairline);
     text-align: left;
   }
 
@@ -1029,8 +985,7 @@ const masterworkCultures = cultures.filter((culture) => culture.protection === '
     font-size: 0.7rem;
     padding: 0.28rem 0.62rem;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.02em;
   }
 
   .modifiers-grid {
@@ -1053,9 +1008,8 @@ const masterworkCultures = cultures.filter((culture) => culture.protection === '
   }
 
   .mod-section h4 {
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
     margin-bottom: 0.75rem;
   }
   .strengths h4 {
@@ -1109,7 +1063,7 @@ const masterworkCultures = cultures.filter((culture) => culture.protection === '
     font-style: italic;
     margin: 0;
     padding-top: 0.5rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-top: 1px solid var(--hairline);
   }
 
   .info-section h3 {
@@ -1128,12 +1082,6 @@ const masterworkCultures = cultures.filter((culture) => culture.protection === '
     font-weight: 600;
     color: var(--accent);
     text-align: left;
-  }
-
-  @media (max-width: 920px) {
-    .armour-summary {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
   }
 
   @media (max-width: 768px) {
@@ -1160,10 +1108,6 @@ const masterworkCultures = cultures.filter((culture) => culture.protection === '
   }
 
   @media (max-width: 560px) {
-    .armour-summary {
-      grid-template-columns: 1fr;
-    }
-
     .section-links {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));

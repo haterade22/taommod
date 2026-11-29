@@ -529,8 +529,8 @@ const aboveBaselineCultures = cultures.filter((culture) => {
 
     <main class="weapon-shell">
       <section class="page-intro">
-        <p class="eyebrow">Master Ledger of Middle-earth</p>
         <h1>Weapon Balancing</h1>
+        <span class="ring-rule" aria-hidden="true"></span>
         <p class="intro-copy">
           This archive tracks how TAOM weapon quality is tuned across cultures, from Bannerlord's underlying damage
           simulation to the craftsmanship modifiers that separate Noldorin masterwork from crude orc-forged iron.
@@ -538,24 +538,12 @@ const aboveBaselineCultures = cultures.filter((culture) => {
         <nav class="page-breadcrumb"><a href="/mod-info/">Mod Info</a> / Weapon Balancing</nav>
       </section>
 
-      <section class="weapon-summary" aria-label="Weapon balancing summary">
-        <article class="summary-card">
-          <span class="summary-label">Total Cultures</span>
-          <strong>{totalCultures}</strong>
-        </article>
-        <article class="summary-card">
-          <span class="summary-label">Implemented Forges</span>
-          <strong>{implementedCultures}</strong>
-        </article>
-        <article class="summary-card">
-          <span class="summary-label">Planned Forges</span>
-          <strong>{plannedCultures}</strong>
-        </article>
-        <article class="summary-card">
-          <span class="summary-label">Above Baseline</span>
-          <strong>{aboveBaselineCultures}</strong>
-        </article>
-      </section>
+      <p class="stat-line" aria-label="Weapon balancing summary">
+        <span><strong>{totalCultures}</strong> cultures</span>
+        <span><strong>{implementedCultures}</strong> implemented forges</span>
+        <span><strong>{plannedCultures}</strong> planned forges</span>
+        <span><strong>{aboveBaselineCultures}</strong> above baseline</span>
+      </p>
 
       <nav class="section-links" aria-label="Weapon balancing sections">
         <a href="#overview">Overview</a>
@@ -1020,29 +1008,19 @@ const aboveBaselineCultures = cultures.filter((culture) => {
     margin-bottom: 0.5rem;
   }
 
-  .eyebrow,
-  .summary-label,
   .section-links a,
   .culture-badge,
   .mod-section h4 {
     font-family: 'Cinzel', 'Times New Roman', serif;
   }
 
-  .eyebrow {
-    margin: 0;
-    color: #c19748;
-    font-size: 0.86rem;
-    letter-spacing: 0.34em;
-    text-transform: uppercase;
-  }
-
   .page-intro h1 {
     margin: 0;
-    color: #f2ece4;
+    color: var(--text-1);
     font-family: 'Cinzel', 'Times New Roman', serif;
-    font-size: clamp(3.4rem, 7vw, 5.4rem);
-    line-height: 0.92;
-    text-transform: uppercase;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.05;
+    font-weight: 500;
   }
 
   .intro-copy,
@@ -1052,7 +1030,7 @@ const aboveBaselineCultures = cultures.filter((culture) => {
   .culture-identity,
   .culture-notes {
     margin: 0;
-    color: rgba(238, 228, 219, 0.86);
+    color: var(--text-2);
     line-height: 1.7;
   }
 
@@ -1062,52 +1040,19 @@ const aboveBaselineCultures = cultures.filter((culture) => {
   }
 
   .page-breadcrumb a {
-    color: #d7b26c;
+    color: var(--link);
     text-decoration: none;
   }
 
   .page-breadcrumb a:hover,
-  .section-links a:hover,
   .culture-cell a:hover {
     text-decoration: underline;
   }
 
-  .weapon-summary {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.95rem;
-  }
-
-  .summary-card,
-  .info-section,
   .table-wrapper,
-  .mod-section,
-  .formula-summary {
-    border: 1px solid rgba(120, 89, 38, 0.55);
-    background: rgba(12, 10, 9, 0.935);
-    box-shadow:
-      0 4px 10px rgba(0, 0, 0, 0.24);
-  }
-
-  .summary-card {
-    padding: 1.15rem 1.25rem;
-    display: grid;
-    gap: 0.45rem;
-  }
-
-  .summary-label {
-    color: rgba(207, 182, 132, 0.85);
-    font-size: 0.82rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-  }
-
-  .summary-card strong {
-    color: #f6f0e6;
-    font-family: 'Cinzel', 'Times New Roman', serif;
-    font-size: 1.7rem;
-    font-weight: 600;
-    line-height: 1.15;
+  .mod-section {
+    border: 1px solid var(--hairline);
+    background: var(--surface-card);
   }
 
   .section-links {
@@ -1118,19 +1063,29 @@ const aboveBaselineCultures = cultures.filter((culture) => {
   }
 
   .section-links a {
-    color: #f1e2c1;
+    color: var(--text-1);
     text-decoration: none;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+    font-size: 0.85rem;
     padding: 0.62rem 0.85rem;
-    border: 1px solid rgba(120, 89, 38, 0.45);
-    background: rgba(17, 13, 11, 0.82);
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
+    background: transparent;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .section-links a:hover,
+  .section-links a:focus-visible {
+    background: var(--surface-raised);
+    border-color: var(--hairline-gold);
   }
 
   .info-section {
     margin-bottom: 0;
-    padding: 1.15rem 1.25rem 1.3rem;
+    padding: 1.15rem 0 1.3rem;
+    border-top: 1px solid var(--hairline);
   }
 
   .section-toggle {
@@ -1140,22 +1095,23 @@ const aboveBaselineCultures = cultures.filter((culture) => {
     align-items: center;
     gap: 0.7rem;
     margin: 0;
-    color: #f1e6d7;
+    color: var(--text-1);
     font-family: 'Cinzel', 'Times New Roman', serif;
+    font-weight: 600;
     font-size: 1.45rem;
     padding-bottom: 0.9rem;
-    border-bottom: 1px solid rgba(212, 162, 76, 0.22);
+    border-bottom: 1px solid var(--hairline);
   }
 
   .section-toggle:hover {
-    color: #f4d8a3;
+    color: var(--accent-hover);
   }
 
   .collapse-arrow {
     display: inline-flex;
     width: 1rem;
     justify-content: center;
-    color: #c19748;
+    color: var(--accent);
     font-size: 0.8em;
   }
 
@@ -1207,7 +1163,7 @@ const aboveBaselineCultures = cultures.filter((culture) => {
     height: 36px;
     background: rgba(212, 162, 76, 0.15);
     border: 1px solid rgba(212, 162, 76, 0.4);
-    border-radius: 50%;
+    border-radius: 4px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1241,7 +1197,7 @@ const aboveBaselineCultures = cultures.filter((culture) => {
     background: rgba(0, 0, 0, 0.25);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-left: 3px solid rgba(212, 162, 76, 0.4);
-    border-radius: 6px;
+    border-radius: 4px;
     padding: 0.75rem 1rem;
     margin: 0.6rem 0;
     line-height: 1.8;
@@ -1263,10 +1219,8 @@ const aboveBaselineCultures = cultures.filter((culture) => {
   }
 
   .formula-summary {
-    background: rgba(212, 162, 76, 0.08);
-    border: 1px solid rgba(212, 162, 76, 0.2);
-    border-radius: 8px;
-    padding: 1.25rem 1.5rem;
+    border-top: 1px solid var(--hairline);
+    padding: 1.25rem 0 0;
   }
   .formula-summary h3 {
     color: var(--accent);
@@ -1398,7 +1352,7 @@ const aboveBaselineCultures = cultures.filter((culture) => {
     gap: 0.75rem;
   }
   .concern-item {
-    border-radius: 8px;
+    border-radius: 4px;
     padding: 1rem 1.25rem;
     background: rgba(255, 255, 255, 0.03);
   }
@@ -1425,9 +1379,8 @@ const aboveBaselineCultures = cultures.filter((culture) => {
     font-size: 0.65rem;
     padding: 0.15rem 0.5rem;
     border-radius: 3px;
-    text-transform: uppercase;
     font-weight: 700;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.02em;
   }
   .concern-badge-critical {
     background: rgba(239, 83, 80, 0.2);
@@ -1461,7 +1414,7 @@ const aboveBaselineCultures = cultures.filter((culture) => {
 
   /* Culture cards */
   .culture-card {
-    border-radius: 10px;
+    border-radius: 4px;
     padding: 1.75rem;
     margin-bottom: 1.5rem;
   }
@@ -1506,7 +1459,7 @@ const aboveBaselineCultures = cultures.filter((culture) => {
     margin-bottom: 1rem;
     padding: 0.6rem 0.8rem;
     background: rgba(0, 0, 0, 0.15);
-    border-radius: 6px;
+    border-radius: 4px;
   }
   .culture-weapons strong {
     color: rgba(255, 255, 255, 0.7);
@@ -1520,8 +1473,8 @@ const aboveBaselineCultures = cultures.filter((culture) => {
   }
 
   .mod-section {
-    background: rgba(0, 0, 0, 0.2);
-    border-radius: 8px;
+    background: var(--surface-card);
+    border-radius: 4px;
     padding: 1rem;
   }
   .mod-section.strengths {
@@ -1532,9 +1485,9 @@ const aboveBaselineCultures = cultures.filter((culture) => {
   }
 
   .mod-section h4 {
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
     margin-bottom: 0.75rem;
   }
   .strengths h4 {
@@ -1630,12 +1583,6 @@ const aboveBaselineCultures = cultures.filter((culture) => {
     font-family: inherit;
   }
 
-  @media (max-width: 920px) {
-    .weapon-summary {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
   @media (max-width: 768px) {
     .weapon-page {
       padding: 1rem 0.15rem;
@@ -1674,10 +1621,6 @@ const aboveBaselineCultures = cultures.filter((culture) => {
   }
 
   @media (max-width: 560px) {
-    .weapon-summary {
-      grid-template-columns: 1fr;
-    }
-
     .section-links {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));

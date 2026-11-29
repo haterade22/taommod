@@ -18,8 +18,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <main class="page-shell">
       <section class="hero-panel">
         <div class="hero-copy">
-          <p class="eyebrow">Stay Connected</p>
           <h1>Join the TAOM community wherever the project lives.</h1>
+          <span class="ring-rule" aria-hidden="true"></span>
           <p class="intro-copy">
             Follow development, ask for support, share feedback, and keep up with every public release across the main
             TAOM channels.
@@ -27,7 +27,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
 
         <div class="hero-actions-card">
-          <p class="card-kicker">Quick Access</p>
           <div class="hero-actions">
             <a class="hero-button hero-button-primary" href="https://discord.gg/taom" target="_blank" rel="noopener">
               Join Discord
@@ -54,7 +53,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
       <section class="feature-grid">
         <article class="feature-card">
-          <p class="card-kicker">Development Blogs</p>
           <h2>Follow the project on YouTube</h2>
           <p>Watch behind-the-scenes progress, install guides, and showcase videos as new updates take shape.</p>
           <a
@@ -63,14 +61,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             target="_blank"
             rel="noopener"
           >
-            <span class="community-link-kicker">Video Updates</span>
             <span class="community-link-title">Open YouTube Channel</span>
             <span class="community-link-meta">@haterade_industries</span>
           </a>
         </article>
 
         <article class="feature-card">
-          <p class="card-kicker">Support and Discussion</p>
           <h2>Join the Discord</h2>
           <p>For mod help, direct assistance, community discussion, and team interaction, Discord is the main hub.</p>
           <a
@@ -79,7 +75,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             target="_blank"
             rel="noopener"
           >
-            <span class="community-link-kicker">Live Support</span>
             <span class="community-link-title">Join Discord Server</span>
             <span class="community-link-meta">discord.gg/taom</span>
           </a>
@@ -92,17 +87,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <style>
   :global(body.taom-community-body) {
     min-height: 100vh;
-    background:
-      linear-gradient(180deg, rgba(7, 5, 5, 0.64), rgba(7, 5, 5, 0.96)),
-      radial-gradient(circle at 16% 18%, rgba(128, 72, 34, 0.18), transparent 25%),
-      radial-gradient(circle at 84% 14%, rgba(98, 44, 26, 0.16), transparent 24%),
-      linear-gradient(180deg, #17100e 0%, #0d0908 48%, #080606 100%);
-    /* Gradients cover the top screen only, then the page continues in their last colour: stretched over
-       the whole page they made Firefox redraw them while scrolling on large screens. */
-    background-size: 100% 100vh;
-    background-repeat: no-repeat;
-    background-color: #080606;
-    color: #ece4db;
+    background-color: var(--surface-deep);
+    color: var(--text-2);
   }
 
   :global(body.taom-community-body::before) {
@@ -129,108 +115,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     font-family: Georgia, 'Times New Roman', serif;
   }
 
-  .topbar {
-    position: sticky;
-    top: 2rem;
-    z-index: 100;
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    gap: 1.75rem;
-    padding: 1.15rem 1.6rem;
-    border: 1px solid rgba(58, 48, 30, 0.7);
-    background:
-      linear-gradient(90deg, rgba(16, 12, 10, 0.97), rgba(9, 13, 10, 0.96) 45%, rgba(16, 11, 8, 0.97)),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.42);
-  }
-
-  .brand {
-    display: inline-grid;
-    gap: 0;
-    justify-items: center;
-    text-align: center;
-    color: #d19a33;
-    text-transform: uppercase;
-    line-height: 0.9;
-  }
-
-  .brand:hover {
-    color: #f7f2ec;
-    text-decoration: none;
-  }
-
-  .brand-small,
-  .brand-large,
-  .main-nav a,
-  .side-link,
-  .eyebrow,
   .hero-panel h1,
-  .card-kicker,
   .feature-card h2,
-  .hub-card h2,
-  .hero-button,
-  .hub-link {
+  .hero-button {
     font-family: 'Cinzel', 'Times New Roman', serif;
-  }
-
-  .brand-small {
-    font-size: 0.95rem;
-    letter-spacing: 0.06em;
-  }
-
-  .brand-large {
-    font-size: 2rem;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-  }
-
-  .main-nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1rem 1.1rem;
-  }
-
-  .main-nav a,
-  .side-link {
-    position: relative;
-    padding: 0.35rem 0.35rem 0.5rem;
-    color: #d19a33;
-    font-size: 1rem;
-    font-weight: 600;
-    transition: color 180ms ease;
-  }
-
-  .main-nav a::after,
-  .side-link::after {
-    content: '';
-    position: absolute;
-    left: 0.35rem;
-    right: 0.35rem;
-    bottom: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(205, 153, 52, 0.88), transparent);
-    transform: scaleX(0);
-    transform-origin: center;
-    transition: transform 180ms ease;
-  }
-
-  .main-nav a:hover,
-  .main-nav a.is-active,
-  .side-link:hover {
-    color: #f7f2ec;
-    text-decoration: none;
-  }
-
-  .main-nav a:hover::after,
-  .main-nav a.is-active::after,
-  .side-link:hover::after {
-    transform: scaleX(1);
-  }
-
-  .side-link {
-    color: #f7f2ec;
   }
 
   .page-shell {
@@ -238,78 +126,207 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     margin: 0 auto;
     padding: 4rem 0 5rem;
     display: grid;
-    gap: 1.5rem;
-  }
-
-  .hero-panel,
-  .hero-actions-card,
-  .feature-card {
-    position: relative;
-    overflow: hidden;
-    border: 1px solid rgba(151, 110, 51, 0.44);
-    background: rgba(14, 11, 10, 0.9);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.34);
-  }
-
-  .hero-panel::before,
-  .hero-actions-card::before,
-  .feature-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      135deg,
-      rgba(214, 168, 89, 0.08),
-      transparent 40%,
-      transparent 70%,
-      rgba(214, 168, 89, 0.04)
-    );
-    pointer-events: none;
+    gap: 2.5rem;
   }
 
   .hero-panel {
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 0.8fr);
-    gap: 1.5rem;
-    border: 0;
-    background: transparent;
-    box-shadow: none;
-    overflow: visible;
+    gap: 2rem;
+    align-items: end;
   }
 
-  .hero-copy,
-  .hero-actions-card {
-    position: relative;
-    overflow: hidden;
-    border: 1px solid rgba(151, 110, 51, 0.44);
-    background: rgba(14, 11, 10, 0.9);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.34);
+  .hero-panel h1,
+  .feature-card h2 {
+    margin: 0;
+    color: var(--text-1);
   }
 
-  .hero-copy::before,
-  .hero-actions-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      135deg,
-      rgba(214, 168, 89, 0.08),
-      transparent 40%,
-      transparent 70%,
-      rgba(214, 168, 89, 0.04)
-    );
-    pointer-events: none;
+  .hero-panel h1 {
+    max-width: 14ch;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 500;
+    line-height: 1.05;
   }
 
   .hero-copy {
-    background:
-      linear-gradient(180deg, rgba(12, 9, 8, 0.34), rgba(8, 7, 7, 0.6)),
-      url('/images/community/block-background.webp') center / cover no-repeat;
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+
+  .feature-card {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .feature-card h2 {
+    font-size: clamp(1.35rem, 2vw, 1.9rem);
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  .intro-copy,
+  .feature-card p {
+    color: var(--text-2);
+  }
+
+  .intro-copy {
+    max-width: 44rem;
+    margin: 0;
+    font-size: 1.04rem;
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .hero-button {
+    display: inline-grid;
+    place-items: center;
+    min-width: 12rem;
+    padding: 0.9rem 1.2rem;
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
+    color: var(--text-1);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    background: var(--surface-card);
+    transition:
+      color 180ms ease,
+      border-color 180ms ease,
+      background 180ms ease;
+  }
+
+  .hero-button:hover,
+  .hero-button:focus-visible {
+    text-decoration: none;
+    border-color: var(--hairline-gold);
+    background: var(--surface-raised);
+  }
+
+  .hero-button-primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #15120b;
+  }
+
+  .hero-button-primary:hover,
+  .hero-button-primary:focus-visible {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+
+  .feature-card p {
+    margin: 0.9rem 0 0;
+    line-height: 1.65;
+  }
+
+  .community-link {
+    position: relative;
+    display: grid;
+    gap: 0.28rem;
+    margin-top: 1.35rem;
+    padding: 1.15rem 3rem 1.2rem 1.2rem;
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
+    background: var(--surface-card);
+    text-decoration: none;
+    transition:
+      border-color 180ms ease,
+      background 180ms ease;
+  }
+
+  .community-link::after {
+    content: '>';
+    position: absolute;
+    right: 1.1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-3);
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: 1.7rem;
+    line-height: 1;
+    transition: color 180ms ease;
+  }
+
+  .community-link:hover,
+  .community-link:focus-visible {
+    border-color: var(--hairline-gold);
+    background: var(--surface-raised);
+    text-decoration: none;
+  }
+
+  .community-link:hover::after,
+  .community-link:focus-visible::after {
+    color: var(--accent);
+  }
+
+  .community-link-title {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    color: var(--text-1);
+    font-size: 1.28rem;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  .community-link-meta {
+    color: var(--text-2);
+    font-size: 0.94rem;
+    line-height: 1.45;
+  }
+
+  @media (max-width: 1080px) {
+    .hero-panel,
+    .feature-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .community-page {
+      padding: 1rem;
+    }
+
+    .page-shell {
+      padding: 2.5rem 0 3.5rem;
+    }
+
+    .hero-panel h1 {
+      max-width: none;
+    }
+
+    .hero-button {
+      width: 100%;
+      min-width: 0;
+    }
+  }
+
+  /* Framed hero: the mod's own frame art around the page title. */
+  .hero-copy {
+    position: relative;
+    overflow: hidden;
     padding: 3rem;
+    border: 1px solid rgba(151, 110, 51, 0.44);
+    background:
+      linear-gradient(180deg, rgba(12, 9, 8, 0.42), rgba(8, 7, 7, 0.7)),
+      url('/images/community/block-background.webp') center / cover no-repeat;
   }
 
   .hero-copy::before {
+    content: '';
+    position: absolute;
+    inset: 0;
     background: url('/images/community/block-overlay.webp') center / 100% 100% no-repeat;
+    pointer-events: none;
   }
 
   .hero-copy::after {
@@ -326,256 +343,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     z-index: 3;
   }
 
-  .hero-actions-card,
-  .feature-card {
-    padding: 2rem;
-  }
-
-  .eyebrow,
-  .card-kicker {
-    margin: 0 0 0.8rem;
-    font-size: 0.78rem;
-    letter-spacing: 0.34em;
-    text-transform: uppercase;
-    color: rgba(214, 176, 106, 0.84);
-  }
-
-  .hero-panel h1,
-  .feature-card h2 {
-    margin: 0;
-    color: #f5eee5;
-  }
-
-  .hero-panel h1 {
-    max-width: 14ch;
-    font-size: clamp(2.4rem, 4vw, 4.2rem);
-    line-height: 0.95;
-  }
-
-  .feature-card h2 {
-    font-size: clamp(1.35rem, 2vw, 1.9rem);
-    line-height: 1.05;
-  }
-
-  .intro-copy,
-  .feature-card p {
-    color: rgba(231, 222, 214, 0.78);
-  }
-
-  .intro-copy {
-    max-width: 44rem;
-    margin: 1.15rem 0 0;
-    font-size: 1.04rem;
-    line-height: 1.7;
-  }
-
-  .hero-actions {
-    display: grid;
-    gap: 0.85rem;
-    margin-top: 1rem;
-  }
-
-  .hero-button {
-    display: inline-grid;
-    place-items: center;
-    min-width: 12rem;
-    padding: 0.9rem 1.2rem;
-    border: 1px solid rgba(205, 153, 52, 0.46);
-    color: #f7f2ec;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    background: rgba(17, 13, 12, 0.5);
-    transition:
-      transform 180ms ease,
-      border-color 180ms ease,
-      background 180ms ease;
-  }
-
-  .hero-button:hover {
-    color: #fff5e3;
-    text-decoration: none;
-    transform: translateY(-1px);
-    border-color: rgba(205, 153, 52, 0.86);
-    background: rgba(17, 13, 12, 0.72);
-  }
-
-  .hero-button-primary {
-    background: rgba(57, 41, 32, 0.94);
-  }
-
-  .hero-button-secondary {
-    color: #d9cdbd;
-    background: rgba(19, 15, 13, 0.72);
-    border-color: rgba(128, 101, 62, 0.4);
-  }
-
-  .feature-grid {
-    display: grid;
-    gap: 1.5rem;
-  }
-
-  .feature-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .feature-card p {
-    margin: 0.9rem 0 0;
-    line-height: 1.65;
-  }
-
-  .community-link {
-    position: relative;
-    display: grid;
-    gap: 0.28rem;
-    margin-top: 1.35rem;
-    min-height: 8.25rem;
-    padding: 1.15rem 1.2rem 1.2rem 1.45rem;
-    border: 1px solid rgba(151, 110, 51, 0.36);
-    background: rgba(15, 11, 10, 0.91);
-    text-decoration: none;
-    transition:
-      transform 180ms ease,
-      border-color 180ms ease,
-      background 180ms ease,
-      box-shadow 180ms ease;
-  }
-
-  .community-link::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 3px;
-    background: linear-gradient(180deg, rgba(209, 154, 51, 0.9), rgba(209, 154, 51, 0.28));
-  }
-
-  .community-link::after {
-    content: '>';
-    position: absolute;
-    right: 1.1rem;
-    top: 50%;
-    transform: translateY(-50%);
-    color: rgba(244, 228, 196, 0.74);
-    font-family: 'Cinzel', 'Times New Roman', serif;
-    font-size: 1.7rem;
-    line-height: 1;
-    transition:
-      transform 180ms ease,
-      color 180ms ease;
-  }
-
-  .community-link:hover {
-    transform: translateY(-1px);
-    border-color: rgba(205, 153, 52, 0.74);
-    background: rgba(21, 15, 12, 0.94);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
-    text-decoration: none;
-  }
-
-  .community-link:hover::after {
-    transform: translateY(-50%) translateX(4px);
-    color: #f3dfb2;
-  }
-
-  .community-link-kicker,
-  .community-link-title {
-    font-family: 'Cinzel', 'Times New Roman', serif;
-    text-transform: uppercase;
-  }
-
-  .community-link-kicker {
-    color: rgba(214, 176, 106, 0.82);
-    font-size: 0.72rem;
-    letter-spacing: 0.24em;
-  }
-
-  .community-link-title {
-    color: #f7f1e8;
-    font-size: 1.28rem;
-    letter-spacing: 0.06em;
-    line-height: 1.08;
-  }
-
-  .community-link-meta {
-    color: rgba(223, 209, 189, 0.72);
-    font-size: 0.94rem;
-    line-height: 1.45;
-  }
-
-  .community-link-youtube:hover .community-link-title {
-    color: #ffd6ca;
-  }
-
-  .community-link-discord:hover .community-link-title {
-    color: #d7dcff;
-  }
-
-  @media (max-width: 1080px) {
-    .hero-panel,
-    .feature-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media (max-width: 980px) {
-    .topbar {
-      grid-template-columns: 1fr;
-      justify-items: start;
-    }
-
-    .brand {
-      justify-items: start;
-      text-align: left;
-    }
-
-    .main-nav {
-      justify-content: flex-start;
-    }
-  }
-
   @media (max-width: 760px) {
-    .community-page {
-      padding: 1rem;
-    }
-
-    .topbar {
-      top: 1rem;
-      gap: 1rem;
-      padding: 1rem;
-    }
-
-    .brand-large {
-      font-size: 1.6rem;
-    }
-
-    .main-nav {
-      gap: 0.6rem 0.9rem;
-    }
-
-    .main-nav a,
-    .side-link {
-      font-size: 0.92rem;
-    }
-
-    .page-shell {
-      padding: 2.5rem 0 3.5rem;
-    }
-
-    .hero-copy,
-    .hero-actions-card,
-    .feature-card {
+    .hero-copy {
       padding: 1.5rem;
-    }
-
-    .hero-panel h1 {
-      max-width: none;
-      font-size: clamp(2rem, 10vw, 2.8rem);
-    }
-
-    .hero-button {
-      width: 100%;
-      min-width: 0;
     }
   }
 </style>

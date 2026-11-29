@@ -108,6 +108,7 @@ const crumbs: [string, string][] = [
 
     <header class="clan-header">
       <h1>{clan.name}</h1>
+      <span class="ring-rule" aria-hidden="true"></span>
       <div class="clan-meta">
         <span><strong>Kingdom:</strong> {kingdomName}</span>
         {
@@ -139,7 +140,7 @@ const crumbs: [string, string][] = [
                   <span class="lord-name">
                     {lord.isFemale ? '♀' : '♂'} {lord.name}
                   </span>
-                  {lord.isLeader && <span class="leader-badge">Clan Leader</span>}
+                  {lord.isLeader && <span class="leader-badge">Clan leader</span>}
                   {lord.defaultGroup && <span class="lord-group">{lord.defaultGroup}</span>}
                 </div>
               </div>
@@ -215,8 +216,10 @@ const crumbs: [string, string][] = [
   }
 
   .clan-header h1 {
-    color: var(--accent);
-    font-size: 2rem;
+    color: var(--text-1);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 500;
+    line-height: 1.05;
     margin-bottom: 0.5rem;
   }
 
@@ -235,8 +238,9 @@ const crumbs: [string, string][] = [
   .lords-section h2 {
     color: var(--accent);
     font-size: 1.4rem;
+    font-weight: 600;
     margin-bottom: 1rem;
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--hairline);
     padding-bottom: 0.5rem;
   }
 
@@ -247,15 +251,14 @@ const crumbs: [string, string][] = [
   }
 
   .lord-card {
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
+    background: var(--surface-card);
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
     padding: 1.25rem;
   }
 
   .lord-card.leader {
-    border-color: var(--accent-dim);
-    background: linear-gradient(135deg, var(--bg-secondary) 0%, rgba(218, 165, 32, 0.05) 100%);
+    border-color: var(--hairline-gold);
   }
 
   .lord-header {
@@ -277,9 +280,8 @@ const crumbs: [string, string][] = [
 
   .leader-badge {
     color: var(--accent);
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-size: 0.8rem;
+    letter-spacing: 0.02em;
     background: rgba(218, 165, 32, 0.15);
     padding: 0.15rem 0.5rem;
     border-radius: 3px;
@@ -299,9 +301,8 @@ const crumbs: [string, string][] = [
 
   .lord-section h3 {
     color: rgba(255, 255, 255, 0.5);
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
     margin-bottom: 0.4rem;
   }
 

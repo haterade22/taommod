@@ -24,8 +24,9 @@ const links = [
     <Topbar />
 
     <main class="notfound-shell">
-      <p class="eyebrow">404 · Lost in the Wild</p>
+      <p class="page-label">Error 404</p>
       <h1>Not all those who wander are lost.</h1>
+      <span class="ring-rule ring-rule--center" aria-hidden="true"></span>
       <p class="intro">But this page is: the link may be old, or the page has moved. Try one of these instead.</p>
       <nav class="notfound-links" aria-label="Main pages">
         {links.map((link) => <a href={link.href}>{link.label}</a>)}
@@ -37,15 +38,8 @@ const links = [
 <style>
   :global(body.taom-notfound-body) {
     min-height: 100vh;
-    background:
-      linear-gradient(180deg, rgba(7, 5, 5, 0.7), rgba(7, 5, 5, 0.96)),
-      linear-gradient(180deg, #17100e 0%, #0d0908 48%, #080606 100%);
-    /* Gradients cover the top screen only, then the page continues in their last colour: stretched over
-       the whole page they made Firefox redraw them while scrolling on large screens. */
-    background-size: 100% 100vh;
-    background-repeat: no-repeat;
-    background-color: #080606;
-    color: #ece4db;
+    background-color: var(--surface-deep);
+    color: var(--text-2);
   }
 
   :global(.taom-notfound-main) {
@@ -65,31 +59,28 @@ const links = [
     text-align: center;
   }
 
-  .eyebrow,
+  .page-label {
+    margin: 0 0 1rem;
+    color: var(--text-3);
+  }
+
   .notfound-links a {
     font-family: 'Cinzel', 'Times New Roman', serif;
   }
 
-  .eyebrow {
-    margin: 0 0 1rem;
-    font-size: 0.8rem;
-    letter-spacing: 0.34em;
-    text-transform: uppercase;
-    color: rgba(214, 176, 106, 0.84);
-  }
-
   h1 {
     margin: 0;
-    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 500;
     line-height: 1.05;
-    color: #f5eee5;
+    color: var(--text-1);
   }
 
   .intro {
     margin: 1.2rem 0 0;
     font-size: 1.05rem;
     line-height: 1.7;
-    color: rgba(231, 222, 214, 0.82);
+    color: var(--text-2);
   }
 
   .notfound-links {
@@ -102,17 +93,22 @@ const links = [
 
   .notfound-links a {
     padding: 0.85rem 1.25rem;
-    border: 1px solid rgba(205, 153, 52, 0.46);
-    background: rgba(57, 41, 32, 0.94);
-    color: #fff5e3;
-    font-size: 0.85rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
+    background: var(--surface-card);
+    color: var(--text-1);
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    transition:
+      border-color 180ms ease,
+      background 180ms ease;
   }
 
-  .notfound-links a:hover {
+  .notfound-links a:hover,
+  .notfound-links a:focus-visible {
     text-decoration: none;
-    border-color: rgba(205, 153, 52, 0.86);
+    border-color: var(--hairline-gold);
+    background: var(--surface-raised);
   }
 
   @media (max-width: 760px) {
