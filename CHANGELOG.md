@@ -3,6 +3,24 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [3.20.0] — 29 Nov 2026 — A more Middle-earth look
+
+- One warm ink-black and gold colour scheme on every page. Links are gold instead of blue, and faint grey text is
+  easier to read.
+- Page titles are calmer: no forced capitals, a smaller size, and the gold One Ring inscription line from the top bar
+  now sits under each title.
+- The small spaced-out capital labels above headings are gone.
+- The four number boxes under page titles are now one short line of figures.
+- Plain reading text sits on the page instead of in a box; boxes are kept for things like download options, feature
+  cards, tables and lord cards. Corners are square, and cards change colour on hover instead of jumping up.
+- Faction pages: removed the text about how the page was put together, the colour code swatches and the filler lines
+  under the numbers. The Armoury no longer counts loaded videos.
+- Features page: the build switch is flat and square, and the Coming soon area is no longer purple. It has a dashed
+  parchment frame and the label "Not in a release yet".
+- The cookie notice button and the Roadmap tags are flat and square, and the shine over the Download page cards is
+  gone.
+- The troop, lord, armoury and weaponry tables, their realm colours and skill colours are unchanged.
+
 ## [3.19.1] — 23 Nov 2026 — Features fix
 
 - The Look of Middle-earth card no longer says a main-menu option pre-compiles shaders; TAOM has no such option.
