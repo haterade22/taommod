@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-12-04",
   "builds": {
     "public": {
       "label": "Public",
       "game": "Bannerlord 1.5.7",
-      "modVersion": "v2.0.41",
+      "modVersion": "v2.0.42",
       "released": "2026-11-20",
       "careerCount": 91,
       "modOptionsCount": "500+"
@@ -12,8 +12,8 @@
     "supporter": {
       "label": "Supporter",
       "game": "Bannerlord 1.5.7",
-      "modVersion": "v2.0.42",
-      "released": "2026-11-20",
+      "modVersion": "v2.0.43",
+      "released": "2026-11-25",
       "careerCount": 91,
       "modOptionsCount": "500+"
     }
@@ -108,7 +108,8 @@
             "A lost defence gives Isengard the fortress",
             "The fight has its own music track, “Isengard vs. Rohan”",
             "Aragorn, Legolas and Gimli stand on the walls with the garrison",
-            "The offer follows your side of the war, so a Mordor or Harad player is not asked to defend the Hornburg"
+            "The offer follows your side of the war, so a Mordor or Harad player is not asked to defend the Hornburg",
+            "Evil players can storm the walls instead, with a host of 350 Uruk-hai and men of Isengard. Nobody fights their own realm"
           ],
           "settings": [
             {
@@ -116,7 +117,32 @@
               "default": "On"
             }
           ],
-          "new": "v2.0.39"
+          "public": {
+            "points": [
+              "Choose Defend the walls or Let fate decide",
+              "A lost defence gives Isengard the fortress",
+              "The fight has its own music track, “Isengard vs. Rohan”",
+              "Aragorn, Legolas and Gimli stand on the walls with the garrison",
+              "The offer follows your side of the war, so a Mordor or Harad player is not asked to defend the Hornburg"
+            ]
+          }
+        },
+        {
+          "title": "The Breaking of the Fellowship",
+          "summary": "With Offer Story Missions on, the War Chronicle offers the fight at Parth Galen for 10 days.",
+          "points": [
+            "Stand with the Fellowship, and you lose the moment Boromir falls",
+            "Or lead 20 Uruk-hai, and you win the moment he falls",
+            "Free Peoples defend, evil players hunt, neutral players choose their side"
+          ],
+          "settings": [
+            {
+              "name": "Offer Story Missions",
+              "default": "On"
+            }
+          ],
+          "only": "supporter",
+          "new": "v2.0.43"
         },
         {
           "title": "Rally",
@@ -160,7 +186,6 @@
             "Khand, Rhudaur, Umbar, Shaghâna and Âbanissa lean to the Shadow; Cardolan and Dorwinion to the Free Peoples",
             "One realm joins at a time, 30 days apart, and never a realm a player rules"
           ],
-          "new": "v2.0.39",
           "settings": [
             {
               "name": "Enable War Pledge",
@@ -373,9 +398,17 @@
           "points": [
             "War of the Ring or Sandbox (no scripted war), and when the war starts: Early, Standard, Late or Custom",
             "Troop Weight, whether the war can be won, Eye of Sauron hunters, large AI armies and an Alignment rules preset (Standard, Strict or Relaxed)",
-            "The TAOM mod options now set the rules for new campaigns; a campaign started before v2.0.41 still follows them"
+            "The TAOM mod options now set the rules for new campaigns; a campaign started before v2.0.41 still follows them",
+            "Enable Birth and Aging is on the same screen (on by default), so no separate module is needed"
           ],
-          "new": "v2.0.41"
+          "new": "v2.0.41",
+          "public": {
+            "points": [
+              "War of the Ring or Sandbox (no scripted war), and when the war starts: Early, Standard, Late or Custom",
+              "Troop Weight, whether the war can be won, Eye of Sauron hunters, large AI armies and an Alignment rules preset (Standard, Strict or Relaxed)",
+              "The TAOM mod options now set the rules for new campaigns; a campaign started before v2.0.41 still follows them"
+            ]
+          }
         },
         {
           "title": "Careers",
@@ -489,14 +522,25 @@
             "Most 3-slot troops are elves, dwarves, Black Númenóreans and Khamûl's guard; Rohan, Dale, Dunland and Rhûn have none",
             "Your party count shows the weighted total everywhere you see it",
             "AI lords obey the same limit and shed their weakest troops when they upgrade",
-            "Weight limits how many elites you field, not how well they fight"
+            "Weight limits how many elites you field, not how well they fight",
+            "Isengard’s level 31 Uruk veterans, berserkers, Orthanc guards, warg riders and twin-blades take one slot, not two"
           ],
           "settings": [
             {
               "name": "Enable Troop Weight",
               "default": "On"
             }
-          ]
+          ],
+          "public": {
+            "points": [
+              "133 troops take more than one slot: elites take 2, or 3 from level 41",
+              "Warg riders 2, hill trolls and spider riders 4, a war elephant 12 (the beast and its two archers), a mûmak 20",
+              "Most 3-slot troops are elves, dwarves, Black Númenóreans and Khamûl's guard; Rohan, Dale, Dunland and Rhûn have none",
+              "Your party count shows the weighted total everywhere you see it",
+              "AI lords obey the same limit and shed their weakest troops when they upgrade",
+              "Weight limits how many elites you field, not how well they fight"
+            ]
+          }
         },
         {
           "title": "Special Resources",
@@ -612,6 +656,18 @@
             "Dire wolf riders for Gundabad and the goblins of the Misty Mountains, on a wolf about a quarter larger than a warg",
             "Arnor: Knight of Annúminas, Evendim Warden and Dúnedain Steel Bowman for Arthedain, and the Tharbad Bridge Guard for Cardolan"
           ]
+        },
+        {
+          "title": "Erebor War Chariots",
+          "summary": "The Ironpass ram line has a second branch: a Ram Vanguard can become an Ironpass War Chariot.",
+          "points": [
+            "Ironpass War Chariot (level 41): two armoured war rams and a dwarf with spear, shield and axe",
+            "It upgrades to the Ironpass Steel Chariot (level 46), which flies two pennants in your colours",
+            "The upgrades cost 5 and 7 Gems, and both chariots take 3 party slots",
+            "The Erebor emissary sells them"
+          ],
+          "only": "supporter",
+          "new": "v2.0.43"
         },
         {
           "title": "Field Camps",
@@ -830,8 +886,7 @@
               "name": "Hero Aura Strength",
               "default": "1"
             }
-          ],
-          "new": "v2.0.39"
+          ]
         },
         {
           "title": "Lost Footing",
@@ -845,8 +900,7 @@
               "name": "Lost Footing Rescue",
               "default": "On"
             }
-          ],
-          "new": "v2.0.39"
+          ]
         },
         {
           "title": "The Seat of Seeing",
@@ -1076,7 +1130,7 @@
           "points": [
             "Each weapon, armour piece, horse and harness drops on its own roll, 10% by default",
             "It replaces the usual random loot from fallen enemies; captured baggage, gold, prisoners and renown are unchanged",
-            "Heavy, elite and lord armour held back by Armour Acquisition, named weapons and banners never drop. Single player only"
+            "Heavy, elite and lord armour held back by Armour Acquisition, named weapons, banners and creature mounts never drop. Single player only"
           ],
           "settings": [
             {
@@ -1088,8 +1142,8 @@
               "default": "10"
             }
           ],
-          "coming": true,
-          "watch": ["Enable Battle Gear Loot", "Gear Drop Chance (%)"]
+          "only": "supporter",
+          "new": "v2.0.43"
         }
       ]
     },
@@ -1110,14 +1164,21 @@
           "summary": "The Dol Guldur spider picks its strike by where its target stands: a pounce straight ahead, or a leg swipe to the left or right. Its bites are deadly and can crit.",
           "points": [
             "Spider Riders can climb to brown and pale spiders on the party screen",
-            "Arachnophobia Mode takes the giant spiders out of the game: spider riders ride wargs instead, and spider broods leave the map"
+            "Arachnophobia Mode takes the giant spiders out of the game: spider riders ride wargs instead, and spider broods leave the map",
+            "The spider walks, trots, charges, takes hits and dies on its own animations, and no longer slides in a charge"
           ],
           "settings": [
             {
               "name": "Arachnophobia Mode",
               "default": "Off"
             }
-          ]
+          ],
+          "public": {
+            "points": [
+              "Spider Riders can climb to brown and pale spiders on the party screen",
+              "Arachnophobia Mode takes the giant spiders out of the game: spider riders ride wargs instead, and spider broods leave the map"
+            ]
+          }
         },
         {
           "title": "War Elephants and Mûmakil",
@@ -1159,7 +1220,7 @@
       "cards": [
         {
           "title": "The Long Defeat",
-          "summary": "Hold Helm’s Deep against wave after wave of Isengard. Ten set waves, and after that the waves never end and keep getting stronger.",
+          "summary": "Hold Helm’s Deep against Isengard, or the first circle of Minas Tirith against Mordor, wave after wave. Ten set waves, and after that the waves never end and keep getting stronger.",
           "points": [
             "Start as Sword and Board, Two Handed Infantry, Archer or Cavalry",
             "Between waves, buy reinforcements and fortifications in the shop (B): field care, a stronger gate and gate repairs",
@@ -1168,8 +1229,25 @@
             "Sound the horn (H) to start the next wave early for extra gold, and speed the battle up to 10 times (M)",
             "A kill feed shows while you fight",
             "The defenders split into groups at the start of each wave, and siege engines you destroy come back each wave",
-            "The Cavalry class rides out from the slope outside the Deeping Wall"
-          ]
+            "The Cavalry class rides out from the slope outside the Deeping Wall",
+            "Minas Tirith is the second fortress: defend the first circle as Imrahil, with Gondor against Mordor’s waves",
+            "Choose Normal or Hard after picking the fortress. Hard sends a quarter more attackers in every wave and the endless waves grow stronger faster; each difficulty keeps its own best run",
+            "When your lord falls, he rises at the keep in his own body at the next cleared wave",
+            "Gear bought at the armoury goes onto your lord where he stands, refills his arrows and mends his shield"
+          ],
+          "public": {
+            "points": [
+              "Start as Sword and Board, Two Handed Infantry, Archer or Cavalry",
+              "Between waves, buy reinforcements and fortifications in the shop (B): field care, a stronger gate and gate repairs",
+              "Every third wave, pick one of three boons; from wave 5 the waves gain named powers",
+              "Enemy captains, lieutenants and generals lead every fourth wave, and the bigger ones call in more Uruk-hai",
+              "Sound the horn (H) to start the next wave early for extra gold, and speed the battle up to 10 times (M)",
+              "A kill feed shows while you fight",
+              "The defenders split into groups at the start of each wave, and siege engines you destroy come back each wave",
+              "The Cavalry class rides out from the slope outside the Deeping Wall"
+            ],
+            "summary": "Hold Helm’s Deep against wave after wave of Isengard. Ten set waves, and after that the waves never end and keep getting stronger."
+          }
         },
         {
           "title": "Fords of War",
@@ -1189,9 +1267,18 @@
             "Between waves of The Long Defeat the shop sells Aragorn for 350 gold, and Legolas and Gimli for 300 each. A hero who falls can be called again",
             "Each has 800 health, timed abilities and heavy blows that can kill a soldier outright",
             "Aragorn rallies the men around him, and Gimli shrugs off blows, frightens the orcs and fights with the Erebor two-handed axe",
-            "Legolas’s arrows fly true and pass through shields. His abilities make him shoot faster, loose two extra arrows or speed up the archers around him, and he steps back from melee and draws his sword when cornered"
+            "Legolas’s arrows fly true and pass through shields. His abilities make him shoot faster, loose two extra arrows or speed up the archers around him, and he steps back from melee and draws his sword when cornered",
+            "Legolas speaks one of his lines when he joins the defence"
           ],
-          "new": "v2.0.41"
+          "new": "v2.0.41",
+          "public": {
+            "points": [
+              "Between waves of The Long Defeat the shop sells Aragorn for 350 gold, and Legolas and Gimli for 300 each. A hero who falls can be called again",
+              "Each has 800 health, timed abilities and heavy blows that can kill a soldier outright",
+              "Aragorn rallies the men around him, and Gimli shrugs off blows, frightens the orcs and fights with the Erebor two-handed axe",
+              "Legolas’s arrows fly true and pass through shields. His abilities make him shoot faster, loose two extra arrows or speed up the archers around him, and he steps back from melee and draws his sword when cornered"
+            ]
+          }
         },
         {
           "title": "Troop Upgrades in The Long Defeat",
@@ -1320,7 +1407,7 @@
             "On the clan screen, unhappy companions are tinted red before they leave, and each child’s age is shown",
             "Named companions set their own hire price (Gimli asks 50,000 gold, Aragorn 75,000) and have more to talk about",
             "In a new campaign every lord gets a face of his own",
-            "For a small fee, the arena master names the nearest towns holding a tournament now"
+            "For a small fee, the training master names the nearest towns holding a tournament now"
           ],
           "settings": [
             {
@@ -1343,7 +1430,18 @@
               "name": "Tidings of the Lists",
               "default": "On"
             }
-          ]
+          ],
+          "public": {
+            "points": [
+              "Gift troops to a friendly lord through a donate screen",
+              "Ask a lord who knows you where his clan’s lands are, and see them on your map",
+              "Mercenary clans stay with a kingdom for at least 30 days",
+              "On the clan screen, unhappy companions are tinted red before they leave, and each child’s age is shown",
+              "Named companions set their own hire price (Gimli asks 50,000 gold, Aragorn 75,000) and have more to talk about",
+              "In a new campaign every lord gets a face of his own",
+              "For a small fee, the arena master names the nearest towns holding a tournament now"
+            ]
+          }
         },
         {
           "title": "Lord Retinue",
@@ -1357,8 +1455,7 @@
               "name": "Extra Heroes Per Party",
               "default": "1"
             }
-          ],
-          "new": "v2.0.39"
+          ]
         },
         {
           "title": "Realms and Titles",
@@ -1381,7 +1478,6 @@
             "Ruling houses keep their own banner, shown on parties, in the encyclopedia and in the banner editor",
             "Lords are styled by their titles, such as Steward Denethor of Gondor"
           ],
-          "new": "v2.0.39",
           "settings": [
             {
               "name": "Claim Price (%)",
@@ -1498,8 +1594,7 @@
               "name": "Hall Seats",
               "default": "On"
             }
-          ],
-          "new": "v2.0.39"
+          ]
         },
         {
           "title": "Rule Your Lands",
@@ -1606,7 +1701,9 @@
         {
           "title": "Tournaments",
           "summary": "Bets of up to 15,000 a round by default, and tournaments of the Free Peoples and the Shadow do not seat each other's fighters.",
-          "points": ["Arena fighters carry the weapons of the town’s own culture, not Calradian ones"],
+          "points": [
+            "Fighters at the training grounds carry the weapons of the town’s own culture, not Calradian ones"
+          ],
           "settings": [
             {
               "name": "Max Bet Per Round",
@@ -1616,7 +1713,32 @@
               "name": "Keep Enemy Sides Out",
               "default": "On"
             }
-          ]
+          ],
+          "public": {
+            "points": ["Arena fighters carry the weapons of the town’s own culture, not Calradian ones"]
+          }
+        },
+        {
+          "title": "Training Grounds",
+          "summary": "In English the town arena is now the Training Grounds, and its keeper is the Training Master.",
+          "points": [
+            "Wave fights: wager on yourself and fight up to eight waves of the town’s fighters with practice weapons",
+            "A cleared wave pays 1.5 times the wager, and 2 times from the sixth wave. Fall or leave, and that wave’s wager stays with the town",
+            "Between waves you may stop and keep your winnings. Each town runs the waves once a day, and your hero is never wounded or killed",
+            "In towns of the Free Peoples the practice fight is a team fight, you and two allies against four. Towns of the Shadow keep the brawl"
+          ],
+          "settings": [
+            {
+              "name": "Wave Fights at the Training Grounds",
+              "default": "On"
+            },
+            {
+              "name": "Team Practice Fights",
+              "default": "On"
+            }
+          ],
+          "only": "supporter",
+          "new": "v2.0.43"
         }
       ]
     },
@@ -1708,8 +1830,7 @@
           "summary": "The rings of the round battle HUD can be drawn in flat colours that are easier to tell apart with Deuteranopia, Protanopia or Tritanopia.",
           "points": [
             "Set under Accessibility, Battle HUD Colours. It changes your health, mount health and shield rings, and applies in the current battle"
-          ],
-          "new": "v2.0.39"
+          ]
         },
         {
           "title": "Custom Battle Muster Screen",
@@ -1717,8 +1838,18 @@
           "points": [
             "Vanilla commanders and troops are hidden, and the folded lords are back",
             "A field battle can start with you as a Captain"
+          ]
+        },
+        {
+          "title": "Faction Screen in 3D",
+          "summary": "The faction screen shows every faction’s character in 3D.",
+          "points": [
+            "The model changes to the hero, lord or wanderer you click",
+            "Caravan troops, militia and named characters show their culture in their name, such as [Gondor] Caravan Guard",
+            "The army panel stands above the campaign stats plate in the TAOM theme, no longer hidden under it"
           ],
-          "new": "v2.0.39"
+          "only": "supporter",
+          "new": "v2.0.43"
         },
         {
           "title": "Banner Editor",
@@ -1729,8 +1860,7 @@
               "name": "Themed Banner Editor",
               "default": "On"
             }
-          ],
-          "new": "v2.0.39"
+          ]
         },
         {
           "title": "Better Items and Skill Limits",
@@ -1846,8 +1976,18 @@
               "name": "Enable Encounter Lines",
               "default": "On"
             }
+          ]
+        },
+        {
+          "title": "Voices and Dialogue",
+          "summary": "More characters speak in their own voice.",
+          "points": [
+            "Male elves fight, shout orders and die in their own elf voice, recorded by TierOneTemplar",
+            "Sauron, Saruman and the Nine greet you, demand surrender, yield and take leave in their own words",
+            "The ruler of each realm speaks in the realm’s own voice when you ask for release from homage, end a mercenary contract, or take a vassal or mercenary offer"
           ],
-          "new": "v2.0.39"
+          "only": "supporter",
+          "new": "v2.0.43"
         },
         {
           "title": "Taverns and Notables",
@@ -1896,7 +2036,37 @@
             "In co-op the host controls time, and TAOM's diplomacy rules stand down",
             "With Bannerlord Coop, also enable TAOM.CoopCompat (the same version as TAOM) below Coop",
             "A Long Defeat run can be hosted and joined, if your Coop version has the session support it needs",
-            "A guest can buy from the Elite Emissary and improve gear at a town armoury"
+            "A guest can buy from the Elite Emissary and improve gear at a town armoury",
+            "Your TAOM career reaches the co-op server and stays in its save, so it is there when you join again and other players see it",
+            "Co-op players find their culture’s lord’s materials after a won battle, and the armoury climbs the lord’s gear ladder",
+            "A player whose mods load in another order than the host’s gets a warning at join",
+            "Guests keep TAOM’s banners, and the themed map bar and Camp icon show in co-op"
+          ],
+          "public": {
+            "points": [
+              "Every player needs the same TAOM version, mod list and Mod Options settings",
+              "StoryMode must be on and War Sails off; Coop goes last in the load order",
+              "Host-a-game only: a dedicated server does not work",
+              "In co-op the host controls time, and TAOM's diplomacy rules stand down",
+              "With Bannerlord Coop, also enable TAOM.CoopCompat (the same version as TAOM) below Coop",
+              "A Long Defeat run can be hosted and joined, if your Coop version has the session support it needs",
+              "A guest can buy from the Elite Emissary and improve gear at a town armoury"
+            ],
+            "settings": []
+          },
+          "settings": [
+            {
+              "name": "Warn players whose load order differs from the host's",
+              "default": "On"
+            },
+            {
+              "name": "Sync careers for co-op players",
+              "default": "On"
+            },
+            {
+              "name": "Lords' Ladder for co-op players",
+              "default": "On"
+            }
           ]
         }
       ]
