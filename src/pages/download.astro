@@ -2,20 +2,37 @@
 import Topbar from '../components/Topbar.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const loadOrder: { name: string; meta?: string; note?: string; highlight?: boolean }[] = [
+const loadOrder: { name: string; meta?: string; note?: string; highlight?: boolean; sub?: boolean }[] = [
   { name: 'TAOM.Dependencies' },
+  { name: 'Harmony', meta: 'provided by TAOM.Dependencies', sub: true },
+  { name: 'ButterLib', meta: 'provided by TAOM.Dependencies', sub: true },
+  { name: 'UIExtenderEx', meta: 'provided by TAOM.Dependencies', sub: true },
+  { name: 'MBOptionScreen / MCM', meta: 'provided by TAOM.Dependencies', sub: true },
   { name: 'Native' },
   { name: 'SandboxCore' },
   { name: 'Sandbox' },
   { name: 'StoryMode' },
   { name: 'CustomBattle' },
   { name: 'Birth and Aging Options', note: 'Optional' },
-  { name: 'Fast Mode', note: 'Optional' },
   { name: 'LOTRLOME_Armory' },
-  { name: 'TAOM_MAP' },
+  { name: 'DualWield' },
+  { name: 'TAOM_Map' },
   { name: 'TAOM', highlight: true },
-  { name: 'Coop', note: 'Optional, co-op only' },
-  { name: 'TAOM.CoopCompat', note: 'With Coop only, last' },
+];
+
+const finalChecks = [
+  'Bannerlord is on 1.5.7, Steam’s default version (Betas tab set to None).',
+  'You have started the game without mods and reached the campaign map at least once.',
+  'You removed the old TAOM folders before installing.',
+  'You started a new campaign (saves from the 1.4.8 builds don’t load).',
+  'TAOM, TAOM.Dependencies, TAOM_Map and LOTRLOME_Armory all show v2.0.42 (v2.0.41 if you used ModDB).',
+  'Each module folder sits directly inside Modules.',
+  'The DLL files are unblocked.',
+  'Your load order matches the list above.',
+  'Separate copies of Harmony, ButterLib, UIExtenderEx and MCM are switched off.',
+  'If you have played TAOM before, you deleted the old TAOM map shader folder (if it exists).',
+  'You start Bannerlord through Steam.',
+  'Other mods are switched off for your first launch.',
 ];
 ---
 
@@ -37,24 +54,41 @@ const loadOrder: { name: string; meta?: string; note?: string; highlight?: boole
           <h1>Download and install TAOM for Bannerlord 1.5.7</h1>
           <span class="ring-rule" aria-hidden="true"></span>
           <p class="intro-copy">
-            Everything you need to get into Middle-earth: the launcher, install steps, load order, and troubleshooting
-            in one place.
+            The current public build is v2.0.42, for Bannerlord 1.5.7. Get it with the TAOM Launcher, which downloads
+            the mod and puts the files in place for you, or from ModDB, which still has v2.0.41. Pick one and don’t mix
+            them.
           </p>
 
           <div class="hero-actions">
             <a class="hero-button hero-button-primary" href="https://lotraom.com/" target="_blank" rel="noopener">
               Download Launcher
             </a>
+            <a
+              class="hero-button hero-button-secondary"
+              href="https://www.moddb.com/mods/tales-from-the-age-of-men/downloads"
+              target="_blank"
+              rel="noopener"
+            >
+              ModDB download
+            </a>
           </div>
         </div>
 
         <div class="hero-card">
-          <h2>Steam Bannerlord 1.5.7 (beta branch)</h2>
+          <h2>Check these first</h2>
           <ul class="hero-card-list">
-            <li>Use Bannerlord version 1.5.7 before installing.</li>
-            <li>Start a new campaign. Saves from older versions are not supported.</li>
-            <li>The Xbox Game Pass version is not supported.</li>
-            <li>Do a clean install: remove the old Modules\TAOM folder before copying the new one in.</li>
+            <li>You have Bannerlord on Steam. The team can’t help with the Game Pass or Epic versions.</li>
+            <li>
+              Bannerlord is on 1.5.7, Steam’s default version. If you picked an older version before, right-click
+              Bannerlord in Steam, choose Properties, open the Betas tab and pick None.
+            </li>
+            <li>
+              You have played Bannerlord without mods once: start a campaign, play until the campaign map, then quit.
+              This creates base game files the mod needs.
+            </li>
+            <li>
+              You have enough disk space. The download alone is about 21 GB, and a ModDB install needs room to unpack.
+            </li>
           </ul>
         </div>
       </section>
@@ -62,97 +96,193 @@ const loadOrder: { name: string; meta?: string; note?: string; highlight?: boole
       <section class="section-grid section-grid-two section-grid-video" id="install-video">
         <article class="content-card content-card-large video-card">
           <h2>Follow the setup step by step</h2>
-          <p class="lead-copy">
-            This guide covers the same process as the written instructions below, including extraction, module
-            placement, and launch setup.
-          </p>
+          <p class="lead-copy">Every step of the install, shown on video.</p>
           <div class="video-frame">
-            <!-- preload="none": the video is 49 MB, so nothing loads until play is pressed; the poster stands in. -->
-            <video
-              controls
-              preload="none"
-              playsinline
-              class="install-video"
-              poster="/images/installinstructions-poster.webp"
-              width="1280"
-              height="720"
+            <!-- Nothing loads from YouTube until play is pressed; then the privacy-enhanced (no-cookie) player replaces the button. -->
+            <button
+              class="install-video video-facade"
+              type="button"
+              data-youtube-id="pMM9Hr0OFFk"
+              aria-label="Play the TAOM install video (loads from YouTube)"
             >
-              <source src="/images/installinstructions.mp4" type="video/mp4" />
-              Your browser does not support the install instructions video.
-            </video>
+              <span class="video-facade-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg
+                >
+              </span>
+              <span class="video-facade-title">TAOM: How to Install</span>
+              <span class="video-facade-note">Plays from YouTube</span>
+            </button>
           </div>
+          <p class="video-link">
+            <a href="https://www.youtube.com/watch?v=pMM9Hr0OFFk" target="_blank" rel="noopener">Watch on YouTube</a>
+          </p>
         </article>
 
-        <article class="content-card content-card-large plain-section">
-          <h2>Before you start the install</h2>
+        <article class="content-card content-card-large plain-section" id="download-options">
+          <h2>Download TAOM</h2>
           <div class="stack-list">
             <div class="stack-item">
-              <h3>Use Bannerlord 1.5.7</h3>
-              <p>Set your game version first so the installed files and launcher order match the current TAOM build.</p>
-            </div>
-            <div class="stack-item">
-              <h3>Remove older TAOM files</h3>
+              <h3>TAOM Launcher (easier)</h3>
               <p>
-                Clear out previous module folders before copying new ones in to avoid mixed-version crashes or missing
-                assets.
+                Download it from <a href="https://lotraom.com/" target="_blank" rel="noopener">lotraom.com</a>. It
+                installs and updates v2.0.42 for you.
               </p>
             </div>
             <div class="stack-item">
-              <h3>Unblock the DLL files</h3>
-              <p>Windows may block newly downloaded DLLs, so make sure you unblock them before launching the game.</p>
+              <h3>ModDB</h3>
+              <p>
+                The <a
+                  href="https://www.moddb.com/mods/tales-from-the-age-of-men/downloads"
+                  target="_blank"
+                  rel="noopener">ModDB downloads</a
+                > still have v2.0.41. You unpack and place the files yourself.
+              </p>
+            </div>
+            <div class="stack-item">
+              <h3>Nexus Mods is out of date</h3>
+              <p>
+                Nexus Mods still has the old build for Bannerlord 1.4.8. Use the launcher or ModDB instead, and don’t
+                install TAOM with Vortex.
+                <a
+                  class="quiet-link"
+                  href="https://www.nexusmods.com/mountandblade2bannerlord/mods/7748"
+                  target="_blank"
+                  rel="noopener">Nexus Mods page (old 1.4.8 build)</a
+                >
+              </p>
+            </div>
+            <div class="stack-item">
+              <h3>Launcher blocked?</h3>
+              <p>
+                If Windows, your browser or your internet provider blocks the launcher (a false alarm), download from
+                ModDB instead, or ask in
+                <a href="https://discord.gg/taom" target="_blank" rel="noopener">#community-help on our Discord</a>.
+              </p>
             </div>
           </div>
         </article>
       </section>
 
-      <section class="section-grid section-grid-two">
+      <section class="section-grid section-grid-two" id="install">
         <article class="content-card content-card-large plain-section">
-          <h2>Installation steps</h2>
+          <h2>Before you install</h2>
+          <div class="warning-box">
+            <h3>Don’t install over your old files</h3>
+            <p>
+              If you have an older TAOM, delete its folders from <code>Modules</code> before you install:
+              <code>TAOM</code>, <code>TAOM.Dependencies</code>, <code>TAOM_Map</code>, <code>LOTRLOME_Armory</code>
+              and <code>DualWield</code>. Leave every other folder alone, because the game’s own files are there too.
+            </p>
+            <p>Saves from v2.4.1 and older (the Bannerlord 1.4.8 builds) won’t load, so start a new campaign.</p>
+          </div>
+          <div class="stack-list">
+            <div class="stack-item">
+              <h3>Where is the Modules folder?</h3>
+              <p>
+                In your Steam library, right-click Bannerlord, then choose Manage and Browse local files. Open the
+                folder called <code>Modules</code>.
+              </p>
+            </div>
+            <div class="stack-item">
+              <h3>Words used here</h3>
+              <p>
+                The Bannerlord launcher is the window that opens when you start the game from Steam; you turn modules on
+                and off there. Verify game files means: in Steam, right-click Bannerlord, then Properties, Installed
+                Files, Verify integrity of game files.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="content-card content-card-large">
+          <h2>With the TAOM Launcher</h2>
           <ol class="install-steps">
+            <li>Close Bannerlord.</li>
             <li>
-              Download the mod with the <a href="https://lotraom.com/" target="_blank" rel="noopener">TAOM launcher</a>.
-              <span class="note">The ModDB and Nexus pages do not have the current version, so use the launcher.</span>
-            </li>
-            <li>Extract the downloaded archives with WinRAR, 7-Zip, or a similar tool.</li>
-            <li>
-              Open your Modules folder:
-              <code class="code-block">Steam\steamapps\common\Mount &amp; Blade II Bannerlord\Modules\</code>
-              <span class="note">Your drive letter may vary depending on where Bannerlord is installed.</span>
+              Start <code>LOTRAOM.Launcher.exe</code>. If it says Admin Privileges Needed, click Restart as
+              administrator.
             </li>
             <li>
-              Delete the old TAOM folder (Modules\TAOM) and any older TAOM files from the Modules folder before copying
-              new ones in.
+              Under Game Installation, click Detect. If it doesn’t find the game, click Browse... and pick your
+              <code>Mount &amp; Blade II Bannerlord</code> folder.
+            </li>
+            <li>Click Check for Updates, then Download Update, and wait for Update Complete.</li>
+            <li>Click the wrench icon in the top right, then Unblock Files.</li>
+          </ol>
+          <p class="note note-inline">The launcher only installs TAOM. Start the game itself from Steam.</p>
+        </article>
+      </section>
+
+      <section class="section-grid section-grid-two">
+        <article class="content-card content-card-large">
+          <h2>With ModDB</h2>
+          <ol class="install-steps">
+            <li>Close Bannerlord.</li>
+            <li>
+              Unpack the download into a new folder on your desktop. 7-Zip and WinRAR are much faster at this than
+              Windows.
             </li>
             <li>
-              Copy every extracted file into the Modules folder.
+              Open the unpacked folders until you see <code>TAOM</code>, <code>TAOM_Map</code> and the others. Move those
+              into <code>Modules</code>.
               <span class="note"
-                >The package already includes the required dependencies (Harmony, ButterLib, UIExtenderEx and MCM).
-                Remove separate Workshop or Nexus copies of those.</span
+                >Opening Modules\TAOM should show SubModule.xml. If you see another TAOM folder instead, move that one
+                up.</span
               >
             </li>
             <li>
-              Unblock DLLs. Right-click each DLL, open Properties, and check "Unblock", or run:
-              <code class="code-block">Get-ChildItem -Recurse -Filter *.dll | Unblock-File</code>
+              Open <code>Modules</code>, click the address bar at the top of the window, type <code>powershell</code> and
+              press Enter. A blue or black window opens.
             </li>
             <li>
-              If you played the mod before, delete cached shaders:
-              <code class="code-block"
-                >C:\ProgramData\Mount and Blade II Bannerlord\Shaders\TerrainShaders\LOTR_Map</code
+              Paste this line into that window and press Enter. It unblocks the DLL files, and it’s done when you can
+              type again (it shows no message):
+              <code class="code-block">gci -Recurse | Unblock-File</code>
+              <span class="note"
+                >Red “access denied” text? Search for PowerShell in the Start menu, right-click it and choose Run as
+                administrator. Type cd, a space and the path of your Modules folder in quotes, press Enter, then run the
+                line again.</span
               >
             </li>
           </ol>
         </article>
 
+        <article class="content-card content-card-large plain-section" id="finish">
+          <h2>Both ways, to finish</h2>
+          <ol class="install-steps">
+            <li>
+              If you have played TAOM before, delete the old TAOM map shader folder, if it exists:
+              <code class="code-block"
+                >C:\ProgramData\Mount and Blade II Bannerlord\Shaders\TerrainShaders\TAOM_Map\</code
+              >
+              <span class="note"
+                >Paste the path into the address bar of any File Explorer window (ProgramData is hidden). If Windows
+                can’t find it, there’s nothing to delete. More in <a href="/troubleshooting/#shader-cleanup"
+                  >Shader cleanup</a
+                >.</span
+              >
+            </li>
+            <li>Set the load order below.</li>
+            <li>Start the game from Steam. In the main menu, pick Enter Tales From the Age of Men.</li>
+          </ol>
+          <p class="note note-inline">
+            The first start after a new install can sit on the loading screen for 10 minutes to 2 hours while the game
+            builds its shaders. Let it finish; later starts are much quicker.
+          </p>
+        </article>
+      </section>
+
+      <section class="section-grid section-grid-two" id="load-order">
         <article class="content-card content-card-large">
           <h2>Set this exact order</h2>
           <p class="lead-copy">
-            Use Bannerlord version 1.5.7 and keep the modules arranged exactly like this. StoryMode stays on and the
-            Naval DLC (War Sails) stays off.
+            Start Bannerlord from Steam and open the Mods tab in the launcher. Tick every module below, untick the rest,
+            and drag them into this order. Then go back to Singleplayer and press Play.
           </p>
           <ol class="load-order">
             {
               loadOrder.map((entry) => (
-                <li>
+                <li class:list={{ sub: !!entry.sub }}>
                   <span class:list={['mod-name', { highlight: !!entry.highlight }]}>{entry.name}</span>
                   {entry.meta && <span class:list={['mod-meta', { highlight: !!entry.highlight }]}>{entry.meta}</span>}
                   {entry.note && <span class="mod-note">{entry.note}</span>}
@@ -161,31 +291,84 @@ const loadOrder: { name: string; meta?: string; note?: string; highlight?: boole
             }
           </ol>
           <p class="note note-inline">
-            All four TAOM modules (TAOM, TAOM.Dependencies, TAOM_MAP and LOTRLOME_Armory) carry the same version, so
-            install them together. Keep LOTRLOME_Armory above TAOM; the vanilla launcher does not sort it for you. Co-op
-            players with Bannerlord Coop also enable TAOM.CoopCompat, the same version as TAOM, below Coop. Realms is
-            part of TAOM from v2.0.39, so remove a separate TAOM.Realms module if you have one.
+            Entries 2 to 5 come with TAOM.Dependencies, so keep them ticked. If TAOM can’t be ticked, check that
+            everything above it is ticked and in this order.
           </p>
           <p class="note note-inline">
-            Press Play, then set Terrain Quality to Medium or higher in the in-game options.
+            Playing co-op with Bannerlord Coop? Also tick Coop below TAOM, and TAOM.CoopCompat (the same version as
+            TAOM) last.
           </p>
+        </article>
+
+        <article class="content-card content-card-large plain-section">
+          <div class="warning-box">
+            <h3>If you own War Sails, untick it</h3>
+            <p>
+              TAOM won’t run with the War Sails DLC enabled. Owning it is fine; just untick it in the launcher, where
+              it’s listed as <code>NavalDLC</code>.
+            </p>
+          </div>
+          <h2>Dependencies and other mods</h2>
+          <ul class="install-steps">
+            <li>Use every TAOM module from the new release. Don’t mix in files from older releases.</li>
+            <li>
+              Use only the Harmony, ButterLib, UIExtenderEx and MCM that come with TAOM.Dependencies. If you have them
+              from the Steam Workshop, unsubscribe from them there. If you have them from somewhere else, take their
+              folders out of <code>Modules</code>.
+            </li>
+            <li>Keep every other mod switched off for your first launch, so you know TAOM runs on its own.</li>
+          </ul>
         </article>
       </section>
 
       <section class="section-grid section-grid-two">
+        <article class="content-card content-card-large plain-section" id="own-mods">
+          <h2>Adding your own mods</h2>
+          <p>
+            TAOM.Dependencies provides Harmony, ButterLib, UIExtenderEx and Mod Configuration Menu (MCM). They show in
+            the launcher as their own entries, marked “provided by TAOM.Dependencies”, so other mods that need them find
+            them there. You don’t need to edit any mod files. Don’t install separate copies of these four, not even
+            another Harmony version.
+          </p>
+          <p>
+            Other mods aren’t tested with TAOM, so the team can’t promise they’ll work or help with them. If something
+            goes wrong, switch the extra mod off first and check that TAOM runs on its own.
+          </p>
+          <ol class="install-steps list-spaced">
+            <li>Close Bannerlord.</li>
+            <li>Put the mod’s folder in <code>Modules</code>.</li>
+            <li>In the launcher, place the mod below the TAOM modules.</li>
+          </ol>
+          <p>
+            Only use mods made for the same game version as TAOM. Some mods change the same game rules as TAOM, such as
+            recruitment or troop colours, and Bannerlord keeps only one version of each rule, so one mod silently
+            overrides the other. Recruit Your Own Culture, Lowborn and POC Color Randomizer are known examples. Don’t
+            combine TAOM with other overhauls that rewrite kingdoms, cultures or combat, such as RBM.
+          </p>
+        </article>
+
+        <article class="content-card content-card-large plain-section" id="checklist">
+          <h2>Final checks</h2>
+          <ul class="checklist">
+            {finalChecks.map((item) => <li>{item}</li>)}
+          </ul>
+        </article>
+      </section>
+
+      <section class="section-grid section-grid-two" id="help">
         <article class="content-card plain-section">
-          <h2>Common install issues</h2>
+          <h2>Something not working?</h2>
           <div class="stack-list">
             <div class="stack-item">
-              <h3>Cannot load a DLL file?</h3>
+              <h3>“Cannot load … .dll” error</h3>
               <p>
-                Unblock the DLL files manually or run the PowerShell command from the install steps above. If PowerShell
-                returns to a blank line, the command completed successfully.
+                Windows is still blocking the DLL files. Unblock them as in the steps above, and check that your
+                antivirus didn’t remove any.
               </p>
             </div>
             <div class="stack-item">
-              <h3>Main loading screen looks frozen?</h3>
-              <p>The first load can take a while. If the horse is not moving yet, let the game continue loading.</p>
+              <h3>Texture errors, wrong-looking characters, slow saves</h3>
+              <p>These and other fixes, including shader cleanup, are on the Troubleshooting page.</p>
             </div>
           </div>
           <a class="more-help-link" href="/troubleshooting/">More fixes on the Troubleshooting page →</a>
@@ -194,8 +377,10 @@ const loadOrder: { name: string; meta?: string; note?: string; highlight?: boole
         <article class="content-card plain-section">
           <h2>Need help or want updates?</h2>
           <p>
-            Join the Discord for troubleshooting and discussion, or follow the development channel for installation
-            guides and update videos.
+            Still stuck after these checks? Ask in
+            <a href="https://discord.gg/taom" target="_blank" rel="noopener">#community-help on our Discord</a>, and
+            include your Bannerlord and TAOM versions, whether you used the launcher or ModDB, a screenshot of the Mods
+            tab, and your log files. <a href="/troubleshooting/#get-help">What to include when you ask</a>.
           </p>
           <div class="community-links">
             <a
@@ -224,6 +409,34 @@ const loadOrder: { name: string; meta?: string; note?: string; highlight?: boole
     </main>
   </div>
 </BaseLayout>
+
+<script is:inline>
+  (() => {
+    // Swap the play button for the privacy-enhanced YouTube player only when it is pressed.
+    const bindVideoFacades = () => {
+      document.querySelectorAll('.video-facade[data-youtube-id]').forEach((button) => {
+        if (button.dataset.bound) return;
+        button.dataset.bound = '1';
+        button.addEventListener('click', () => {
+          const iframe = document.createElement('iframe');
+          iframe.className = 'install-video video-embed';
+          iframe.src = `https://www.youtube-nocookie.com/embed/${button.dataset.youtubeId}?autoplay=1`;
+          iframe.title = 'TAOM: How to Install';
+          iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+          iframe.allowFullscreen = true;
+          button.replaceWith(iframe);
+        });
+      });
+    };
+
+    if (!window.__taomDownloadVideoBound) {
+      window.__taomDownloadVideoBound = true;
+      document.addEventListener('astro:page-load', bindVideoFacades);
+    }
+
+    bindVideoFacades();
+  })();
+</script>
 
 <style>
   :global(body.taom-download-body) {
@@ -521,13 +734,151 @@ const loadOrder: { name: string; meta?: string; note?: string; highlight?: boole
     max-height: 42rem;
   }
 
-  .install-video {
+  /* The play button and the YouTube player that replaces it share one 16:9 box.
+     :global because the player is added by the script and carries no scoped attribute. */
+  .video-frame :global(.install-video) {
     display: block;
     width: 100%;
-    height: min(42rem, 72vh);
-    object-fit: contain;
-    object-position: center top;
+    height: auto;
+    max-height: 42rem;
+    aspect-ratio: 16 / 9;
+    border: 0;
     background: #050404;
+  }
+
+  .video-facade {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    font: inherit;
+    color: var(--text-1);
+    background: linear-gradient(180deg, rgba(12, 9, 8, 0.55), rgba(8, 7, 7, 0.85)), var(--surface-deep);
+    cursor: pointer;
+    transition: background 180ms ease;
+  }
+
+  .video-facade-play {
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    padding-left: 0.2rem;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #15120b;
+    transition:
+      background 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .video-facade-title {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .video-facade-note {
+    color: var(--text-3);
+    font-size: 0.85rem;
+  }
+
+  .video-facade:hover,
+  .video-facade:focus-visible {
+    background: linear-gradient(180deg, rgba(12, 9, 8, 0.45), rgba(8, 7, 7, 0.8)), var(--surface-raised);
+  }
+
+  .video-facade:hover .video-facade-play,
+  .video-facade:focus-visible .video-facade-play {
+    border-color: var(--accent-hover);
+    background: var(--accent-hover);
+  }
+
+  .video-facade:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+
+  .content-card p.video-link {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
+  .warning-box {
+    margin: 1rem 0 1.25rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--hairline-gold);
+    border-left: 2px solid var(--accent);
+    border-radius: 2px;
+    background: var(--surface-card);
+  }
+
+  .warning-box h3 {
+    margin: 0;
+    color: var(--accent);
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .content-card .warning-box p {
+    margin-top: 0.5rem;
+  }
+
+  .content-card.plain-section > .warning-box:first-child {
+    margin-top: 0;
+  }
+
+  .content-card h2 + .install-steps {
+    margin-top: 1rem;
+  }
+
+  .list-spaced {
+    margin: 0.85rem 0 0;
+  }
+
+  .content-card code:not(.code-block) {
+    color: #f3ece2;
+    font-size: 0.9em;
+  }
+
+  .load-order li.sub {
+    padding-left: 1.1rem;
+  }
+
+  .checklist {
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--text-2);
+  }
+
+  .checklist li {
+    position: relative;
+    padding-left: 1.6rem;
+    margin-bottom: 0.6rem;
+    line-height: 1.55;
+  }
+
+  .checklist li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.3rem;
+    width: 0.8rem;
+    height: 0.8rem;
+    border: 1px solid var(--hairline-gold);
+    border-radius: 1px;
+  }
+
+  .quiet-link {
+    display: block;
+    margin-top: 0.45rem;
+    font-size: 0.84rem;
   }
 
   .mini-button {

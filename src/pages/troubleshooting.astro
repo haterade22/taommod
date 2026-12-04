@@ -7,94 +7,43 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <div class="page-content">
     <h1>Troubleshooting</h1>
     <span class="ring-rule" aria-hidden="true"></span>
-    <p class="intro">Having issues with TAOM? Check the guides below for common problems and solutions.</p>
+    <p class="intro">
+      Having issues with TAOM? Check the fixes below. They are for the current public build, v2.0.42 for Bannerlord
+      1.5.7 (v2.0.41 if you installed from ModDB). For the install itself, see the <a href="/download/">Download page</a
+      >.
+    </p>
 
-    <section class="load-order-section">
-      <h2>Load Order</h2>
-      <p class="version-note">Bannerlord Version <strong>1.5.7</strong></p>
-      <ol class="load-order">
-        <li><span class="mod-name">TAOM.Dependencies</span></li>
-        <li><span class="mod-name">Native</span></li>
-        <li><span class="mod-name">SandboxCore</span></li>
-        <li><span class="mod-name">Sandbox</span></li>
-        <li><span class="mod-name">StoryMode</span></li>
-        <li><span class="mod-name">CustomBattle</span></li>
-        <li><span class="mod-name">Birth and Aging Options</span> <span class="mod-note">Optional</span></li>
-        <li><span class="mod-name">Fast Mode</span> <span class="mod-note">Optional</span></li>
-        <li><span class="mod-name">LOTRLOME_Armory</span></li>
-        <li><span class="mod-name">TAOM_MAP</span></li>
-        <li><span class="mod-name">TAOM</span></li>
-        <li><span class="mod-name">Coop</span> <span class="mod-note">Optional, co-op only</span></li>
-        <li><span class="mod-name">TAOM.CoopCompat</span> <span class="mod-note">With Coop only, last</span></li>
-      </ol>
+    <section class="tip-section" id="load-order">
+      <h2>Load order</h2>
       <p>
-        All four TAOM modules (TAOM, TAOM.Dependencies, TAOM_MAP and LOTRLOME_Armory) carry the same version. Keep
-        LOTRLOME_Armory above TAOM in the launcher. For a clean install, remove the old Modules\TAOM folder first. From
-        v2.0.39 Realms is part of TAOM, so remove a separate TAOM.Realms module if you have one. Co-op players with
-        Bannerlord Coop also enable TAOM.CoopCompat, the same version as TAOM, below Coop. If your game is not on 1.5.7,
-        TAOM says so in a notice at the main menu and stays switched off.
+        Most problems at start-up come from the load order. The full list of 15 entries is on the
+        <a href="/download/#load-order">Download page</a>. Tick exactly those modules, untick the rest, and keep them in
+        that order. If your game is not on 1.5.7, TAOM says so in a notice at the main menu and stays switched off.
       </p>
     </section>
 
-    <section class="tip-section warning-section">
-      <h2>Disable Naval DLC</h2>
+    <section class="tip-section warning-section" id="war-sails">
+      <h2>Untick War Sails (NavalDLC)</h2>
       <p>
-        The Naval DLC is <strong>not compatible</strong> with TAOM and can cause crashes or broken gameplay. Steam sometimes
-        re-enables it automatically after updates.
-      </p>
-      <p>
-        <strong>Before every play session</strong>, check your Bannerlord launcher and make sure the Naval DLC module is <strong
-          >unchecked / disabled</strong
-        >. While you're there, verify your full load order matches the one above.
+        TAOM won’t run with the War Sails DLC enabled. Owning it is fine; just untick it in the Bannerlord launcher,
+        where it’s listed as <strong>NavalDLC</strong>. Steam sometimes switches it back on after updates.
       </p>
       <p class="tip-note">
-        <strong>Tip:</strong> If you're experiencing unexplained crashes after a Steam update, this is the first thing to
-        check.
+        <strong>Tip:</strong> If you get unexplained crashes after a Steam update, this is the first thing to check.
       </p>
     </section>
 
-    <section class="tip-section">
-      <h2>Delete Cached Shaders</h2>
+    <section class="tip-section" id="loading-screen">
+      <h2>Stuck on the loading screen the first time</h2>
       <p>
-        If you have played this mod before, it is recommended you delete your cached shaders to avoid graphical issues.
-      </p>
-      <div class="path-block">
-        <code>C:\ProgramData\Mount and Blade II Bannerlord\Shaders\TerrainShaders\LOTR_Map</code>
-      </div>
-      <p class="tip-note">
-        <strong>Note:</strong>
-        <code>ProgramData</code> is a hidden folder. You can paste the path directly into File Explorer's address bar to navigate
-        to it.
-      </p>
-      <p class="tip-note">
-        Delete this entire folder, then launch the game. Shaders will be regenerated automatically.
+        Wait. The first start after a new install takes from <strong>10 minutes to 2 hours</strong>, because the game
+        builds its shaders. If the horse in the bottom right stops moving, let it keep going. Your first campaign and
+        first few battles may load slowly too. It gets much quicker after that.
       </p>
     </section>
 
-    <section class="tip-section">
-      <h2>Texture Creation Failure</h2>
-      <p>If you see the following error on launch:</p>
-      <img
-        src="/images/troubleshooting-texture-error.webp"
-        {...sizeAttrs('/images/troubleshooting-texture-error.webp')}
-        alt="GPU_device::create_texture_array failed error"
-        class="error-screenshot"
-      />
-      <h3>Fix</h3>
-      <p>Set <strong>Terrain Quality</strong> in your game settings to <strong>Medium</strong> or higher.</p>
-      <h3>Other GPU / Texture Errors</h3>
-      <p>If you encounter any other GPU or texture-related errors, delete the entire Shaders folder:</p>
-      <div class="path-block">
-        <code>C:\ProgramData\Mount and Blade II Bannerlord\Shaders</code>
-      </div>
-      <p class="tip-note">
-        <strong>Note:</strong>
-        <code>ProgramData</code> is a hidden folder. Paste the path directly into File Explorer's address bar.
-      </p>
-    </section>
-
-    <section class="tip-section">
-      <h2>DLL File Error — "Cannot load"</h2>
+    <section class="tip-section" id="dll-error">
+      <h2>“Cannot load … .dll” error</h2>
       <p>If you see an error like this:</p>
       <img
         src="/images/troubleshooting-dll-error.webp"
@@ -102,25 +51,172 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         alt="Cannot load DLL file error"
         class="error-screenshot"
       />
-      <p>This means Windows has blocked the mod's DLL files. You need to unblock them.</p>
-      <h3>Fix (PowerShell — Recommended)</h3>
-      <p>Open PowerShell <strong>as Administrator</strong> and run:</p>
+      <p>
+        Windows is still blocking the mod’s DLL files. Unblock them, and check that your antivirus didn’t remove any.
+      </p>
+      <h3>TAOM Launcher</h3>
+      <p>Click the wrench icon in the top right, then <strong>Unblock Files</strong>.</p>
+      <h3>ModDB install (PowerShell)</h3>
+      <p>
+        Open your <code>Modules</code> folder, click the address bar, type <code>powershell</code> and press Enter. Paste
+        this line and press Enter. It’s done when you can type again (it shows no message):
+      </p>
       <div class="path-block">
-        <code
-          >gci -Path "C:\Program Files (x86)\Steam\steamapps\common\Mount & Blade II Bannerlord\Modules" -Recurse |
-          Unblock-File</code
-        >
+        <code>gci -Recurse | Unblock-File</code>
       </div>
       <p class="tip-note">
-        <strong>Note:</strong> Change the drive letter if your game is installed on a different drive.
+        Red “access denied” text? Search for PowerShell in the Start menu, right-click it and choose Run as
+        administrator. Type <code>cd</code>, a space and the path of your Modules folder in quotes, press Enter, then
+        run the line again.
       </p>
-      <h3>Fix (Manual)</h3>
-      <p>You can also unblock files individually:</p>
+      <h3>By hand</h3>
       <ol class="steps-list">
-        <li>Navigate to the DLL file shown in the error</li>
+        <li>Go to the DLL file named in the error</li>
         <li>Right-click the file and select <strong>Properties</strong></li>
         <li>At the bottom of the General tab, check <strong>Unblock</strong></li>
         <li>Click <strong>Apply</strong></li>
+      </ol>
+    </section>
+
+    <section class="tip-section" id="dependency">
+      <h2>“Missing or conflicting dependency”, or TAOM can’t be ticked</h2>
+      <p>Check that:</p>
+      <ul class="steps-list">
+        <li>
+          You have v2.0.42 from the TAOM Launcher (or v2.0.41 from ModDB), with no files mixed in from older releases.
+        </li>
+        <li>Bannerlord is on 1.5.7.</li>
+        <li>
+          Your load order matches the one on the <a href="/download/#load-order">Download page</a>, and everything above
+          TAOM is ticked.
+        </li>
+        <li>
+          You use only the Harmony, ButterLib, UIExtenderEx and MCM that come with TAOM.Dependencies. Unsubscribe from
+          Steam Workshop copies, and take other copies out of <code>Modules</code>.
+        </li>
+      </ul>
+    </section>
+
+    <section class="tip-section" id="texture-error">
+      <h2>Texture error on launch (rglGPU_device / CreateTexture2D)</h2>
+      <p>If you see an error like this:</p>
+      <img
+        src="/images/troubleshooting-texture-error.webp"
+        {...sizeAttrs('/images/troubleshooting-texture-error.webp')}
+        alt="GPU_device::create_texture_array failed error"
+        class="error-screenshot"
+      />
+      <p>Set <strong>Terrain Quality</strong> to <strong>Medium</strong> or higher.</p>
+      <ul class="steps-list">
+        <li><strong>TAOM Launcher:</strong> click the wrench icon, then <strong>Fix Terrain Quality</strong>.</li>
+        <li>
+          <strong>ModDB install:</strong> untick TAOM in the Bannerlord launcher, start the game, change it in the graphics
+          settings, then tick TAOM again.
+        </li>
+      </ul>
+      <p>
+        If the error stays, clear the whole shader cache (see <a href="#shader-cleanup">Shader cleanup</a>) and verify
+        your game files.
+      </p>
+    </section>
+
+    <section class="tip-section" id="characters">
+      <h2>Characters look wrong (wrong race, skin colour or model)</h2>
+      <p>
+        Clear the whole shader cache (see <a href="#shader-cleanup">Shader cleanup</a>) and verify your game files.
+      </p>
+      <p class="tip-note">
+        To verify game files: in Steam, right-click Bannerlord, then Properties, Installed Files, Verify integrity of
+        game files.
+      </p>
+    </section>
+
+    <section class="tip-section" id="shader-cleanup">
+      <h2>Shader cleanup</h2>
+      <p>
+        Close Bannerlord before deleting anything here. The shader cache is graphics files the game makes for itself;
+        you can delete them, and the game makes them again (the next start takes longer).
+      </p>
+      <h3>TAOM map shaders (only if you have played TAOM before)</h3>
+      <p>
+        The TAOM map textures have changed, so the old TAOM map shader cache needs to go. Delete this folder if it
+        exists:
+      </p>
+      <div class="path-block">
+        <code>C:\ProgramData\Mount and Blade II Bannerlord\Shaders\TerrainShaders\TAOM_Map\</code>
+      </div>
+      <p class="tip-note">
+        This is the shader cache, not the map module in your Modules folder. <code>ProgramData</code> is hidden, so paste
+        the path into the address bar of any File Explorer window. If Windows can’t find it, there’s nothing to delete.
+      </p>
+      <h3>Shaders from other mods</h3>
+      <p>
+        Cached shaders left behind by other Bannerlord mods can also cause problems, whether or not you’ve played TAOM
+        before. If you get texture errors or odd visuals, clear the whole shader cache and verify your game files.
+      </p>
+      <ul class="steps-list">
+        <li><strong>TAOM Launcher:</strong> click the wrench icon, then <strong>Clear Shader Cache</strong>.</li>
+        <li><strong>By hand:</strong> delete this folder:</li>
+      </ul>
+      <div class="path-block">
+        <code>C:\ProgramData\Mount and Blade II Bannerlord\Shaders\</code>
+      </div>
+      <h3>Still having loading problems?</h3>
+      <p>
+        Open your Bannerlord <code>Modules</code> folder and delete <strong>only</strong> the
+        <code>compressed_shader_cache.sack</code> file in each of these places, if it’s there. Leave the folders themselves
+        alone.
+      </p>
+      <div class="path-block">
+        <code>TAOM_Map\Shaders\D3D11\compressed_shader_cache.sack</code><br />
+        <code>LOTRLOME_Armory\Shaders\D3D11\compressed_shader_cache.sack</code><br />
+        <code>TAOM\Shaders\D3D11\compressed_shader_cache.sack</code>
+      </div>
+    </section>
+
+    <section class="tip-section" id="onedrive">
+      <h2>Slow saves, slow loads or missing saves</h2>
+      <p>
+        OneDrive is often the cause. Check your OneDrive backup settings, and ask in
+        <a href="https://discord.gg/taom" target="_blank" rel="noopener">#community-help on our Discord</a> if you need the
+        steps.
+      </p>
+    </section>
+
+    <section class="tip-section" id="version-warning">
+      <h2>Version warning in the BUTR or BLSE launcher</h2>
+      <p>
+        TAOM is marked as built for Bannerlord 1.5.7, so these launchers may warn about the game version. On 1.5.7 you
+        can ignore it.
+      </p>
+    </section>
+
+    <section class="tip-section" id="mod-options">
+      <h2>Something in the game doesn’t work the way you expect</h2>
+      <p>Check the mod options in game first. Many features can be changed or switched off there.</p>
+    </section>
+
+    <section class="tip-section" id="launcher-start">
+      <h2>The game won’t start from the TAOM Launcher</h2>
+      <p>The TAOM Launcher only installs the mod. Start the game from Steam.</p>
+    </section>
+
+    <section class="tip-section" id="wont-launch">
+      <h2>Bannerlord won’t launch at all</h2>
+      <p>This resets your game settings. Your saves are in another folder and stay.</p>
+      <ol class="steps-list">
+        <li>
+          In Steam, right-click Bannerlord, then <strong>Manage</strong> and <strong>Browse local files</strong>. Delete
+          the <code>bin</code> folder you see there.
+        </li>
+        <li>
+          In the same place, open <code>GUI</code>, then <code>GauntletUI</code>, and delete <code>spriteData.xml</code>
+          if it’s there.
+        </li>
+        <li>
+          Open your Documents, then <code>Mount and Blade II Bannerlord</code>, and delete the <code>Configs</code> folder.
+        </li>
+        <li>Verify your game files in Steam. It downloads the deleted files again.</li>
       </ol>
     </section>
 
@@ -152,34 +248,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </section>
 
     <section class="tip-section">
-      <h2>Long Loading Screen / Horse Stopped Moving</h2>
-      <p><strong>Q: I'm stuck on a loading screen, is this normal?</strong></p>
-      <p><strong>Q: I load the game and the horse in the bottom right has stopped moving, is that normal?</strong></p>
-      <p>
-        Yes — each time you run the mod after a new or fresh download, the game needs to compile all of the files,
-        shaders, and code. This is a one-time process and can take anywhere from <strong
-          >ten minutes to two hours</strong
-        > depending on your hardware.
-      </p>
-      <p>Be patient and let it finish. Subsequent launches will be much faster.</p>
-    </section>
-
-    <section class="tip-section">
-      <h2>My Game is Crashing</h2>
-      <p>If your game crashes, follow these steps so we can help diagnose the issue:</p>
-      <ol class="steps-list">
-        <li>When the crash report appears, <strong>save the report as HTML</strong></li>
-        <li>Go to our <a href="/community/">Discord server</a></li>
-        <li>Open a <strong>support ticket</strong></li>
-        <li>
-          Include your <strong>load order</strong>, what you were doing when it crashed (context), and attach the crash
-          report
-        </li>
-      </ol>
-      <p>We will help you as we are available.</p>
-    </section>
-
-    <section class="tip-section">
       <h2>Where is the Music?</h2>
       <p><strong>Q: The game has no music / where is the custom soundtrack?</strong></p>
       <p>
@@ -189,11 +257,42 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <p>For now, the mod ships without custom music.</p>
     </section>
 
-    <div class="topics-grid">
-      <!-- Subpages will be added here as cards -->
-    </div>
-
-    <p class="still-stuck">Still stuck? Join our <a href="/community/">Discord community</a> for help.</p>
+    <section class="tip-section" id="get-help">
+      <h2>Getting help</h2>
+      <p>Still stuck after these checks? Ask in the right place on our Discord:</p>
+      <ul class="steps-list">
+        <li>
+          <strong>General support:</strong> the
+          <a href="https://discord.gg/taom" target="_blank" rel="noopener">#community-help</a> forum channel.
+        </li>
+        <li>
+          <strong>Mod features:</strong> the <a href="https://discord.gg/taom" target="_blank" rel="noopener"
+            >#taom_features</a
+          > posts explain TAOM’s custom features in detail.
+        </li>
+        <li>
+          <strong>Co-op:</strong> the co-op forum post or co-op discussion thread. Read the pinned instructions first.
+        </li>
+      </ul>
+      <h3>When you ask, please include</h3>
+      <ul class="steps-list">
+        <li>What the problem is and when it happens.</li>
+        <li>Your Bannerlord and TAOM versions, and whether you used the TAOM Launcher or ModDB.</li>
+        <li>
+          A screenshot of the <strong>Mods</strong> tab in the Bannerlord launcher. Press
+          <strong>Windows + Shift + S</strong>, drag over the window, then press <strong>Ctrl + V</strong> in your post.
+        </li>
+        <li>
+          Any error message, and your log files: the <code>taom_debug_</code> log, the newest <code>rgl_log_</code> file and,
+          if there is one, the <code>taom_crash_</code> zip. If you can’t find them, ask in #community-help where they are.
+        </li>
+        <li>Anything else the support team asks for.</li>
+      </ul>
+      <p class="tip-note">
+        TAOM is a work in progress, made by a small team in their spare time. Support is given when the team has the
+        time, so please be patient and respectful.
+      </p>
+    </section>
   </div>
 </BaseLayout>
 
@@ -213,86 +312,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     font-size: 1rem;
     margin-top: 1.25rem;
     margin-bottom: 2rem;
-  }
-
-  .topics-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 1rem;
-    margin-bottom: 2rem;
-  }
-
-  .load-order-section {
-    margin-bottom: 2.5rem;
-  }
-
-  .load-order-section h2 {
-    color: var(--accent);
-    font-size: 1.4rem;
-    font-weight: 600;
-    text-transform: none;
-    letter-spacing: 0.02em;
-    margin-bottom: 0.5rem;
-    border-bottom: 1px solid var(--border-color);
-    padding-bottom: 0.5rem;
-  }
-
-  .version-note {
-    color: var(--text-2);
-    font-size: 0.9rem;
-    margin-bottom: 1rem;
-  }
-
-  .load-order {
-    list-style: none;
-    counter-reset: load-order;
-    padding: 0;
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: 4px;
-    overflow: hidden;
-  }
-
-  .load-order li {
-    counter-increment: load-order;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.6rem 1rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    font-size: 0.9rem;
-  }
-
-  .load-order li:last-child {
-    border-bottom: none;
-  }
-
-  .load-order li::before {
-    content: counter(load-order);
-    color: var(--accent);
-    font-size: 0.75rem;
-    font-weight: 600;
-    min-width: 1.5rem;
-    text-align: center;
-    opacity: 0.6;
-  }
-
-  .mod-name {
-    color: rgba(255, 255, 255, 0.95);
-    font-weight: 500;
-  }
-
-  /* 0.65 rather than 0.4: the fainter grey failed the readability check at this small size. */
-  .mod-version {
-    color: var(--text-3);
-    font-size: 0.8rem;
-    font-family: monospace;
-  }
-
-  .mod-note {
-    color: var(--text-3);
-    font-size: 0.8rem;
-    font-style: italic;
   }
 
   .tip-section {
@@ -374,15 +393,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     font-style: italic;
   }
 
-  .still-stuck {
-    color: var(--text-2);
-    font-size: 0.9rem;
-    margin-top: 2rem;
+  .tip-section code {
+    color: var(--text-1);
+    font-size: 0.85em;
   }
 
-  /* Underlined, so the link stands out by more than its colour. */
-  .still-stuck a {
+  .tip-section .path-block code {
     color: var(--accent);
-    text-decoration: underline;
   }
 </style>
