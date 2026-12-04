@@ -370,7 +370,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     /* Natural size plus the border, as before the tag carried width/height (those only reserve the space). */
     width: auto;
     height: auto;
-    max-width: 450px;
+    max-width: min(450px, 100%);
+    box-sizing: border-box;
     border: 1px solid var(--border-color);
     border-radius: 6px;
     margin: 0.75rem 0;
