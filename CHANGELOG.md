@@ -3,6 +3,17 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [3.21.0] — 4 Dec 2026 — Features page for TAOM v2.0.42 and v2.0.43
+
+- Features page updated: the public build is now TAOM v2.0.42 and the supporter build TAOM v2.0.43.
+- Battle Gear Loot moved out of Coming soon: it is in the supporter build.
+- New supporter build cards: The Breaking of the Fellowship, Training Grounds, Erebor War Chariots, Faction Screen in
+  3D, and Voices and Dialogue.
+- Supporter build additions on existing cards: Minas Tirith and a Normal or Hard choice in The Long Defeat, storming
+  Helm’s Deep as Isengard, Birth and Aging on the new-campaign screen, Isengard troop weights, the giant spider’s own
+  animations, and co-op careers, lord’s gear ladder and load order warning.
+- The "New" badges from v2.0.39 are gone.
+
 ## [3.20.1] — 4 Dec 2026 — Download page matches the current install guide
 
 - The Download page now follows the team's current install guide for TAOM v2.0.42 on Bannerlord 1.5.7: what to check
