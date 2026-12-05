@@ -132,7 +132,7 @@ const cultures = [
     alignment: 'neutral',
     troops: { grade: 'C', detail: 'Ath+10, 1H+10, 2H+5, Rid-15' },
     armor: { grade: 'C', protection: -1, weight: '0.90x', detail: 'Light corsair gear' },
-    weapons: { grade: 'â€”', percent: 'â€”', modifier: 'â€”', detail: 'Not yet implemented' },
+    weapons: { grade: '—', percent: '—', modifier: '—', detail: 'Not yet implemented' },
   },
 ];
 
@@ -178,7 +178,7 @@ const frontLineTiers = [
         name: 'Iron Hills',
         color: '#5a7a9a',
         reason:
-          "12 shield troops â€” Iron Phalanx, Boar Guard/Champion, Thrain's Ironclads (spear+shield) plus Forge Guard, Noble Warrior (sword+shield). Best non-elven armor (+5)",
+          "12 shield troops — Iron Phalanx, Boar Guard/Champion, Thrain's Ironclads (spear+shield) plus Forge Guard, Noble Warrior (sword+shield). Best non-elven armor (+5)",
       },
       {
         name: 'Erebor',
@@ -197,13 +197,13 @@ const frontLineTiers = [
         name: 'Gondor',
         color: '#c8d0d8',
         reason:
-          '28 shield troops â€” 13 spear+shield (Spearman, Fountain Guard, Dol Amroth Knights, Belfalas) and 15 sword+shield (Tower Guard, Swordsmen, Lossarnach, Dol Amroth). Most diverse frontline in game. Numenorean armor (+1 prot)',
+          '28 shield troops — 13 spear+shield (Spearman, Fountain Guard, Dol Amroth Knights, Belfalas) and 15 sword+shield (Tower Guard, Swordsmen, Lossarnach, Dol Amroth). Most diverse frontline in game. Numenorean armor (+1 prot)',
       },
       {
         name: 'Isengard',
         color: '#a0a0a0',
         reason:
-          '17 shield troops â€” Uruk-hai Infantry/Veteran, Orthanc Guard/Warden/Bodyguard (sword+shield), Uruk Spearman/Veteran, Pavise (spear+shield). Disciplined formations',
+          '17 shield troops — Uruk-hai Infantry/Veteran, Orthanc Guard/Warden/Bodyguard (sword+shield), Uruk Spearman/Veteran, Pavise (spear+shield). Disciplined formations',
       },
     ],
   },
@@ -216,25 +216,25 @@ const frontLineTiers = [
         name: 'Rohan',
         color: '#6db36d',
         reason:
-          '18 infantry shield troops â€” Westfold Axemen line (sword+shield), Westmarches Spearmen, Edoras Swordsmen/Meduseld Spearmen. Light armor (-2) but solid numbers',
+          '18 infantry shield troops — Westfold Axemen line (sword+shield), Westmarches Spearmen, Edoras Swordsmen/Meduseld Spearmen. Light armor (-2) but solid numbers',
       },
       {
         name: 'Rhun',
         color: '#d4a24c',
         reason:
-          '14 shield troops â€” Easterling Spear Bearer, Halberdier, Pillar, Chosen (spear+shield) plus Footman, Swordsman (sword+shield). Disciplined phalanx',
+          '14 shield troops — Easterling Spear Bearer, Halberdier, Pillar, Chosen (spear+shield) plus Footman, Swordsman (sword+shield). Disciplined phalanx',
       },
       {
         name: 'Gundabad',
         color: '#7a8a9a',
         reason:
-          '17 shield troops â€” Spear/Pike Warriors, Guardian of the Tower (spear+shield), Sword Warriors, Chosen of Tharzog (sword+shield). Dwarven-forged armor (0 prot, 1.15x weight)',
+          '17 shield troops — Spear/Pike Warriors, Guardian of the Tower (spear+shield), Sword Warriors, Chosen of Tharzog (sword+shield). Dwarven-forged armor (0 prot, 1.15x weight)',
       },
       {
         name: 'Dol Guldur',
         color: '#7a9a5a',
         reason:
-          '22 shield troops â€” Uruk Swordsman/Fell Infantry/Black Guard, Khamul Guards (sword+shield), Orc Warrior/Reaver, Warg riders (spear+shield). Most shield troops outside Gondor. Fortress-forged armor (0 prot), crude weapons (-3 pts) offset by sheer numbers',
+          '22 shield troops — Uruk Swordsman/Fell Infantry/Black Guard, Khamul Guards (sword+shield), Orc Warrior/Reaver, Warg riders (spear+shield). Most shield troops outside Gondor. Fortress-forged armor (0 prot), crude weapons (-3 pts) offset by sheer numbers',
       },
     ],
   },
@@ -247,18 +247,18 @@ const frontLineTiers = [
         name: 'Mordor',
         color: '#b44444',
         reason:
-          '11 shield troops â€” Uruk Shieldbearer/Shieldguard/Barad-dur Guard (spear+shield), Uruk Warrior/Infantry/Vanguard/Captain, Black Numenorean (sword+shield). Crude weapons (-2 pts) but strong numbers',
+          '11 shield troops — Uruk Shieldbearer/Shieldguard/Barad-dur Guard (spear+shield), Uruk Warrior/Infantry/Vanguard/Captain, Black Numenorean (sword+shield). Crude weapons (-2 pts) but strong numbers',
       },
       {
         name: 'Harad',
         color: '#c43c3c',
         reason:
-          '9 shield troops â€” Levy, Militia, Spearfighter, Swordfighter, Spearguard, Footman, Champion (sword+shield), 2 militia spear. Worst armor (-3) undermines frontline',
+          '9 shield troops — Levy, Militia, Spearfighter, Swordfighter, Spearguard, Footman, Champion (sword+shield), 2 militia spear. Worst armor (-3) undermines frontline',
       },
       {
         name: 'Umbar',
         color: '#5a8a8a',
-        reason: '7 shield troops â€” small roster of corsair frontline infantry. Weapons not yet implemented',
+        reason: '7 shield troops — small roster of corsair frontline infantry. Weapons not yet implemented',
       },
     ],
   },
@@ -271,7 +271,7 @@ const frontLineTiers = [
         name: 'Dunland',
         color: '#9a7a5a',
         reason:
-          'Only 2 militia spear+shield troops. All 28 other infantry carry throwing weapons â€” Dunlendings are skirmishers, not line holders',
+          'Only 2 militia spear+shield troops. All 28 other infantry carry throwing weapons — Dunlendings are skirmishers, not line holders',
       },
     ],
   },
@@ -288,13 +288,13 @@ const shockTroopTiers = [
         name: 'Iron Hills',
         color: '#5a7a9a',
         reason:
-          "11 unshielded 1H mace/hammer/axe/mattock troops â€” Veteran Hammer Guard, Durin's Hammers, Dain's Reavers, Mattock Guard, Thorin's Mithril Piercers, Royal Guard, King's Chosen. 2H+20 skill",
+          "11 unshielded 1H mace/hammer/axe/mattock troops — Veteran Hammer Guard, Durin's Hammers, Dain's Reavers, Mattock Guard, Thorin's Mithril Piercers, Royal Guard, King's Chosen. 2H+20 skill",
       },
       {
         name: 'Erebor',
         color: '#6a9fd4',
         reason:
-          '4 dedicated 2H troops â€” Axe Guard, Veteran Axe Guard, Wyrm Slayers, Khazad Royal Guard (2H axe) plus Shield Breaker (1H mace). 2H+20 skill, +5 pts weapons',
+          '4 dedicated 2H troops — Axe Guard, Veteran Axe Guard, Wyrm Slayers, Khazad Royal Guard (2H axe) plus Shield Breaker (1H mace). 2H+20 skill, +5 pts weapons',
       },
     ],
   },
@@ -307,7 +307,7 @@ const shockTroopTiers = [
         name: 'Gondor',
         color: '#c8d0d8',
         reason:
-          '7 shock troops â€” Lamedon Bladeguard/Highland Defender/Knight/Noble (2H sword), Dol Amroth Men/Sergeants/Captains-at-Arms (2H sword). Strong skill baseline',
+          '7 shock troops — Lamedon Bladeguard/Highland Defender/Knight/Noble (2H sword), Dol Amroth Men/Sergeants/Captains-at-Arms (2H sword). Strong skill baseline',
       },
     ],
   },
@@ -320,19 +320,19 @@ const shockTroopTiers = [
         name: 'Dol Guldur',
         color: '#7a9a5a',
         reason:
-          '5 linebreakers double as shock â€” Uruk Foul, Butcher, Berserker, Black Howler, Rage Bearer (2H axe). Crude weapons (-3 pts) and weak skills (+5) limit effectiveness despite numbers',
+          '5 linebreakers double as shock — Uruk Foul, Butcher, Berserker, Black Howler, Rage Bearer (2H axe). Crude weapons (-3 pts) and weak skills (+5) limit effectiveness despite numbers',
       },
       {
         name: 'Isengard',
         color: '#a0a0a0',
         reason:
-          '4 shock troops â€” Uruk Champion (2H sword), Uruk Feller/Slayer/Reaver (2H axe), plus Berserker (unshielded sword). 2H+15 skill',
+          '4 shock troops — Uruk Champion (2H sword), Uruk Feller/Slayer/Reaver (2H axe), plus Berserker (unshielded sword). 2H+15 skill',
       },
       {
         name: 'Mordor',
         color: '#b44444',
         reason:
-          '3 shock troops â€” Uruk Ravager, Executioner, Darkblade (2H sword). Plus 5 halberd/polearm troops (Feller, Halberdier, Reaper, Deathwarden). Crude weapons (-2 pts)',
+          '3 shock troops — Uruk Ravager, Executioner, Darkblade (2H sword). Plus 5 halberd/polearm troops (Feller, Halberdier, Reaper, Deathwarden). Crude weapons (-2 pts)',
       },
     ],
   },
@@ -350,7 +350,7 @@ const shockTroopTiers = [
       {
         name: 'Rohan',
         color: '#6db36d',
-        reason: '2 only â€” Westfold 2H Axeman and Veteran 2H Axeman. Cavalry culture with minimal 2H infantry',
+        reason: '2 only — Westfold 2H Axeman and Veteran 2H Axeman. Cavalry culture with minimal 2H infantry',
       },
     ],
   },
@@ -363,17 +363,17 @@ const shockTroopTiers = [
         name: 'Dunland',
         color: '#9a7a5a',
         reason:
-          'Zero 2H troops â€” all infantry carry throwing weapons. Hill clans fight as skirmishers, not shock infantry',
+          'Zero 2H troops — all infantry carry throwing weapons. Hill clans fight as skirmishers, not shock infantry',
       },
       {
         name: 'Rhun',
         color: '#d4a24c',
-        reason: 'Zero 2H troops â€” Easterlings fight in disciplined spear formations, not as berserkers',
+        reason: 'Zero 2H troops — Easterlings fight in disciplined spear formations, not as berserkers',
       },
       {
         name: 'Harad',
         color: '#c43c3c',
-        reason: 'Zero 2H troops â€” Haradrim fight mounted or with javelin, not heavy infantry',
+        reason: 'Zero 2H troops — Haradrim fight mounted or with javelin, not heavy infantry',
       },
       { name: 'Umbar', color: '#5a8a8a', reason: '1 shock troop only. Small roster, weapons not yet implemented' },
     ],
@@ -391,13 +391,13 @@ const lineBreakerTiers = [
         name: 'Iron Hills',
         color: '#5a7a9a',
         reason:
-          "11 heavy weapon troops â€” Hammer Guard, Durin's Hammers (1H hammer), Axeguard, Dain's Reavers (1H axe), Mattock Guard, Thorin's Mithril Piercers (mattock), Royal Guard, King's Chosen (Dain's axe). THE anti-armor faction",
+          "11 heavy weapon troops — Hammer Guard, Durin's Hammers (1H hammer), Axeguard, Dain's Reavers (1H axe), Mattock Guard, Thorin's Mithril Piercers (mattock), Royal Guard, King's Chosen (Dain's axe). THE anti-armor faction",
       },
       {
         name: 'Erebor',
         color: '#6a9fd4',
         reason:
-          '5 dedicated breakers â€” Axe Guard/Veteran (2H axe), Wyrm Slayers, Khazad Royal Guard (2H axe), Shield Breaker (1H mace). 2H+20 skill, +5 pts weapons',
+          '5 dedicated breakers — Axe Guard/Veteran (2H axe), Wyrm Slayers, Khazad Royal Guard (2H axe), Shield Breaker (1H mace). 2H+20 skill, +5 pts weapons',
       },
     ],
   },
@@ -410,22 +410,22 @@ const lineBreakerTiers = [
         name: 'Dol Guldur',
         color: '#7a9a5a',
         reason:
-          '5 dedicated linebreakers â€” Uruk Foul, Butcher, Berserker, Black Howler, Rage Bearer all equip 2H axes. Good numbers but crude weapons (-3 pts) and weak skills (+5) limit impact',
+          '5 dedicated linebreakers — Uruk Foul, Butcher, Berserker, Black Howler, Rage Bearer all equip 2H axes. Good numbers but crude weapons (-3 pts) and weak skills (+5) limit impact',
       },
       {
         name: 'Isengard',
         color: '#a0a0a0',
-        reason: '3 Uruk axe troops â€” Feller, Slayer, Reaver (2H axe). Berserker with unshielded sword. 2H+15 skill',
+        reason: '3 Uruk axe troops — Feller, Slayer, Reaver (2H axe). Berserker with unshielded sword. 2H+15 skill',
       },
       {
         name: 'Gondor',
         color: '#c8d0d8',
-        reason: '2 Lossarnach troops â€” Heavy Axemen and Wrathbearers (2H axe). Limited but elite anti-armor option',
+        reason: '2 Lossarnach troops — Heavy Axemen and Wrathbearers (2H axe). Limited but elite anti-armor option',
       },
       {
         name: 'Rohan',
         color: '#6db36d',
-        reason: '2 Westfold troops â€” 2H Axeman and Veteran 2H Axeman. Small but present anti-armor capability',
+        reason: '2 Westfold troops — 2H Axeman and Veteran 2H Axeman. Small but present anti-armor capability',
       },
     ],
   },
@@ -455,17 +455,17 @@ const lineBreakerTiers = [
       {
         name: 'Dunland',
         color: '#9a7a5a',
-        reason: 'Zero heavy weapon troops â€” all infantry carry throwing weapons instead',
+        reason: 'Zero heavy weapon troops — all infantry carry throwing weapons instead',
       },
       {
         name: 'Rhun',
         color: '#d4a24c',
-        reason: 'Zero heavy weapon troops â€” Easterlings fight with spears and swords in formation',
+        reason: 'Zero heavy weapon troops — Easterlings fight with spears and swords in formation',
       },
       {
         name: 'Harad',
         color: '#c43c3c',
-        reason: 'Zero heavy weapon troops â€” desert warfare favors speed over crushing power',
+        reason: 'Zero heavy weapon troops — desert warfare favors speed over crushing power',
       },
       {
         name: 'Umbar',
@@ -487,7 +487,7 @@ const skirmisherTiers = [
         name: 'Dunland',
         color: '#9a7a5a',
         reason:
-          '28 throwing troops â€” ALL clans carry javelins/throwing axes. Wolf Raider/Axeman/Champion, Bear Chosen/Berserker/Executioner, Boar/Ox/Stag lines, basic Spearman/Swordsman. Thr+15, Ath+20. THE skirmisher faction',
+          '28 throwing troops — ALL clans carry javelins/throwing axes. Wolf Raider/Axeman/Champion, Bear Chosen/Berserker/Executioner, Boar/Ox/Stag lines, basic Spearman/Swordsman. Thr+15, Ath+20. THE skirmisher faction',
       },
     ],
   },
@@ -500,13 +500,13 @@ const skirmisherTiers = [
         name: 'Harad',
         color: '#c43c3c',
         reason:
-          '11 skirmisher troops â€” Camel Scout/Rider/Sunlance/Bronzefang/Lancer/Warlance (javelin cavalry), Noble/Sandblade/Gildedfang/Serpentguard/Fang King (mounted javelin). Desert raiders built around javelin harassment',
+          '11 skirmisher troops — Camel Scout/Rider/Sunlance/Bronzefang/Lancer/Warlance (javelin cavalry), Noble/Sandblade/Gildedfang/Serpentguard/Fang King (mounted javelin). Desert raiders built around javelin harassment',
       },
       {
         name: 'Gondor',
         color: '#c8d0d8',
         reason:
-          '10 skirmisher troops â€” Pelargir Sailor/Skirmisher/Marine/Veteran Marine (javelin), Pinnath Gelin Levy/Footman/Warrior/Champion/Scout/Horseman (javelin). Two dedicated subcultures',
+          '10 skirmisher troops — Pelargir Sailor/Skirmisher/Marine/Veteran Marine (javelin), Pinnath Gelin Levy/Footman/Warrior/Champion/Scout/Horseman (javelin). Two dedicated subcultures',
       },
     ],
   },
@@ -519,13 +519,13 @@ const skirmisherTiers = [
         name: 'Rohan',
         color: '#6db36d',
         reason:
-          "6 elite riders with javelin â€” Westemnet Eorlingas/Royal/King's Own, Edoras Golden Hall Eorlingas/King's Own/Supreme Rider. High-tier cavalry skirmishers only",
+          "6 elite riders with javelin — Westemnet Eorlingas/Royal/King's Own, Edoras Golden Hall Eorlingas/King's Own/Supreme Rider. High-tier cavalry skirmishers only",
       },
       {
         name: 'Rhun',
         color: '#d4a24c',
         reason:
-          '5 skirmisher troops â€” Easterling Rider, Veteran Swordsman, Lancer, War Guard, Bloodsworn. Cavalry-based javelin harassment',
+          '5 skirmisher troops — Easterling Rider, Veteran Swordsman, Lancer, War Guard, Bloodsworn. Cavalry-based javelin harassment',
       },
     ],
   },
@@ -537,7 +537,7 @@ const skirmisherTiers = [
       {
         name: 'Gundabad',
         color: '#7a8a9a',
-        reason: '3 only â€” Berserker, Veteran Berserker, Champion (throwing+melee). Limited skirmisher capability',
+        reason: '3 only — Berserker, Veteran Berserker, Champion (throwing+melee). Limited skirmisher capability',
       },
     ],
   },
@@ -549,27 +549,27 @@ const skirmisherTiers = [
       {
         name: 'Erebor',
         color: '#6a9fd4',
-        reason: 'Zero throwing troops â€” dwarves equip axes/hammers as melee weapons, not thrown',
+        reason: 'Zero throwing troops — dwarves equip axes/hammers as melee weapons, not thrown',
       },
       {
         name: 'Iron Hills',
         color: '#5a7a9a',
-        reason: 'Zero throwing troops â€” Iron Hills fight in heavy formations, not as skirmishers',
+        reason: 'Zero throwing troops — Iron Hills fight in heavy formations, not as skirmishers',
       },
       {
         name: 'Isengard',
         color: '#a0a0a0',
-        reason: 'Zero throwing troops â€” Uruks use crossbows for ranged, not javelins',
+        reason: 'Zero throwing troops — Uruks use crossbows for ranged, not javelins',
       },
       {
         name: 'Mordor',
         color: '#b44444',
-        reason: 'Zero throwing troops â€” Mordor orcs rely on bows or melee, no javelin tradition',
+        reason: 'Zero throwing troops — Mordor orcs rely on bows or melee, no javelin tradition',
       },
       {
         name: 'Dol Guldur',
         color: '#7a9a5a',
-        reason: 'Zero throwing troops â€” Dol Guldur orcs use bows exclusively for ranged combat',
+        reason: 'Zero throwing troops — Dol Guldur orcs use bows exclusively for ranged combat',
       },
       { name: 'Umbar', color: '#5a8a8a', reason: 'Zero throwing troops in current roster' },
     ],
@@ -622,29 +622,29 @@ const infantryTiers = [
         name: 'Dunland',
         color: '#9a7a5a',
         reason:
-          'Excellent mobility (Ath+20), weak armor (-2), crude weapons (-2 pts) â€” skirmisher infantry relying on speed',
+          'Excellent mobility (Ath+20), weak armor (-2), crude weapons (-2 pts) — skirmisher infantry relying on speed',
       },
       {
         name: 'Rhun',
         color: '#d4a24c',
-        reason: 'Good polearm skills (Pol+15), baseline armor, baseline weapons â€” disciplined spearmen',
+        reason: 'Good polearm skills (Pol+15), baseline armor, baseline weapons — disciplined spearmen',
       },
       {
         name: 'Mordor',
         color: '#b44444',
-        reason: 'Weak skills (-5 most) with crude weapons (-2 pts) â€” relies on sheer numbers and weight of arms',
+        reason: 'Weak skills (-5 most) with crude weapons (-2 pts) — relies on sheer numbers and weight of arms',
       },
       {
         name: 'Gundabad',
         color: '#7a8a9a',
         reason:
-          'Mixed skills (2H+10), dwarven-forged armor (0 prot, 1.15x weight), slightly crude weapons (-1 pt) â€” armor boost makes complete package',
+          'Mixed skills (2H+10), dwarven-forged armor (0 prot, 1.15x weight), slightly crude weapons (-1 pt) — armor boost makes complete package',
       },
       {
         name: 'Dol Guldur',
         color: '#7a9a5a',
         reason:
-          'Weakest skills (+5 only), crude weapons (-3 pts), and fortress-forged armor (0 prot) â€” cannon fodder balanced by cheap cost and numbers',
+          'Weakest skills (+5 only), crude weapons (-3 pts), and fortress-forged armor (0 prot) — cannon fodder balanced by cheap cost and numbers',
       },
     ],
   },
@@ -656,17 +656,17 @@ const infantryTiers = [
       {
         name: 'Umbar',
         color: '#5a8a8a',
-        reason: 'Decent skills (1H+10, Ath+10) but no weapons yet â€” corsair infantry planned',
+        reason: 'Decent skills (1H+10, Ath+10) but no weapons yet — corsair infantry planned',
       },
       {
         name: 'Rohan',
         color: '#6db36d',
-        reason: 'Infantry is an afterthought â€” cavalry culture with light armor and below-average weapons',
+        reason: 'Infantry is an afterthought — cavalry culture with light armor and below-average weapons',
       },
       {
         name: 'Harad',
         color: '#c43c3c',
-        reason: 'Infantry not their identity â€” worst armor in game (-3 prot), cavalry/archery focus',
+        reason: 'Infantry not their identity — worst armor in game (-3 prot), cavalry/archery focus',
       },
     ],
   },
@@ -683,13 +683,13 @@ const cavalryTiers = [
         name: 'Rohan',
         color: '#6db36d',
         reason:
-          '27 mounted spear+shield troops across 5 subcultures â€” Westemnet Riders (lance+shield), Eastemnet Lancers, Edoras Golden Hall Riders, plus 6 elite javelin cavalry. Most cavalry of any faction',
+          '27 mounted spear+shield troops across 5 subcultures — Westemnet Riders (lance+shield), Eastemnet Lancers, Edoras Golden Hall Riders, plus 6 elite javelin cavalry. Most cavalry of any faction',
       },
       {
         name: 'Rhun',
         color: '#d4a24c',
         reason:
-          '10 mounted spear+shield â€” Noble Youth/Rider/Honor Guard/Bloodrider/Cataphract/Dragon Knight plus 5 mounted skirmishers. Disciplined cataphract lancers',
+          '10 mounted spear+shield — Noble Youth/Rider/Honor Guard/Bloodrider/Cataphract/Dragon Knight plus 5 mounted skirmishers. Disciplined cataphract lancers',
       },
     ],
   },
@@ -702,7 +702,7 @@ const cavalryTiers = [
         name: 'Harad',
         color: '#c43c3c',
         reason:
-          '11 camel/horse javelin cavalry â€” Camel Scout/Rider/Sunlance/Bronzefang/Lancer/Warlance, Noble/Sandblade/Gildedfang/Serpentguard/Fang King. Plus horse archers. Desert raider identity',
+          '11 camel/horse javelin cavalry — Camel Scout/Rider/Sunlance/Bronzefang/Lancer/Warlance, Noble/Sandblade/Gildedfang/Serpentguard/Fang King. Plus horse archers. Desert raider identity',
       },
       {
         name: 'Gondor',
@@ -727,7 +727,7 @@ const cavalryTiers = [
         name: 'Isengard',
         color: '#a0a0a0',
         reason:
-          'Warg Scout/Overseer/Enforcer (spear, no shield) plus Warg Lieutenant (spear+shield). 4 warg riders â€” unique mount type',
+          'Warg Scout/Overseer/Enforcer (spear, no shield) plus Warg Lieutenant (spear+shield). 4 warg riders — unique mount type',
       },
       {
         name: 'Gundabad',
@@ -762,12 +762,12 @@ const cavalryTiers = [
       {
         name: 'Erebor',
         color: '#6a9fd4',
-        reason: 'Zero cavalry â€” dwarves fight exclusively on foot. All troops are infantry',
+        reason: 'Zero cavalry — dwarves fight exclusively on foot. All troops are infantry',
       },
       {
         name: 'Iron Hills',
         color: '#5a7a9a',
-        reason: 'Zero cavalry â€” Iron Hills dwarves fight in heavy infantry formations only',
+        reason: 'Zero cavalry — Iron Hills dwarves fight in heavy infantry formations only',
       },
     ],
   },
@@ -784,7 +784,7 @@ const archerTiers = [
         name: 'Dol Guldur',
         color: '#7a9a5a',
         reason:
-          '17 ranged troops â€” Goblin Hunter/Skirmisher/Archer (bow), Orc Scout/Archer, Uruk Skirmisher/Bowman/Fell Archer/Black Sharpshooter, Warg Skirmisher/Red Fang, Khamul Marksman/Shadow Bowman. Massive ranged roster',
+          '17 ranged troops — Goblin Hunter/Skirmisher/Archer (bow), Orc Scout/Archer, Uruk Skirmisher/Bowman/Fell Archer/Black Sharpshooter, Warg Skirmisher/Red Fang, Khamul Marksman/Shadow Bowman. Massive ranged roster',
       },
     ],
   },
@@ -797,19 +797,19 @@ const archerTiers = [
         name: 'Gondor',
         color: '#c8d0d8',
         reason:
-          '16 ranged troops â€” Bowman/Archer (bow), Rangers of Ithilien (3 tiers, elite bow+2H), Pelargir Archer, Blackroot Hunter/Skirmisher/Archer/Longbowmen/Elite Longbowmen, Pinnath Gelin Skirmisher/Bowguard/Hillwarden. Three dedicated archery subcultures',
+          '16 ranged troops — Bowman/Archer (bow), Rangers of Ithilien (3 tiers, elite bow+2H), Pelargir Archer, Blackroot Hunter/Skirmisher/Archer/Longbowmen/Elite Longbowmen, Pinnath Gelin Skirmisher/Bowguard/Hillwarden. Three dedicated archery subcultures',
       },
       {
         name: 'Dunland',
         color: '#9a7a5a',
         reason:
-          '15 ranged troops â€” Raven Archer/Ranger/Master Ranger (bow), Falcon Archer/Wildrider (mounted), Dragon Crossbowman/Firebolt/Sniper (crossbow), plus Hunter/Skirmisher. Three clan specializations',
+          '15 ranged troops — Raven Archer/Ranger/Master Ranger (bow), Falcon Archer/Wildrider (mounted), Dragon Crossbowman/Firebolt/Sniper (crossbow), plus Hunter/Skirmisher. Three clan specializations',
       },
       {
         name: 'Rohan',
         color: '#6db36d',
         reason:
-          '13 ranged troops â€” Wold Scout/Horse Archer line (5 tiers of mounted archers), Eastfold Skirmisher/Bowman/Veteran Bowman (foot archers). Strong horse archer tradition',
+          '13 ranged troops — Wold Scout/Horse Archer line (5 tiers of mounted archers), Eastfold Skirmisher/Bowman/Veteran Bowman (foot archers). Strong horse archer tradition',
       },
     ],
   },
@@ -822,31 +822,31 @@ const archerTiers = [
         name: 'Isengard',
         color: '#a0a0a0',
         reason:
-          '11 ranged troops â€” Uruk Crossbowman/Veteran Crossbowman/Arbalest/Chosen Marksman (crossbow), Scout/Skirmisher/Hunter/Tracker/Archer (bow). Heavy crossbow focus',
+          '11 ranged troops — Uruk Crossbowman/Veteran Crossbowman/Arbalest/Chosen Marksman (crossbow), Scout/Skirmisher/Hunter/Tracker/Archer (bow). Heavy crossbow focus',
       },
       {
         name: 'Harad',
         color: '#c43c3c',
         reason:
-          '9 ranged troops â€” Skirmisher/Archer/Marksman/Vipereye/Serpent Eye (bow), Horse Archer/Serpent Horse Archer (mounted bow). Mix of foot and mounted archers',
+          '9 ranged troops — Skirmisher/Archer/Marksman/Vipereye/Serpent Eye (bow), Horse Archer/Serpent Horse Archer (mounted bow). Mix of foot and mounted archers',
       },
       {
         name: 'Erebor',
         color: '#6a9fd4',
         reason:
-          '9 ranged troops â€” Scout/Archer/Veteran Archer (bow), Iron Hills Arbalest/Veteran Arbalest/Iron Tusk Sharpshooters (crossbow), plus Scout. Crossbow specialty',
+          '9 ranged troops — Scout/Archer/Veteran Archer (bow), Iron Hills Arbalest/Veteran Arbalest/Iron Tusk Sharpshooters (crossbow), plus Scout. Crossbow specialty',
       },
       {
         name: 'Rhun',
         color: '#d4a24c',
         reason:
-          '8 ranged troops â€” Watcher/Archer/Marksman (bow), Horse Archer/Shadowguard/Sunbow/Eye/Eye of the Waste (mounted bow). Horse archer tradition',
+          '8 ranged troops — Watcher/Archer/Marksman (bow), Horse Archer/Shadowguard/Sunbow/Eye/Eye of the Waste (mounted bow). Horse archer tradition',
       },
       {
         name: 'Gundabad',
         color: '#7a8a9a',
         reason:
-          '8 ranged troops â€” Hunter/Scout (bow), Despoiler of the Vale/Lurker/Sentry/Archer (bow). All foot archers, no mounted',
+          '8 ranged troops — Hunter/Scout (bow), Despoiler of the Vale/Lurker/Sentry/Archer (bow). All foot archers, no mounted',
       },
     ],
   },
@@ -859,19 +859,19 @@ const archerTiers = [
         name: 'Mordor',
         color: '#b44444',
         reason:
-          '4 ranged troops only â€” Uruk Scout/Marksman (bow), 2 militia archers. Very limited ranged options for such a large faction',
+          '4 ranged troops only — Uruk Scout/Marksman (bow), 2 militia archers. Very limited ranged options for such a large faction',
       },
       {
         name: 'Mirkwood',
         color: '#4a9e6d',
         reason:
-          '5 ranged troops â€” Sentinels/Borderwardens/Thingolheir (elite bow), 2 militia. Few but extremely skilled (Bow+50)',
+          '5 ranged troops — Sentinels/Borderwardens/Thingolheir (elite bow), 2 militia. Few but extremely skilled (Bow+50)',
       },
       {
         name: 'Rivendell',
         color: '#7ec8e3',
         reason:
-          '9 ranged troops â€” Recruit/Bowman/Archer/Marksman/Marchwarden (bow), Horse Archer/Rider of Himring (mounted). Elven accuracy compensates for numbers',
+          '9 ranged troops — Recruit/Bowman/Archer/Marksman/Marchwarden (bow), Horse Archer/Rider of Himring (mounted). Elven accuracy compensates for numbers',
       },
       { name: 'Umbar', color: '#5a8a8a', reason: '4 ranged troops in small roster. Weapons not yet implemented' },
     ],
@@ -886,7 +886,7 @@ const gradeColors: Record<string, string> = {
   B: '#6a9fd4',
   C: '#a0a0a0',
   D: '#d46a6a',
-  'â€”': 'rgba(255,255,255,0.2)',
+  '—': 'rgba(255,255,255,0.2)',
 };
 
 const totalCultures = cultures.length + elvenCultures.length;
@@ -1453,6 +1453,13 @@ const detailedPages = [
     gap: 1.5rem;
   }
 
+  /* One column that never grows past the screen: the wide tables scroll inside their own box on phones. */
+  .balance-shell,
+  .page-intro,
+  .section-block {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .page-intro {
     display: grid;
     gap: 0.8rem;
@@ -1909,7 +1916,7 @@ const detailedPages = [
   @media (max-width: 1180px) {
     .overview-grid,
     .comparison-layout {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 

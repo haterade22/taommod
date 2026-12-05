@@ -7,7 +7,8 @@ export function metaDescription(text: string, max = 155): string {
   if (clean.length <= max) return clean;
 
   // Whole sentences that fit (at least half the room, so a tiny first sentence does not leave it nearly empty).
-  const sentences = clean.match(/[^.!?]+[.!?]+(?=\s|$)/g) ?? [];
+  // A sentence ends at . ! or ? followed by a space or the end, so dots inside "1.5.7" do not split it.
+  const sentences = clean.match(/\S.*?[.!?]+(?=\s|$)/g) ?? [];
   let kept = '';
   for (const sentence of sentences) {
     const next = (kept + sentence).trim();
