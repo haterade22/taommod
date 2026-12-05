@@ -418,7 +418,7 @@ const ogImage = imageSize(ogImageName) ? ogImageName : undefined;
 const totalLordCount = clansWithLords.reduce((sum, clan) => sum + clan.lords.length, 0);
 const troopLevelRange = allTroops.length
   ? `${Math.min(...allTroops.map((troop) => troop.level))}-${Math.max(...allTroops.map((troop) => troop.level))}`
-  : 'Pending';
+  : '';
 const leaderName =
   (kingdom.owner ? lordById.get(kingdom.owner)?.name : '') || initialClan?.leader?.name || kingdom.rulerTitle;
 const troopHeaderCols = [
@@ -532,8 +532,21 @@ const troopHeaderCols = [
       </section>
 
       <p class="stat-line">
-        <span><strong>{allTroops.length}</strong> troops in {troopGroups.length || 0} classes</span>
-        <span>levels <strong>{troopLevelRange}</strong></span>
+        {
+          allTroops.length > 0 ? (
+            <>
+              <span>
+                <strong>{allTroops.length}</strong> {allTroops.length === 1 ? 'troop' : 'troops'} in{' '}
+                {troopGroups.length} {troopGroups.length === 1 ? 'class' : 'classes'}
+              </span>
+              <span>
+                levels <strong>{troopLevelRange}</strong>
+              </span>
+            </>
+          ) : (
+            <span>No troop tree of its own</span>
+          )
+        }
         <span><strong>{clansWithLords.length}</strong> clans</span>
         <span><strong>{totalLordCount}</strong> named lords</span>
       </p>
@@ -623,7 +636,7 @@ const troopHeaderCols = [
           ) : allTroops.length > 0 ? (
             <TroopTree troops={allTroops} culture={troopCulture} instanceId={troopCulture} />
           ) : (
-            <p class="pending-state">Troop data for this faction is not available in the XML set yet.</p>
+            <p class="pending-state">{displayName} has no troop tree of its own in the current version of TAOM.</p>
           )
         }
       </section>

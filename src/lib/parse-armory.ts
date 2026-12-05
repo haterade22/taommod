@@ -42,7 +42,8 @@ export function parseArmory(): ArmorItem[] {
           id: item['@_id'] || '',
           name: stripLocKey(item['@_name'] || ''),
           mesh: item['@_mesh'] || '',
-          culture: culture,
+          // The thenn folder is more mercenary gear; listing it as its own culture showed "Mercenary" twice.
+          culture: culture === 'thenn' ? 'mercenary' : culture,
           type: item['@_Type'] || '',
           slot: item['@_Type'] === 'HorseHarness' ? 'Mount' : slot,
           weight: parseFloat(item['@_weight']) || 0,

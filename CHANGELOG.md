@@ -3,6 +3,18 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [3.21.1] — 5 Dec 2026 — Small fixes from the site check
+
+- Balance Overview: the dashes that showed as "â€”" are proper dashes again, and the page fits a phone screen (the
+  wide tables scroll inside their box).
+- Armoury and Weaponry fit a phone screen; the Armoury's culture filter lists "Mercenary" once.
+- Lords: realm names with accents show correctly in the filter (Âbanissa, Angáladh, Shaghâna).
+- Features: the search and link-preview text no longer starts in the middle of "1.5.7".
+- Faction pages: Âbanissa and Khand say plainly that they have no troop tree of their own; factions with one troop
+  read "1 troop in 1 class".
+- Balance pages: removed the "In the future …" lines, and the Armour Balancing page now says Lothlorien armour is in
+  the game.
+
 ## [3.21.0] — 4 Dec 2026 — Features page for TAOM v2.0.42 and v2.0.43
 
 - Features page updated: the public build is now TAOM v2.0.42 and the supporter build TAOM v2.0.43.

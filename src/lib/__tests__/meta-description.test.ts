@@ -14,6 +14,14 @@ describe('metaDescription', () => {
     expect(out).toContain('Second sentence also fits nicely.');
   });
 
+  it('does not split a sentence at the dots of a version number', () => {
+    const text =
+      'Every feature of TAOM on Bannerlord 1.5.7, in the public and the supporter build: careers, sieges and more. This second sentence is long enough that it cannot fit in the search result any more.';
+    const out = metaDescription(text);
+    expect(out.startsWith('Every feature of TAOM on Bannerlord 1.5.7, in the public')).toBe(true);
+    expect(out.endsWith('more.')).toBe(true);
+  });
+
   it('cuts at a word with an ellipsis when no sentence fits', () => {
     const text = 'word '.repeat(80);
     const out = metaDescription(text);

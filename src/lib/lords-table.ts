@@ -4,13 +4,16 @@
  */
 import { getCultureDisplayName, isHiddenCulture, parseAllLords, type Lord } from './parse-xml';
 
-/** "clan_empire_west_2" -> "Empire West 2" (the label the table shows for clans and kingdoms). */
+/**
+ * "clan_empire_west_2" -> "Empire West 2" (the label the table shows for clans and kingdoms). Only the first letter of
+ * each word is raised, so names with accents ("Âbanissa", "Angáladh") keep their spelling.
+ */
 export function formatMetaLabel(value: string): string {
   return value
     .replace(/^clan_/, '')
     .replace(/^kingdom_/, '')
     .replace(/_/g, ' ')
-    .replace(/\b\w/g, (char) => char.toUpperCase());
+    .replace(/(^|\s)(\S)/g, (_match, space: string, char: string) => space + char.toUpperCase());
 }
 
 /** Lords shown on the table (hidden cultures left out), in data order. */
