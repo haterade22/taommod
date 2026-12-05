@@ -3,6 +3,18 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [3.20.1] — 4 Dec 2026 — Download page matches the current install guide
+
+- The Download page now follows the team's current install guide for TAOM v2.0.42 on Bannerlord 1.5.7: what to check
+  first, the two download ways (TAOM Launcher, or ModDB with v2.0.41) and a note that Nexus Mods only has the old
+  1.4.8 build, removing old TAOM folders, install steps for both ways, the full 15-entry load order, the War Sails
+  warning, adding your own mods and a final checklist.
+- Bannerlord 1.5.7 is described as Steam's default version (Betas tab set to None) instead of a beta branch.
+- The install video now plays from YouTube, and only loads once you press play.
+- Troubleshooting: updated fixes for DLL, dependency and texture errors, a full shader cleanup section (the map shader
+  folder is now TAOM_Map), OneDrive save problems, launcher version warnings, a game that won't launch, and what to
+  include when asking for help. Its load order now points to the Download page instead of keeping a second copy.
+
 ## [3.20.0] — 29 Nov 2026 — A more Middle-earth look
 
 - One warm ink-black and gold colour scheme on every page. Links are gold instead of blue, and faint grey text is
