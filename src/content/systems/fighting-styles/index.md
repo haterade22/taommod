@@ -6,7 +6,7 @@ status: development
 teaser: 'Almost every soldier now fights in a style of his own, and every people has a way of war that all its soldiers share.'
 header: ./header.webp
 date: 2026-12-06
-built: 2026-12-05
+built: 2026-12-06
 source: 'fighting-styles/newsletter/newsletter.md'
 ---
 Friends of the Free Peoples, and servants of the Shadow,
@@ -42,7 +42,7 @@ The brief was short. Elves should be **agile, precise and ultra efficient**. Dwa
 
 Precise and ultra efficient came easily: every elf now ignores a small part of the armour of the man he hits. Agile was the hard one. We checked, and a faster swing barely matters, because a soldier waits far longer between blows than the swing itself takes. So the elves got their edge from precision, not speed.
 
-The dwarves got all three of their words. Their rage grows as they get hurt. Their grudge is an extra 5% damage against orcs, goblins and Uruks. And their stubbornness is the simplest rule of all: below half health, a dwarf does not run. The goblins remember too: their way of war does 5% more damage to dwarves.
+The dwarves got all three of their words. Their rage grows as they get hurt. Their grudge is an extra 2% damage against orcs, goblins and Uruks. And their stubbornness is the simplest rule of all: below half health, a dwarf does not run. The goblins remember too: their way of war does 3% more damage to dwarves.
 
 ## Deep dive I: five rarities
 
@@ -66,7 +66,7 @@ The specialist tiers from December multiply a role's bonuses for a kingdom's tro
 
 Four styles change as the fight goes on. **Rage** starts at +1% and jumps to +17% once the man drops below 60% of his health. **Blood-Fury** wakes up sooner, at 65%, hits harder, and below 40% the berserker never routs. **Controlled Rage** starts higher and climbs less: +6%, then +18% below half health. **Oathbound**, the Unique style of Erebor's Royal Warden and the King's Guard of Thorin's Halls, climbs the same way and also takes 3% less damage from every blow.
 
-Now add the dwarves' way of war. An Erebor elite with Controlled Rage also carries Khazad Resolve, so below half health the two add up: **+30% melee damage**, and he will not run. That is the controlled rage from the brief: steady when he is fresh, and at his most dangerous when he should be falling.
+Now add the dwarves' way of war. An Erebor elite with Controlled Rage also carries Khazad Resolve, so below half health the two add up: **+26% melee damage**, and he will not run. That is the controlled rage from the brief: steady when he is fresh, and at his most dangerous when he should be falling.
 
 No style costs a man any defence. An early idea did: a rage that lowered his guard. The simulator showed it lost more than it gained, so it never made it in.
 
@@ -76,7 +76,7 @@ No style costs a man any defence. An early idea did: a rage that lowered his gua
 
 36 troops carry a Unique style, and there are 18 of those styles, so each one belongs to one, two or a handful of troops. They are the same troops that carry the Unique specialty of their kingdom.
 
-- The Palace Guard of Mirkwood fights **Ultra Efficient**: it ignores 4% of every man's armour and hits 6% harder. That is the brief's own phrase, given to the one troop who earns it.
+- The Palace Guard of Mirkwood fights **Ultra Efficient**: it ignores 4% of every man's armour and hits 5% harder. That is the brief's own phrase, given to the one troop who earns it.
 - Erebor's Royal Warden and the King's Guard of Thorin's Halls are **Oathbound**: +6% melee damage, 3% less damage taken, and another +12% below half health.
 - Gondor's Swan Knights ride with the **Swan Lance**, and the Riders of Rohan with the **King's Riddermark**, both with a bonus against mounted men.
 - The Bowmasters of Lothlórien draw the **Starlit Volley**, and Dale's Dalian Barding the **Black Arrow Draw**.
@@ -95,10 +95,10 @@ A way of war belongs to a people, not to a troop. Every soldier and every hero o
 
 ![The ways of war of the Free Peoples](./06_ways_free.webp)
 
-- **Elven Precision**: ignores 2% of the armour of the man hit.
-- **Khazad Resolve**: the grudge against orcs, and the dwarf who will not run.
+- **Elven Precision**: ignores 1.5% of the armour of the man hit.
+- **Khazad Resolve**: the grudge against orcs, a hide that takes 3% less from missiles, and the dwarf who will not run.
 - **Gondorian Discipline**: 3% less damage from every blow.
-- **Rohirric Charge**: harder blows, and more of them against a mounted man.
+- **Rohirric Charge**: harder blows and arrows, and more damage against a mounted man.
 
 ![The ways of war of the Neutral Peoples](./07_ways_neutral.webp)
 
@@ -118,13 +118,15 @@ How strong should a style be? We did not want to guess, so we built a battle sim
 
 Before we trusted it, we checked it against 215 battles recorded in the game. The time between blows came out within a tenth of a second of the real battles (5.75 and 5.81 seconds).
 
-Several plans went through it. One looked great on paper, but its Unique troops came out ahead in 70 to 71.5 fights of 100. Far too strong, so we dropped it. The plan that won gives every rarity a band it must stay in, and a check measures every melee style against its band.
+Several plans went through it. One looked great on paper, but its Unique troops came out ahead in 70 to 71.5 fights of 100. Far too strong, so we dropped it. The plan that won gives every rarity a band it must stay in, and a check measures every style of the foot soldiers and the archers against its band.
 
-The run of 5 December: the ways of war came out at 52.3 to 54.1. Normal styles 52.9, Uncommon 55.4, Rare 56.9, Legendary 58.8, Unique 60.7. The strongest way and style together, Isengard's White Hand Drill with Unstoppable Frenzy, reached 63.7. No single troop went above 69.6.
+The latest run, on the values in this build: the ways of war came out at 52.3 to 53.9. Normal styles 52.8, Uncommon 55.3, Rare 57.1, Legendary 58.8, Unique 60.7. The strongest way and style together were two archer pairs, the Dúnedain Vigil with the Dúnedain Mark and Haradrim Swiftness with the Serpent Bow, at 63.8. No single foot soldier or archer went above 67.8.
+
+One pair sits right on the edge. Isengard's White Hand Drill with Unstoppable Frenzy read 63.7 in that run, but with other dice it crosses the limit of 64 in some runs. It is on our list to tune.
+
+The archers are in these numbers too. The simulator now fights bow and crossbow troops as well, and its first run showed the bow styles too strong: the Unique bows came out about three points over the top of their band. We cut them back, and in the latest run every bow style stays inside its band. Riders have a test of their own, but no bands yet, so we will judge them in real battles.
 
 We want an edge, not a decider. A Unique fighter should win more of his duels; your numbers, your ground and your orders should still win the battle.
-
-One honest gap: the 14 ranged styles are not in these numbers yet, because the simulator fights in melee only. We will judge the archers in real battles.
 
 ## What's next
 
