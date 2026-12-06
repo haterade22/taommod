@@ -13,7 +13,7 @@ Friends of the Free Peoples, and servants of the Shadow,
 
 This newsletter is about one new system: **Fighting Styles** and **Ways of War**. Almost every soldier in Tales From the Age of Men now fights in a style of his own, and every people has a way of war that all its soldiers share. Both sit on top of the troop roles you met in December.
 
-*Status: built and reviewed, coming to the Development Build. No real battle has run it yet, so every strength number below comes from our battle simulator, and a few of them can still change.*
+*Status: built and reviewed, coming to the Development Build. It has run in our first test battles in the game, but no player has fought with it yet, so every strength number below comes from our battle simulator, and a few of them can still change.*
 
 **The short version**
 - **46 fighting styles** in five rarities, from Normal to Unique, on 1,129 troops
