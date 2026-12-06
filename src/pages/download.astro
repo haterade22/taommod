@@ -37,7 +37,6 @@ const finalChecks = [
 ---
 
 <BaseLayout
-  preloadImage="/images/download/block-background.webp"
   title="Download"
   description="Download and install TAOM - Tales From the Age of Men for Bannerlord"
   hideNav={true}
@@ -51,6 +50,7 @@ const finalChecks = [
     <main class="page-shell">
       <section class="hero-panel">
         <div class="hero-copy">
+          <p class="hero-kicker">Tales From the Age of Men</p>
           <h1>Download and install TAOM for Bannerlord 1.5.7</h1>
           <span class="ring-rule" aria-hidden="true"></span>
           <p class="intro-copy">
@@ -515,34 +515,37 @@ const finalChecks = [
     background: var(--surface-card);
   }
 
+  /* Newsletter plate: the dark ground and double gold rule of the Systems essays, so the text reads clearly. */
   .hero-copy {
-    background:
-      linear-gradient(180deg, rgba(12, 9, 8, 0.34), rgba(8, 7, 7, 0.6)),
-      url('/images/download/block-background.webp') center / cover no-repeat;
-    padding: 3rem;
-    border-color: var(--hairline-gold);
+    position: relative;
+    padding: 2.5rem 3rem;
+    border: 1px solid rgba(217, 180, 95, 0.48);
+    background: linear-gradient(180deg, #1c1712, #120f0b);
   }
 
   .hero-copy::before {
     content: '';
     position: absolute;
-    inset: 0;
+    inset: 6px;
+    border: 1px solid rgba(217, 180, 95, 0.26);
     pointer-events: none;
-    background: url('/images/download/block-overlay.webp') center / 100% 100% no-repeat;
   }
 
-  .hero-copy::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: url('/images/download/block-border.webp') center / 100% 100% no-repeat;
-    pointer-events: none;
-    z-index: 2;
+  .hero-kicker {
+    margin: 0;
+    color: var(--gold);
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
   }
 
-  .hero-copy > * {
-    position: relative;
-    z-index: 3;
+  .hero-panel .hero-copy h1 {
+    color: var(--gold-bright);
+  }
+
+  .hero-copy .intro-copy {
+    color: var(--text-1);
   }
 
   .hero-card {
