@@ -368,7 +368,7 @@ export const DESCRIPTION_FLAGS: Record<string, WeaponFlags> = {
   Dagger: { meleeWeapon: true, notUsableWithOneHand: false, wideGrip: false },
   Javelin: { meleeWeapon: true, notUsableWithOneHand: false, wideGrip: false },
   ThrowingAxe: { meleeWeapon: true, notUsableWithOneHand: false, wideGrip: false },
-  // LOTRAOM custom descriptions
+  // TAOM custom descriptions
   uruk_two_handed: { meleeWeapon: true, notUsableWithOneHand: true, wideGrip: false },
   uruk_twoHandedPolearm_Pike: { meleeWeapon: true, notUsableWithOneHand: true, wideGrip: true },
   uruk_twoHandedPolearm_Bracing: { meleeWeapon: true, notUsableWithOneHand: true, wideGrip: true },
@@ -390,7 +390,7 @@ export const TEMPLATE_DESCRIPTIONS: Record<string, string[]> = {
   Javelin: ['Javelin'],
   ThrowingAxe: ['ThrowingAxe'],
   OneHandedPolearm: ['OneHandedPolearm'],
-  // LOTRAOM custom templates
+  // TAOM custom templates
   uruk_Pike: ['uruk_twoHandedPolearm_Pike', 'uruk_twoHandedPolearm_Bracing'],
   u_onehanded: ['uOneHandedSword'],
   u_twohanded: ['uruk_two_handed'],

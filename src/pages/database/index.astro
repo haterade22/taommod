@@ -4,28 +4,39 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { sizeAttrs } from '../../lib/image-size';
 import { srcsetFor } from '../../lib/responsive-image';
 
-type DatabaseCard = { href: string; title: string; image?: string; imageClass?: string; active?: boolean };
+type DatabaseCard = {
+  href: string;
+  title: string;
+  summary: string;
+  image?: string;
+  imageClass?: string;
+  active?: boolean;
+};
 
 const cards: DatabaseCard[] = [
   {
     href: '/troops/',
     title: 'Troops',
+    summary: 'Unit trees, tiers, skills and loadouts across every realm.',
     image: '/images/database/troops.webp',
     imageClass: 'card-figure-troops',
   },
   {
     href: '/lords/',
     title: 'Lords',
+    summary: 'Nobles, clan leaders, traits and skills across Middle-earth.',
     image: '/images/database/lords.webp',
     imageClass: 'card-figure-lords',
   },
   {
     href: '/armoury/',
     title: 'Armours',
+    summary: 'Head, body, cape, arm and leg protection by culture and tier.',
   },
   {
     href: '/weaponry/',
     title: 'Weapons',
+    summary: 'Blades, polearms, bows and TaleWorlds physics damage stats.',
   },
 ];
 ---
@@ -60,15 +71,7 @@ const cards: DatabaseCard[] = [
               </a>
 
               <a class="database-card" href={card.href} aria-label={`Open ${card.title} database`}>
-                <div class="card-canvas">
-                  <img
-                    class="card-layer card-layer-base"
-                    src="/images/database/background.webp"
-                    {...sizeAttrs('/images/database/background.webp')}
-                    srcset={srcsetFor('/images/database/background.webp')}
-                    sizes="(max-width: 760px) 9.5rem, 280px"
-                    alt=""
-                  />
+                <div class:list={['card-canvas', { 'has-figure': !!card.image }]}>
                   {card.image && (
                     <img
                       class:list={['card-figure', card.imageClass]}
@@ -79,25 +82,11 @@ const cards: DatabaseCard[] = [
                       alt=""
                     />
                   )}
-                  <img
-                    class="card-layer card-layer-watermark"
-                    src="/images/database/background-watermark.webp"
-                    {...sizeAttrs('/images/database/background-watermark.webp')}
-                    srcset={srcsetFor('/images/database/background-watermark.webp')}
-                    sizes="(max-width: 760px) 9.5rem, 280px"
-                    alt=""
-                    loading="eager"
-                    decoding="sync"
-                    fetchpriority="high"
-                  />
-                  <img
-                    class="card-layer card-layer-overlay"
-                    src="/images/database/border.webp"
-                    {...sizeAttrs('/images/database/border.webp')}
-                    srcset={srcsetFor('/images/database/border.webp')}
-                    sizes="(max-width: 760px) 9.5rem, 280px"
-                    alt=""
-                  />
+                  <div class="card-caption">
+                    {!card.image && <span class="ring-rule ring-rule--center card-rule" aria-hidden="true" />}
+                    <p class="card-summary">{card.summary}</p>
+                    <span class="card-cta">Open {card.title.toLowerCase()}</span>
+                  </div>
                 </div>
               </a>
             </article>
@@ -145,7 +134,7 @@ const cards: DatabaseCard[] = [
   .database-page {
     min-height: 100vh;
     padding: 2rem;
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: var(--font-reading);
   }
 
   .page-intro h1,
@@ -254,54 +243,117 @@ const cards: DatabaseCard[] = [
   .database-card {
     display: block;
     width: 100%;
+    color: inherit;
     text-decoration: none;
-    outline: 1px solid transparent;
-    outline-offset: 3px;
-    transition: outline-color 220ms ease;
   }
 
   .database-card:hover,
   .database-card:focus-visible {
-    outline-color: var(--hairline-gold);
+    text-decoration: none;
+  }
+
+  .database-card:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+    border-radius: 4px;
   }
 
   .card-canvas {
     position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     width: 100%;
-    aspect-ratio: 573 / 1141;
+    aspect-ratio: 3 / 4;
     overflow: hidden;
+    border: 1px solid var(--hairline-gold);
+    border-radius: 4px;
+    background:
+      radial-gradient(circle at 50% 28%, rgba(217, 180, 95, 0.14), transparent 62%),
+      linear-gradient(180deg, #1d1713 0%, #120e0b 62%, #0a0807 100%);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    transition:
+      border-color 220ms ease,
+      box-shadow 220ms ease;
   }
 
-  .card-layer,
+  .card-canvas::before {
+    content: '';
+    position: absolute;
+    inset: 0.45rem;
+    border: 1px solid rgba(217, 180, 95, 0.22);
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  .card-canvas.has-figure {
+    justify-content: flex-end;
+  }
+
+  .card-canvas.has-figure::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10, 8, 7, 0.08) 38%, rgba(10, 8, 7, 0.92) 84%);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .database-card:hover .card-canvas,
+  .database-card:focus-visible .card-canvas {
+    border-color: var(--gold);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  }
+
   .card-figure {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
+    z-index: 1;
+    object-fit: cover;
+    object-position: center 15%;
     pointer-events: none;
   }
 
-  .card-layer {
-    object-fit: cover;
+  .card-figure-troops {
+    object-position: center top;
   }
 
-  .card-layer-base {
-    z-index: 1;
-  }
-
-  .card-layer-watermark {
-    z-index: 2;
-    opacity: 0.9;
-  }
-
-  .card-figure {
+  .card-caption {
+    position: relative;
     z-index: 3;
-    object-fit: contain;
-    object-position: center bottom;
+    display: grid;
+    gap: 0.65rem;
+    padding: 1.35rem 1.25rem;
+    text-align: center;
   }
 
-  .card-layer-overlay {
-    z-index: 4;
+  .card-rule {
+    width: min(10rem, 80%);
+    margin-bottom: 0.15rem;
+  }
+
+  .card-summary {
+    margin: 0;
+    color: var(--text-2);
+    font-size: 0.98rem;
+    line-height: 1.45;
+  }
+
+  .card-cta {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    transition: color 180ms ease;
+  }
+
+  .database-card:hover .card-cta,
+  .database-card:focus-visible .card-cta {
+    color: var(--gold-bright);
   }
 
   @media (max-width: 1180px) {
@@ -389,7 +441,16 @@ const cards: DatabaseCard[] = [
     }
 
     .database-card {
-      width: min(100%, 9.5rem);
+      width: 100%;
+    }
+
+    .card-caption {
+      gap: 0.45rem;
+      padding: 0.85rem 0.7rem;
+    }
+
+    .card-summary {
+      font-size: 0.86rem;
     }
   }
 </style>

@@ -46,10 +46,10 @@ const tiers: RecruitmentTier[] = [
 ];
 
 const tierColors: Record<RecruitmentTier['id'], string> = {
-  regular: '#4caf50',
-  noble: '#ab47bc',
-  regional: '#42a5f5',
-  unique: '#ffa726',
+  regular: '#6fd66a',
+  noble: '#c28bff',
+  regional: '#9fb7d9',
+  unique: '#ff3b2e',
 };
 
 const tacticalNotes = [
@@ -273,7 +273,7 @@ const tacticalNotes = [
   .recruitment-page {
     min-height: 100vh;
     padding: 2rem 0.5rem;
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: var(--font-reading);
   }
 
   .topbar-wrap {
@@ -392,22 +392,22 @@ const tacticalNotes = [
 
   .is-regular,
   .is-regular-text {
-    color: #4caf50;
+    color: var(--rarity-uncommon);
   }
 
   .is-noble,
   .is-noble-text {
-    color: #ab47bc;
+    color: var(--rarity-rare);
   }
 
   .is-regional,
   .is-regional-text {
-    color: #42a5f5;
+    color: #9fb7d9;
   }
 
   .is-unique,
   .is-unique-text {
-    color: #ffa726;
+    color: var(--rarity-unique);
   }
 
   .tier-ledger {
@@ -524,26 +524,26 @@ const tacticalNotes = [
     align-items: center;
     justify-content: center;
     gap: 0.15rem;
-    color: #fff;
+    color: #15120b;
     font-size: 0.76rem;
     font-weight: 700;
     text-align: center;
   }
 
   .bar-segment.is-regular {
-    background: #4caf50;
+    background: var(--rarity-uncommon);
   }
 
   .bar-segment.is-noble {
-    background: #ab47bc;
+    background: var(--rarity-rare);
   }
 
   .bar-segment.is-regional {
-    background: #42a5f5;
+    background: #9fb7d9;
   }
 
   .bar-segment.is-unique {
-    background: #ffa726;
+    background: var(--rarity-unique);
   }
 
   .composition-copy p {

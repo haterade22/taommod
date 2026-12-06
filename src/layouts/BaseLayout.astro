@@ -3,6 +3,7 @@ import CookieNotice from '../components/CookieNotice.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import Topbar from '../components/Topbar.astro';
 import { ClientRouter } from 'astro:transitions';
+import { COUNTER_URL, counterScript } from '../lib/counter';
 import { imageSize as readImageSize } from '../lib/image-size';
 import { metaDescription } from '../lib/meta-description';
 import { jsonLdScript, type JsonLd } from '../lib/structured-data';
@@ -79,6 +80,7 @@ const imageSize = image.startsWith('/') ? readImageSize(image) : null;
     <meta name="theme-color" content="#0d0908" />
     <script type="application/ld+json" is:inline set:html={jsonLdScript(structuredData)} />
     <link rel="sitemap" href="/sitemap.xml" />
+    <link rel="alternate" type="application/rss+xml" title="TAOM Systems" href="/systems/rss.xml" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <!-- Icon and name when the site is saved to a phone's home screen. -->
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -86,6 +88,7 @@ const imageSize = image.startsWith('/') ? readImageSize(image) : null;
     <link rel="preload" href="/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin />
     {preloadImage && <link rel="preload" href={preloadImage} as="image" fetchpriority="high" />}
     <ClientRouter />
+    {COUNTER_URL && <script is:inline set:html={counterScript(COUNTER_URL)} />}
     <!-- Without JavaScript there is no pager, so show every table row (global.css shows only the first rows until
          the pager has run). -->
     <noscript

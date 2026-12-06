@@ -5,9 +5,11 @@ import { fileURLToPath } from 'node:url';
 import Topbar from '../components/Topbar.astro';
 import galleryDates from '../data/gallery-dates.json';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { parseGalleryCaption } from '../lib/gallery-caption';
 
 type GalleryItem = {
   alt: string;
+  artist: string | null;
   filename: string;
   height: number;
   href: string;
@@ -16,6 +18,7 @@ type GalleryItem = {
   mimeType: string;
   modifiedAt: number;
   orientation: 'landscape' | 'portrait' | 'square';
+  subject: string;
   title: string;
   width: number;
 };
@@ -212,11 +215,13 @@ const galleryItems: GalleryItem[] = readdirSync(galleryDirectory, { withFileType
     const orientation: GalleryItem['orientation'] =
       width === height ? 'square' : width > height ? 'landscape' : 'portrait';
     const title = titleFromFilename(filename);
+    const { subject, artist } = parseGalleryCaption(filename);
     const href = webAssetHref(filename, kind === 'image' ? '.webp' : extension);
     const thumbHref = kind === 'image' ? webAssetHref(filename, '-thumb.webp') : href;
 
     return {
-      alt: `${title} gallery ${kind}`,
+      alt: artist ? `${subject} by ${artist}` : subject,
+      artist,
       filename,
       height,
       href,
@@ -225,6 +230,7 @@ const galleryItems: GalleryItem[] = readdirSync(galleryDirectory, { withFileType
       mimeType: mimeTypeForExtension(extension),
       modifiedAt,
       orientation,
+      subject,
       title,
       width,
     };
@@ -283,10 +289,8 @@ const galleryItems: GalleryItem[] = readdirSync(galleryDirectory, { withFileType
                   )}
                 </div>
                 <figcaption>
-                  <span class="gallery-title">{item.title}</span>
-                  <span class="gallery-meta">
-                    {item.width} x {item.height}
-                  </span>
+                  <span class="gallery-title">{item.subject}</span>
+                  {item.artist && <span class="gallery-meta">By {item.artist}</span>}
                 </figcaption>
               </figure>
             </article>
@@ -325,7 +329,7 @@ const galleryItems: GalleryItem[] = readdirSync(galleryDirectory, { withFileType
   .gallery-page {
     min-height: 100vh;
     padding: 2rem;
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: var(--font-reading);
   }
 
   .page-intro h1,

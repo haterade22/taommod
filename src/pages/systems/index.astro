@@ -1,0 +1,191 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import SystemsStyles from '../../components/SystemsStyles.astro';
+import Topbar from '../../components/Topbar.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { sortEssays, STATUS_LABELS, TRACKS } from '../../lib/systems';
+
+const essays = sortEssays((await getCollection('systems')).map((e) => ({ ...e.data, slug: e.id })));
+const tracks = TRACKS.filter((t) => essays.some((e) => e.track === t));
+const formatter = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<BaseLayout
+  title="Systems"
+  description="Illustrated essays on how TAOM plays: fighting styles, troop roles, sieges, kingdoms and the tools around the mod."
+  hideNav={true}
+  hideFooter={true}
+  bodyClass="taom-systems-body"
+  mainClass="taom-systems-main"
+>
+  <SystemsStyles />
+  <div class="systems-page">
+    <Topbar />
+
+    <main class="systems-shell">
+      <header class="systems-head">
+        <p class="systems-kicker">Tales From the Age of Men</p>
+        <h1>Systems</h1>
+        <span class="ring-rule" aria-hidden="true"></span>
+        <p class="systems-lead">
+          One illustrated essay for each system: what it does, where you see it in the game, and which build has it.
+        </p>
+      </header>
+
+      <div class="systems-filter" role="group" aria-label="Show essays by group">
+        <button type="button" class="is-on" data-track="all">All</button>
+        {
+          tracks.map((t) => (
+            <button type="button" data-track={t}>
+              {t}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="systems-grid">
+        {
+          essays.map((e) => (
+            <a class="systems-card systems-plate" href={`/systems/${e.slug}/`} data-track={e.track}>
+              <Image src={e.header} alt="" width={640} loading="lazy" />
+              <span class="systems-card-meta">
+                <span class="systems-card-track">{e.track}</span>
+                <span class="systems-badge" data-status={e.status}>
+                  {STATUS_LABELS[e.status]}
+                </span>
+              </span>
+              <strong>{e.title}</strong>
+              <span class="systems-card-teaser">{e.teaser}</span>
+              <span class="systems-card-date">{formatter.format(e.date)}</span>
+            </a>
+          ))
+        }
+      </div>
+    </main>
+  </div>
+</BaseLayout>
+
+<script>
+  // Group filter: shows the cards of one group; it stays on the page and sends nothing anywhere.
+  const init = () => {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.systems-filter button');
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        buttons.forEach((x) => x.classList.toggle('is-on', x === b));
+        document.querySelectorAll<HTMLElement>('.systems-card').forEach((card) => {
+          card.hidden = b.dataset.track !== 'all' && card.dataset.track !== b.dataset.track;
+        });
+      }),
+    );
+  };
+  document.addEventListener('astro:page-load', init);
+</script>
+
+<style>
+  :global(body.taom-systems-body) {
+    background-color: var(--surface-deep);
+  }
+
+  .systems-head {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 48rem;
+  }
+
+  .systems-lead {
+    margin: 0;
+    color: var(--text-2);
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+
+  .systems-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .systems-filter button {
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--border-color);
+    background: transparent;
+    color: var(--text-2);
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+
+  .systems-filter button.is-on,
+  .systems-filter button:hover {
+    border-color: var(--nl-gold);
+    color: var(--nl-gold2);
+  }
+
+  .systems-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+    gap: 1.25rem;
+  }
+
+  .systems-card {
+    display: grid;
+    gap: 0.55rem;
+    align-content: start;
+    padding: 0.75rem 0.75rem 1rem;
+    color: var(--text-1);
+    text-decoration: none;
+  }
+
+  .systems-card[hidden] {
+    display: none;
+  }
+
+  .systems-card:hover {
+    text-decoration: none;
+    border-color: var(--nl-gold);
+  }
+
+  .systems-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .systems-card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .systems-card-track {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    color: var(--nl-gold);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .systems-card strong {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    color: var(--nl-gold2);
+    font-size: 1.1rem;
+    line-height: 1.25;
+  }
+
+  .systems-card-teaser {
+    color: var(--text-2);
+    line-height: 1.5;
+  }
+
+  .systems-card-date {
+    color: var(--text-3);
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 760px) {
+    .systems-page {
+      padding: 1rem;
+    }
+  }
+</style>

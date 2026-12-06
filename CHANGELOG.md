@@ -3,6 +3,24 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.0.0] — 6 Dec 2026 — Systems essays and a new look
+
+- New Systems section: one illustrated essay for each system, what it does, where you see it in the game, and which
+  build has it. Filter the essays by group, or follow them by RSS at /systems/rss.xml.
+- News now lists the Systems essays and the Development newsletter. The copy of the Patreon posts is gone: news comes
+  to this site first, and Patreon gets it after.
+- The builds have their real names everywhere: Public Build, Development Build and Tester Build. The program is the
+  TAOM Launcher.
+- The home page has one band under the buttons: the newest system we built, the newest newsletter, and the Public
+  Build's version.
+- Community lists Discord, Systems, YouTube, ModDB, Patreon, Boosty and Afdian. The Roadmap says six active developers
+  make the mod.
+- Gold colours and EB Garamond text across the site, in the style of the newsletters. The page headers of Community,
+  Changelog, Cookie Policy and Discord Bot use the newsletter's dark plate, so their text is easy to read.
+- Database: the Armours and Weapons cards get the same dark frame as Troops and Lords.
+- Features, Roadmap, Troops, Gallery, Download and the balance pages follow the new names and the new look.
+- /mod-info/roadmap now opens the Roadmap.
+
 ## [3.21.1] — 5 Dec 2026 — Small fixes from the site check
 
 - Balance Overview: the dashes that showed as "â€”" are proper dashes again, and the page fits a phone screen (the

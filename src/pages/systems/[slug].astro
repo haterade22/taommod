@@ -1,0 +1,329 @@
+---
+import { getImage, Image } from 'astro:assets';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import SystemsStyles from '../../components/SystemsStyles.astro';
+import Topbar from '../../components/Topbar.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { discordTeaser, essayUrl, nextEssay, STATUS_LABELS } from '../../lib/systems';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('systems');
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry, all: entries } }));
+}
+
+interface Props {
+  entry: CollectionEntry<'systems'>;
+  all: CollectionEntry<'systems'>[];
+}
+
+const { entry, all } = Astro.props;
+const essay = { ...entry.data, slug: entry.id };
+const { Content } = await render(entry);
+const next = nextEssay(
+  all.map((e) => ({ ...e.data, slug: e.id })),
+  essay.slug,
+);
+// Link previews show the essay's own header picture.
+const preview = await getImage({ src: essay.header, width: 1200, format: 'jpeg' });
+const formatter = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<BaseLayout
+  title={essay.title}
+  description={essay.teaser}
+  image={preview.src}
+  hideNav={true}
+  hideFooter={true}
+  bodyClass="taom-systems-body"
+  mainClass="taom-systems-main"
+>
+  <SystemsStyles />
+  <div class="systems-page">
+    <Topbar />
+
+    <main class="systems-shell essay-shell">
+      <nav class="page-breadcrumb"><a href="/systems/">Systems</a> / {essay.track}</nav>
+
+      <article class="essay systems-plate">
+        <header class="essay-head">
+          <p class="systems-kicker">TAOM system essay · {essay.track}</p>
+          <h1>{essay.title}</h1>
+          <p class="essay-meta">
+            <span class="systems-badge" data-status={essay.status}>{STATUS_LABELS[essay.status]}</span>
+            <span>{formatter.format(essay.date)}</span>
+          </p>
+          <div class="diamond-rule" aria-hidden="true"><span></span></div>
+        </header>
+
+        <Image class="essay-header" src={essay.header} alt="" width={1200} loading="eager" />
+
+        <div class="essay-body">
+          <Content />
+        </div>
+      </article>
+
+      <footer class="essay-foot">
+        {
+          next ? (
+            <a class="systems-button" href={`/systems/${next.slug}/`}>
+              Next: {next.title}
+            </a>
+          ) : (
+            <a class="systems-button" href="/systems/">
+              All systems
+            </a>
+          )
+        }
+        <button class="systems-button" type="button" data-copy={essayUrl(essay.slug)}>Copy link</button>
+        <button class="systems-button" type="button" data-copy={discordTeaser(essay)}>Copy Discord text</button>
+        <span class="essay-copied" aria-live="polite"></span>
+      </footer>
+    </main>
+  </div>
+</BaseLayout>
+
+<script>
+  // Copy buttons: put the essay's taommod.com link or its Discord text on the clipboard.
+  const init = () => {
+    document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) =>
+      b.addEventListener('click', async () => {
+        await navigator.clipboard.writeText(b.dataset.copy ?? '');
+        const note = document.querySelector('.essay-copied');
+        if (note) note.textContent = 'Copied';
+      }),
+    );
+  };
+  document.addEventListener('astro:page-load', init);
+</script>
+
+<style>
+  :global(body.taom-systems-body) {
+    background-color: var(--surface-deep);
+  }
+
+  .essay-shell {
+    width: min(100%, 60rem);
+  }
+
+  .essay {
+    padding: 2.25rem 2.5rem 2.5rem;
+  }
+
+  .essay-head {
+    display: grid;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .essay-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem;
+    margin: 0;
+    color: var(--text-2);
+  }
+
+  .diamond-rule {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin: 0.35rem 0 0.25rem;
+  }
+
+  .diamond-rule::before,
+  .diamond-rule::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--nl-gold-dim), var(--nl-gold));
+  }
+
+  .diamond-rule::after {
+    background: linear-gradient(90deg, var(--nl-gold), var(--nl-gold-dim), transparent);
+  }
+
+  .diamond-rule span {
+    width: 0.48rem;
+    height: 0.48rem;
+    transform: rotate(45deg);
+    border: 1px solid var(--nl-gold);
+    background: var(--nl-gold-dim);
+    flex: none;
+  }
+
+  .essay-header {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid var(--nl-gold-dim);
+  }
+
+  .essay-body {
+    margin-top: 1.75rem;
+    font-size: 1.12rem;
+    line-height: 1.75;
+    color: var(--text-1);
+  }
+
+  .essay-body :global(h2) {
+    margin: 2.25rem 0 0.75rem;
+    color: var(--nl-gold2);
+    font-size: 1.5rem;
+  }
+
+  .essay-body :global(h3) {
+    margin: 1.75rem 0 0.5rem;
+    color: var(--nl-gold);
+    font-size: 1.15rem;
+  }
+
+  .essay-body :global(p),
+  .essay-body :global(ul),
+  .essay-body :global(ol) {
+    margin: 0 0 1rem;
+  }
+
+  .essay-body :global(ul),
+  .essay-body :global(ol) {
+    padding-left: 1.4rem;
+  }
+
+  .essay-body :global(strong) {
+    color: var(--nl-gold2);
+  }
+
+  .essay-body :global(hr) {
+    border: 0;
+    margin: 2rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .essay-body :global(hr::before),
+  .essay-body :global(hr::after) {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--nl-gold-dim), var(--nl-gold));
+  }
+
+  .essay-body :global(hr::after) {
+    background: linear-gradient(90deg, var(--nl-gold), var(--nl-gold-dim), transparent);
+  }
+
+  .essay-body :global(img) {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 1.25rem 0;
+    border: 1px solid var(--nl-gold-dim);
+  }
+
+  /* HTML blocks of the board letter: a captioned shot, two shots side by side, numbered badges on a picture. */
+  .essay-body :global(.shot) {
+    margin: 1.25rem 0;
+    border: 1px solid var(--nl-gold-dim);
+  }
+
+  .essay-body :global(.shot img),
+  .essay-body :global(.callouts img) {
+    margin: 0;
+    border: 0;
+  }
+
+  .essay-body :global(.shot p) {
+    margin: 0;
+    padding: 0.75rem 1.1rem 0.9rem;
+    background: #15110c;
+  }
+
+  .essay-body :global(.shot b),
+  .essay-body :global(.key b) {
+    color: var(--nl-gold2);
+  }
+
+  .essay-body :global(.pair) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .essay-body :global(.pair .shot) {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+  }
+
+  .essay-body :global(.pair .shot p) {
+    flex: 1;
+  }
+
+  .essay-body :global(.pair .shot img) {
+    height: 15rem;
+    object-fit: cover;
+  }
+
+  .essay-body :global(.callouts) {
+    position: relative;
+    margin: 1.25rem 0;
+  }
+
+  .essay-body :global(.badge) {
+    position: absolute;
+    transform: translate(-50%, 0);
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+    background: var(--nl-gold2);
+    color: #14110d;
+    font:
+      bold 1.2rem/2.1rem 'EB Garamond',
+      Georgia,
+      'Times New Roman',
+      serif;
+    text-align: center;
+    box-shadow: 0 0 0 3px #14110d;
+  }
+
+  .essay-body :global(em) {
+    color: var(--text-2);
+  }
+
+  .essay-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .essay-copied {
+    color: #c4e29f;
+  }
+
+  @media (max-width: 760px) {
+    .systems-page {
+      padding: 1rem;
+    }
+
+    .essay {
+      padding: 1.25rem;
+    }
+
+    .essay-body {
+      font-size: 1.02rem;
+    }
+
+    .essay-body :global(.pair) {
+      grid-template-columns: 1fr;
+    }
+
+    .essay-body :global(.badge) {
+      width: 1.5rem;
+      height: 1.5rem;
+      font-size: 0.9rem;
+      line-height: 1.5rem;
+    }
+  }
+</style>

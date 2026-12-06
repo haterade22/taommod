@@ -54,17 +54,17 @@ const finalChecks = [
           <h1>Download and install TAOM for Bannerlord 1.5.7</h1>
           <span class="ring-rule" aria-hidden="true"></span>
           <p class="intro-copy">
-            The current public build is v2.0.42, for Bannerlord 1.5.7. Get it with the TAOM Launcher, which downloads
+            The current Public Build is v2.0.42, for Bannerlord 1.5.7. Get it with the TAOM Launcher, which downloads
             the mod and puts the files in place for you, or from ModDB, which still has v2.0.41. Pick one and don’t mix
             them.
           </p>
 
           <div class="hero-actions">
-            <a class="hero-button hero-button-primary" href="https://lotraom.com/" target="_blank" rel="noopener">
-              Download Launcher
+            <a class="taom-btn taom-btn-primary hero-button" href="https://lotraom.com/" target="_blank" rel="noopener">
+              Download TAOM Launcher
             </a>
             <a
-              class="hero-button hero-button-secondary"
+              class="taom-btn taom-btn-secondary hero-button"
               href="https://www.moddb.com/mods/tales-from-the-age-of-men/downloads"
               target="_blank"
               rel="noopener"
@@ -124,7 +124,7 @@ const finalChecks = [
             <div class="stack-item">
               <h3>TAOM Launcher (easier)</h3>
               <p>
-                Download it from <a href="https://lotraom.com/" target="_blank" rel="noopener">lotraom.com</a>. It
+                Download the <a href="https://lotraom.com/" target="_blank" rel="noopener">TAOM Launcher</a>. It
                 installs and updates v2.0.42 for you.
               </p>
             </div>
@@ -475,7 +475,7 @@ const finalChecks = [
   .download-page {
     min-height: 100vh;
     padding: 2rem;
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: var(--font-reading);
   }
 
   .hero-panel h1,
@@ -601,53 +601,12 @@ const finalChecks = [
     margin-top: 1.75rem;
   }
 
-  .hero-button,
-  .card-link,
-  .mini-button {
+  .hero-button {
     display: inline-grid;
     place-items: center;
     min-width: 12rem;
     padding: 0.9rem 1.2rem;
-    border: 1px solid var(--hairline-gold);
-    border-radius: 4px;
-    color: var(--text-1);
-    font-weight: 600;
     letter-spacing: 0.02em;
-    background: transparent;
-    transition:
-      color 180ms ease,
-      border-color 180ms ease,
-      background 180ms ease;
-  }
-
-  .hero-button:hover,
-  .card-link:hover,
-  .mini-button:hover {
-    color: var(--text-1);
-    text-decoration: none;
-    border-color: var(--accent);
-    background: var(--surface-raised);
-  }
-
-  .hero-button-primary,
-  .card-link {
-    border-color: var(--accent);
-    background: var(--accent);
-    color: #15120b;
-  }
-
-  .hero-button-primary:hover,
-  .card-link:hover {
-    border-color: var(--accent-hover);
-    background: var(--accent-hover);
-    color: #15120b;
-  }
-
-  .hero-button-secondary,
-  .mini-button.is-secondary {
-    color: #d9cdbd;
-    background: rgba(19, 15, 13, 0.72);
-    border-color: rgba(128, 101, 62, 0.4);
   }
 
   .hero-card-list,
@@ -754,7 +713,10 @@ const finalChecks = [
     padding: 1rem;
     font: inherit;
     color: var(--text-1);
-    background: linear-gradient(180deg, rgba(12, 9, 8, 0.55), rgba(8, 7, 7, 0.85)), var(--surface-deep);
+    background:
+      linear-gradient(180deg, rgba(12, 9, 8, 0.58), rgba(8, 7, 7, 0.84)),
+      url('/images/installinstructions-poster.webp') center / cover no-repeat,
+      var(--surface-deep);
     cursor: pointer;
     transition: background 180ms ease;
   }
@@ -782,13 +744,16 @@ const finalChecks = [
   }
 
   .video-facade-note {
-    color: var(--text-3);
+    color: var(--text-2);
     font-size: 0.85rem;
   }
 
   .video-facade:hover,
   .video-facade:focus-visible {
-    background: linear-gradient(180deg, rgba(12, 9, 8, 0.45), rgba(8, 7, 7, 0.8)), var(--surface-raised);
+    background:
+      linear-gradient(180deg, rgba(12, 9, 8, 0.44), rgba(8, 7, 7, 0.74)),
+      url('/images/installinstructions-poster.webp') center / cover no-repeat,
+      var(--surface-raised);
   }
 
   .video-facade:hover .video-facade-play,

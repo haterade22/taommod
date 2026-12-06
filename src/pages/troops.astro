@@ -368,7 +368,7 @@ const headerCols = [
   .troops-page {
     min-height: 100vh;
     padding: 2rem 0.5rem;
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: var(--font-reading);
   }
 
   .page-intro h1,
@@ -410,7 +410,7 @@ const headerCols = [
   }
 
   .page-breadcrumb a {
-    color: #d7b26c;
+    color: var(--link);
     text-decoration: none;
   }
 
@@ -464,7 +464,7 @@ const headerCols = [
   .balance-callout a {
     display: inline-flex;
     margin-top: 1rem;
-    color: #d19a33;
+    color: var(--gold);
     font-weight: 600;
     font-size: 0.95rem;
   }
@@ -530,7 +530,7 @@ const headerCols = [
   .control-field input:focus,
   .control-field select:focus {
     outline: none;
-    border-color: #d19a33;
+    border-color: var(--gold);
     box-shadow: 0 0 0 1px rgba(209, 154, 51, 0.22);
   }
 
@@ -618,7 +618,7 @@ const headerCols = [
   }
 
   .realm-tab.is-selected {
-    color: #d19a33;
+    color: var(--gold);
     border-color: rgba(205, 153, 52, 0.62);
     background: rgba(16, 13, 10, 0.92);
   }
@@ -667,27 +667,27 @@ const headerCols = [
   }
 
   .troops-page .data-table {
-    min-width: 132rem;
-    width: 100%;
+    width: max-content;
+    min-width: 100%;
     border-collapse: separate;
     border-spacing: 0 6px;
-    font-size: 0.5rem;
+    font-size: 13px;
   }
 
   .troops-page .data-table th {
     top: 0;
     background: rgba(18, 16, 14, 0.96);
-    color: #f6efe6 !important;
-    font-size: 0.65rem;
+    color: var(--text-1);
+    font-size: 12px;
     font-weight: 700;
     line-height: 1.18;
     letter-spacing: 0.02em;
     border-bottom: 1px solid rgba(120, 89, 38, 0.45);
-    white-space: normal;
+    white-space: nowrap;
   }
 
   .troops-page .data-table th:hover {
-    color: #d39a3a !important;
+    color: var(--gold-bright);
     background: rgba(24, 21, 18, 0.98);
   }
 
@@ -757,22 +757,8 @@ const headerCols = [
 <!-- Row styles are global: the rows come from TroopsRows.astro, which has no scoping class. -->
 <style is:global>
   .troops-page .data-table td {
-    padding: 0.38rem 0.56rem;
-  }
-
-  .troops-page .data-table tbody td:nth-child(1),
-  .troops-page .data-table tbody td:nth-child(2),
-  .troops-page .data-table tbody td:nth-child(3),
-  .troops-page .data-table tbody td:nth-child(4),
-  .troops-page .data-table tbody td:nth-child(5),
-  .troops-page .data-table tbody td:nth-child(6),
-  .troops-page .data-table tbody td:nth-child(7),
-  .troops-page .data-table tbody td:nth-child(8),
-  .troops-page .data-table tbody td:nth-child(9),
-  .troops-page .data-table tbody td:nth-child(10),
-  .troops-page .data-table tbody td:nth-child(11) {
-    font-size: 0.7rem;
-    line-height: 1.24;
+    padding: 0.45rem 0.65rem;
+    line-height: 1.3;
   }
 
   .troops-page .data-table th[data-col='name'],
@@ -826,17 +812,23 @@ const headerCols = [
       linear-gradient(90deg, rgba(var(--culture-rgb), 0.34), rgba(18, 16, 14, 0.98) 74%);
   }
 
-  .troops-page .data-table td.col-num {
-    color: rgba(247, 242, 236, 0.92) !important;
+  .troops-page .data-table tbody tr[data-culture] td.col-num {
+    background: #0f0e0d;
     text-shadow: none;
   }
 
+  .troops-page .data-table tbody tr[data-culture]:hover td.col-num {
+    background: #141210;
+  }
+
   .troops-page .data-table td.skill-zero {
-    color: rgba(235, 226, 216, 0.42) !important;
+    color: var(--text-3);
+    font-weight: 400;
   }
 
   .troops-page .data-table .col-id {
     color: rgba(239, 230, 218, 0.72);
+    font-size: 12px;
   }
 
   .troops-page .data-table td.section-start {
