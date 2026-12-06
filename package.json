@@ -15,6 +15,7 @@
     "check": "astro check",
     "test": "vitest",
     "test:ci": "vitest run",
+    "test:counter": "node --test counter/test/server.test.js counter/test/loadtest.test.js",
     "sync:turntables": "node scripts/sync-turntable-videos.mjs",
     "sync:turntables:all": "node scripts/sync-turntable-videos.mjs --all",
     "prepare": "husky"
