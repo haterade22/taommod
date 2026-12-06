@@ -1,7 +1,25 @@
 ---
+import { getCollection } from 'astro:content';
 import Topbar from '../components/Topbar.astro';
+import features from '../data/features.json';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { selectHomeBand } from '../lib/home-band';
 import { srcsetFor } from '../lib/responsive-image';
+
+const systemEntries = await getCollection('systems');
+const essays = systemEntries.map((entry) => ({
+  slug: entry.id,
+  title: entry.data.title,
+  date: entry.data.date,
+  order: entry.data.order,
+  status: entry.data.status,
+  track: entry.data.track,
+  built: entry.data.built,
+}));
+const homeBand = selectHomeBand({
+  essays,
+  publicBuild: features.builds.public,
+});
 ---
 
 <BaseLayout
@@ -54,9 +72,35 @@ import { srcsetFor } from '../lib/responsive-image';
         </div>
 
         <div class="home-hero-actions">
-          <a class="home-download-button" href="/download/">Download</a>
-          <a class="home-secondary-button" href="/database/">Browse Database</a>
+          <a class="taom-btn taom-btn-primary home-action-button" href="/download/">Download</a>
+          <a class="taom-btn taom-btn-secondary home-action-button" href="/database/">Troops, lords and armour</a>
         </div>
+
+        <section class="home-band" aria-label="Latest from TAOM">
+          {
+            homeBand.system && (
+              <a class="home-band-item" href={homeBand.system.href}>
+                <span class="home-band-kicker">Latest system</span>
+                <strong class="home-band-title">{homeBand.system.title}</strong>
+                <span class="home-band-meta">{homeBand.system.statusLabel}</span>
+              </a>
+            )
+          }
+          {
+            homeBand.newsletter && (
+              <a class="home-band-item" href={homeBand.newsletter.href}>
+                <span class="home-band-kicker">Latest newsletter</span>
+                <strong class="home-band-title">{homeBand.newsletter.title}</strong>
+                <span class="home-band-meta">{homeBand.newsletter.dateLabel}</span>
+              </a>
+            )
+          }
+          <a class="home-band-item" href={homeBand.publicBuild.href}>
+            <span class="home-band-kicker">Public Build</span>
+            <strong class="home-band-title">TAOM {homeBand.publicBuild.modVersion}</strong>
+            <span class="home-band-meta">Released {homeBand.publicBuild.releasedLabel}</span>
+          </a>
+        </section>
       </div>
     </main>
 
@@ -219,8 +263,8 @@ import { srcsetFor } from '../lib/responsive-image';
     flex: 1;
     position: relative;
     isolation: isolate;
-    padding: 2rem;
-    font-family: Georgia, 'Times New Roman', serif;
+    padding: 1.5rem 2rem;
+    font-family: var(--font-reading);
     display: grid;
     grid-template-rows: auto 1fr;
   }
@@ -250,8 +294,7 @@ import { srcsetFor } from '../lib/responsive-image';
   }
 
   .home-hero-copy p,
-  .home-download-button,
-  .home-secondary-button {
+  .home-action-button {
     font-family: 'Cinzel', 'Times New Roman', serif;
   }
 
@@ -259,7 +302,7 @@ import { srcsetFor } from '../lib/responsive-image';
     position: relative;
     display: grid;
     place-items: center;
-    padding: 2rem 1rem;
+    padding: 1.25rem 1rem;
   }
 
   .home-landing-glow {
@@ -276,13 +319,13 @@ import { srcsetFor } from '../lib/responsive-image';
     width: min(100%, 72rem);
     display: grid;
     justify-items: center;
-    gap: 1.75rem;
+    gap: 1.35rem;
     text-align: center;
   }
 
   .home-hero-logo {
     display: block;
-    width: min(44rem, 90vw);
+    width: min(40rem, 90vw);
     height: auto;
   }
 
@@ -312,41 +355,79 @@ import { srcsetFor } from '../lib/responsive-image';
     margin-top: 0.5rem;
   }
 
-  .home-download-button,
-  .home-secondary-button {
+  .home-action-button {
     display: inline-grid;
     place-items: center;
     min-width: 15rem;
     padding: 1.15rem 2rem;
     font-size: clamp(1rem, 1.2vw, 1.25rem);
-    font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
-    transition:
-      color 180ms ease,
-      background-color 180ms ease,
-      border-color 180ms ease;
   }
 
-  .home-download-button {
-    color: #ece7e0;
-    background: rgba(57, 41, 32, 0.94);
-    border: 1px solid rgba(234, 221, 200, 0.18);
+  .home-band {
+    width: min(100%, 66rem);
+    margin-top: 0.75rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--gold-dim);
+    border-bottom: 1px solid var(--gold-dim);
+    background: rgba(13, 9, 8, 0.72);
+    text-align: left;
   }
 
-  .home-secondary-button {
-    color: #d6c9ba;
-    background: rgba(19, 15, 13, 0.72);
-    border: 1px solid rgba(128, 101, 62, 0.4);
-  }
-
-  .home-download-button:hover,
-  .home-secondary-button:hover {
-    color: #fff3de;
+  .home-band-item {
+    display: grid;
+    gap: 0.28rem;
+    align-content: start;
+    padding: 0.85rem 1.1rem;
+    color: var(--text-1);
     text-decoration: none;
-    background: rgba(78, 57, 44, 0.96);
-    border-color: var(--hairline-gold);
+    transition: background 180ms ease;
+  }
+
+  .home-band-item + .home-band-item {
+    border-left: 1px solid rgba(138, 111, 54, 0.4);
+  }
+
+  .home-band-item:hover,
+  .home-band-item:focus-visible {
+    background: rgba(217, 180, 95, 0.08);
+    text-decoration: none;
+  }
+
+  .home-band-item:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: -2px;
+  }
+
+  .home-band-kicker {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .home-band-title {
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--text-1);
+    transition: color 180ms ease;
+  }
+
+  .home-band-item:hover .home-band-title,
+  .home-band-item:focus-visible .home-band-title {
+    color: var(--gold-bright);
+  }
+
+  .home-band-meta {
+    font-family: var(--font-reading);
+    font-size: 0.92rem;
+    color: var(--text-2);
   }
 
   /* Bottom-left: the cookie notice uses the bottom-right corner. */
@@ -360,7 +441,7 @@ import { srcsetFor } from '../lib/responsive-image';
     width: 2.9rem;
     height: 2.9rem;
     padding: 0;
-    color: #d19a33;
+    color: var(--gold);
     background: rgba(16, 12, 10, 0.88);
     border: 1px solid rgba(128, 101, 62, 0.55);
     border-radius: 50%;
@@ -378,7 +459,7 @@ import { srcsetFor } from '../lib/responsive-image';
   }
 
   .home-music-toggle:focus-visible {
-    outline: 2px solid #d19a33;
+    outline: 2px solid var(--gold);
     outline-offset: 3px;
   }
 
@@ -418,10 +499,18 @@ import { srcsetFor } from '../lib/responsive-image';
       letter-spacing: 0.14em;
     }
 
-    .home-download-button,
-    .home-secondary-button {
+    .home-action-button {
       width: 100%;
       min-width: 0;
+    }
+
+    .home-band {
+      grid-template-columns: 1fr;
+    }
+
+    .home-band-item + .home-band-item {
+      border-left: 0;
+      border-top: 1px solid rgba(138, 111, 54, 0.4);
     }
   }
 </style>

@@ -1,8 +1,10 @@
 ---
-import { sizeAttrs } from '../../lib/image-size';
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import Topbar from '../../components/Topbar.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import newsFeed from '../../data/patreon-posts.json';
+import { truncateExcerpt } from '../../lib/excerpt';
+import { essayUrl, STATUS_LABELS } from '../../lib/systems';
 
 const formatter = new Intl.DateTimeFormat('en-US', {
   year: 'numeric',
@@ -15,65 +17,53 @@ const shortFormatter = new Intl.DateTimeFormat('en-US', {
   day: 'numeric',
 });
 
-const fallbackImage = '/images/logo.webp';
-// Our own pictures get width/height; Patreon's are sized by their card.
-const localSize = (src: string) => (src.startsWith('/') ? sizeAttrs(src) : {});
-// Patreon image links expire; show the logo instead of a broken image.
-const swapToFallback = `this.onerror=null;this.src='${fallbackImage}'`;
-
-const stripHtml = (value = '') =>
+const stripMarkdown = (value = '') =>
   value
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
     .replace(/<[^>]*>/g, ' ')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&#39;/g, "'")
-    .replace(/&quot;/g, '"')
+    .replace(/[#*_`>~]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 
-const truncate = (value: string, maxLength: number) =>
-  value.length > maxLength ? `${value.slice(0, maxLength).trimEnd()}...` : value;
-
-const extractFirstImage = (html = '') => html.match(/<img[^>]+src=["']([^"']+)["']/i)?.[1] ?? fallbackImage;
-
 const estimateReadingTime = (value = '') => {
-  const words = stripHtml(value).split(/\s+/).filter(Boolean).length;
+  const words = stripMarkdown(value).split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 180));
 };
 
-const posts = [...newsFeed.posts]
-  .sort((left, right) => {
-    const leftTime = left.publishedAt ? Date.parse(left.publishedAt) : 0;
-    const rightTime = right.publishedAt ? Date.parse(right.publishedAt) : 0;
-    return rightTime - leftTime;
-  })
-  .map((post, index) => {
-    const publishedDate = post.publishedAt ? new Date(post.publishedAt) : null;
-    const textSource = stripHtml(post.excerpt || post.html || '');
+const systemEntries = await getCollection('systems');
+
+const posts = [...systemEntries]
+  .sort((left, right) => right.data.date.getTime() - left.data.date.getTime() || right.data.order - left.data.order)
+  .map((entry, index) => {
+    const bodyText = stripMarkdown(entry.body ?? '');
+    const textSource =
+      bodyText.length > entry.data.teaser.length ? `${entry.data.teaser} ${bodyText}` : entry.data.teaser;
+    const href = `/systems/${entry.id}/`;
 
     return {
-      ...post,
-      publishedDate,
-      publishedLabel: publishedDate ? formatter.format(publishedDate) : 'Unpublished',
-      shortLabel: publishedDate ? shortFormatter.format(publishedDate) : 'Unpublished',
-      year: publishedDate ? String(publishedDate.getFullYear()) : 'unknown',
-      coverImage: extractFirstImage(post.html),
-      summary: truncate(textSource, index === 0 ? 520 : 180),
-      searchText: `${post.title} ${textSource}`.toLowerCase(),
-      readingTime: estimateReadingTime(post.html || post.excerpt || ''),
+      slug: entry.id,
+      title: entry.data.title,
+      track: entry.data.track,
+      statusLabel: STATUS_LABELS[entry.data.status],
+      header: entry.data.header,
+      href,
+      shareUrl: essayUrl(entry.id),
+      publishedLabel: formatter.format(entry.data.date),
+      shortLabel: shortFormatter.format(entry.data.date),
+      summary: truncateExcerpt(textSource, index === 0 ? 520 : 180),
+      readingTime: estimateReadingTime(entry.body || entry.data.teaser),
     };
   });
 
 const featuredPost = posts[0] ?? null;
 const feedPosts = posts.slice(1);
-const popularPosts = posts.slice(0, 5);
-const filterYears = [...new Set(posts.map((post) => post.year).filter((year) => year !== 'unknown'))];
-const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedAt)) : 'Pending';
+const latestEssays = posts.slice(0, 5);
 ---
 
 <BaseLayout
   title="News"
-  description="Recent TAOM development posts from Patreon."
+  description="Recent TAOM development updates and system essays on taommod.com."
   hideNav={true}
   hideFooter={true}
   bodyClass="taom-news-body"
@@ -90,63 +80,49 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
           <h1>Recent posts</h1>
           <span class="ring-rule" aria-hidden="true"></span>
         </div>
-
-        <div class="feed-tools"></div>
       </section>
+
+      <div class="systems-strip">
+        <p>System essays live on the site</p>
+        <a href="/systems/">Read all system essays →</a>
+      </div>
 
       {
         posts.length > 0 ? (
           <section class="feed-layout">
             <div class="feed-main">
               {featuredPost && (
-                <article
-                  class="featured-post news-entry"
-                  data-news-card
-                  data-year={featuredPost.year}
-                  data-search={featuredPost.searchText}
-                >
-                  <a class="featured-media" href={`/news/${featuredPost.slug}/`}>
-                    <img
-                      src={featuredPost.coverImage}
-                      {...localSize(featuredPost.coverImage)}
-                      alt={featuredPost.title}
-                      loading="eager"
-                      onerror={swapToFallback}
-                    />
+                <article class="featured-post news-entry">
+                  <a class="featured-media" href={featuredPost.href}>
+                    <Image src={featuredPost.header} alt={featuredPost.title} width={960} loading="eager" />
                   </a>
 
                   <div class="featured-body">
                     <div class="post-meta-line">
                       <span>{featuredPost.shortLabel}</span>
                       <span>{featuredPost.readingTime} min read</span>
+                      <span>{featuredPost.statusLabel}</span>
                     </div>
 
                     <h2>
-                      <a href={`/news/${featuredPost.slug}/`}>{featuredPost.title}</a>
+                      <a href={featuredPost.href}>{featuredPost.title}</a>
                     </h2>
 
                     <p class="featured-summary">{featuredPost.summary}</p>
 
                     <div class="featured-footer">
                       <div class="post-links">
-                        <a class="primary-link" href={`/news/${featuredPost.slug}/`}>
+                        <a class="primary-link" href={featuredPost.href}>
                           Show more
                         </a>
-                        {featuredPost.patreonUrl && (
-                          <a class="secondary-link" href={featuredPost.patreonUrl} target="_blank" rel="noreferrer">
-                            Patreon
-                          </a>
-                        )}
                       </div>
 
-                      <a
-                        class="share-link"
-                        href={featuredPost.patreonUrl || `/news/${featuredPost.slug}/`}
-                        target={featuredPost.patreonUrl ? '_blank' : undefined}
-                        rel={featuredPost.patreonUrl ? 'noreferrer' : undefined}
-                      >
-                        Share
-                      </a>
+                      <div class="share-control">
+                        <button class="share-link" type="button" data-share-url={featuredPost.shareUrl}>
+                          Share
+                        </button>
+                        <span class="share-status" aria-live="polite" data-share-status />
+                      </div>
                     </div>
                   </div>
                 </article>
@@ -154,59 +130,45 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
 
               <div class="post-stack">
                 {feedPosts.map((post) => (
-                  <article
-                    class="post-card news-entry"
-                    data-news-card
-                    data-year={post.year}
-                    data-search={post.searchText}
-                  >
-                    <a class="post-thumb" href={`/news/${post.slug}/`}>
-                      <img
-                        src={post.coverImage}
-                        {...localSize(post.coverImage)}
-                        alt={post.title}
-                        loading="lazy"
-                        onerror={swapToFallback}
-                      />
+                  <article class="post-card news-entry">
+                    <a class="post-thumb" href={post.href}>
+                      <Image src={post.header} alt={post.title} width={480} loading="lazy" />
                     </a>
 
                     <div class="post-copy">
                       <div class="post-meta-line">
                         <span>{post.shortLabel}</span>
                         <span>{post.readingTime} min read</span>
+                        <span>{post.statusLabel}</span>
                       </div>
 
                       <h3>
-                        <a href={`/news/${post.slug}/`}>{post.title}</a>
+                        <a href={post.href}>{post.title}</a>
                       </h3>
 
                       <p>{post.summary}</p>
 
                       <div class="post-links">
-                        <a class="primary-link" href={`/news/${post.slug}/`}>
+                        <a class="primary-link" href={post.href}>
                           Read post
                         </a>
-                        {post.patreonUrl && (
-                          <a class="secondary-link" href={post.patreonUrl} target="_blank" rel="noreferrer">
-                            Patreon
-                          </a>
-                        )}
+                        <div class="share-control">
+                          <button class="share-link" type="button" data-share-url={post.shareUrl}>
+                            Share
+                          </button>
+                          <span class="share-status" aria-live="polite" data-share-status />
+                        </div>
                       </div>
                     </div>
                   </article>
                 ))}
               </div>
-
-              <section class="empty-state" hidden data-news-empty>
-                <h2>No posts match that search yet.</h2>
-                <p>Try a different title keyword or switch back to all years.</p>
-              </section>
             </div>
 
             <div class="feed-sidebar">
               <section class="sidebar-card community-card">
                 <h2>Join the fellowship</h2>
-                <a class="community-link" href="https://discord.gg/taom" target="_blank" rel="noreferrer">
+                <a class="community-link" href="https://discord.gg/taom" target="_blank" rel="noopener">
                   <span>Get support, previews, and team updates on Discord</span>
                   <span class="community-arrow" aria-hidden="true">
                     {'>'}
@@ -214,39 +176,30 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
                 </a>
               </section>
 
-              <section class="sidebar-card popular-card" data-popular-card>
+              <section class="sidebar-card latest-card">
                 <div class="sidebar-heading">
-                  <h2>Popular posts</h2>
+                  <h2>Latest system essays</h2>
                 </div>
 
-                <div class="popular-list" data-popular-list>
-                  {popularPosts.map((post) => (
-                    <a
-                      class="popular-item"
-                      href={`/news/${post.slug}/`}
-                      data-popular-item
-                      data-year={post.year}
-                      data-search={post.searchText}
-                    >
-                      <img
-                        src={post.coverImage}
-                        {...localSize(post.coverImage)}
-                        alt={post.title}
-                        loading="lazy"
-                        onerror={swapToFallback}
-                      />
+                <div class="latest-list">
+                  {latestEssays.map((essay) => (
+                    <a class="latest-item" href={essay.href}>
+                      <Image src={essay.header} alt={essay.title} width={200} loading="lazy" />
                       <span>
-                        <strong>{post.title}</strong>
-                        <small>{post.publishedLabel}</small>
+                        <strong>{essay.title}</strong>
+                        <small>{essay.publishedLabel}</small>
                       </span>
                     </a>
                   ))}
                 </div>
               </section>
 
-              <section class="sidebar-card sync-card">
-                <h2>Updated {syncLabel}</h2>
-                <p>{posts.length} posts from Patreon.</p>
+              <section class="sidebar-card feed-rss-card">
+                <h2>Follow by RSS</h2>
+                <p>{posts.length} system essays published on the site.</p>
+                <a class="primary-link" href="/systems/rss.xml">
+                  Subscribe via RSS
+                </a>
               </section>
             </div>
           </section>
@@ -259,6 +212,28 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
     </main>
   </div>
 </BaseLayout>
+
+<script>
+  const initNewsShare = () => {
+    document.querySelectorAll<HTMLButtonElement>('[data-share-url]').forEach((button) => {
+      if (button.dataset.bound === 'true') return;
+      button.dataset.bound = 'true';
+      button.addEventListener('click', async () => {
+        const url = button.dataset.shareUrl ?? '';
+        const status = button.parentElement?.querySelector<HTMLElement>('[data-share-status]');
+        if (!url) return;
+        try {
+          await navigator.clipboard.writeText(url);
+          if (status) status.textContent = 'Copied';
+        } catch {
+          if (status) status.textContent = url;
+        }
+      });
+    });
+  };
+
+  document.addEventListener('astro:page-load', initNewsShare);
+</script>
 
 <style>
   :global(body.taom-news-body) {
@@ -288,7 +263,7 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
   .news-page {
     min-height: 100vh;
     padding: 2rem 0.5rem;
-    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    font-family: var(--font-reading);
   }
 
   .topbar-wrap {
@@ -323,7 +298,8 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
   .sidebar-card h2,
   .empty-state h2 {
     margin: 0;
-    color: #ffffff;
+    color: var(--text-1);
+    font-family: var(--font-display);
   }
 
   .feed-heading h1 {
@@ -333,8 +309,36 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
     letter-spacing: 0;
   }
 
-  .feed-tools {
-    display: none;
+  .systems-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    padding: 0.9rem 1.25rem;
+    border: 1px solid var(--hairline-gold);
+    border-radius: 4px;
+    background: var(--surface-card);
+  }
+
+  .systems-strip p {
+    margin: 0;
+    color: var(--text-1);
+    font-family: var(--font-display);
+    font-size: 1rem;
+  }
+
+  .systems-strip a {
+    color: var(--link);
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .systems-strip a:hover {
+    color: var(--gold-bright);
+    text-decoration: underline;
   }
 
   .featured-post,
@@ -379,7 +383,7 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
 
   .featured-media img,
   .post-thumb img,
-  .popular-item img {
+  .latest-item img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -397,19 +401,19 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
     display: flex;
     flex-wrap: wrap;
     gap: 0.9rem;
-    color: rgba(255, 255, 255, 0.64);
+    color: var(--text-2);
     font-size: 0.96rem;
   }
 
   .featured-body h2 {
-    font-size: clamp(2rem, 3.6vw, 3rem);
-    line-height: 1.05;
+    font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+    line-height: 1.1;
     letter-spacing: 0;
   }
 
   .featured-body h2 a,
   .post-copy h3 a,
-  .popular-item,
+  .latest-item,
   .community-link {
     color: inherit;
     text-decoration: none;
@@ -417,7 +421,7 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
 
   .featured-body h2 a:hover,
   .post-copy h3 a:hover,
-  .popular-item:hover strong,
+  .latest-item:hover strong,
   .community-link:hover span:first-child {
     text-decoration: underline;
   }
@@ -427,7 +431,7 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
   .sidebar-card p,
   .empty-state p {
     margin: 0;
-    color: rgba(255, 255, 255, 0.84);
+    color: var(--text-2);
     line-height: 1.6;
   }
 
@@ -440,27 +444,36 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
     align-items: center;
   }
 
-  .post-links {
-    justify-content: start;
+  .share-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
   }
 
   .primary-link,
-  .secondary-link,
   .share-link {
-    color: #f6e1bb;
+    color: var(--link);
     text-decoration: none;
     font-weight: 700;
   }
 
+  .share-link {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+  }
+
   .primary-link:hover,
-  .secondary-link:hover,
   .share-link:hover {
+    color: var(--gold-bright);
     text-decoration: underline;
   }
 
-  .secondary-link,
-  .share-link {
-    color: rgba(246, 225, 187, 0.72);
+  .share-status {
+    color: #8fc48a;
+    font-size: 0.88rem;
   }
 
   .post-stack {
@@ -486,8 +499,8 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
   }
 
   .post-copy h3 {
-    font-size: 1.55rem;
-    line-height: 1.05;
+    font-size: 1.45rem;
+    line-height: 1.15;
     letter-spacing: 0;
   }
 
@@ -504,8 +517,8 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
   }
 
   .sidebar-card h2 {
-    font-size: 1.5rem;
-    line-height: 1.05;
+    font-size: 1.4rem;
+    line-height: 1.1;
     letter-spacing: 0;
   }
 
@@ -536,12 +549,12 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
     aspect-ratio: 1;
     border-radius: 4px;
     background: rgba(255, 255, 255, 0.16);
-    color: #ffffff;
+    color: var(--text-1);
     font-size: 1.25rem;
     line-height: 1;
   }
 
-  .popular-card {
+  .latest-card {
     gap: 1rem;
   }
 
@@ -550,38 +563,39 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
     gap: 0.5rem;
   }
 
-  .popular-list {
+  .latest-list {
     display: grid;
     gap: 0.85rem;
   }
 
-  .popular-item {
+  .latest-item {
     display: grid;
     grid-template-columns: 5rem minmax(0, 1fr);
     gap: 0.8rem;
     align-items: center;
   }
 
-  .popular-item img {
+  .latest-item img {
     aspect-ratio: 1.1 / 1;
     border-radius: 4px;
     background: #0b0b0b;
   }
 
-  .popular-item span {
+  .latest-item span {
     display: grid;
     gap: 0.3rem;
   }
 
-  .popular-item strong {
-    color: #ffffff;
-    font-size: 1.02rem;
-    line-height: 1.15;
+  .latest-item strong {
+    color: var(--text-1);
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    line-height: 1.2;
   }
 
-  .popular-item small {
-    color: rgba(255, 255, 255, 0.64);
-    font-size: 0.92rem;
+  .latest-item small {
+    color: var(--text-2);
+    font-size: 0.9rem;
   }
 
   .empty-state {
@@ -637,17 +651,11 @@ const syncLabel = newsFeed.syncedAt ? formatter.format(new Date(newsFeed.syncedA
     }
 
     .featured-body h2 {
-      font-size: clamp(1.9rem, 8vw, 2.5rem);
+      font-size: clamp(1.6rem, 7vw, 2.2rem);
     }
 
     .post-copy h3 {
-      font-size: 1.3rem;
+      font-size: 1.25rem;
     }
-  }
-
-  /* Fallback logo (expired Patreon picture): show the whole logo instead of a cropped part. */
-  img[src='/images/logo.webp'] {
-    object-fit: contain !important;
-    padding: 1.5rem;
   }
 </style>

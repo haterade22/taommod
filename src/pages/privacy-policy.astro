@@ -1,6 +1,7 @@
 ---
 import Topbar from '../components/Topbar.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { COUNTER_PRIVACY_TEXT, COUNTER_URL } from '../lib/counter';
 ---
 
 <BaseLayout
@@ -21,9 +22,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <h1>How privacy works on TAOM today.</h1>
           <span class="ring-rule" aria-hidden="true"></span>
           <p class="intro-copy">
-            TAOM is a static site with a very small data footprint. Based on the current codebase, the site does not run
-            analytics, ad tracking, user accounts, or on-site contact forms. Most browsing can happen without directly
-            providing personal information to the site itself.
+            We run no ad trackers and collect no personal data. TAOM is a static site with no analytics, user accounts,
+            or on-site contact forms, so you can browse without giving the site any personal information.
           </p>
         </div>
 
@@ -35,7 +35,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             </div>
             <div class="summary-item">
               <span class="summary-label">Usage tracking</span>
-              <strong>No analytics stack found in site code</strong>
+              <strong>None</strong>
             </div>
             <div class="summary-item">
               <span class="summary-label">Third parties</span>
@@ -49,10 +49,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <article class="policy-card policy-card-featured">
           <h2>Very little is collected directly by the website</h2>
           <p>
-            Based on the current implementation, TAOM does not directly collect names, email addresses, account
-            profiles, payment information, or support messages through the website itself. There is no on-site account
-            system or submission form in the current pages.
+            We do not collect names, email addresses, account profiles, payment details, or support messages through
+            this website. There is no on-site account system or submission form.
           </p>
+          {COUNTER_URL && <p>{COUNTER_PRIVACY_TEXT}</p>}
         </article>
 
         <article class="policy-card">
@@ -66,9 +66,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <article class="policy-card">
           <h2>External links and media have their own privacy rules</h2>
           <p>
-            TAOM links out to services such as Patreon, Discord, YouTube, and ModDB, and some mirrored news content may
-            load Patreon-hosted images. If you interact with those services, they may collect and process personal data
-            according to their own privacy policies.
+            TAOM links out to services such as Discord, YouTube, ModDB, Patreon, Boosty, and Afdian. If you visit or
+            interact with those services, they may collect and process personal data under their own privacy policies.
           </p>
         </article>
 
@@ -129,7 +128,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .policy-page {
     min-height: 100vh;
     padding: 2rem;
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: var(--font-reading);
   }
 
   .page-shell {

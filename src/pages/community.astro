@@ -1,12 +1,82 @@
 ---
 import Topbar from '../components/Topbar.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+// The same page the co-op tools' Donate button opens.
+const PATREON_URL = 'https://www.patreon.com/lotrtrtaom';
+
+interface ChannelCard {
+  title: string;
+  copy: string;
+  href: string;
+  linkTitle: string;
+  meta: string;
+  external: boolean;
+}
+
+const channels: ChannelCard[] = [
+  {
+    title: 'Discord',
+    copy: 'Discord is for help, bug reports, and talking with players and the team.',
+    href: 'https://discord.gg/taom',
+    linkTitle: 'Open Discord',
+    meta: 'discord.gg/taom',
+    external: true,
+  },
+  {
+    title: 'Systems',
+    copy: 'Long illustrated essays on how TAOM systems work and which build has each one.',
+    href: '/systems/',
+    linkTitle: 'Read System Essays',
+    meta: 'taommod.com/systems',
+    external: false,
+  },
+  {
+    title: 'Patreon',
+    copy: 'Donations that support development. Donors play the Development Build.',
+    href: PATREON_URL,
+    linkTitle: 'Open Patreon',
+    meta: 'patreon.com/lotrtrtaom',
+    external: true,
+  },
+  {
+    title: 'Boosty',
+    copy: 'Donations for Eastern Europe. Donors play the Development Build.',
+    href: 'https://boosty.to/taom',
+    linkTitle: 'Open Boosty',
+    meta: 'boosty.to/taom',
+    external: true,
+  },
+  {
+    title: 'Afdian',
+    copy: 'Donations through Afdian. Donors play the Development Build.',
+    href: 'https://afdian.com/a/ageofmen',
+    linkTitle: 'Open Afdian',
+    meta: 'afdian.com/a/ageofmen',
+    external: true,
+  },
+  {
+    title: 'YouTube',
+    copy: 'Install guides, battle showcases, and development videos.',
+    href: 'https://www.youtube.com/@haterade_industries',
+    linkTitle: 'Open YouTube',
+    meta: '@haterade_industries',
+    external: true,
+  },
+  {
+    title: 'ModDB',
+    copy: 'Public releases and manual downloads.',
+    href: 'https://www.moddb.com/mods/tales-from-the-age-of-men',
+    linkTitle: 'Open ModDB',
+    meta: 'moddb.com/mods/tales-from-the-age-of-men',
+    external: true,
+  },
+];
 ---
 
 <BaseLayout
-  preloadImage="/images/community/block-background.webp"
   title="Community"
-  description="Join the TAOM community on Discord, ModDB, and YouTube"
+  description="Where to find TAOM: Discord for help and talk, Systems for essays, YouTube for videos, ModDB for public releases, and Patreon, Boosty, and Afdian for donations."
   hideNav={true}
   hideFooter={true}
   bodyClass="taom-community-body"
@@ -18,29 +88,28 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <main class="page-shell">
       <section class="hero-panel">
         <div class="hero-copy">
-          <h1>Join the TAOM community wherever the project lives.</h1>
+          <p class="hero-kicker">Tales From the Age of Men</p>
+          <h1>Community</h1>
           <span class="ring-rule" aria-hidden="true"></span>
           <p class="intro-copy">
-            Follow development, ask for support, share feedback, and keep up with every public release across the main
-            TAOM channels.
+            Discord is for help and talk, Systems holds the long essays, YouTube has videos, ModDB hosts public
+            releases, and Patreon, Boosty, and Afdian take donations (donors play the Development Build).
           </p>
         </div>
 
         <div class="hero-actions-card">
           <div class="hero-actions">
-            <a class="hero-button hero-button-primary" href="https://discord.gg/taom" target="_blank" rel="noopener">
-              Join Discord
-            </a>
             <a
-              class="hero-button hero-button-secondary"
-              href="https://www.youtube.com/@haterade_industries"
+              class="taom-btn taom-btn-primary hero-button"
+              href="https://discord.gg/taom"
               target="_blank"
               rel="noopener"
             >
-              Watch YouTube
+              Join Discord
             </a>
+            <a class="taom-btn taom-btn-secondary hero-button" href="/systems/">Read Systems</a>
             <a
-              class="hero-button hero-button-secondary"
+              class="taom-btn taom-btn-secondary hero-button"
               href="https://www.moddb.com/mods/tales-from-the-age-of-men"
               target="_blank"
               rel="noopener"
@@ -51,34 +120,24 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
       </section>
 
-      <section class="feature-grid">
-        <article class="feature-card">
-          <h2>Follow the project on YouTube</h2>
-          <p>Watch behind-the-scenes progress, install guides, and showcase videos as new updates take shape.</p>
-          <a
-            class="community-link community-link-youtube"
-            href="https://www.youtube.com/@haterade_industries"
-            target="_blank"
-            rel="noopener"
-          >
-            <span class="community-link-title">Open YouTube Channel</span>
-            <span class="community-link-meta">@haterade_industries</span>
-          </a>
-        </article>
-
-        <article class="feature-card">
-          <h2>Join the Discord</h2>
-          <p>For mod help, direct assistance, community discussion, and team interaction, Discord is the main hub.</p>
-          <a
-            class="community-link community-link-discord"
-            href="https://discord.gg/taom"
-            target="_blank"
-            rel="noopener"
-          >
-            <span class="community-link-title">Join Discord Server</span>
-            <span class="community-link-meta">discord.gg/taom</span>
-          </a>
-        </article>
+      <section class="feature-grid" aria-label="TAOM channels">
+        {
+          channels.map((channel) => (
+            <article class="feature-card">
+              <h2>{channel.title}</h2>
+              <p>{channel.copy}</p>
+              <a
+                class="community-link"
+                href={channel.href}
+                target={channel.external ? '_blank' : undefined}
+                rel={channel.external ? 'noopener' : undefined}
+              >
+                <span class="community-link-title">{channel.linkTitle}</span>
+                <span class="community-link-meta">{channel.meta}</span>
+              </a>
+            </article>
+          ))
+        }
       </section>
     </main>
   </div>
@@ -112,13 +171,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .community-page {
     min-height: 100vh;
     padding: 2rem;
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: var(--font-reading);
   }
 
   .hero-panel h1,
   .feature-card h2,
   .hero-button {
-    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-family: var(--font-display);
   }
 
   .page-shell {
@@ -158,6 +217,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .feature-card {
     padding-top: 1.5rem;
     border-top: 1px solid var(--hairline);
+    display: grid;
+    align-content: start;
   }
 
   .feature-card h2 {
@@ -188,41 +249,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     place-items: center;
     min-width: 12rem;
     padding: 0.9rem 1.2rem;
-    border: 1px solid var(--hairline);
-    border-radius: 4px;
-    color: var(--text-1);
-    font-weight: 600;
     letter-spacing: 0.02em;
-    background: var(--surface-card);
-    transition:
-      color 180ms ease,
-      border-color 180ms ease,
-      background 180ms ease;
-  }
-
-  .hero-button:hover,
-  .hero-button:focus-visible {
-    text-decoration: none;
-    border-color: var(--hairline-gold);
-    background: var(--surface-raised);
-  }
-
-  .hero-button-primary {
-    border-color: var(--accent);
-    background: var(--accent);
-    color: #15120b;
-  }
-
-  .hero-button-primary:hover,
-  .hero-button-primary:focus-visible {
-    background: var(--accent-hover);
-    border-color: var(--accent-hover);
   }
 
   .feature-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2.5rem;
+    gap: 2rem 2.5rem;
   }
 
   .feature-card p {
@@ -252,7 +285,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     top: 50%;
     transform: translateY(-50%);
     color: var(--text-3);
-    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-family: var(--font-display);
     font-size: 1.7rem;
     line-height: 1;
     transition: color 180ms ease;
@@ -267,11 +300,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   .community-link:hover::after,
   .community-link:focus-visible::after {
-    color: var(--accent);
+    color: var(--gold);
   }
 
   .community-link-title {
-    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-family: var(--font-display);
     color: var(--text-1);
     font-size: 1.28rem;
     font-weight: 600;
@@ -310,37 +343,38 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     }
   }
 
-  /* Framed hero: the mod's own frame art around the page title. */
+  /* Newsletter plate: the dark ground and double gold rule of the Systems essays, so the text reads clearly. */
   .hero-copy {
     position: relative;
-    overflow: hidden;
-    padding: 3rem;
-    border: 1px solid rgba(151, 110, 51, 0.44);
-    background:
-      linear-gradient(180deg, rgba(12, 9, 8, 0.42), rgba(8, 7, 7, 0.7)),
-      url('/images/community/block-background.webp') center / cover no-repeat;
+    gap: 0.75rem;
+    padding: 2.5rem 3rem;
+    border: 1px solid rgba(217, 180, 95, 0.48);
+    background: linear-gradient(180deg, #1c1712, #120f0b);
   }
 
   .hero-copy::before {
     content: '';
     position: absolute;
-    inset: 0;
-    background: url('/images/community/block-overlay.webp') center / 100% 100% no-repeat;
+    inset: 6px;
+    border: 1px solid rgba(217, 180, 95, 0.26);
     pointer-events: none;
   }
 
-  .hero-copy::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: url('/images/community/block-border.webp') center / 100% 100% no-repeat;
-    pointer-events: none;
-    z-index: 2;
+  .hero-kicker {
+    margin: 0;
+    color: var(--gold);
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
   }
 
-  .hero-copy > * {
-    position: relative;
-    z-index: 3;
+  .hero-panel h1 {
+    color: var(--gold-bright);
+  }
+
+  .hero-copy .intro-copy {
+    color: var(--text-1);
   }
 
   @media (max-width: 760px) {

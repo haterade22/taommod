@@ -4,8 +4,9 @@ import { defineConfig } from 'astro/config';
 
 const site = 'https://taommod.com';
 
-// discord-bot is noindex; factions/gondor and factions/mordor are older addresses of factions/empire_w and empire_s.
-const sitemapExclude = new Set(['discord-bot/', 'factions/gondor/', 'factions/mordor/']);
+// discord-bot is noindex; factions/gondor and factions/mordor are older addresses of factions/empire_w and empire_s;
+// mod-info/roadmap is a guessed address that redirects to roadmap.
+const sitemapExclude = new Set(['discord-bot/', 'factions/gondor/', 'factions/mordor/', 'mod-info/roadmap/']);
 
 /**
  * Writes dist/sitemap.xml listing every built page. Small inline replacement for @astrojs/sitemap.
@@ -38,5 +39,7 @@ export default defineConfig({
   // Start loading a page when its link is hovered or focused, so the click feels instant. Astro skips this for
   // visitors with data saver on or a slow connection.
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
+  // Visitors guess the roadmap under Mod Info, where the other mod pages live.
+  redirects: { '/mod-info/roadmap': '/roadmap/' },
   integrations: [sitemap()],
 });

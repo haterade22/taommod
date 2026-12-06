@@ -1,13 +1,16 @@
 ---
 // The Features page. Its cards live in src/data/features.json (hand-written from the mod's code and the team's
 // Discord posts); the special resource tables are read from the mod's own files (src/lib/parse-special-resources.ts).
-// A switch at the top shows either the public build or the supporter/tester build (both Bannerlord 1.5.7 since
+// A switch at the top shows either the Public Build or the Development Build and Tester Build (both Bannerlord 1.5.7 since
 // 10 Nov 2026): a card with "only": "supporter" is hidden in the public view, and a card's "public" fields replace its
 // own there.
+import { getCollection } from 'astro:content';
 import Topbar from '../../components/Topbar.astro';
 import features from '../../data/features.json';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { essayLinkForCard } from '../../lib/feature-essays';
 import { parseSpecialResources, type Build } from '../../lib/parse-special-resources';
+import { STATUS_LABELS } from '../../lib/systems';
 
 interface Setting {
   name: string;
@@ -38,6 +41,11 @@ interface Section {
 }
 
 const BUILDS: Build[] = ['public', 'supporter'];
+const BUILD_LABELS: Record<Build, string> = {
+  public: STATUS_LABELS.public,
+  supporter: STATUS_LABELS.development,
+};
+const publishedEssaySlugs = new Set((await getCollection('systems')).map((entry) => entry.id));
 const builds = features.builds as Record<
   Build,
   { label: string; game: string; modVersion: string; released: string; careerCount: number; modOptionsCount: string }
@@ -85,7 +93,7 @@ const date = (iso: string) =>
 
 <BaseLayout
   title="Features"
-  description="Every gameplay system in TAOM for Bannerlord 1.5.7, in the public and the supporter build: the War of the Ring, careers, enlistment, special resources, creatures, battle and more."
+  description="Every gameplay system in TAOM for Bannerlord 1.5.7, in the Public Build and the Development Build: the War of the Ring, careers, enlistment, special resources, creatures, battle and more."
   hideNav={true}
   hideFooter={true}
   bodyClass="taom-features-body"
@@ -126,38 +134,38 @@ const date = (iso: string) =>
 
       <section class="build-panel" aria-label="Choose a build">
         <button class="build-switch" type="button" role="switch" aria-checked="false" data-build-switch>
-          <span class="visually-hidden">Show the supporter build instead of the public build</span>
+          <span class="visually-hidden">Show the Development Build instead of the Public Build</span>
           {
             BUILDS.map((build) => (
               <span class="build-option" data-option={build} aria-hidden="true">
-                <span class="build-name">{builds[build].label} build</span>
+                <span class="build-name">{BUILD_LABELS[build]}</span>
                 <span class="build-game">{builds[build].game}</span>
               </span>
             ))
           }
         </button>
         <p class="build-note" data-build-only="public">
-          The build everyone can download: TAOM {builds.public.modVersion}, released {date(builds.public.released)}.{
-            ' '
-          }
+          The Public Build everyone can download: TAOM {builds.public.modVersion}, released {
+            date(builds.public.released)
+          }.{' '}
           {
             supporterExtra > 0
-              ? `The supporter build has ${supporterExtra} more features; switch above to see them.`
-              : 'The supporter build has the same features at the moment.'
+              ? `The Development Build has ${supporterExtra} more features; switch above to see them.`
+              : 'The Development Build has the same features at the moment.'
           }
         </p>
         <p class="build-note" data-build-only="supporter">
-          The build for supporters and testers: TAOM {builds.supporter.modVersion}, released {
+          What is in the Development Build and Tester Build: TAOM {builds.supporter.modVersion}, released {
             date(builds.supporter.released)
           }.{' '}
           {
             supporterExtra > 0 ? (
               <>
-                Cards marked <span class="status-badge supporter-badge">Supporter build</span> are not in the public
-                build yet.
+                Cards marked <span class="status-badge supporter-badge">{STATUS_LABELS.development}</span> are not in
+                the Public Build yet.
               </>
             ) : (
-              'The public build has the same features at the moment.'
+              'The Public Build has the same features at the moment.'
             )
           }
         </p>
@@ -213,44 +221,47 @@ const date = (iso: string) =>
                 {section.cards
                   .filter((card) => !card.coming)
                   .flatMap((card) =>
-                    versionsOf(card).map(({ build, text }) => (
-                      <article class="feature-card" data-feature-card data-build-only={build}>
-                        <div class="feature-header">
-                          <h3>{text.title}</h3>
-                          {card.only === 'supporter' && (
-                            <span class="status-badge supporter-badge">Supporter build</span>
-                          )}
-                          {text.new && <span class="status-badge">New in {text.new}</span>}
-                        </div>
-
-                        <p class="feature-desc">{text.summary}</p>
-
-                        {text.points && text.points.length > 0 && (
-                          <ul class="feature-details">
-                            {text.points.map((point) => (
-                              <li>{point}</li>
-                            ))}
-                          </ul>
-                        )}
-
-                        {text.link && (
-                          <a class="feature-link" href={text.link.href}>
-                            {text.link.label} →
-                          </a>
-                        )}
-
-                        {text.settings && text.settings.length > 0 && (
-                          <div class="setting-chips">
-                            <span class="setting-label">Mod Options</span>
-                            {text.settings.map((setting) => (
-                              <span class:list={['setting-chip', settingClass(setting.default)]}>
-                                {setting.name}: {setting.default}
-                              </span>
-                            ))}
+                    versionsOf(card).map(({ build, text }) => {
+                      const cardLink = text.link ?? essayLinkForCard(text.title, publishedEssaySlugs);
+                      return (
+                        <article class="feature-card" data-feature-card data-build-only={build}>
+                          <div class="feature-header">
+                            <h3>{text.title}</h3>
+                            {card.only === 'supporter' && (
+                              <span class="status-badge supporter-badge">{STATUS_LABELS.development}</span>
+                            )}
+                            {text.new && <span class="status-badge">New in {text.new}</span>}
                           </div>
-                        )}
-                      </article>
-                    )),
+
+                          <p class="feature-desc">{text.summary}</p>
+
+                          {text.points && text.points.length > 0 && (
+                            <ul class="feature-details">
+                              {text.points.map((point) => (
+                                <li>{point}</li>
+                              ))}
+                            </ul>
+                          )}
+
+                          {cardLink && (
+                            <a class="feature-link" href={cardLink.href}>
+                              {cardLink.label} →
+                            </a>
+                          )}
+
+                          {text.settings && text.settings.length > 0 && (
+                            <div class="setting-chips">
+                              <span class="setting-label">Mod Options</span>
+                              {text.settings.map((setting) => (
+                                <span class:list={['setting-chip', settingClass(setting.default)]}>
+                                  {setting.name}: {setting.default}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                        </article>
+                      );
+                    }),
                   )}
               </div>
 
@@ -259,8 +270,8 @@ const date = (iso: string) =>
                   <div class="resource-tables" data-feature-card data-build-only={build}>
                     <h3>Special resources</h3>
                     <p class="table-note">
-                      What each realm earns in the {builds[build].label.toLowerCase()} build. "Daily" is per town held;
-                      the others are per event.
+                      What each realm earns in the {BUILD_LABELS[build]}. "Daily" is per town held; the others are per
+                      event.
                     </p>
                     <div
                       class="data-table-wrapper resource-wrapper"
@@ -489,7 +500,7 @@ const date = (iso: string) =>
   .features-page {
     min-height: 100vh;
     padding: 2rem 0.5rem;
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: var(--font-reading);
   }
 
   .topbar-wrap {
@@ -542,7 +553,7 @@ const date = (iso: string) =>
 
   .page-breadcrumb a,
   .feature-link {
-    color: #d7b26c;
+    color: var(--link);
     text-decoration: none;
   }
 
@@ -696,8 +707,9 @@ const date = (iso: string) =>
   }
 
   .supporter-badge {
-    background: rgba(120, 160, 210, 0.16);
-    color: #a9c7ea;
+    background: #12100e;
+    border: 1px solid rgba(188, 211, 239, 0.35);
+    color: #bcd3ef;
   }
 
   @media (max-width: 480px) {
@@ -894,18 +906,21 @@ const date = (iso: string) =>
   }
 
   .setting-on {
-    background: rgba(76, 175, 80, 0.15);
-    color: #7cc97f;
+    background: #12100e;
+    border: 1px solid rgba(111, 154, 74, 0.45);
+    color: #6f9a4a;
   }
 
   .setting-off {
-    background: rgba(255, 167, 38, 0.12);
-    color: #ffb74d;
+    background: #12100e;
+    border: 1px solid rgba(224, 112, 44, 0.45);
+    color: #e0702c;
   }
 
   .setting-value {
-    background: rgba(120, 160, 210, 0.14);
-    color: #a9c7ea;
+    background: #12100e;
+    border: 1px solid rgba(188, 211, 239, 0.35);
+    color: #bcd3ef;
   }
 
   /* Special resource tables */
@@ -943,11 +958,7 @@ const date = (iso: string) =>
   .resource-table {
     width: 100%;
     border-collapse: collapse;
-    font-family:
-      system-ui,
-      -apple-system,
-      'Segoe UI',
-      sans-serif;
+    font-family: var(--font-table);
     font-size: 0.86rem;
   }
 
@@ -1012,7 +1023,7 @@ const date = (iso: string) =>
   .troop-count {
     margin-left: 0.6rem;
     color: rgba(214, 199, 176, 0.7);
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: var(--font-reading);
     font-size: 0.85rem;
   }
 

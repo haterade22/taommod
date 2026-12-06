@@ -1,0 +1,112 @@
+<!-- Shared look of the systems pages: the newsletter plate (gold frame, inner line) on the site's stone. -->
+<style is:global>
+  .systems-page {
+    min-height: 100vh;
+    padding: 2rem;
+    font-family: var(--font-reading);
+    color: var(--text-1);
+    --nl-gold: var(--gold);
+    --nl-gold2: var(--gold-bright);
+    --nl-gold-dim: var(--gold-dim);
+  }
+
+  .systems-shell {
+    width: min(100%, 76rem);
+    margin: 0 auto;
+    padding: 3.5rem 0 5rem;
+    display: grid;
+    gap: 2rem;
+  }
+
+  .systems-page h1,
+  .systems-page h2,
+  .systems-page h3,
+  .systems-kicker,
+  .systems-badge,
+  .systems-filter button,
+  .systems-button {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+  }
+
+  .systems-page h1 {
+    margin: 0;
+    color: var(--nl-gold2);
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1;
+  }
+
+  .systems-kicker {
+    margin: 0;
+    color: var(--nl-gold);
+    font-size: 0.8rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+
+  .systems-plate {
+    position: relative;
+    background: linear-gradient(180deg, #1c1712, #120f0b);
+    border: 1px solid rgba(217, 180, 95, 0.48);
+  }
+
+  .systems-plate::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(217, 180, 95, 0.26);
+    pointer-events: none;
+  }
+
+  .systems-badge {
+    display: inline-block;
+    padding: 0.15rem 0.55rem;
+    border: 1px solid;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+  }
+
+  .systems-badge[data-status='public'] {
+    color: #c4e29f;
+    border-color: #4c6b33;
+    background: rgba(111, 154, 74, 0.16);
+  }
+
+  .systems-badge[data-status='development'],
+  .systems-badge[data-status='next-development'] {
+    color: #bcd3ef;
+    border-color: #3f5a7a;
+    background: rgba(108, 143, 184, 0.16);
+  }
+
+  .systems-badge[data-status='testing'],
+  .systems-badge[data-status='design'] {
+    color: #f0c79a;
+    border-color: #7a4a26;
+    background: rgba(224, 112, 44, 0.12);
+  }
+
+  .systems-badge[data-status='tools'],
+  .systems-badge[data-status='behind'] {
+    color: var(--text-2);
+    border-color: var(--border-color);
+  }
+
+  .systems-button {
+    display: inline-block;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid rgba(217, 180, 95, 0.45);
+    background: #17130f;
+    color: var(--text-1);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .systems-button:hover {
+    color: var(--nl-gold2);
+    text-decoration: none;
+    border-color: var(--nl-gold);
+  }
+</style>

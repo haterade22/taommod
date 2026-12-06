@@ -4,7 +4,7 @@
 const topNavLinks = [
   { href: '/', label: 'Home' },
   { href: '/factions/', label: 'Factions' },
-  { href: '/kingdoms/', label: 'Kingdoms' },
+  { href: '/systems/', label: 'Systems' },
   { href: '/database/', label: 'Database' },
   { href: '/mod-info/features/', label: 'Features' },
   { href: '/mod-info/', label: 'Mod Info' },
@@ -231,7 +231,7 @@ const menuId = `topbar-menu-${Math.random().toString(36).slice(2, 10)}`;
   .side-link {
     position: relative;
     padding: 0.35rem 0.35rem 0.5rem;
-    color: #d19a33;
+    color: var(--gold);
     font-size: 1rem;
     font-weight: 600;
     transition: color 180ms ease;
@@ -292,7 +292,7 @@ const menuId = `topbar-menu-${Math.random().toString(36).slice(2, 10)}`;
   .nav-toggle:hover {
     border-color: rgba(247, 242, 236, 0.58);
     background: rgba(24, 17, 12, 0.92);
-    color: #d19a33;
+    color: var(--gold);
   }
 
   .nav-toggle-bar {
@@ -411,7 +411,7 @@ const menuId = `topbar-menu-${Math.random().toString(36).slice(2, 10)}`;
     .mobile-link:hover,
     .mobile-link.is-active,
     .mobile-side-link:hover {
-      color: #d19a33;
+      color: var(--gold);
       background: rgba(209, 154, 51, 0.07);
       border-color: rgba(209, 154, 51, 0.25);
       text-decoration: none;

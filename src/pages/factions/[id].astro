@@ -1089,7 +1089,7 @@ const troopHeaderCols = [
   .faction-page {
     min-height: 100vh;
     padding: 2rem;
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: var(--font-reading);
     overflow-x: clip;
   }
 
@@ -1161,13 +1161,13 @@ const troopHeaderCols = [
     background-size: cover;
   }
 
-  /* The last layer (50% black) darkens the picture the way filter: brightness(0.5) did; a CSS filter on this large
-     picture was slow in Firefox. */
+  /* Solid dark wash across the centre so hero copy sits on a flat dark field even over bright banner lettering;
+     a CSS filter on this large picture was slow in Firefox. */
   .hero-overlay {
     background:
-      linear-gradient(120deg, rgba(7, 6, 6, 0.78) 0%, rgba(7, 6, 6, 0.42) 44%, rgba(7, 6, 6, 0.82) 100%),
-      linear-gradient(180deg, rgba(196, 154, 71, 0.12), transparent 30%),
-      linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5));
+      linear-gradient(120deg, rgba(7, 6, 6, 0.9) 0%, rgba(7, 6, 6, 0.86) 44%, rgba(7, 6, 6, 0.9) 100%),
+      linear-gradient(180deg, rgba(217, 180, 95, 0.08), transparent 30%),
+      linear-gradient(rgba(7, 6, 6, 0.72), rgba(7, 6, 6, 0.72));
   }
 
   .hero-grid {

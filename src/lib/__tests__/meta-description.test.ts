@@ -16,9 +16,9 @@ describe('metaDescription', () => {
 
   it('does not split a sentence at the dots of a version number', () => {
     const text =
-      'Every feature of TAOM on Bannerlord 1.5.7, in the public and the supporter build: careers, sieges and more. This second sentence is long enough that it cannot fit in the search result any more.';
+      'Every feature of TAOM on Bannerlord 1.5.7, in the Public Build and the Development Build: careers, sieges and more. This second sentence is long enough that it cannot fit in the search result any more.';
     const out = metaDescription(text);
-    expect(out.startsWith('Every feature of TAOM on Bannerlord 1.5.7, in the public')).toBe(true);
+    expect(out.startsWith('Every feature of TAOM on Bannerlord 1.5.7, in the Public Build')).toBe(true);
     expect(out.endsWith('more.')).toBe(true);
   });
 
