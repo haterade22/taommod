@@ -23,7 +23,6 @@ const creditGroups = credits.groups.map((group) => {
 ---
 
 <BaseLayout
-  preloadImage="/images/credits/block-background.webp"
   title="Credits"
   description="The team behind TAOM - Tales From the Age of Men"
   hideNav={true}
@@ -36,6 +35,7 @@ const creditGroups = credits.groups.map((group) => {
 
     <main class="page-shell">
       <section class="hero-panel">
+        <p class="hero-kicker">Tales From the Age of Men</p>
         <h1>Credits</h1>
         <span class="ring-rule" aria-hidden="true"></span>
         <p class="intro-copy">
@@ -281,37 +281,37 @@ const creditGroups = credits.groups.map((group) => {
     opacity: 0.72;
   }
 
-  /* Framed hero: the mod's own frame art around the page title. */
+  /* Newsletter plate: the dark ground and double gold rule of the Systems essays, so the text reads clearly. */
   .hero-panel {
     position: relative;
-    overflow: hidden;
-    padding: 3rem;
-    border: 1px solid rgba(151, 110, 51, 0.44);
-    background:
-      linear-gradient(180deg, rgba(12, 9, 8, 0.42), rgba(8, 7, 7, 0.7)),
-      url('/images/credits/block-background.webp') center / cover no-repeat;
+    padding: 2.5rem 3rem;
+    border: 1px solid rgba(217, 180, 95, 0.48);
+    background: linear-gradient(180deg, #1c1712, #120f0b);
   }
 
   .hero-panel::before {
     content: '';
     position: absolute;
-    inset: 0;
-    background: url('/images/credits/block-overlay.webp') center / 100% 100% no-repeat;
+    inset: 6px;
+    border: 1px solid rgba(217, 180, 95, 0.26);
     pointer-events: none;
   }
 
-  .hero-panel::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: url('/images/credits/block-border.webp') center / 100% 100% no-repeat;
-    pointer-events: none;
-    z-index: 2;
+  .hero-kicker {
+    margin: 0;
+    color: var(--gold);
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
   }
 
-  .hero-panel > * {
-    position: relative;
-    z-index: 3;
+  .hero-panel h1 {
+    color: var(--gold-bright);
+  }
+
+  .hero-panel .intro-copy {
+    color: var(--text-1);
   }
 
   @media (max-width: 760px) {

@@ -83,7 +83,6 @@ const timelineLanes = [...roadmapDisciplines]
 ---
 
 <BaseLayout
-  preloadImage="/images/roadmap/block-background.webp"
   title="Roadmap"
   description="Current TAOM art and map production roadmap by discipline"
   hideNav={true}
@@ -97,6 +96,7 @@ const timelineLanes = [...roadmapDisciplines]
     <main class="page-shell">
       <section class="hero-panel">
         <div class="hero-copy">
+          <p class="hero-kicker">Tales From the Age of Men</p>
           <h1>Roadmap</h1>
           <span class="ring-rule" aria-hidden="true"></span>
           <p class="intro-copy">
@@ -215,27 +215,26 @@ const timelineLanes = [...roadmapDisciplines]
     grid-template-columns: minmax(0, 1.5fr) minmax(18rem, 0.9fr);
     gap: 1.25rem;
     padding: clamp(2.1rem, 4vw, 2.9rem);
-    border: 1px solid var(--hairline);
-    background:
-      linear-gradient(180deg, rgba(12, 9, 8, 0.32), rgba(8, 7, 7, 0.62)),
-      url('/images/roadmap/block-background.webp') center / cover no-repeat;
+    border: 1px solid rgba(217, 180, 95, 0.48);
+    background: linear-gradient(180deg, #1c1712, #120f0b);
   }
 
+  /* Newsletter plate: the double gold rule of the Systems essays, so the text reads clearly. */
   .hero-panel::before {
     content: '';
     position: absolute;
-    inset: 0;
-    background: url('/images/roadmap/block-overlay.webp') center / 100% 100% no-repeat;
+    inset: 6px;
+    border: 1px solid rgba(217, 180, 95, 0.26);
     pointer-events: none;
   }
 
-  .hero-panel::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    background: url('/images/roadmap/block-border.webp') center / 100% 100% no-repeat;
-    pointer-events: none;
+  .hero-kicker {
+    margin: 0;
+    color: var(--gold);
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
   }
 
   .hero-copy,
@@ -246,7 +245,7 @@ const timelineLanes = [...roadmapDisciplines]
 
   .hero-panel h1 {
     margin: 0;
-    color: var(--text-1);
+    color: var(--gold-bright);
     font-family: 'Cinzel', 'Times New Roman', serif;
     font-size: clamp(2.5rem, 5vw, 4rem);
     font-weight: 500;

@@ -3,6 +3,11 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.0.2] — 6 Dec 2026 — Readable headers on Credits, Download and Roadmap
+
+- The Credits, Download and Roadmap headers use the newsletter's dark plate, like Community, so their text is easy to
+  read.
+
 ## [4.0.1] — 6 Dec 2026 — Readable headers on the policy pages
 
 - The Privacy Policy and Terms and Conditions headers use the newsletter's dark plate, like Community and the
