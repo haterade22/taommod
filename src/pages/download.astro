@@ -20,6 +20,21 @@ const loadOrder: { name: string; meta?: string; note?: string; highlight?: boole
   { name: 'TAOM', highlight: true },
 ];
 
+// The TAOM Launcher release on dl.taommod.com. Values from dl.taommod.com/launcher/{platform}/manifest.json.
+const launcher = {
+  version: '2.2.21',
+  windows: {
+    file: 'LOTRAOM.Launcher.exe',
+    url: 'https://dl.taommod.com/launcher/windows/2.2.21/LOTRAOM.Launcher.exe',
+    sha256: 'ac0602f1088dc70b0bd4dc9846b85083da96301ae48eccfcd247eef9eef807ad',
+  },
+  linux: {
+    file: 'LOTRAOM.Launcher',
+    url: 'https://dl.taommod.com/launcher/linux/2.2.21/LOTRAOM.Launcher',
+    sha256: '6db2704f53ab24cb6ea173d15c947a7ace9fa8252f6f6f7181312e33030c3561',
+  },
+};
+
 const finalChecks = [
   'Bannerlord is on 1.5.7, Steam’s default version (Betas tab set to None).',
   'You have started the game without mods and reached the campaign map at least once.',
@@ -60,8 +75,8 @@ const finalChecks = [
           </p>
 
           <div class="hero-actions">
-            <a class="taom-btn taom-btn-primary hero-button" href="https://lotraom.com/" target="_blank" rel="noopener">
-              Download TAOM Launcher
+            <a class="taom-btn taom-btn-primary hero-button" href={launcher.windows.url}>
+              Download TAOM Launcher (Windows)
             </a>
             <a
               class="taom-btn taom-btn-secondary hero-button"
@@ -122,10 +137,16 @@ const finalChecks = [
           <h2>Download TAOM</h2>
           <div class="stack-list">
             <div class="stack-item">
-              <h3>TAOM Launcher (easier)</h3>
+              <h3>TAOM Launcher {launcher.version} (easier)</h3>
               <p>
-                Download the <a href="https://lotraom.com/" target="_blank" rel="noopener">TAOM Launcher</a>. It
-                installs and updates v2.0.42 for you.
+                Download the TAOM Launcher for <a href={launcher.windows.url}>Windows</a> or
+                <a href={launcher.linux.url}>Linux</a>. It installs and updates v2.0.42 for you, and it updates itself.
+                Both files are digitally signed; Windows shows the publisher when the launcher asks for admin rights.
+              </p>
+              <p class="note note-inline">
+                SHA-256, to check your download:<br />
+                Windows <code>{launcher.windows.file}</code>: <code class="hash">{launcher.windows.sha256}</code><br />
+                Linux <code>{launcher.linux.file}</code>: <code class="hash">{launcher.linux.sha256}</code>
               </p>
             </div>
             <div class="stack-item">
@@ -439,6 +460,10 @@ const finalChecks = [
 </script>
 
 <style>
+  .hash {
+    overflow-wrap: anywhere;
+  }
+
   :global(body.taom-download-body) {
     min-height: 100vh;
     background:
