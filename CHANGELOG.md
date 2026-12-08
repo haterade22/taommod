@@ -3,6 +3,11 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.0.3] — 8 Dec 2026 — TAOM Launcher 2.2.21 on the Download page
+
+- The Download TAOM Launcher button gets the TAOM Launcher 2.2.21 for Windows straight from taommod.com, and the
+  Download TAOM section links the Linux file too. Each file shows its SHA-256 so you can check your download.
+
 ## [4.0.2] — 6 Dec 2026 — Readable headers on Credits, Download and Roadmap
 
 - The Credits, Download and Roadmap headers use the newsletter's dark plate, like Community, so their text is easy to
