@@ -3,6 +3,13 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.2.0] — 9 Dec 2026 — Co-op Guide
+
+- New Co-op Guide page: play TAOM together in 26 steps with pictures. Everyone gets the co-op tools and Coop, the
+  host starts a server, friends join it, and a last part covers what to do when something goes wrong.
+- Download the same guide as a PDF from the top of the page.
+- The footer and the Troubleshooting page link to the guide.
+
 ## [4.1.1] — 9 Dec 2026 — TAOM Assistant: eight channels and opt-out
 
 - The TAOM Assistant section on the Discord bot page lists the eight channels the reader bot reads, now with
