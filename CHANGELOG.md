@@ -3,6 +3,13 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.1.1] — 9 Dec 2026 — TAOM Assistant: eight channels and opt-out
+
+- The TAOM Assistant section on the Discord bot page lists the eight channels the reader bot reads, now with
+  #install-instructions and the paid members' general chat.
+- It says how to opt out (ask a moderator), and that saved messages are stored encrypted on the team's own computer
+  and deleted after 30 days.
+
 ## [4.1.0] — 9 Dec 2026 — Careers page
 
 - New Careers page under Mod Info: all 91 careers, with each career's ranks, ability, root perk and every choice of

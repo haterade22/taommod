@@ -7,7 +7,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const termsUpdated = 'Oct 17, 2026';
 const privacyUpdated = 'Nov 11, 2026';
 // TAOM Assistant (#taom-assistant): the reader bot's notice, the same text as the one pinned in #faq.
-const assistantUpdated = 'Dec 8, 2026';
+const assistantUpdated = 'Dec 9, 2026';
 const privacyEmail = 'thegreateyeprivacy@gmail.com';
 // Permanent invite to the TAOM appeals server (banned members join it to get an Appeal button from the bot).
 const appealServer = 'https://discord.gg/3a8vcVK4VW';
@@ -343,14 +343,17 @@ const retention = [
         <p class="updated">Last updated {assistantUpdated}</p>
         <p class="lead">
           TAOM Assistant reads new messages in #feedback, #community-help, #paid-members-feedback,
-          #other-mods-compatibility, #mod-progression and #general-chat. It helps our small team find bug reports and
-          answer questions we would otherwise miss.
+          #other-mods-compatibility, #mod-progression, #general-chat, #install-instructions and the paid members'
+          general chat. It helps our small team find bug reports and answer questions we would otherwise miss.
         </p>
         <p>
           <strong>What it keeps:</strong> your display name, your message text, the time and links to your attachments. Nothing
-          else, and only from those six channels. Never your DMs.
+          else, and only from those eight channels. Never your DMs.
         </p>
-        <p><strong>How long:</strong> 30 days, then it is deleted.</p>
+        <p>
+          <strong>How long:</strong> 30 days, then it is deleted. Saved messages are stored encrypted on the team's own computer
+          and deleted after 30 days.
+        </p>
         <p>
           <strong>Who reads it:</strong> the TAOM team and our AI assistant (Claude, made by Anthropic), which sorts reports
           and drafts answers. A person checks every reply before it is posted. The bot never posts by itself.
@@ -360,6 +363,10 @@ const retention = [
         </p>
         <p>
           <strong>Want your messages removed sooner?</strong> Ask any moderator and we will delete them.
+        </p>
+        <p>
+          You can opt out at any time: ask a moderator. We add your Discord account to the bot's opt-out list, the bot
+          never saves your messages again, and we delete the ones it saved.
         </p>
       </article>
     </main>
