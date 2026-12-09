@@ -88,6 +88,9 @@ const CULTURE_DISPLAY_NAMES: Record<string, string> = {
   lothlorien: 'Lothlorien',
   dale: 'Dale',
   gundabad_snow: 'Gundabad Snow',
+  // Career culture aliases
+  empire_w: 'Gondor',
+  empire_s: 'Mordor',
 };
 
 // Cultures to exclude from display

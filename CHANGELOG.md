@@ -3,6 +3,14 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.1.0] — 9 Dec 2026 — Careers page
+
+- New Careers page under Mod Info: all 91 careers, with each career's ranks, ability, root perk and every choice of
+  every tier. In the game you see only your own career's tree; here you can compare them all before you pick.
+- Filter the careers by culture, or search by career, ability, perk or culture. Switch between the Public Build and
+  the Development Build, as on the Features page.
+- A short guide on the page says how tiers, passives, keystones, forks, points and retraining work.
+
 ## [4.0.5] — 9 Dec 2026 — Paid members and the Development Build, everywhere
 
 - The newsletter, the three system deep dives, the Updater guide, News, the Systems list and its RSS feed now say
