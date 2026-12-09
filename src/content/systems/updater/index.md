@@ -34,8 +34,8 @@ New to TAOM, or helping a friend? Here is every step, one click at a time. The n
 2. Double-click it. If Windows shows a blue box "Windows protected your PC", click **More info**. The publisher must be **Michael Williams**. Then click **Run anyway**.
 3. The launcher says **Admin Privileges Needed**. Click **Restart as administrator**.
 4. Windows asks if this app may make changes to your PC. Check the line **Verified publisher: Michael Williams**, then click **Yes**. Another name? Click **No** and tell us in the TAOM Discord.
-5. Everyone can play the Public Build. Supporters can also play the Development Build: click the gear at the top right, click **Link Discord Account**, and sign in to Discord in your browser.
-6. Supporters: when you see **You have development access!**, click **Switch**.
+5. Everyone can play the Public Build. Paid members can also play the Development Build: click the gear at the top right, click **Link Discord Account**, and sign in to Discord in your browser.
+6. Paid members: when you see **You have development access!**, click **Switch**.
 7. Click **Download Update**. The first time, this button installs TAOM. Wait until you see **Update Complete**.
 
 ![start](./03_get_started.webp)

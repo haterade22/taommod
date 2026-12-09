@@ -106,6 +106,8 @@ const date = (iso: string) =>
       (() => {
         const page = document.currentScript.parentElement;
         let build = new URLSearchParams(location.search).get('build');
+        // The address says development; 'supporter' is the page's own key, still read from old links.
+        if (build === 'development') build = 'supporter';
         if (build !== 'public' && build !== 'supporter') {
           try {
             build = localStorage.getItem('taom-features-build');
@@ -450,7 +452,7 @@ const date = (iso: string) =>
         // Storage blocked: the choice just is not remembered.
       }
       const url = new URL(location.href);
-      url.searchParams.set('build', build);
+      url.searchParams.set('build', build === 'supporter' ? 'development' : build);
       history.replaceState(history.state, '', url);
       filter();
     }

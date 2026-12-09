@@ -3,6 +3,15 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.0.5] — 9 Dec 2026 — Paid members and the Development Build, everywhere
+
+- The newsletter, the three system deep dives, the Updater guide, News, the Systems list and its RSS feed now say
+  "paid members", and older changelog entries say "Development Build".
+- On the Features page, the address now says ?build=development when you switch builds. Old links with the former
+  name still open the Development Build.
+- Every build now checks the finished site and stops if a retired name for the builds or their members shows on any
+  page.
+
 ## [4.0.4] — 8 Dec 2026 — TAOM Assistant on the Discord bot page
 
 - The Discord bot page has a TAOM Assistant section: which channels our reader bot reads, what it keeps, for how
@@ -55,11 +64,11 @@ or mod data, patches (2.5.1) are small fixes.
 
 ## [3.21.0] — 4 Dec 2026 — Features page for TAOM v2.0.42 and v2.0.43
 
-- Features page updated: the public build is now TAOM v2.0.42 and the supporter build TAOM v2.0.43.
-- Battle Gear Loot moved out of Coming soon: it is in the supporter build.
-- New supporter build cards: The Breaking of the Fellowship, Training Grounds, Erebor War Chariots, Faction Screen in
+- Features page updated: the public build is now TAOM v2.0.42 and the Development Build TAOM v2.0.43.
+- Battle Gear Loot moved out of Coming soon: it is in the Development Build.
+- New Development Build cards: The Breaking of the Fellowship, Training Grounds, Erebor War Chariots, Faction Screen in
   3D, and Voices and Dialogue.
-- Supporter build additions on existing cards: Minas Tirith and a Normal or Hard choice in The Long Defeat, storming
+- Development Build additions on existing cards: Minas Tirith and a Normal or Hard choice in The Long Defeat, storming
   Helm’s Deep as Isengard, Birth and Aging on the new-campaign screen, Isengard troop weights, the giant spider’s own
   animations, and co-op careers, lord’s gear ladder and load order warning.
 - The "New" badges from v2.0.39 are gone.
@@ -100,11 +109,11 @@ or mod data, patches (2.5.1) are small fixes.
 
 ## [3.19.0] — 22 Nov 2026 — TAOM v2.0.41 and v2.0.42
 
-- The Features page now shows the public build as TAOM v2.0.41 and the supporter build as TAOM v2.0.42, both released 20 Nov 2026, with 500+ Mod Options.
-- Everything that was only in the supporter build is now in the public build too, including Realms and Titles, War Pledge, Defend Helm's Deep, Hero Auras, Lord Retinue, Hall Seats, Encounter Lines and the Banner Editor.
+- The Features page now shows the public build as TAOM v2.0.41 and the Development Build as TAOM v2.0.42, both released 20 Nov 2026, with 500+ Mod Options.
+- Everything that was only in the Development Build is now in the public build too, including Realms and Titles, War Pledge, Defend Helm's Deep, Hero Auras, Lord Retinue, Hall Seats, Encounter Lines and the Banner Editor.
 - Out of Coming soon and into both builds: Cheat Menu, Realm Names, Banners and New High Titles, Troops and Gear on the Base Game's Scale, Troop Upgrades in The Long Defeat, and Loading and Startup Notices.
 - New cards: Campaign Rules at the Start, Hostile Peace, Cleaving Blows, Combat Stamina, Aragorn, Legolas and Gimli, and Languages and Text Input. New Coming soon card: Battle Gear Loot.
-- Smaller additions: tournament weapons by culture, elephant and mûmak gaits, the Orc battle voice, the realm name size setting, and the heroes at Helm's Deep. The supporter view lists the cheaper caravan guards and faster caravans from v2.0.42.
+- Smaller additions: tournament weapons by culture, elephant and mûmak gaits, the Orc battle voice, the realm name size setting, and the heroes at Helm's Deep. The Development Build view lists the cheaper caravan guards and faster caravans from v2.0.42.
 - The Co-op card no longer says to avoid co-op. It now covers TAOM.CoopCompat, Long Defeat runs in co-op and guests at the Elite Emissary.
 - Download and Troubleshooting: TAOM.CoopCompat added to the load order, below Coop, for co-op players. Troubleshooting also says that TAOM shows a notice and stays off on a game version other than 1.5.7.
 
@@ -116,11 +125,11 @@ or mod data, patches (2.5.1) are small fixes.
 
 ## [3.18.0] — 15 Nov 2026 — Features page: realms, camps, refuges and new Coming soon cards
 
-- The builds shown are unchanged: public TAOM v2.0.38, supporter TAOM v2.0.39. There is no newer release yet.
-- Realms and Titles (supporter build) now explains claims and their prices, usurping, forming titles, grants and revokes, the title tree, primary titles, offices, AI claims and the weekly effects.
+- The builds shown are unchanged: public TAOM v2.0.38, Development Build TAOM v2.0.39. There is no newer release yet.
+- Realms and Titles (Development Build) now explains claims and their prices, usurping, forming titles, grants and revokes, the title tree, primary titles, offices, AI claims and the weekly effects.
 - Camps and Refuges is now two cards, Field Camps and Refuges, with the camp types, ambushes, lookouts, camp work, resting, and the refuge's warden, garrison, stash, stronghold and militia.
 - New Coming soon cards: Cheat Menu (campaign and battle, with god mode), Realm Names, Banners and New High Titles, Troops and Gear on the Base Game's Scale, Troop Upgrades in The Long Defeat, and Loading and Startup Notices.
-- The Careers card now gives the right number of careers (91). Free Peoples and the Shadow notes that the supporter build also stops you recruiting troops who would desert.
+- The Careers card now gives the right number of careers (91). Free Peoples and the Shadow notes that the Development Build also stops you recruiting troops who would desert.
 
 ## [3.17.0] — 14 Nov 2026 — Main menu music on the home page
 
@@ -134,10 +143,10 @@ or mod data, patches (2.5.1) are small fixes.
 
 ## [3.16.0] — 14 Nov 2026 — Features page updated for TAOM v2.0.39, install notes
 
-- The supporter build on the Features page now shows TAOM v2.0.39 (released 13 Nov 2026). The public build stays on v2.0.38.
-- Realms and Titles and War Pledge are out of Coming soon and now in the supporter build. Realms has its settings, including tribute and claims.
-- New supporter cards: Defend Helm's Deep, Hero Auras, Lost Footing, Battle HUD Colours, Custom Battle Muster Screen, Banner Editor, Lord Retinue, Hall Seats and Encounter Lines.
-- The Long Defeat card lists the kill feed, the split defenders and the siege engines that come back each wave (supporter build). Marshal's Word Outlines is now off by default there.
+- The Development Build on the Features page now shows TAOM v2.0.39 (released 13 Nov 2026). The public build stays on v2.0.38.
+- Realms and Titles and War Pledge are out of Coming soon and now in the Development Build. Realms has its settings, including tribute and claims.
+- New Development Build cards: Defend Helm's Deep, Hero Auras, Lost Footing, Battle HUD Colours, Custom Battle Muster Screen, Banner Editor, Lord Retinue, Hall Seats and Encounter Lines.
+- The Long Defeat card lists the kill feed, the split defenders and the siege engines that come back each wave (Development Build). Marshal's Word Outlines is now off by default there.
 - The Co-op card says not to start a co-op session on v2.0.39; the public view is unchanged.
 - Download and Troubleshooting: clean install, keep LOTRLOME_Armory above TAOM, all four modules share one version, and the separate TAOM.Realms module is no longer needed from v2.0.39. The load order no longer lists module versions.
 
@@ -168,8 +177,8 @@ or mod data, patches (2.5.1) are small fixes.
 
 ## [3.14.0] — 11 Nov 2026 — Features page updated for TAOM v2.0.38 on Bannerlord 1.5.7
 
-- Both builds are now on Bannerlord 1.5.7: the public and the supporter build both show TAOM v2.0.38 (released 10 Nov 2026), 91 careers, 400+ Mod Options and the same 74 features. The switch between the two builds stays.
-- Features that were only in the supporter build are now in both, and the Bannerlord 1.4.8 tables are gone.
+- Both builds are now on Bannerlord 1.5.7: the public and the Development Build both show TAOM v2.0.38 (released 10 Nov 2026), 91 careers, 400+ Mod Options and the same 74 features. The switch between the two builds stays.
+- Features that were only in the Development Build are now in both, and the Bannerlord 1.4.8 tables are gone.
 - New Game Modes section with The Long Defeat and Fords of War.
 - 5 more new cards: Marshal's Word, The Seat of Seeing, Dwarf Attacks, New Troops and Battle HUD. Warden's Tally moved out of Coming soon.
 - Existing cards updated: Kingdom Allegiance (Free Peoples and the Shadow), staged sieges (Sieges), Arachnophobia Mode (Giant Spiders), paying elite troops in gold only (Special Resources), the new 15,000 bet limit (Tournaments), the Feral Orcs (Bandits), and Sauron and the Nazgûl now on by default (Play as an Existing Lord).
@@ -186,8 +195,8 @@ or mod data, patches (2.5.1) are small fixes.
 
 ## [3.12.0] — 2 Nov 2026 — Features page updated for TAOM v2.0.36
 
-- The supporter view now shows TAOM v2.0.36 (released 27 Oct 2026): 76 careers, 400+ Mod Options, 66 features.
-- 14 Coming soon features are now in the supporter release, among them Fire and Tribute, Personal Relations, Bonds of Battle, Hidden Hosts and Rule Your Lands. Messengers to Anyone joined the Messengers card.
+- The Development Build view now shows TAOM v2.0.36 (released 27 Oct 2026): 76 careers, 400+ Mod Options, 66 features.
+- 14 Coming soon features are now in the Development Build release, among them Fire and Tribute, Personal Relations, Bonds of Battle, Hidden Hosts and Rule Your Lands. Messengers to Anyone joined the Messengers card.
 - 4 new cards: Seasoned Hosts, Smithing, Taverns and Notables, and Cardolan and Rhudaur.
 - Enlistment, Camps and Refuges, Campaign Map, Inventory and Character, Fair Fief Grants, Careers and Bandits list what the new release adds; the public view keeps its own text.
 - Coming soon now has one card: Warden's Tally.
@@ -215,13 +224,13 @@ or mod data, patches (2.5.1) are small fixes.
 
 ## [3.10.0] — 26 Oct 2026 — Coming soon on the Features page
 
-- The supporter view now shows only what is in the latest supporter release (TAOM v2.0.35): 48 features.
+- The Development Build view now shows only what is in the latest Development Build release (TAOM v2.0.35): 48 features.
 - A separate, clearly marked Coming soon section lists 15 features already in development but in no release yet.
 
 ## [3.9.0] — 26 Oct 2026 — Features for each build
 
-- The Features page has a switch at the top between the public build (Bannerlord 1.4.8, 36 features) and the supporter build (Bannerlord 1.5, 59 features). It shows the public build first and remembers your choice.
-- Features that are only in the supporter build are marked, and cards that differ between the builds show each build's version.
+- The Features page has a switch at the top between the public build (Bannerlord 1.4.8, 36 features) and the Development Build (Bannerlord 1.5, 59 features). It shows the public build first and remembers your choice.
+- Features that are only in the Development Build are marked, and cards that differ between the builds show each build's version.
 - The special resource tables show each build's own prices.
 
 ## [3.8.0] — 25 Oct 2026 — New Features page, shorter top bar
