@@ -16,7 +16,7 @@ The mod reuses Bannerlord's vanilla culture system with LOTR names and adds its 
 | sturgia | Dale | Visible since 2026-09-02; armory folder `dale` |
 | gondor, mordor, erebor, isengard, gundabad, mirkwood, rivendell, umbar | (same) | Native LOTR ids |
 | dolguldur | Dol Guldur | Armory folder `dol_guldur` |
-| lothlorien | Lothlorien | **Hidden** from /troops and /lords (only hidden culture) |
+| lothlorien | Lothlorien | Visible since 2026-11-14 (site 3.15.0); no culture is hidden now |
 | goblin | Goblins | Goblin-town |
 | mistymountainorcs | Misty Mountain Orcs | |
 | bluecraig | Blue Craig | Own roster since 2026-09-02 |

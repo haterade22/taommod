@@ -128,7 +128,7 @@ Bannerlord vanilla culture IDs are mapped to LOTR factions:
 | `vlandia` | Rohan |
 | `sturgia` | Dale |
 
-Custom cultures map directly: `gondor`, `mordor`, `erebor`, `isengard`, `gundabad`, `mirkwood`, `rivendell`, `lothlorien`, `umbar`, `dolguldur`, `goblin`, `mistymountainorcs`, `bluecraig`, `lindon`, `abanissa`, `shaghâna` (id `shaghana`), plus the armoury-only `arnor`, `iron_hills`, `mercenary`/`thenn`, and `troll`. Eight minor cultures used by bandit-boss troops (`gondor_soldiers`, `erebor_warriors`, `mirkwood_stalkers`, `gundabad_raiders`, `harad_raiders`, `rhun_raiders`, `dunland_raiders`, `umbar_corsairs`) render with their own labels and roll up to the parent faction in mod-info counts. Only `lothlorien` is hidden from the troop and lord listings.
+Custom cultures map directly: `gondor`, `mordor`, `erebor`, `isengard`, `gundabad`, `mirkwood`, `rivendell`, `lothlorien`, `umbar`, `dolguldur`, `goblin`, `mistymountainorcs`, `bluecraig`, `lindon`, `abanissa`, `shaghâna` (id `shaghana`), plus the armoury-only `arnor`, `iron_hills`, `mercenary`/`thenn`, and `troll`. Eight minor cultures used by bandit-boss troops (`gondor_soldiers`, `erebor_warriors`, `mirkwood_stalkers`, `gundabad_raiders`, `harad_raiders`, `rhun_raiders`, `dunland_raiders`, `umbar_corsairs`) render with their own labels and roll up to the parent faction in mod-info counts. No culture is hidden from the troop and lord listings.
 
 ### Damage Calculator
 
