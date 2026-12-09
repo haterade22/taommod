@@ -14,10 +14,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <a href="/coop-guide/taom-coop-guide.pdf" download>Download this guide as a PDF</a> (1.4 MB)
     </p>
     <div class="intro">
-      You need Bannerlord 1.5.7, TAOM 2.0.42.2 from the Public channel, Coop v0.1.8 and Coodsz TAOM Tools v1.2.34.
-      Everyone uses the Client Launcher. The host also uses the Server Tool to run the server. The host and every friend
-      need the same TAOM version, the same co-op file and the same mods. These steps also work for TAOM 2.0.42 and
-      2.0.42.1.
+      You need Bannerlord 1.5.7 (Steam&#x27;s normal version, with no beta picked), TAOM 2.0.42.2 (the Public Build in
+      the TAOM Launcher), Coop v0.1.8 and Coodsz TAOM Tools v1.2.34. Everyone uses the Client Launcher. The host also
+      uses the Server Tool to run the server. The host and every friend need the same TAOM version, the same co-op file
+      and the same mods. These steps also work for TAOM 2.0.42 and 2.0.42.1.
     </div>
     <h2>Everyone: get the tools and Coop</h2>
     <section class="step">
@@ -50,6 +50,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             >https://github.com/Bannerlord-Coop-Team/BannerlordCoop/releases/tag/v0.1.8</a
           > and unzip it into Bannerlord&#x27;s Modules folder.
         </div>
+      </div><div class="note">
+        To find the Modules folder, right-click Bannerlord in Steam, click Manage, then Browse local files. Then check
+        that Modules has a Coop folder with SubModule.xml in it. If Windows put a BannerlordCoop-v0.1.8 folder around
+        Coop, move the Coop folder up into Modules.
       </div>
     </section>
     <section class="step">
@@ -67,8 +71,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         /><svg viewBox="0 0 1280 900"
           ><rect x="258.6" y="359.1" width="171.5" height="44.1" fill="none" stroke="#0b0907" stroke-width="15.4"
           ></rect><rect x="258.6" y="359.1" width="171.5" height="44.1" fill="none" stroke="#f0d68f" stroke-width="7.7"
-          ></rect></svg
-        >
+          ></rect></svg>
       </div><div class="note">It puts in the co-op file that matches your TAOM.</div>
     </section>
     <section class="step">
@@ -84,8 +87,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         /><svg viewBox="0 0 1280 900"
           ><rect x="879.4" y="239.4" width="112.6" height="44.1" fill="none" stroke="#0b0907" stroke-width="15.4"
           ></rect><rect x="879.4" y="239.4" width="112.6" height="44.1" fill="none" stroke="#f0d68f" stroke-width="7.7"
-          ></rect></svg
-        >
+          ></rect></svg>
       </div>
     </section>
     <h2>Host: start the server</h2>
@@ -102,7 +104,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <section class="step">
       <div class="head">
         <div class="num">8</div><div class="txt">
-          Unpack it with 7-Zip into a folder of its own, outside Steam and outside the game folder.
+          Unpack it with 7-Zip (free from <a href="https://www.7-zip.org">https://www.7-zip.org</a>) into a folder of
+          its own, outside Steam and outside the game folder.
         </div>
       </div>
     </section>
@@ -135,8 +138,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           ></rect><rect x="266.2" y="401.4" width="248.3" height="42.3" fill="none" stroke="#f0d68f" stroke-width="7.7"
           ></rect><rect x="762.9" y="401.4" width="135.7" height="42.3" fill="none" stroke="#0b0907" stroke-width="15.4"
           ></rect><rect x="762.9" y="401.4" width="135.7" height="42.3" fill="none" stroke="#f0d68f" stroke-width="7.7"
-          ></rect></svg
-        >
+          ></rect></svg>
       </div><div class="note">If it says Single player copy, click Name server copy.</div>
     </section>
     <section class="step">
@@ -154,8 +156,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         /><svg viewBox="0 0 1280 900"
           ><rect x="308.5" y="719.1" width="110.1" height="39.6" fill="none" stroke="#0b0907" stroke-width="15.4"
           ></rect><rect x="308.5" y="719.1" width="110.1" height="39.6" fill="none" stroke="#f0d68f" stroke-width="7.7"
-          ></rect></svg
-        >
+          ></rect></svg>
       </div><div class="note">Click Prepare server again after each TAOM update.</div>
     </section>
     <section class="step">
@@ -175,16 +176,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           ></rect><rect x="494.1" y="314.1" width="166.4" height="42.3" fill="none" stroke="#f0d68f" stroke-width="7.7"
           ></rect><rect x="258.6" y="648.9" width="108.8" height="42.3" fill="none" stroke="#0b0907" stroke-width="15.4"
           ></rect><rect x="258.6" y="648.9" width="108.8" height="42.3" fill="none" stroke="#f0d68f" stroke-width="7.7"
-          ></rect></svg
-        >
+          ></rect></svg>
       </div><div class="note">Your friends need this password to join.</div>
     </section>
     <section class="step">
       <div class="head">
-        <div class="num">14</div><div class="txt">Click Dashboard, then click Start server.</div>
+        <div class="num">14</div><div class="txt">
+          If friends will join with your Steam name, tick Advertise through Steam on the same page and click Save
+          settings again.
+        </div>
+      </div><div class="note">Then friends need no port forwarding. Steam must be open and signed in on every PC.</div>
+    </section>
+    <section class="step">
+      <div class="head">
+        <div class="num">15</div><div class="txt">Click Dashboard, then click Start server.</div>
       </div><div class="pic">
         <img
-          src="/coop-guide/step-14.jpg"
+          src="/coop-guide/step-15.jpg"
           width="1280"
           height="900"
           loading="lazy"
@@ -192,26 +200,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         /><svg viewBox="0 0 1280 900"
           ><rect x="257.3" y="305.1" width="207.4" height="55.8" fill="none" stroke="#0b0907" stroke-width="15.4"
           ></rect><rect x="257.3" y="305.1" width="207.4" height="55.8" fill="none" stroke="#f0d68f" stroke-width="7.7"
-          ></rect></svg
-        >
+          ></rect></svg>
       </div><div class="note">The first time, read the Coop server terms and click I accept.</div>
     </section>
     <section class="step">
       <div class="head">
-        <div class="num">15</div><div class="txt">
+        <div class="num">16</div><div class="txt">
           Wait until the status says Server online, and do not stop the server while it starts.
         </div>
       </div><div class="note">The first start can take up to an hour.</div>
     </section>
     <section class="step">
       <div class="head">
-        <div class="num">16</div><div class="txt">
+        <div class="num">17</div><div class="txt">
           If friends are not on your home network, tick Open the port on my router automatically, or forward UDP port
           4200 on your router by hand.
         </div>
       </div><div class="pic">
         <img
-          src="/coop-guide/step-16.jpg"
+          src="/coop-guide/step-17.jpg"
           width="1280"
           height="900"
           loading="lazy"
@@ -221,8 +228,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           ></rect><rect x="257.3" y="669.6" width="308.5" height="32.4" fill="none" stroke="#f0d68f" stroke-width="7.7"
           ></rect><rect x="257.3" y="720.9" width="149.8" height="39.6" fill="none" stroke="#0b0907" stroke-width="15.4"
           ></rect><rect x="257.3" y="720.9" width="149.8" height="39.6" fill="none" stroke="#f0d68f" stroke-width="7.7"
-          ></rect></svg
-        >
+          ></rect></svg>
       </div><div class="note">
         Click Allow through firewall too, so Windows lets friends in. Friends can also join through Steam lobby or a
         VPN.
@@ -230,12 +236,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </section>
     <section class="step">
       <div class="head">
-        <div class="num">17</div><div class="txt">
+        <div class="num">18</div><div class="txt">
           Click Copy invite and paste the message to your friends, for example on Discord.
         </div>
       </div><div class="pic">
         <img
-          src="/coop-guide/step-17.jpg"
+          src="/coop-guide/step-18.jpg"
           width="1280"
           height="900"
           loading="lazy"
@@ -243,8 +249,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         /><svg viewBox="0 0 1280 900"
           ><rect x="563.2" y="525.6" width="99.8" height="42.3" fill="none" stroke="#0b0907" stroke-width="15.4"
           ></rect><rect x="563.2" y="525.6" width="99.8" height="42.3" fill="none" stroke="#f0d68f" stroke-width="7.7"
-          ></rect></svg
-        >
+          ></rect></svg>
       </div><div class="note">
         The invite names your mod setup and the address to type. It does not hold the password, so tell your friends the
         password yourself.
@@ -252,7 +257,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </section>
     <section class="step">
       <div class="head">
-        <div class="num">18</div><div class="txt">
+        <div class="num">19</div><div class="txt">
           To play on your own server, open the Client Launcher, click Direct, type 127.0.0.1 with port 4200 and your
           password, and click Connect.
         </div>
@@ -261,12 +266,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <h2>Friends: join the server</h2>
     <section class="step">
       <div class="head">
-        <div class="num">19</div><div class="txt">
+        <div class="num">20</div><div class="txt">
           In the Client Launcher, at the top, pick the saved setup that the host&#x27;s invite names.
         </div>
       </div><div class="pic">
         <img
-          src="/coop-guide/step-19.jpg"
+          src="/coop-guide/step-20.jpg"
           width="1280"
           height="900"
           loading="lazy"
@@ -274,16 +279,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         /><svg viewBox="0 0 1280 900"
           ><rect x="716.8" y="59.4" width="226.6" height="43.2" fill="none" stroke="#0b0907" stroke-width="15.4"
           ></rect><rect x="716.8" y="59.4" width="226.6" height="43.2" fill="none" stroke="#f0d68f" stroke-width="7.7"
-          ></rect></svg
-        >
+          ></rect></svg>
       </div><div class="note">Plain TAOM is TAOM with no other mods.</div>
     </section>
     <section class="step">
-      <div class="head"><div class="num">20</div><div class="txt">Click Play, then click Direct.</div></div><div
+      <div class="head"><div class="num">21</div><div class="txt">Click Play, then click Direct.</div></div><div
         class="pic"
       >
         <img
-          src="/coop-guide/step-20.jpg"
+          src="/coop-guide/step-21.jpg"
           width="1280"
           height="900"
           loading="lazy"
@@ -291,20 +295,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         /><svg viewBox="0 0 1280 900"
           ><rect x="258.6" y="527.4" width="73.0" height="44.1" fill="none" stroke="#0b0907" stroke-width="15.4"
           ></rect><rect x="258.6" y="527.4" width="73.0" height="44.1" fill="none" stroke="#f0d68f" stroke-width="7.7"
-          ></rect></svg
-        >
+          ></rect></svg>
       </div><div class="note">
         If the invite says Steam lobby, click Steam lobby and type the host&#x27;s Steam name instead.
       </div>
     </section>
     <section class="step">
       <div class="head">
-        <div class="num">21</div><div class="txt">
+        <div class="num">22</div><div class="txt">
           Type the address and the UDP port from the invite, and the password the host told you.
         </div>
       </div><div class="pic">
         <img
-          src="/coop-guide/step-21.jpg"
+          src="/coop-guide/step-22.jpg"
           width="1280"
           height="900"
           loading="lazy"
@@ -312,45 +315,46 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         /><svg viewBox="0 0 1280 900"
           ><rect x="258.6" y="573.3" width="578.6" height="192.6" fill="none" stroke="#0b0907" stroke-width="15.4"
           ></rect><rect x="258.6" y="573.3" width="578.6" height="192.6" fill="none" stroke="#f0d68f" stroke-width="7.7"
-          ></rect></svg
-        >
+          ></rect></svg>
       </div>
     </section>
     <section class="step">
-      <div class="head"><div class="num">22</div><div class="txt">Click Connect.</div></div><div class="pic">
-        <img src="/coop-guide/step-22.jpg" width="1280" height="900" loading="lazy" alt="The Connect button" /><svg
+      <div class="head"><div class="num">23</div><div class="txt">Click Connect.</div></div><div class="pic">
+        <img src="/coop-guide/step-23.jpg" width="1280" height="900" loading="lazy" alt="The Connect button" /><svg
           viewBox="0 0 1280 900"
           ><rect x="879.4" y="195.3" width="128.0" height="44.1" fill="none" stroke="#0b0907" stroke-width="15.4"
           ></rect><rect x="879.4" y="195.3" width="128.0" height="44.1" fill="none" stroke="#f0d68f" stroke-width="7.7"
-          ></rect></svg
-        >
+          ></rect></svg>
       </div>
     </section>
     <h2>If something goes wrong</h2>
     <section class="step">
       <div class="head">
-        <div class="num">23</div><div class="txt">
+        <div class="num">24</div><div class="txt">
           Incompatible or Module validation failed: make TAOM, the co-op file and your mods the same as the host&#x27;s.
         </div>
       </div>
     </section>
     <section class="step">
       <div class="head">
-        <div class="num">24</div><div class="txt">Wrong password: ask the host for the password again.</div>
+        <div class="num">25</div><div class="txt">Wrong password: ask the host for the password again.</div>
       </div>
     </section>
     <section class="step">
       <div class="head">
-        <div class="num">25</div><div class="txt">
+        <div class="num">26</div><div class="txt">
           Could not finish joining: check the address, and check that UDP port 4200 is open on the host.
         </div>
       </div>
     </section>
     <section class="step">
-      <div class="head"><div class="num">26</div><div class="txt">Crash on start: try Safe mode.</div></div><div
-        class="note"
-      >
-        Still crashing? Click Check mods, then Install or repair TAOM.
+      <div class="head">
+        <div class="num">27</div><div class="txt">
+          Crash on start: in the Client Launcher, click Logs and help, then click Safe mode.
+        </div>
+      </div><div class="note">
+        Safe mode joins once with Plain TAOM, so it works only when the host plays Plain TAOM. Still crashing? Click
+        Check mods, then Install or repair TAOM.
       </div>
     </section>
     <p class="guide-foot">Does co-op work for your group? Tell us on Discord.</p>
