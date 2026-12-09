@@ -1,0 +1,449 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// The public co-op guide, from the team's public build of the guide (26 steps). The paid members' version is not
+// published here. Pictures and the PDF are in public/coop-guide/.
+---
+
+<BaseLayout
+  title="Co-op Guide"
+  description="Play TAOM together: get the co-op tools, host a server and join one, in 26 steps with pictures."
+>
+  <div class="page-content coop-guide">
+    <h1>Play TAOM Together</h1><div class="ver">Public Build</div><p class="pdf">
+      <a href="/coop-guide/taom-coop-guide.pdf" download>Download this guide as a PDF</a> (1.4 MB)
+    </p>
+    <div class="intro">
+      You need Bannerlord 1.5.7, TAOM 2.0.42 from the Public channel, Coop v0.1.8 and Coodsz TAOM Tools v1.2.33.
+      Everyone uses the Client Launcher. The host also uses the Server Tool to run the server. The host and every friend
+      need the same TAOM version, the same co-op file and the same mods. These steps also work for TAOM 2.0.42.1.
+    </div>
+    <h2>Everyone: get the tools and Coop</h2>
+    <section class="step">
+      <div class="head">
+        <div class="num">1</div><div class="txt">
+          Download Coodsz-TAOM-Tools-v1.2.33.zip from <a
+            href="https://github.com/haterade22/TAOM-CoopTools-Releases/releases/tag/v1.2.33"
+            >https://github.com/haterade22/TAOM-CoopTools-Releases/releases/tag/v1.2.33</a
+          > and unzip it into a folder of its own.
+        </div>
+      </div><div class="note">
+        GitHub marks v1.2.33 as Pre-release. It is the current version, so download it from that page.
+      </div>
+    </section>
+    <section class="step">
+      <div class="head">
+        <div class="num">2</div><div class="txt">
+          Open Coodsz TAOM Client Launcher.exe in the Coodsz TAOM Tools folder.
+        </div>
+      </div>
+    </section>
+    <section class="step">
+      <div class="head"><div class="num">3</div><div class="txt">Close Bannerlord.</div></div>
+    </section>
+    <section class="step">
+      <div class="head">
+        <div class="num">4</div><div class="txt">
+          Download BannerlordCoop-v0.1.8.zip from <a
+            href="https://github.com/Bannerlord-Coop-Team/BannerlordCoop/releases/tag/v0.1.8"
+            >https://github.com/Bannerlord-Coop-Team/BannerlordCoop/releases/tag/v0.1.8</a
+          > and unzip it into Bannerlord&#x27;s Modules folder.
+        </div>
+      </div>
+    </section>
+    <section class="step">
+      <div class="head">
+        <div class="num">5</div><div class="txt">
+          In the Client Launcher, click Settings, then click Install or repair TAOM.
+        </div>
+      </div><div class="pic">
+        <img
+          src="/coop-guide/step-05.jpg"
+          width="1280"
+          height="900"
+          loading="lazy"
+          alt="The Install or repair TAOM button on the Settings page"
+        /><svg viewBox="0 0 1280 900"
+          ><rect x="258.6" y="359.1" width="171.5" height="44.1" fill="none" stroke="#0b0907" stroke-width="15.4"
+          ></rect><rect x="258.6" y="359.1" width="171.5" height="44.1" fill="none" stroke="#f0d68f" stroke-width="7.7"
+          ></rect></svg
+        >
+      </div><div class="note">It puts in the co-op file that matches your TAOM.</div>
+    </section>
+    <section class="step">
+      <div class="head">
+        <div class="num">6</div><div class="txt">In the Client Launcher, click Play, then click Check mods.</div>
+      </div><div class="pic">
+        <img
+          src="/coop-guide/step-06.jpg"
+          width="1280"
+          height="900"
+          loading="lazy"
+          alt="The Check mods button on the Play page"
+        /><svg viewBox="0 0 1280 900"
+          ><rect x="879.4" y="239.4" width="112.6" height="44.1" fill="none" stroke="#0b0907" stroke-width="15.4"
+          ></rect><rect x="879.4" y="239.4" width="112.6" height="44.1" fill="none" stroke="#f0d68f" stroke-width="7.7"
+          ></rect></svg
+        >
+      </div>
+    </section>
+    <h2>Host: start the server</h2>
+    <section class="step">
+      <div class="head">
+        <div class="num">7</div><div class="txt">
+          Download the Coop dedicated server, BannerlordCoop-DedicatedServer-Win64-v0.1.8.7z (about 2.6 GB), from <a
+            href="https://pub-c80efa34191141fd803f8508e025f726.r2.dev/release/v0.1.8/BannerlordCoop-DedicatedServer-Win64-v0.1.8.7z"
+            >https://pub-c80efa34191141fd803f8508e025f726.r2.dev/release/v0.1.8/BannerlordCoop-DedicatedServer-Win64-v0.1.8.7z</a
+          >.
+        </div>
+      </div>
+    </section>
+    <section class="step">
+      <div class="head">
+        <div class="num">8</div><div class="txt">
+          Unpack it with 7-Zip into a folder of its own, outside Steam and outside the game folder.
+        </div>
+      </div>
+    </section>
+    <section class="step">
+      <div class="head">
+        <div class="num">9</div><div class="txt">Start a new TAOM campaign in single player and save it.</div>
+      </div>
+    </section>
+    <section class="step">
+      <div class="head">
+        <div class="num">10</div><div class="txt">
+          Open Coodsz TAOM Server Tool.exe in the Coodsz TAOM Tools folder.
+        </div>
+      </div>
+    </section>
+    <section class="step">
+      <div class="head">
+        <div class="num">11</div><div class="txt">
+          Click Saves, and under Pick that save, pick the campaign you saved.
+        </div>
+      </div><div class="pic">
+        <img
+          src="/coop-guide/step-11.jpg"
+          width="1280"
+          height="900"
+          loading="lazy"
+          alt="The Saves page of the Server Tool, with the save picker"
+        /><svg viewBox="0 0 1280 900"
+          ><rect x="266.2" y="401.4" width="248.3" height="42.3" fill="none" stroke="#0b0907" stroke-width="15.4"
+          ></rect><rect x="266.2" y="401.4" width="248.3" height="42.3" fill="none" stroke="#f0d68f" stroke-width="7.7"
+          ></rect><rect x="762.9" y="401.4" width="135.7" height="42.3" fill="none" stroke="#0b0907" stroke-width="15.4"
+          ></rect><rect x="762.9" y="401.4" width="135.7" height="42.3" fill="none" stroke="#f0d68f" stroke-width="7.7"
+          ></rect></svg
+        >
+      </div><div class="note">If it says Single player copy, click Name server copy.</div>
+    </section>
+    <section class="step">
+      <div class="head">
+        <div class="num">12</div><div class="txt">
+          On the same page, click Prepare server and pick the folder you unpacked.
+        </div>
+      </div><div class="pic">
+        <img
+          src="/coop-guide/step-12.jpg"
+          width="1280"
+          height="900"
+          loading="lazy"
+          alt="The Prepare server button on the Saves page"
+        /><svg viewBox="0 0 1280 900"
+          ><rect x="308.5" y="719.1" width="110.1" height="39.6" fill="none" stroke="#0b0907" stroke-width="15.4"
+          ></rect><rect x="308.5" y="719.1" width="110.1" height="39.6" fill="none" stroke="#f0d68f" stroke-width="7.7"
+          ></rect></svg
+        >
+      </div><div class="note">Click Prepare server again after each TAOM update.</div>
+    </section>
+    <section class="step">
+      <div class="head">
+        <div class="num">13</div><div class="txt">
+          Click Settings, type a password under Join, and click Save settings.
+        </div>
+      </div><div class="pic">
+        <img
+          src="/coop-guide/step-13.jpg"
+          width="1280"
+          height="900"
+          loading="lazy"
+          alt="The Join settings of the Server Tool, with the password box"
+        /><svg viewBox="0 0 1280 900"
+          ><rect x="494.1" y="314.1" width="166.4" height="42.3" fill="none" stroke="#0b0907" stroke-width="15.4"
+          ></rect><rect x="494.1" y="314.1" width="166.4" height="42.3" fill="none" stroke="#f0d68f" stroke-width="7.7"
+          ></rect><rect x="258.6" y="648.9" width="108.8" height="42.3" fill="none" stroke="#0b0907" stroke-width="15.4"
+          ></rect><rect x="258.6" y="648.9" width="108.8" height="42.3" fill="none" stroke="#f0d68f" stroke-width="7.7"
+          ></rect></svg
+        >
+      </div><div class="note">Your friends need this password to join.</div>
+    </section>
+    <section class="step">
+      <div class="head">
+        <div class="num">14</div><div class="txt">Click Dashboard, then click Start server.</div>
+      </div><div class="pic">
+        <img
+          src="/coop-guide/step-14.jpg"
+          width="1280"
+          height="900"
+          loading="lazy"
+          alt="The Dashboard of the Server Tool, with the Start server button"
+        /><svg viewBox="0 0 1280 900"
+          ><rect x="257.3" y="305.1" width="207.4" height="55.8" fill="none" stroke="#0b0907" stroke-width="15.4"
+          ></rect><rect x="257.3" y="305.1" width="207.4" height="55.8" fill="none" stroke="#f0d68f" stroke-width="7.7"
+          ></rect></svg
+        >
+      </div><div class="note">The first time, read the Coop server terms and click I accept.</div>
+    </section>
+    <section class="step">
+      <div class="head">
+        <div class="num">15</div><div class="txt">
+          Wait until the status says Server online, and do not stop the server while it starts.
+        </div>
+      </div><div class="note">The first start can take up to an hour.</div>
+    </section>
+    <section class="step">
+      <div class="head">
+        <div class="num">16</div><div class="txt">
+          If friends are not on your home network, tick Open the port on my router automatically, or forward UDP port
+          4200 on your router by hand.
+        </div>
+      </div><div class="pic">
+        <img
+          src="/coop-guide/step-16.jpg"
+          width="1280"
+          height="900"
+          loading="lazy"
+          alt="The router and firewall options on the Dashboard"
+        /><svg viewBox="0 0 1280 900"
+          ><rect x="257.3" y="669.6" width="308.5" height="32.4" fill="none" stroke="#0b0907" stroke-width="15.4"
+          ></rect><rect x="257.3" y="669.6" width="308.5" height="32.4" fill="none" stroke="#f0d68f" stroke-width="7.7"
+          ></rect><rect x="257.3" y="720.9" width="149.8" height="39.6" fill="none" stroke="#0b0907" stroke-width="15.4"
+          ></rect><rect x="257.3" y="720.9" width="149.8" height="39.6" fill="none" stroke="#f0d68f" stroke-width="7.7"
+          ></rect></svg
+        >
+      </div><div class="note">
+        Click Allow through firewall too, so Windows lets friends in. Friends can also join through Steam lobby or a
+        VPN.
+      </div>
+    </section>
+    <section class="step">
+      <div class="head">
+        <div class="num">17</div><div class="txt">
+          Click Copy invite and paste the message to your friends, for example on Discord.
+        </div>
+      </div><div class="pic">
+        <img
+          src="/coop-guide/step-17.jpg"
+          width="1280"
+          height="900"
+          loading="lazy"
+          alt="The Copy invite button on the Dashboard"
+        /><svg viewBox="0 0 1280 900"
+          ><rect x="563.2" y="525.6" width="99.8" height="42.3" fill="none" stroke="#0b0907" stroke-width="15.4"
+          ></rect><rect x="563.2" y="525.6" width="99.8" height="42.3" fill="none" stroke="#f0d68f" stroke-width="7.7"
+          ></rect></svg
+        >
+      </div><div class="note">
+        The invite names your mod setup and the address to type. It does not hold the password, so tell your friends the
+        password yourself.
+      </div>
+    </section>
+    <section class="step">
+      <div class="head">
+        <div class="num">18</div><div class="txt">
+          To play on your own server, open the Client Launcher, click Direct, type 127.0.0.1 with port 4200 and your
+          password, and click Connect.
+        </div>
+      </div><div class="note">127.0.0.1 works only on the PC that runs the server.</div>
+    </section>
+    <h2>Friends: join the server</h2>
+    <section class="step">
+      <div class="head">
+        <div class="num">19</div><div class="txt">
+          In the Client Launcher, at the top, pick the saved setup that the host&#x27;s invite names.
+        </div>
+      </div><div class="pic">
+        <img
+          src="/coop-guide/step-19.jpg"
+          width="1280"
+          height="900"
+          loading="lazy"
+          alt="The saved setup picker at the top of the Client Launcher"
+        /><svg viewBox="0 0 1280 900"
+          ><rect x="716.8" y="59.4" width="226.6" height="43.2" fill="none" stroke="#0b0907" stroke-width="15.4"
+          ></rect><rect x="716.8" y="59.4" width="226.6" height="43.2" fill="none" stroke="#f0d68f" stroke-width="7.7"
+          ></rect></svg
+        >
+      </div><div class="note">Plain TAOM is TAOM with no other mods.</div>
+    </section>
+    <section class="step">
+      <div class="head"><div class="num">20</div><div class="txt">Click Play, then click Direct.</div></div><div
+        class="pic"
+      >
+        <img
+          src="/coop-guide/step-20.jpg"
+          width="1280"
+          height="900"
+          loading="lazy"
+          alt="The Direct and Steam lobby buttons on the Play page"
+        /><svg viewBox="0 0 1280 900"
+          ><rect x="258.6" y="527.4" width="73.0" height="44.1" fill="none" stroke="#0b0907" stroke-width="15.4"
+          ></rect><rect x="258.6" y="527.4" width="73.0" height="44.1" fill="none" stroke="#f0d68f" stroke-width="7.7"
+          ></rect></svg
+        >
+      </div><div class="note">
+        If the invite says Steam lobby, click Steam lobby and type the host&#x27;s Steam name instead.
+      </div>
+    </section>
+    <section class="step">
+      <div class="head">
+        <div class="num">21</div><div class="txt">
+          Type the address and the UDP port from the invite, and the password the host told you.
+        </div>
+      </div><div class="pic">
+        <img
+          src="/coop-guide/step-21.jpg"
+          width="1280"
+          height="900"
+          loading="lazy"
+          alt="The Address, Port and Password boxes"
+        /><svg viewBox="0 0 1280 900"
+          ><rect x="258.6" y="573.3" width="578.6" height="192.6" fill="none" stroke="#0b0907" stroke-width="15.4"
+          ></rect><rect x="258.6" y="573.3" width="578.6" height="192.6" fill="none" stroke="#f0d68f" stroke-width="7.7"
+          ></rect></svg
+        >
+      </div>
+    </section>
+    <section class="step">
+      <div class="head"><div class="num">22</div><div class="txt">Click Connect.</div></div><div class="pic">
+        <img src="/coop-guide/step-22.jpg" width="1280" height="900" loading="lazy" alt="The Connect button" /><svg
+          viewBox="0 0 1280 900"
+          ><rect x="879.4" y="195.3" width="128.0" height="44.1" fill="none" stroke="#0b0907" stroke-width="15.4"
+          ></rect><rect x="879.4" y="195.3" width="128.0" height="44.1" fill="none" stroke="#f0d68f" stroke-width="7.7"
+          ></rect></svg
+        >
+      </div>
+    </section>
+    <h2>If something goes wrong</h2>
+    <section class="step">
+      <div class="head">
+        <div class="num">23</div><div class="txt">
+          Incompatible or Module validation failed: make TAOM, the co-op file and your mods the same as the host&#x27;s.
+        </div>
+      </div>
+    </section>
+    <section class="step">
+      <div class="head">
+        <div class="num">24</div><div class="txt">Wrong password: ask the host for the password again.</div>
+      </div>
+    </section>
+    <section class="step">
+      <div class="head">
+        <div class="num">25</div><div class="txt">
+          Could not finish joining: check the address, and check that UDP port 4200 is open on the host.
+        </div>
+      </div>
+    </section>
+    <section class="step">
+      <div class="head"><div class="num">26</div><div class="txt">Crash on start: try Safe mode.</div></div><div
+        class="note"
+      >
+        Still crashing? Click Check mods, then Install or repair TAOM.
+      </div>
+    </section>
+    <p class="guide-foot">Does co-op work for your group? Tell us on Discord.</p>
+  </div>
+</BaseLayout>
+
+<style>
+  .coop-guide {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .coop-guide h1 {
+    text-align: center;
+  }
+  .coop-guide .ver {
+    text-align: center;
+    color: var(--accent);
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin: 6px 0 10px;
+  }
+  .coop-guide .pdf {
+    text-align: center;
+    margin: 0 0 18px;
+  }
+  .coop-guide .intro {
+    border: 1px solid rgba(217, 180, 95, 0.35);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin: 0 0 8px;
+  }
+  .coop-guide h2 {
+    margin: 44px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(217, 180, 95, 0.35);
+  }
+  .coop-guide .step {
+    border: 1px solid rgba(217, 180, 95, 0.35);
+    border-radius: 10px;
+    padding: 16px;
+    margin: 0 0 22px;
+  }
+  .coop-guide .head {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+  .coop-guide .num {
+    flex: 0 0 auto;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #f0d68f;
+    color: #17130f;
+    font:
+      900 22px/42px 'Cinzel',
+      serif;
+    text-align: center;
+  }
+  .coop-guide .txt {
+    font-size: 1.15rem;
+    font-weight: 600;
+    padding-top: 6px;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  .coop-guide .pic {
+    position: relative;
+    line-height: 0;
+    border: 1px solid #0b0907;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .coop-guide .pic img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .coop-guide .pic svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .coop-guide .note {
+    opacity: 0.8;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+  }
+  .coop-guide .guide-foot {
+    margin-top: 24px;
+    text-align: center;
+  }
+</style>
