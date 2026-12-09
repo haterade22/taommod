@@ -9,7 +9,7 @@ date: 2026-12-06
 built: 2026-12-04
 source: '2026-12-board-newsletter/newsletter.md'
 ---
-*A system deep dive for our supporters. The Board Is Set comes in the next Development Build, and it is still in testing, so details can change before you play it. The public build stays on 2.0.42 for now.*
+*A system deep dive for our paid members. The Board Is Set comes in the next Development Build, and it is still in testing, so details can change before you play it. The public build stays on 2.0.42 for now.*
 
 "The board is set, and the pieces are moving." Gandalf said it, and now you can play it.
 

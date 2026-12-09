@@ -9,7 +9,7 @@ date: 2026-12-06
 built: 2026-11-29
 source: '2026-12-roles-newsletter/newsletter.md'
 ---
-*A system deep dive for our supporters. Everything here is in the Development Build (version 2.0.43 and later). The Public Build stays on 2.0.42 for now.*
+*A system deep dive for our paid members. Everything here is in the Development Build (version 2.0.43 and later). The Public Build stays on 2.0.42 for now.*
 
 For years, Bannerlord has known four kinds of soldier: infantry, archer, cavalry and horse archer. To the game, a Gondor spearman and an Uruk berserker were the same thing with different gear.
 

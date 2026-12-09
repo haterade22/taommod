@@ -7,6 +7,7 @@
     "prebuild": "node scripts/sync-gallery-assets.mjs",
     "dev": "astro dev",
     "build": "astro build",
+    "postbuild": "node scripts/banned-words.mjs dist",
     "preview": "astro preview",
     "astro": "astro",
     "lint": "eslint src/",
