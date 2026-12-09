@@ -3,6 +3,11 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.2.1] — 9 Dec 2026 — Co-op Guide pictures
+
+- The Co-op Guide pictures of the Client Launcher's Play page and the Server Tool's Dashboard, and the PDF, now
+  show "Made for TAOM 2.0.42", the version on the Public channel.
+
 ## [4.2.0] — 9 Dec 2026 — Co-op Guide
 
 - New Co-op Guide page: play TAOM together in 26 steps with pictures. Everyone gets the co-op tools and Coop, the
