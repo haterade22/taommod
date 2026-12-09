@@ -1,0 +1,1048 @@
+---
+// The Careers page. Career definitions, choice trees, and ability tooltips are read directly from the mod's XML files
+// via src/lib/parse-careers.ts. Uses the same build switch as /mod-info/features/ (Public Build shown first).
+import Topbar from '../../components/Topbar.astro';
+import features from '../../data/features.json';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { parseCareers } from '../../lib/parse-careers';
+import { type Build } from '../../lib/parse-special-resources';
+import { STATUS_LABELS } from '../../lib/systems';
+
+const BUILDS: Build[] = ['public', 'supporter'];
+const BUILD_LABELS: Record<Build, string> = {
+  public: STATUS_LABELS.public,
+  supporter: STATUS_LABELS.development,
+};
+const builds = features.builds as Record<
+  Build,
+  { label: string; game: string; modVersion: string; released: string; careerCount: number; modOptionsCount: string }
+>;
+const careerData = Object.fromEntries(BUILDS.map((build) => [build, parseCareers(build)])) as Record<
+  Build,
+  ReturnType<typeof parseCareers>
+>;
+const culturesByBuild = Object.fromEntries(
+  BUILDS.map((build) => [
+    build,
+    [...new Set(careerData[build].careers.flatMap((career) => career.cultures))].sort((a, b) => a.localeCompare(b)),
+  ]),
+) as Record<Build, string[]>;
+const allCultures = [...new Set(BUILDS.flatMap((build) => culturesByBuild[build]))].sort((a, b) => a.localeCompare(b));
+
+const date = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+---
+
+<BaseLayout
+  title="Careers"
+  description="Every career in TAOM for Bannerlord 1.5.7 across the Public Build and the Development Build: ranks, active abilities, root perks, passives, and keystones."
+  hideNav={true}
+  hideFooter={true}
+  bodyClass="taom-careers-body"
+  mainClass="taom-careers-main"
+>
+  <div class="careers-page" data-build="public" data-careers-page>
+    <script is:inline>
+      // Pick the build before the page draws, so it never flashes the other one: ?build= in the address first,
+      // then the visitor's last choice.
+      (() => {
+        const page = document.currentScript.parentElement;
+        let build = new URLSearchParams(location.search).get('build');
+        // The address says development; 'supporter' is the page's own key, still read from old links.
+        if (build === 'development') build = 'supporter';
+        // A link to a Development Build card (#dev-slug) opens that build when the address names none.
+        if (build !== 'public' && build !== 'supporter' && location.hash.startsWith('#dev-')) build = 'supporter';
+        if (build !== 'public' && build !== 'supporter') {
+          try {
+            build = localStorage.getItem('taom-features-build');
+          } catch {
+            build = null;
+          }
+        }
+        if (build === 'public' || build === 'supporter') page.dataset.build = build;
+      })();
+    </script>
+
+    <div class="topbar-wrap">
+      <Topbar />
+    </div>
+
+    <main class="careers-shell">
+      <section class="page-intro">
+        <h1>Careers</h1>
+        <span class="ring-rule" aria-hidden="true"></span>
+        <p class="intro-copy">
+          In the game you can only inspect your own career's tree. Every career in TAOM is listed here with its ranks,
+          active ability, root perk, and full set of choices so you can compare them before you pick.
+        </p>
+        <nav class="page-breadcrumb"><a href="/mod-info/">Mod Info</a> / Careers</nav>
+      </section>
+
+      <section class="build-panel" aria-label="Choose a build">
+        <button class="build-switch" type="button" role="switch" aria-checked="false" data-build-switch>
+          <span class="visually-hidden">Show the Development Build instead of the Public Build</span>
+          {
+            BUILDS.map((build) => (
+              <span class="build-option" data-option={build} aria-hidden="true">
+                <span class="build-name">{BUILD_LABELS[build]}</span>
+                <span class="build-game">{builds[build].game}</span>
+              </span>
+            ))
+          }
+        </button>
+        <p class="build-note" data-build-only="public">
+          Careers in the {BUILD_LABELS.public}: TAOM {builds.public.modVersion}, released {
+            date(builds.public.released)
+          }.
+        </p>
+        <p class="build-note" data-build-only="supporter">
+          Careers in the {BUILD_LABELS.supporter} and Tester Build: TAOM {builds.supporter.modVersion}, released {
+            date(builds.supporter.released)
+          }.
+        </p>
+      </section>
+
+      {
+        BUILDS.map((build) => {
+          const data = careerData[build];
+          return (
+            <>
+              <p class="stat-line" aria-label="Careers summary" data-build-only={build}>
+                <span>
+                  <strong>{data.careers.length}</strong> careers
+                </span>
+                <span>
+                  <strong>{culturesByBuild[build].length}</strong> cultures
+                </span>
+                <span>
+                  <strong>{data.maxPerkPoints}</strong> max career points
+                </span>
+                <span>
+                  <strong>
+                    {data.retrainGoldBase} + {data.retrainGoldPerLevel} x level
+                  </strong>{' '}
+                  retrain gold
+                </span>
+              </p>
+
+              <section class="guide-panel" aria-label="How careers work" data-build-only={build}>
+                <h2>How careers work</h2>
+                <ul class="guide-list">
+                  <li>
+                    <strong>Tiers:</strong> Tier 1 opens at level 1, Tier 2 at level 10, and Tier 3 at level 20 (a
+                    career quest can open a tier sooner).
+                  </li>
+                  <li>
+                    <strong>Passives and keystones:</strong> A passive is always on once picked. A keystone changes the
+                    career ability, and its change works only while the ability is active.
+                  </li>
+                  <li>
+                    <strong>Tree layouts:</strong> Gondor's careers use forks (one pick per group). In all other
+                    careers, taking a keystone closes the other keystones of that tier. Take every choice of one Tier 3
+                    group and all keystones open again.
+                  </li>
+                  <li>
+                    <strong>Points:</strong> Most careers give one career point per level, up to {data.maxPerkPoints}. A
+                    fork career gives one point at each level its card lists.
+                  </li>
+                  <li>
+                    <strong>Retraining:</strong> Resetting your career choices costs {data.retrainGoldBase} +{' '}
+                    {data.retrainGoldPerLevel} x level gold.
+                  </li>
+                </ul>
+              </section>
+            </>
+          );
+        })
+      }
+
+      <section class="careers-toolbar" aria-label="Filter careers">
+        <label class="culture-filter">
+          <span class="filter-label">Culture</span>
+          <select data-culture-filter>
+            <option value="">All cultures</option>
+            {allCultures.map((culture) => <option value={culture}>{culture}</option>)}
+          </select>
+        </label>
+
+        <label class="career-search">
+          <span class="filter-label">Search</span>
+          <input
+            type="search"
+            placeholder="Search career, ability, perk, or culture..."
+            autocomplete="off"
+            data-career-search
+          />
+        </label>
+
+        <div class="toolbar-actions">
+          <p class="result-count" data-career-count aria-live="polite"></p>
+          <button type="button" class="toggle-all-btn" data-toggle-all>Expand all</button>
+        </div>
+
+        <p class="search-empty" hidden data-search-empty>No career matches that filter.</p>
+      </section>
+
+      <h2 class="visually-hidden">All careers</h2>
+
+      {
+        BUILDS.map((build) => (
+          <div class="careers-list" data-build-only={build} data-build-list={build}>
+            {careerData[build].careers.map((career) => (
+              <details
+                class="career-card"
+                id={build === 'public' ? career.slug : `dev-${career.slug}`}
+                data-career-card
+                data-career-slug={career.slug}
+                data-cultures={career.cultures.join('|')}
+              >
+                <summary class="career-summary">
+                  <span class="career-summary-left">
+                    <span class="career-chevron" aria-hidden="true" />
+                    <span class="career-title-group">
+                      <span class="career-name">{career.name}</span>
+                      <span class="career-cultures">
+                        {career.cultures.map((culture) => (
+                          <span class="culture-chip">{culture}</span>
+                        ))}
+                      </span>
+                    </span>
+                  </span>
+                  <span class="career-summary-right">
+                    <span class="career-ability-preview">{career.ability.name}</span>
+                    {career.treeVersion === 2 && <span class="tree-badge">Forks (1 pick per group)</span>}
+                  </span>
+                </summary>
+
+                <div class="career-body">
+                  <p class="career-desc">{career.description}</p>
+
+                  <div class="career-meta-grid">
+                    <div class="meta-box">
+                      <h3>Ranks</h3>
+                      <ol class="rank-list">
+                        {career.ranks.map((rank, index) => (
+                          <li>
+                            <span class="rank-num">Rank {index + 1}</span>
+                            <span>{rank}</span>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+
+                    <div class="meta-box">
+                      <h3>Career ability</h3>
+                      <p class="ability-name">{career.ability.name}</p>
+                      {career.ability.tooltip && <p class="ability-tooltip">{career.ability.tooltip}</p>}
+                    </div>
+
+                    <div class="meta-box">
+                      <h3>Root perk</h3>
+                      <p class="root-text">{career.rootText}</p>
+                      {career.pointLevels.length > 0 && (
+                        <p class="point-levels">Career points at levels {career.pointLevels.join(', ')}.</p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div class="tiers-stack">
+                    {career.tiers.map((tier) => (
+                      <section class="tier-block">
+                        <div class="tier-heading">
+                          <h3>Tier {tier.tier}</h3>
+                          <span class="tier-level">Opens at level {tier.unlockLevel}</span>
+                        </div>
+
+                        <div class="groups-grid">
+                          {tier.groups.map((group) => (
+                            <div class="choice-group">
+                              <div class="group-header">
+                                <h4>{group.name}</h4>
+                                {group.maxPicks === 1 && <span class="pick-badge">Pick 1</span>}
+                              </div>
+                              <ul class="choice-list">
+                                {group.choices.map((choice) => (
+                                  <li class:list={['choice-item', choice.type === 'Keystone' && 'choice-keystone']}>
+                                    {choice.type === 'Keystone' && (
+                                      <span class="keystone-badge">Keystone (changes the ability)</span>
+                                    )}
+                                    <span class="choice-desc">{choice.description}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
+                      </section>
+                    ))}
+                  </div>
+                </div>
+              </details>
+            ))}
+          </div>
+        ))
+      }
+    </main>
+  </div>
+</BaseLayout>
+
+<script>
+  function initCareers() {
+    const page = document.querySelector<HTMLElement>('[data-careers-page]');
+    const input = document.querySelector<HTMLInputElement>('[data-career-search]');
+    const cultureSelect = document.querySelector<HTMLSelectElement>('[data-culture-filter]');
+    const toggle = document.querySelector<HTMLButtonElement>('[data-build-switch]');
+    if (!page || !input || !cultureSelect || !toggle || page.dataset.ready) return;
+    page.dataset.ready = 'true';
+
+    const empty = document.querySelector<HTMLElement>('[data-search-empty]');
+    const countEl = document.querySelector<HTMLElement>('[data-career-count]');
+    const toggleAll = document.querySelector<HTMLButtonElement>('[data-toggle-all]');
+
+    const lists = Array.from(page.querySelectorAll<HTMLElement>('[data-build-list]'));
+    const cardsByBuild = new Map(
+      lists.map((list) => [
+        list.dataset.buildList || '',
+        Array.from(list.querySelectorAll<HTMLDetailsElement>('[data-career-card]')).map((card) => ({
+          card,
+          cultures: (card.dataset.cultures || '').split('|').filter(Boolean),
+          text: (card.textContent || '').toLowerCase(),
+        })),
+      ]),
+    );
+
+    function visibleCards(): HTMLDetailsElement[] {
+      const activeBuild = page!.dataset.build || 'public';
+      return (cardsByBuild.get(activeBuild) || []).filter(({ card }) => !card.hidden).map(({ card }) => card);
+    }
+
+    function updateToggleLabel() {
+      if (!toggleAll) return;
+      const visible = visibleCards();
+      const allOpen = visible.length > 0 && visible.every((card) => card.open);
+      toggleAll.textContent = allOpen ? 'Collapse all' : 'Expand all';
+      toggleAll.disabled = visible.length === 0;
+    }
+
+    function filter() {
+      const words = input!.value.toLowerCase().split(/\s+/).filter(Boolean);
+      const selectedCulture = cultureSelect!.value;
+      const activeBuild = page!.dataset.build || 'public';
+      const activeCards = cardsByBuild.get(activeBuild) || [];
+      let shown = 0;
+      for (const { card, cultures, text } of activeCards) {
+        const cultureMatch = !selectedCulture || cultures.includes(selectedCulture);
+        const textMatch = words.every((word) => text.includes(word));
+        const match = cultureMatch && textMatch;
+        card.hidden = !match;
+        if (match) shown++;
+      }
+      if (empty) empty.hidden = shown > 0;
+      if (countEl) {
+        countEl.textContent =
+          shown === activeCards.length
+            ? `${activeCards.length} careers`
+            : `Showing ${shown} of ${activeCards.length} careers`;
+      }
+      updateToggleLabel();
+    }
+
+    function show(build: string) {
+      page!.dataset.build = build;
+      toggle!.setAttribute('aria-checked', String(build === 'supporter'));
+      try {
+        localStorage.setItem('taom-features-build', build);
+      } catch {
+        // Storage blocked: the choice just is not remembered.
+      }
+      const url = new URL(location.href);
+      url.searchParams.set('build', build === 'supporter' ? 'development' : build);
+      history.replaceState(history.state, '', url);
+      filter();
+    }
+
+    function openFromHash() {
+      // Slugs are plain a-z, 0-9 and hyphens, so the hash needs no decoding (a bad escape such as #% cannot throw).
+      const rawHash = location.hash.replace(/^#/, '');
+      if (!rawHash) return;
+      const slug = rawHash.replace(/^dev-/, '');
+      const activeBuild = page!.dataset.build || 'public';
+      const entry = (cardsByBuild.get(activeBuild) || []).find(
+        ({ card }) => card.dataset.careerSlug === slug || card.id === rawHash,
+      );
+      if (entry) {
+        entry.card.hidden = false;
+        entry.card.open = true;
+        entry.card.scrollIntoView({ block: 'start' });
+        updateToggleLabel();
+      }
+    }
+
+    toggle.setAttribute('aria-checked', String(page.dataset.build === 'supporter'));
+    toggle.addEventListener('click', () => show(page.dataset.build === 'supporter' ? 'public' : 'supporter'));
+    input.addEventListener('input', filter);
+    cultureSelect.addEventListener('change', filter);
+
+    if (toggleAll) {
+      toggleAll.addEventListener('click', () => {
+        const visible = visibleCards();
+        const shouldOpen = !visible.every((card) => card.open);
+        for (const card of visible) card.open = shouldOpen;
+        updateToggleLabel();
+      });
+    }
+
+    for (const entries of cardsByBuild.values()) {
+      for (const { card } of entries) {
+        card.addEventListener('toggle', updateToggleLabel);
+      }
+    }
+
+    filter();
+    openFromHash();
+  }
+
+  document.addEventListener('astro:page-load', initCareers);
+</script>
+
+<style>
+  :global(body.taom-careers-body) {
+    min-height: 100vh;
+    background:
+      linear-gradient(180deg, rgba(7, 5, 5, 0.74), rgba(7, 5, 5, 0.98)),
+      radial-gradient(circle at 84% 18%, rgba(138, 92, 58, 0.14), transparent 24%),
+      linear-gradient(180deg, #15100f 0%, #0d0908 48%, #080606 100%);
+    background-size: 100% 100vh;
+    background-repeat: no-repeat;
+    background-color: #080606;
+    color: #ece4db;
+  }
+
+  :global(body.taom-careers-body::before) {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 100vh;
+    background:
+      linear-gradient(180deg, rgba(15, 10, 9, 0.36), rgba(8, 6, 6, 0.84)),
+      url('/images/hero-bg.webp') center top / cover no-repeat;
+    opacity: 0.13;
+    pointer-events: none;
+    z-index: -2;
+  }
+
+  :global(.taom-careers-main) {
+    display: block;
+  }
+
+  .careers-page {
+    min-height: 100vh;
+    padding: 2rem 0.5rem;
+    font-family: var(--font-reading);
+  }
+
+  .topbar-wrap {
+    width: 100%;
+  }
+
+  .careers-shell {
+    width: 100%;
+    max-width: 84rem;
+    margin: 0 auto;
+    padding: 2.25rem 0.75rem 3.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .page-intro {
+    display: grid;
+    gap: 0.8rem;
+    max-width: 56rem;
+  }
+
+  .page-intro h1 {
+    margin: 0;
+    color: var(--text-1);
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.05;
+    font-weight: 500;
+  }
+
+  .intro-copy {
+    margin: 0;
+    max-width: 50rem;
+    color: rgba(238, 228, 219, 0.9);
+    font-size: 1.18rem;
+    line-height: 1.5;
+  }
+
+  .page-breadcrumb {
+    margin: 0;
+    color: rgba(214, 199, 176, 0.68);
+    font-size: 0.88rem;
+  }
+
+  .page-breadcrumb a {
+    color: var(--link);
+    text-decoration: none;
+  }
+
+  .page-breadcrumb a:hover {
+    text-decoration: underline;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .careers-page[data-build='public'] [data-build-only='supporter'],
+  .careers-page[data-build='supporter'] [data-build-only='public'] {
+    display: none !important;
+  }
+
+  .build-panel {
+    display: grid;
+    gap: 0.7rem;
+    justify-items: start;
+  }
+
+  .build-switch {
+    display: inline-grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border: 1px solid var(--hairline-gold);
+    border-radius: 4px;
+    background: var(--surface-deep);
+    cursor: pointer;
+    font: inherit;
+  }
+
+  .build-switch:focus-visible {
+    outline: 2px solid var(--accent-hover);
+    outline-offset: 3px;
+  }
+
+  .build-option {
+    display: grid;
+    gap: 0.1rem;
+    padding: 0.5rem 1.5rem;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    color: var(--text-3);
+    text-align: center;
+    transition:
+      background 160ms ease,
+      color 160ms ease;
+  }
+
+  .build-name {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .build-game {
+    font-size: 0.8rem;
+  }
+
+  .build-switch:hover .build-option {
+    color: var(--text-2);
+  }
+
+  .careers-page[data-build='public'] .build-option[data-option='public'],
+  .careers-page[data-build='supporter'] .build-option[data-option='supporter'] {
+    border-color: var(--accent);
+    background: var(--surface-raised);
+    color: var(--accent-hover);
+  }
+
+  .build-note {
+    margin: 0;
+    max-width: 52rem;
+    color: rgba(224, 213, 198, 0.82);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .guide-panel {
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--hairline);
+    background: var(--surface-card);
+  }
+
+  .guide-panel h2 {
+    margin: 0 0 0.65rem;
+    color: #f4ede3;
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+  }
+
+  .guide-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem 1.5rem;
+  }
+
+  .guide-list li {
+    position: relative;
+    padding-left: 1.05rem;
+    color: rgba(224, 213, 198, 0.86);
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  .guide-list li::before {
+    content: '\2022';
+    position: absolute;
+    left: 0.15rem;
+    color: rgba(210, 169, 95, 0.9);
+  }
+
+  .guide-list strong {
+    color: #f0e3c8;
+  }
+
+  .careers-toolbar {
+    display: grid;
+    grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr) auto;
+    gap: 0.85rem 1.1rem;
+    align-items: end;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--hairline-gold);
+    background: var(--surface-deep);
+  }
+
+  .culture-filter,
+  .career-search {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .filter-label {
+    color: var(--text-3);
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+  }
+
+  .culture-filter select,
+  .career-search input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.58rem 0.78rem;
+    border: 1px solid rgba(209, 154, 51, 0.4);
+    background: rgba(0, 0, 0, 0.35);
+    color: #f4ede3;
+    font: inherit;
+    font-size: 0.95rem;
+  }
+
+  .culture-filter select option {
+    background: #14100d;
+    color: #f4ede3;
+  }
+
+  .culture-filter select:focus,
+  .career-search input:focus,
+  .toggle-all-btn:focus-visible {
+    outline: 2px solid rgba(209, 154, 51, 0.6);
+    outline-offset: 1px;
+  }
+
+  .toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .result-count {
+    margin: 0;
+    color: rgba(214, 199, 176, 0.78);
+    font-size: 0.88rem;
+    white-space: nowrap;
+  }
+
+  .toggle-all-btn {
+    padding: 0.56rem 0.9rem;
+    border: 1px solid rgba(209, 154, 51, 0.4);
+    background: rgba(209, 154, 51, 0.08);
+    color: #e2c27f;
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: 0.82rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      border-color 160ms ease,
+      background 160ms ease;
+  }
+
+  .toggle-all-btn:hover:not(:disabled) {
+    border-color: rgba(209, 154, 51, 0.75);
+    background: rgba(209, 154, 51, 0.16);
+  }
+
+  .toggle-all-btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  .search-empty {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: rgba(224, 213, 198, 0.82);
+  }
+
+  .careers-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .career-card {
+    border: 1px solid var(--hairline);
+    border-radius: 2px;
+    background: var(--surface-card);
+    scroll-margin-top: 8rem;
+  }
+
+  .career-card[open] {
+    border-color: var(--hairline-gold);
+  }
+
+  .career-card[hidden] {
+    display: none;
+  }
+
+  .career-summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1.1rem;
+    transition: background 150ms ease;
+  }
+
+  .career-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .career-summary:hover {
+    background: rgba(209, 154, 51, 0.06);
+  }
+
+  .career-summary-left {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    min-width: 0;
+  }
+
+  .career-chevron {
+    width: 0.5rem;
+    height: 0.5rem;
+    flex-shrink: 0;
+    border-right: 2px solid #d19a33;
+    border-bottom: 2px solid #d19a33;
+    transform: rotate(-45deg);
+    transition: transform 150ms ease;
+  }
+
+  .career-card[open] .career-chevron {
+    transform: rotate(45deg);
+  }
+
+  .career-title-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.65rem;
+  }
+
+  .career-name {
+    color: #f4ede3;
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: 1.12rem;
+    font-weight: 500;
+  }
+
+  .career-cultures {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .culture-chip {
+    padding: 0.12rem 0.5rem;
+    border: 1px solid rgba(209, 154, 51, 0.35);
+    border-radius: 3px;
+    background: rgba(209, 154, 51, 0.1);
+    color: #e2c27f;
+    font-size: 0.78rem;
+  }
+
+  .career-summary-right {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-shrink: 0;
+  }
+
+  .career-ability-preview {
+    color: rgba(214, 199, 176, 0.78);
+    font-size: 0.88rem;
+  }
+
+  .tree-badge,
+  .pick-badge {
+    padding: 0.12rem 0.5rem;
+    border-radius: 3px;
+    background: rgba(188, 211, 239, 0.12);
+    border: 1px solid rgba(188, 211, 239, 0.35);
+    color: #bcd3ef;
+    font-size: 0.74rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .career-body {
+    padding: 0.25rem 1.2rem 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    display: grid;
+    gap: 1.15rem;
+  }
+
+  .career-desc {
+    margin: 0.8rem 0 0;
+    color: rgba(232, 222, 210, 0.88);
+    font-size: 0.96rem;
+    line-height: 1.58;
+    max-width: 64rem;
+  }
+
+  .career-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .meta-box {
+    padding: 0.85rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(0, 0, 0, 0.22);
+  }
+
+  .meta-box h3,
+  .tier-heading h3 {
+    margin: 0 0 0.5rem;
+    color: #e2c27f;
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: 0.92rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .rank-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .rank-list li {
+    display: flex;
+    gap: 0.55rem;
+    font-size: 0.88rem;
+    color: rgba(232, 222, 210, 0.88);
+  }
+
+  .rank-num {
+    color: rgba(214, 199, 176, 0.65);
+    min-width: 3.4rem;
+    flex-shrink: 0;
+  }
+
+  .ability-name {
+    margin: 0 0 0.35rem;
+    color: #f4ede3;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .ability-tooltip,
+  .root-text,
+  .point-levels {
+    margin: 0;
+    color: rgba(224, 213, 198, 0.84);
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .point-levels {
+    margin-top: 0.5rem;
+    color: rgba(214, 199, 176, 0.68);
+    font-size: 0.82rem;
+  }
+
+  .tiers-stack {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .tier-block {
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .tier-heading {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    padding-bottom: 0.35rem;
+  }
+
+  .tier-heading h3 {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .tier-level {
+    color: rgba(214, 199, 176, 0.7);
+    font-size: 0.84rem;
+  }
+
+  .groups-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .choice-group {
+    padding: 0.85rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .group-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .choice-group h4 {
+    margin: 0;
+    color: #f4ede3;
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: 0.96rem;
+    font-weight: 500;
+  }
+
+  .choice-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .choice-item {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.35rem 0.55rem;
+    border-left: 2px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: rgba(224, 213, 198, 0.86);
+  }
+
+  .choice-keystone {
+    border-left-color: #d19a33;
+    background: rgba(209, 154, 51, 0.08);
+  }
+
+  .keystone-badge {
+    display: inline-block;
+    width: fit-content;
+    padding: 0.08rem 0.45rem;
+    border-radius: 3px;
+    background: rgba(209, 154, 51, 0.2);
+    color: #e7bd62;
+    font-size: 0.74rem;
+    font-weight: 600;
+  }
+
+  @media (max-width: 980px) {
+    .careers-shell {
+      padding-top: 1.8rem;
+    }
+
+    .careers-toolbar {
+      grid-template-columns: 1fr;
+    }
+
+    .toolbar-actions {
+      justify-content: space-between;
+    }
+
+    .guide-list,
+    .career-meta-grid,
+    .groups-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .careers-page {
+      padding: 1rem 0.15rem;
+    }
+
+    .careers-shell {
+      padding-inline: 0.4rem;
+    }
+
+    .career-summary {
+      flex-direction: column;
+      align-items: start;
+    }
+
+    .career-summary-right {
+      padding-left: 1.3rem;
+    }
+
+    .career-card {
+      scroll-margin-top: 6.5rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .build-switch {
+      width: 100%;
+    }
+
+    .build-option {
+      padding-inline: 0.6rem;
+    }
+  }
+</style>

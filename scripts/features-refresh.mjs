@@ -134,6 +134,14 @@ async function loadBuild(id, build) {
     fs.writeFileSync(path.join(tableDir, path.basename(file)), await raw(build.ref, `Main/_Module/ModuleData/${file}`));
   }
 
+  // The Careers page reads these.
+  const careersDir = path.join(dataDir, 'careers', ...(id === 'public' ? ['public'] : []));
+  fs.mkdirSync(careersDir, { recursive: true });
+  for (const file of ['taom_careers.xml', 'taom_career_choices.xml', 'taom_ability_templates.xml']) {
+    const text = await raw(build.ref, `Main/_Module/ModuleData/career_system/${file}`);
+    fs.writeFileSync(path.join(careersDir, file), text);
+  }
+
   const settings = parseSettings(settingsSource);
   return {
     ...build,
@@ -334,7 +342,7 @@ async function main() {
 
   const reportFile = path.join(workDir, 'report.md');
   fs.writeFileSync(reportFile, r.join('\n'));
-  console.log(`Special resource tables updated for both builds.`);
+  console.log(`Special resource tables and career data updated for both builds.`);
   console.log(`Report: ${reportFile}`);
 }
 
