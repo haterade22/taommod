@@ -276,7 +276,7 @@ async function main() {
   const reached = features.sections
     .flatMap((s) => s.cards)
     .filter((c) => c.only === 'supporter' && c.settings?.length && c.settings.every((s) => pubNames.has(s.name)));
-  r.push('## Supporter-only cards that may now be in the public build', '');
+  r.push('## Development-only cards that may now be in the public build', '');
   r.push(...(reached.length ? reached.map((c) => `- ${c.title}`) : ['- none']), '');
 
   // Descriptions that differ between builds for settings the page shows: a hint that a card needs a public version.
@@ -287,7 +287,7 @@ async function main() {
       const a = builds.public.settings.find((x) => x.name === s.name);
       const b = supByName.get(s.name);
       if (a && b && a.hint !== b.hint)
-        diffs.push(`- "${card.title}" / ${s.name}\n  - public: ${a.hint}\n  - supporter: ${b.hint}`);
+        diffs.push(`- "${card.title}" / ${s.name}\n  - public: ${a.hint}\n  - development: ${b.hint}`);
     }
   }
   r.push('## Cards shown the same in both builds whose setting descriptions differ', '');
@@ -305,7 +305,8 @@ async function main() {
     const gone = watch.filter((n) => !devNames.has(n) && !supNames.has(n));
     let state = 'still only in development';
     if (inPub.length) state = `**now in the PUBLIC build** (${inPub.join(', ')})`;
-    else if (inSup.length) state = `**now in the supporter release** (${inSup.join(', ')}): move out of Coming soon`;
+    else if (inSup.length)
+      state = `**now in the Development Build release** (${inSup.join(', ')}): move out of Coming soon`;
     if (gone.length) state += `; no longer in the code at all: ${gone.join(', ')} (dropped or renamed?)`;
     if (!watch.length) state = 'no watch list: check by hand';
     r.push(`- ${card.title}: ${state}`);

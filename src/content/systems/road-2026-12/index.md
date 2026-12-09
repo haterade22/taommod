@@ -3,16 +3,16 @@ title: 'The Road Goes Ever On: December 2026'
 order: 16
 track: 'Monthly'
 status: development
-teaser: 'Everything we built in v2.0.42 and v2.0.43, and the work that reaches our supporters in the December development build.'
+teaser: 'Everything we built in v2.0.42 and v2.0.43, and the work that reaches our paid members in the December development build.'
 header: ./header.webp
 date: 2026-12-06
 source: '2026-12-newsletter/newsletter.md'
 ---
 Friends of the Free Peoples, and servants of the Shadow,
 
-It has been a while. Our last newsletter went out in October, and the team has not stopped since. This issue covers everything we built in **v2.0.42 and v2.0.43**, the work that reaches our supporters in the **December development build**, and a deep dive into the new battle systems. It is long on purpose. Bookmark it, and come back whenever you want the numbers.
+It has been a while. Our last newsletter went out in October, and the team has not stopped since. This issue covers everything we built in **v2.0.42 and v2.0.43**, the work that reaches our paid members in the **December development build**, and a deep dive into the new battle systems. It is long on purpose. Bookmark it, and come back whenever you want the numbers.
 
-The public build stays at **v2.0.42**, and new builds now go to supporters only. Everything marked **Development Build** is in v2.0.43 and in the development build around 11 December. The few items marked **Public** are in v2.0.42, for everyone.
+The public build stays at **v2.0.42**, and new builds now go to paid members only. Everything marked **Development Build** is in v2.0.43 and in the development build around 11 December. The few items marked **Public** are in v2.0.42, for everyone.
 
 *Updated on 3 December. The troop roles moved on since we first posted this: fewer and clearer roles, a mark for each of them, and blows that leave an effect on the man they hit. The pictures in Deep dives I to III are new. We also corrected a few lines: trolls are very hard to knock down, but they can fall; Mordor's Uruks bear the sun too; and the roles work in every battle outside the Training Grounds and tournaments.*
 
@@ -28,7 +28,7 @@ The public build stays at **v2.0.42**, and new builds now go to supporters only.
 
 ![The December development build](./01_devbuild.webp)
 
-Around **11 December**, supporters get a development build. It holds everything marked **Development Build** in this newsletter, and the **revamp of the Mirkwood armour**.
+Around **11 December**, paid members get a development build. It holds everything marked **Development Build** in this newsletter, and the **revamp of the Mirkwood armour**.
 
 A development build is exactly that. It is work in progress. Some of the new work below ran in our own test battles, but you will be the first people to play most of it. Numbers will change, some things will feel wrong, and your reports decide what we fix first. We post the install notes with the build.
 

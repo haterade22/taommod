@@ -9,7 +9,7 @@ date: 2026-12-06
 built: 2026-12-02
 source: '2026-12-effects-newsletter/newsletter.md'
 ---
-*A system deep dive for our supporters. Everything here is in the Development Build (version 2.0.43 and later), except where we say it is still in the works. The Public Build stays on 2.0.42 for now.*
+*A system deep dive for our paid members. Everything here is in the Development Build (version 2.0.43 and later), except where we say it is still in the works. The Public Build stays on 2.0.42 for now.*
 
 In vanilla Bannerlord, a blow does its damage and that is the end of it. In TAOM, a hard blow can now **leave a mark** on the man it hits. A wound that keeps bleeding. Armour beaten in. A horse that can no longer run. A soldier whose nerve is shaking.
 
