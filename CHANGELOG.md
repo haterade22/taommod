@@ -3,6 +3,11 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.0.4] — 8 Dec 2026 — TAOM Assistant on the Discord bot page
+
+- The Discord bot page has a TAOM Assistant section: which channels our reader bot reads, what it keeps, for how
+  long, and who reads it. It is the same text as the notice pinned in #faq.
+
 ## [4.0.3] — 8 Dec 2026 — TAOM Launcher 2.2.21 on the Download page
 
 - The Download TAOM Launcher button gets the TAOM Launcher 2.2.21 for Windows straight from taommod.com, and the
