@@ -3,6 +3,12 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.2.3] — 10 Dec 2026 — Tribute hero text
+
+- The biography of Chägermeister, the Rivendell tribute hero, now calls the donor "a high-rank Patreon patron of
+  TAOM", the same text as the game. It shows on the Lords page and the Rivendell faction page.
+- The check that runs after each site build now also reads the site's data files, not only its pages.
+
 ## [4.2.2] — 9 Dec 2026 — Co-op Guide for TAOM 2.0.42.2
 
 - The Co-op Guide is now for TAOM 2.0.42.2 and Coodsz TAOM Tools v1.2.34: step 1 links the v1.2.34 download, and the

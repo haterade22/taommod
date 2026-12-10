@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { visibleBannedHits } from '../../../scripts/banned-words.mjs';
+import { jsonBannedHits, visibleBannedHits } from '../../../scripts/banned-words.mjs';
 
 describe('visibleBannedHits', () => {
   it('finds the word in page text, in any case', () => {
@@ -27,5 +27,31 @@ describe('visibleBannedHits', () => {
 
   it('ignores HTML comments', () => {
     expect(visibleBannedHits('<!-- supporter build --><p>ok</p>')).toEqual([]);
+  });
+});
+
+describe('jsonBannedHits', () => {
+  it('finds the word in a nested string value, in any case', () => {
+    const json = JSON.stringify({ meta: { bio: 'A note for our Supporters.' } });
+    expect(jsonBannedHits(json)).toEqual(['A note for our Supporters.']);
+  });
+
+  it('ignores object keys that hold the word', () => {
+    const json = JSON.stringify({ supporter: 'Development Build', nested: { supporters: 'paid members' } });
+    expect(jsonBannedHits(json)).toEqual([]);
+  });
+
+  it('finds the word inside an array of strings', () => {
+    const json = JSON.stringify({ ids: ['lord_1', 'lord_2'], bios: ['Normal bio.', 'Early supporter bio.'] });
+    expect(jsonBannedHits(json)).toEqual(['Early supporter bio.']);
+  });
+
+  it('ignores numbers, booleans and null values', () => {
+    const json = JSON.stringify({ count: 42, active: true, empty: null, items: [1, false, null, 'ok'] });
+    expect(jsonBannedHits(json)).toEqual([]);
+  });
+
+  it('throws on invalid JSON', () => {
+    expect(() => jsonBannedHits('{not valid json')).toThrow(SyntaxError);
   });
 });

@@ -34,19 +34,39 @@ export function visibleBannedHits(markup) {
     .filter((piece) => BANNED.test(piece));
 }
 
+function stringValues(value, out = []) {
+  if (typeof value === 'string') {
+    out.push(value);
+  } else if (Array.isArray(value)) {
+    for (const item of value) stringValues(item, out);
+  } else if (value !== null && typeof value === 'object') {
+    for (const item of Object.values(value)) stringValues(item, out);
+  }
+  return out;
+}
+
+/** Every string value in one JSON document that holds the banned word. Object keys are ignored. */
+export function jsonBannedHits(text) {
+  return stringValues(JSON.parse(text))
+    .map((piece) => piece.replace(/\s+/g, ' ').trim())
+    .filter((piece) => BANNED.test(piece));
+}
+
 function filesUnder(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const path = join(dir, entry.name);
     if (entry.isDirectory()) return filesUnder(path);
-    return /\.(html|xml)$/i.test(entry.name) ? [path] : [];
+    return /\.(html|xml|json)$/i.test(entry.name) ? [path] : [];
   });
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const root = process.argv[2] ?? 'dist';
-  const found = filesUnder(root).flatMap((file) =>
-    visibleBannedHits(readFileSync(file, 'utf8')).map((hit) => `${relative(root, file)}: ${hit.slice(0, 160)}`),
-  );
+  const found = filesUnder(root).flatMap((file) => {
+    const content = readFileSync(file, 'utf8');
+    const hits = /\.json$/i.test(file) ? jsonBannedHits(content) : visibleBannedHits(content);
+    return hits.map((hit) => `${relative(root, file)}: ${hit.slice(0, 160)}`);
+  });
   if (found.length) {
     console.error(`Banned word in visible text (${found.length}). Write "Development Build" or "paid members":`);
     for (const line of found) console.error(`  ${line}`);
