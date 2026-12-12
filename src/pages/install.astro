@@ -1,0 +1,222 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="How to install TAOM"
+  description="Install TAOM with the Windows launcher, set your Bannerlord mod order, start a campaign and prepare for co-op."
+>
+  <article class="page-content guide">
+    <header>
+      <p class="kicker">Windows · Steam · Bannerlord 1.5.7</p>
+      <h1>How to install TAOM</h1>
+      <p>The TAOM Launcher installs the files. Steam starts Bannerlord, where you choose which mods to play.</p>
+      <nav aria-label="Installation shortcuts">
+        <a href="#requirements">First install</a>
+        <a href="#mods">Mod order</a>
+        <a href="#coop">Co-op</a>
+        <a href="#problems">Common problems</a>
+      </nav>
+    </header>
+    <section id="requirements">
+      <h2>1. Check your game and free space</h2>
+      <p>
+        Use Bannerlord <strong>1.5.7</strong> on Steam. Start the game without mods, reach the campaign map once, then close
+        it.
+      </p>
+      <p>
+        Allow about <strong>28 GB</strong> on the game drive for the installed mod. The launcher checks your free space before
+        downloading. If it asks for more room, follow the amount it shows.
+      </p>
+      <p>
+        Played an older build? Back up your saves and follow the <a href="/download/#install"
+          >clean install instructions</a
+        > before continuing.
+      </p>
+    </section>
+    <section id="launcher">
+      <h2>2. Get the TAOM Launcher</h2>
+      <p>
+        Download the <a href="/download/#download-options">Windows launcher</a> from the TAOM download page. Open it. If you
+        see <strong>Admin Privileges Needed</strong>, use <strong>Restart as administrator</strong> only after confirming
+        you have the official file.
+      </p>
+    </section>
+    <section id="install">
+      <h2>3. Install the public build</h2>
+      <ol>
+        <li>
+          On <strong>Setup</strong>, find <strong>Game Installation</strong> and select <strong>Detect</strong>. If it
+          misses your game, select <strong>Browse...</strong> and choose the Bannerlord folder. To find it, right-click Bannerlord
+          in Steam and select <strong>Manage</strong>, then <strong>Browse local files</strong>.
+        </li>
+        <li>
+          Open <strong>Updates</strong>, choose <strong>Public</strong> and click <strong>Check for Updates</strong>. An
+          empty installation is normal on your first check.
+        </li>
+        <li>Click <strong>Download Update</strong>. Leave the launcher open until the download finishes.</li>
+      </ol>
+      <p class="check">
+        <strong>Check your install</strong> &nbsp; The Updates tab should show <strong>Up to Date</strong>. Inside the
+        game’s <code>Modules</code> folder, look for <code>TAOM</code>, <code>TAOM.Dependencies</code>, <code
+          >TAOM_Map</code
+        >, <code>LOTRLOME_Armory</code> and <code>DualWield</code>.
+      </p>
+    </section>
+    <section id="files">
+      <h2>4. Check the mod files</h2>
+      <p>
+        For the files you just downloaded with the official launcher, click the wrench icon to open <strong
+          >Troubleshooting</strong
+        >. Under <strong>Unblock DLL Files</strong>, choose <strong>Unblock Files</strong>. A count of files unblocked
+        or a message that no blocked files were found means you can continue.
+      </p>
+    </section>
+    <section id="blocked">
+      <h2>5. If Windows keeps blocking files</h2>
+      <p>
+        If you have no warning, go to <a href="#mods">step 6</a>. If a block returns every time you start the game, note
+        the file name and the exact Windows warning, including whether it mentions <strong>Smart App Control</strong>.
+        Keep your security settings in place and <a href="/community/">ask the team for help</a> before continuing.
+      </p>
+    </section>
+    <section id="mods">
+      <h2>6. Set the mod order</h2>
+      <ol>
+        <li>
+          Click <strong>Load Order</strong> in the TAOM Launcher to open the <strong>Load Order Guide</strong>. You can
+          also use the <a href="/download/#load-order">module list on this site</a>.
+        </li>
+        <li>
+          Start Bannerlord from Steam. In the Bannerlord launcher, open <strong>Mods</strong> and tick the modules in the
+          order shown. Use all four entries marked “provided by TAOM.Dependencies” and leave separate copies off.
+        </li>
+        <li>
+          Leave War Sails (<code>NavalDLC</code>) and other mods off for your first campaign. For single player, leave <code
+            >Coop</code
+          > and <code>TAOM.CoopCompat</code> off too.
+        </li>
+      </ol>
+    </section>
+    <section id="first-start">
+      <h2>7. Start a new campaign</h2>
+      <p>
+        Back in the TAOM Launcher, open <strong>Troubleshooting</strong> and check <strong>Fix Terrain Crash</strong>.
+        If it warns that your setting is too low, click <strong>Fix Terrain Quality</strong>.
+      </p>
+      <p>
+        In the Bannerlord launcher, start the game. The first load can take a long time while the game builds shaders.
+        Let it finish. At the main menu, choose <strong>Enter Tales From the Age of Men</strong> and start a new campaign.
+      </p>
+    </section>
+    <section id="coop">
+      <h2>8. To play with friends</h2>
+      <p>
+        Everyone needs the same Bannerlord, TAOM, Coop and compatibility file versions, plus the same enabled modules
+        and settings. Get the matching tools and Coop from the <a href="/coop-guide/">co-op guide</a>.
+      </p>
+      <p>
+        For the public build, open <strong>Settings</strong> in the co-op Client Launcher and select <strong
+          >Install or repair TAOM</strong
+        >. Choose <strong>Play</strong>, then <strong>Check mods</strong>. The host starts the server with the Server
+        Tool. Friends join through the Client Launcher.
+      </p>
+    </section>
+    <aside id="problems">
+      <h2>Common problems</h2>
+      <dl>
+        <dt>The game won’t start</dt>
+        <dd>
+          In Troubleshooting, use <strong>Verify &amp; Resync Files</strong>. Repeat <a href="#files">step 4</a> and check
+          your mod order.
+        </dd>
+        <dt>Textures look wrong</dt>
+        <dd>
+          In Troubleshooting, use <strong>Clear Shader Cache</strong>. Let the game rebuild the shaders on the next
+          start.
+        </dd>
+        <dt>A friend can’t join</dt>
+        <dd>
+          Compare versions and the four dependency entries with the host, then run <strong>Check mods</strong> again.
+        </dd>
+      </dl>
+      <p>
+        See <a href="/troubleshooting/">more fixes</a> or <a href="/community/">contact the team</a> with the exact error
+        and the step where it appeared.
+      </p>
+    </aside>
+  </article>
+</BaseLayout>
+
+<style>
+  .guide {
+    max-width: 50rem;
+    margin-inline: auto;
+    padding: clamp(1rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem) 4rem;
+    color: var(--text-2);
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+  .kicker {
+    color: var(--gold);
+    letter-spacing: 0.09em;
+    font-size: 0.83rem;
+    text-transform: uppercase;
+  }
+  h1,
+  h2,
+  dt,
+  strong {
+    color: var(--text-1);
+  }
+  h1,
+  h2 {
+    line-height: 1.25;
+    margin: 0.5rem 0 1rem;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+  }
+  h2 {
+    font-size: clamp(1.3rem, 3vw, 1.65rem);
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.4rem;
+    margin-top: 1.2rem;
+  }
+  a {
+    text-decoration: underline;
+    text-underline-offset: 0.23em;
+  }
+  section,
+  aside {
+    border-top: 1px solid var(--border-color);
+    margin-top: 1.7rem;
+    padding-top: 1.2rem;
+    scroll-margin-top: 5rem;
+  }
+  p,
+  li,
+  dt {
+    margin-top: 0.75rem;
+  }
+  dt {
+    font-weight: 700;
+  }
+  dd {
+    margin-inline-start: 0;
+  }
+  ol {
+    padding-left: 1.5rem;
+  }
+  li::marker {
+    color: var(--gold);
+  }
+  .check {
+    padding: 0.8rem 1rem;
+    border-left: 3px solid var(--gold);
+    background: var(--bg-secondary);
+  }
+</style>

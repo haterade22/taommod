@@ -1,0 +1,42 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+
+const readPage = (name: string) => readFileSync('src/pages/' + name + '.astro', 'utf8');
+
+describe('public installation guide', () => {
+  it('is reachable from the download page', () => {
+    expect(readPage('download')).toContain('href="/install/"');
+  });
+
+  it('walks a first-time player through setup before optional co-op', () => {
+    const page = readPage('install');
+    const steps = [...page.matchAll(/<section id="([^"]+)"/g)].map((match) => match[1]);
+    expect(steps).toEqual(['requirements', 'launcher', 'install', 'files', 'blocked', 'mods', 'first-start', 'coop']);
+    for (const label of [
+      '1.5.7',
+      'Check for Updates',
+      'Download Update',
+      'Up to Date',
+      'Unblock Files',
+      'Smart App Control',
+      'Load Order Guide',
+      'Fix Terrain Quality',
+      'Install or repair TAOM',
+      'Verify &amp; Resync Files',
+    ])
+      expect(page).toContain(label);
+  });
+
+  it('keeps public links local and release-specific downloads on their source pages', () => {
+    const page = readPage('install');
+    expect(page).toContain('href="/download/#download-options"');
+    expect(page).toContain('href="/coop-guide/"');
+    expect(page).not.toMatch(/https?:|\.exe\b|\.zip\b|\?token|\b2\.0\.\d+|run anyway/i);
+    for (const [, href] of page.matchAll(/href="([^"]+)"/g)) {
+      const [path, id] = href.split('#');
+      const target = path ? path.slice(1, -1) : 'install';
+      expect(existsSync('src/pages/' + target + '.astro'), href).toBe(true);
+      if (id) expect(readPage(target), href).toContain('id="' + id + '"');
+    }
+  });
+});
