@@ -3,6 +3,13 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.2.4] — 22 Dec 2026 — Simpler install steps
+
+- The Download page now follows the simpler install guide on Discord: three things to do first, the TAOM Launcher as
+  the one main way, numbered steps for installing and the load order, and an "If it doesn't start" list for the most
+  common problems (Nexus Mods build, Workshop copies of Harmony and the other dependencies, blocked DLLs and Smart App
+  Control, BLSE, old settings and graphics files). The direct download and ModDB moved to "Other ways to install".
+
 ## [4.2.3] — 10 Dec 2026 — Tribute hero text
 
 - The biography of Chägermeister, the Rivendell tribute hero, now calls the donor "a high-rank Patreon patron of
