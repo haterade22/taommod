@@ -371,8 +371,9 @@ const retention = [
         <h3>What it keeps</h3>
         <p>
           Your display name, your Discord user ID, your message, the channel or thread, the time, and links to your
-          attachments. When you ask for help with access, it can look up your roles on the server. It counts how many
-          people hold a patron role, without names.
+          attachments. If you attach a crash report or a log and ask for help, we can save that file to read it. It is
+          encrypted, deleted after 30 days, and deleted at once if you opt out. When you ask for help with access, it
+          can look up your roles on the server. It counts how many people hold a patron role, without names.
         </p>
         <h3>What we use it for</h3>
         <p>To find and repair faults, to answer questions, to decide what to build next, and to count wishes.</p>
@@ -384,6 +385,9 @@ const retention = [
         </p>
         <p>Some other copies are not encrypted, and some stay longer:</p>
         <ul>
+          <li>
+            Backup copies on our own computers from December 15 to 22 can still hold older messages; nobody uses them.
+          </li>
           <li>
             The work logs and notes of our AI assistant can hold a message it read. The logs stay for up to 360 days.
             The notes have no fixed end date yet.
@@ -421,8 +425,8 @@ const retention = [
         <h3>Removal and opt-out</h3>
         <p>
           Ask any moderator. We add your Discord account to the bot's opt-out list, delete the messages it saved, and it
-          saves no new ones. This does not yet reach the work logs, the notes, the older testers' file, the test copies
-          and the bug list: tell us if you want your messages removed there too.
+          saves no new ones. This does not yet reach the backup copies, the work logs, the notes, the older testers'
+          file, the test copies and the bug list: tell us if you want your messages removed there too.
         </p>
         <h3>Changes</h3>
         <p>When this text changes, we also post the change in #faq on the Discord server.</p>

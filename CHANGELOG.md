@@ -3,7 +3,7 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
-## [4.4.0] — 23 Dec 2026 — Simpler install steps, TAOM Launcher 2.2.25
+## [4.6.0] — 23 Dec 2026 — Simpler install steps, TAOM Launcher 2.2.25
 
 - The Download page now follows the simpler install guide on Discord: three things to do first, the TAOM Launcher as
   the one main way, numbered steps for installing and the load order, and an "If it doesn't start" list for the most
@@ -16,6 +16,30 @@ or mod data, patches (2.5.1) are small fixes.
   which is older, and has no direct zip link. The steps for a zip from the team stay.
 - Players who had TAOM before are told to delete the old graphics files, the step that deletes the Configs folder says to
   set the load order again, and the Smart App Control tip says to ask on Discord first.
+- It asks for about 28 GB of free space, as the Install guide does.
+
+## [4.5.1] — 23 Dec 2026 — TAOM Assistant: backup copies
+
+- The notice now also names the backup copies on our own computers from December 15 to 22, which can still hold older
+  messages, and says that an opt-out does not reach them yet.
+
+## [4.5.0] — 23 Dec 2026 — The road ahead
+
+- The Roadmap page now opens with what testers play today, with pictures from the game, and then shows the steps to the
+  next Public Build: each with its state and the reason for its place.
+- It lists the most voted wishes from Discord and says what can change the order. It names no dates.
+- The lists of art, maps, scenes and code stay below, as the team keeps them.
+
+## [4.3.3] — 23 Dec 2026 — TAOM Assistant: crash reports you attach
+
+- The notice now says that we can save a crash report or a log you attach when you ask for help, how long we keep it, and
+  that it goes at once if you opt out.
+
+## [4.3.2] — 23 Dec 2026 — Plainer words for the Development Build
+
+- The December newsletter, the three system deep dives and the Updater guide now speak of the Development Build and of
+  access to it.
+- The check that runs after each site build now stops on the former wording too.
 
 ## [4.3.1] — 23 Dec 2026 — TAOM Assistant: answers about the game
 
@@ -61,7 +85,7 @@ or mod data, patches (2.5.1) are small fixes.
 ## [4.1.1] — 9 Dec 2026 — TAOM Assistant: eight channels and opt-out
 
 - The TAOM Assistant section on the Discord bot page lists the eight channels the reader bot reads, now with
-  #install-instructions and the paid members' general chat.
+  #install-instructions and the general chat for the Development Build.
 - It says how to opt out (ask a moderator), and that saved messages are stored encrypted on the team's own computer
   and deleted after 30 days.
 
@@ -73,10 +97,10 @@ or mod data, patches (2.5.1) are small fixes.
   the Development Build, as on the Features page.
 - A short guide on the page says how tiers, passives, keystones, forks, points and retraining work.
 
-## [4.0.5] — 9 Dec 2026 — Paid members and the Development Build, everywhere
+## [4.0.5] — 9 Dec 2026 — The Development Build, everywhere
 
-- The newsletter, the three system deep dives, the Updater guide, News, the Systems list and its RSS feed now say
-  "paid members", and older changelog entries say "Development Build".
+- The newsletter, the three system deep dives, the Updater guide, News, the Systems list and its RSS feed use
+  one name for the people with access, and older changelog entries say "Development Build".
 - On the Features page, the address now says ?build=development when you switch builds. Old links with the former
   name still open the Development Build.
 - Every build now checks the finished site and stops if a retired name for the builds or their members shows on any
