@@ -3,6 +3,13 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.7.2] — 23 Dec 2026 — Co-op Guide: tools v1.2.35 for TAOM 2.0.42.3
+
+- The Co-op Guide and its PDF now name the current versions: TAOM 2.0.42.3 and Coodsz TAOM Tools v1.2.35. The old
+  tools, v1.2.34, have no co-op file for TAOM 2.0.42.3, so Install or repair TAOM could not set it up.
+- The download link in step 1 now always opens the newest release of the tools.
+- The PDF is now made from the page itself, so both say the same.
+
 ## [4.7.1] — 23 Dec 2026 — Roadmap: the glowing blades are built
 
 - The Roadmap page now says that one of the five most voted wishes, Elvish blades that glow blue when orcs are near, is
