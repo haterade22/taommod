@@ -3,6 +3,12 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.7.3] — 23 Dec 2026 — Roadmap: who gets new work first
+
+- The Roadmap page now says that testers and patrons get new work first, and that the free Public Build gets repairs
+  until its next big version, which is a long way off. Before, it read as if every step would come in the next Public
+  Build.
+
 ## [4.7.2] — 23 Dec 2026 — Co-op Guide: tools v1.2.35 for TAOM 2.0.42.3
 
 - The Co-op Guide and its PDF now name the current versions: TAOM 2.0.42.3 and Coodsz TAOM Tools v1.2.35. The old
