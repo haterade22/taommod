@@ -3,6 +3,13 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.5.0] — 23 Dec 2026 — The road ahead
+
+- The Roadmap page now opens with what testers play today, with pictures from the game, and then shows the steps to the
+  next Public Build: each with its state and the reason for its place.
+- It lists the most voted wishes from Discord and says what can change the order. It names no dates.
+- The lists of art, maps, scenes and code stay below, as the team keeps them.
+
 ## [4.3.2] — 23 Dec 2026 — Plainer words for the Development Build
 
 - The December newsletter, the three system deep dives and the Updater guide now speak of the Development Build and of

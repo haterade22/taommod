@@ -1,0 +1,93 @@
+{
+  "asOf": "2026-12-23",
+  "states": {
+    "tester": { "label": "In testing", "meaning": "Our testers play it today, in the Tester Build." },
+    "built": { "label": "Built", "meaning": "The work is done and we test it ourselves. It is in no build yet." },
+    "work": { "label": "In work", "meaning": "We build it now." },
+    "planned": { "label": "Planned", "meaning": "We mean to do it, and the plan can still change." }
+  },
+  "now": [
+    {
+      "name": "The Board Is Set",
+      "state": "tester",
+      "image": "board",
+      "alt": "Gondor horsemen strike warg riders on a battlefield marked with hexes",
+      "text": "A battle in turns, on hexes laid over a real battlefield. Lead six squads of your kingdom's troops, hold the standing stones or break the enemy first. You don't need a campaign to play it."
+    },
+    {
+      "name": "Kingdoms that defend",
+      "state": "tester",
+      "image": "wall",
+      "alt": "Archers line a fortress wall while an army waits below",
+      "text": "Besiege a fort, and its kingdom can raise an army to save it. Computer armies wait weeks before they storm full walls. Forts hold more men, for less pay and less food."
+    },
+    {
+      "name": "Erebor's Field Ballista",
+      "state": "built",
+      "image": "ballista",
+      "alt": "Dwarves of Erebor stand beside a row of wheeled ballistas",
+      "text": "The Dwarves roll wheeled ballistas into open battle, five bolts a shot. They only shoot to the front, so ride around them."
+    },
+    {
+      "name": "Seven combos",
+      "state": "built",
+      "image": "uruks",
+      "alt": "Uruk-hai with long swords and pikes run into battle",
+      "text": "Two wounds that fit each other set off a combo. An arrow slows a man, then a spear holds him at its point. The same rules hold for you and for the enemy."
+    }
+  ],
+  "road": [
+    {
+      "name": "It just starts",
+      "state": "work",
+      "text": "The launcher already warns you when your game version doesn't fit, and one button unblocks mod files that Windows has blocked. Next, it should find second copies of modules and other mods that don't fit, and tell you what to do. The main menu should tell you when a part of TAOM is missing.",
+      "why": "Almost half of the help questions we read in December were about installing or starting the mod."
+    },
+    {
+      "name": "Your campaign, tested",
+      "state": "planned",
+      "text": "We want to load old campaigns in each new version before you do, and to name what is lost before you update.",
+      "why": "Nobody should lose a long campaign to an update without a warning."
+    },
+    {
+      "name": "Battles you can finish",
+      "state": "work",
+      "text": "Troops that stick at ladders and walls, battles that hang while they load, and the paths of Helm's Deep. Two repairs are already with our testers: one for sieges that freeze when many men wait at the ladders, and one that sends men to the closed inner gate of Helm's Deep.",
+      "why": "You reported these faults, and each one can end a battle."
+    },
+    {
+      "name": "Our own systems, made clear",
+      "state": "work",
+      "text": "Troops in TAOM bleed, tire and lose their footing. You should see it happen, understand it, and fight in a different way because of it. Troop roles and stamina come first.",
+      "why": "These systems set TAOM apart. They only count when you notice them."
+    },
+    {
+      "name": "The game modes join the campaign",
+      "state": "planned",
+      "text": "Great castles that fall in stages, from the outer wall to the last court. A capital with a last stand that you can play.",
+      "why": "This builds on battles that end as they should, so it comes after them."
+    },
+    {
+      "name": "Smarter battles",
+      "state": "work",
+      "text": "Companies that hold good ground, infantry that braces against a charge, and cavalry that keeps away from spears.",
+      "why": "Better orders only help when no one is stuck. That is why the repairs come first."
+    },
+    {
+      "name": "The war feels right",
+      "state": "work",
+      "text": "Evil hosts that come as masses of orcs, and realms that don't fall too early. The first part, Kingdoms that defend, is with our testers.",
+      "why": "You told us that armies on the campaign map win by weight. Better battles also change who wins a war, so we tune the war after them."
+    }
+  ],
+  "votes": {
+    "readOn": "2026-12-22",
+    "items": [
+      { "name": "Troll hoards and Barrow-wights", "up": 50 },
+      { "name": "A gateway through Moria, east to west", "up": 39 },
+      { "name": "Elvish blades that glow blue when orcs are near", "up": 34 },
+      { "name": "Troops for Bree and Eriador", "up": 32 },
+      { "name": "More things to do in towns", "up": 32 }
+    ]
+  }
+}

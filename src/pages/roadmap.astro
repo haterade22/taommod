@@ -1,16 +1,13 @@
 ---
 import Topbar from '../components/Topbar.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-// Roadmap content lives in src/data/roadmap.json so it can be edited without touching this page (and by the
-// Discord bot later). Items are names, or { "name": ..., "eta": ... } to show a target date.
+// Two sources. src/data/road-ahead.json holds the road to the next Public Build: change a state or a text there.
+// src/data/roadmap.json holds the art, map and code lists, which the team edits through the Discord bot.
 import roadmap from '../data/roadmap.json';
-
-const contributorCount = roadmap.contributors;
+import road from '../data/road-ahead.json';
 
 const roadmapDisciplines = roadmap.disciplines;
 
-const totalWip = roadmapDisciplines.reduce((sum, group) => sum + group.wip.length, 0);
-const totalNext = roadmapDisciplines.reduce((sum, group) => sum + group.next.length, 0);
 const disciplineOrder: string[] = ['3D Art', '2D Art', 'Map Design', 'Coding', 'Scene Design', 'Animations'];
 const disciplineFocus: Record<string, string> = {
   '3D Art': 'Armour, weapons & shields',
@@ -53,9 +50,9 @@ const disciplineThemes: Record<string, { accent: string; glow: string; tint: str
   },
 };
 
-// A roadmap entry is a name, or { name, eta } once the team has a target date (e.g. 'Q1 2027'); eta shows on the timeline.
+// A roadmap entry is a name, or { name, eta }. The page shows no eta, because this roadmap names no dates.
 type RoadmapItem = string | { name: string; eta?: string };
-const toItem = (item: RoadmapItem) => (typeof item === 'string' ? { name: item, eta: undefined } : item);
+const toItem = (item: RoadmapItem) => (typeof item === 'string' ? item : item.name);
 
 const timelineLanes = [...roadmapDisciplines]
   .sort((left, right) => disciplineOrder.indexOf(left.discipline) - disciplineOrder.indexOf(right.discipline))
@@ -80,79 +77,219 @@ const timelineLanes = [...roadmapDisciplines]
       { key: 'next', title: 'Up next', items: (group.next as RoadmapItem[]).map(toItem), empty: 'Nothing queued yet.' },
     ],
   }));
+
+const day = (iso: string) =>
+  new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+const stateLabel = (key: string) => road.states[key as keyof typeof road.states].label;
+const mostVotes = Math.max(...road.votes.items.map((wish) => wish.up));
 ---
 
 <BaseLayout
   title="Roadmap"
-  description="Current TAOM art and map production roadmap by discipline"
+  description="What the TAOM team builds next: what testers play today, the road to the next Public Build, and why the steps come in this order."
+  image="/images/roadmap/battle-line-1280w.webp"
   hideNav={true}
-  hideFooter={true}
   bodyClass="taom-roadmap-body"
   mainClass="taom-roadmap-main"
 >
-  <div class="roadmap-page">
-    <Topbar />
+  <Topbar />
+  <main>
+    <header class="road-hero">
+      <img
+        class="road-hero-picture"
+        src="/images/roadmap/battle-line-1280w.webp"
+        srcset="/images/roadmap/battle-line-768w.webp 768w, /images/roadmap/battle-line-1280w.webp 1280w, /images/roadmap/battle-line-1920w.webp 1920w"
+        sizes="100vw"
+        width="1920"
+        height="820"
+        alt="Gondor's line meets the Uruk-hai in battle"
+        fetchpriority="high"
+      />
+      <div class="road-hero-copy">
+        <h1>The Road Ahead</h1>
+        <p>What our testers play today, what comes next, and why the steps stand in this order.</p>
+      </div>
+    </header>
 
-    <main class="page-shell">
-      <section class="hero-panel">
-        <div class="hero-copy">
-          <p class="hero-kicker">Tales From the Age of Men</p>
-          <h1>Roadmap</h1>
-          <span class="ring-rule" aria-hidden="true"></span>
-          <p class="intro-copy">
-            Tales From the Age of Men is made by 6 active developers in their free time. Large pieces can take weeks or
-            months, and every item below can change.
+    <div class="page-shell">
+      <ul class="short" aria-label="In short">
+        <li>
+          <h2>New things are in testing</h2>
+          <p>A battle in turns, and kingdoms that come to save their forts. Testers play both today.</p>
+        </li>
+        <li>
+          <h2>Repairs come first</h2>
+          <p>The mod should start, your campaign should survive, and every siege should end.</p>
+        </li>
+        <li>
+          <h2>One big Public Build</h2>
+          <p>It is not close yet. We name a day only when it is ready, so you will find no dates here.</p>
+        </li>
+      </ul>
+
+      <section id="now" aria-labelledby="now-title">
+        <h2 id="now-title">Already made</h2>
+        <p class="lead">
+          Testers get new work first. None of this is in the Public Build yet. It comes to everyone together with the
+          road below.
+        </p>
+        <ul class="now-grid">
+          {
+            road.now.map((item) => (
+              <li class="now-card">
+                <img
+                  src={`/images/roadmap/${item.image}-960w.webp`}
+                  srcset={`/images/roadmap/${item.image}-480w.webp 480w, /images/roadmap/${item.image}-960w.webp 960w`}
+                  sizes="(max-width: 760px) 92vw, 36rem"
+                  width="960"
+                  height="540"
+                  alt={item.alt}
+                  loading="lazy"
+                />
+                <div class="now-copy">
+                  <span class={`state state-${item.state}`}>{stateLabel(item.state)}</span>
+                  <h3>{item.name}</h3>
+                  <p>{item.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section id="road" aria-labelledby="road-title">
+        <h2 id="road-title">The road to the next Public Build</h2>
+        <dl class="legend">
+          {
+            Object.entries(road.states).map(([key, state]) => (
+              <div>
+                <dt>
+                  <span class={`state state-${key}`}>{state.label}</span>
+                </dt>
+                <dd>{state.meaning}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <ol class="road">
+          {
+            road.road.map((step) => (
+              <li class={`step step-${step.state}`}>
+                <div class="step-head">
+                  <h3>{step.name}</h3>
+                  <span class={`state state-${step.state}`}>{stateLabel(step.state)}</span>
+                </div>
+                <p>{step.text}</p>
+                <p class="why">
+                  <strong>Why:</strong> {step.why}
+                </p>
+              </li>
+            ))
+          }
+          <li class="step step-goal">
+            <div class="step-head">
+              <h3>One new Public Build</h3>
+            </div>
+            <p>
+              Everything above, for everyone, in one version. It comes when new starts, old campaigns and sieges pass
+              our tests.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="votes" class="split" aria-labelledby="votes-title">
+        <div>
+          <h2 id="votes-title">What you voted for</h2>
+          <p>
+            These open wishes had the most votes in our Discord on {day(road.votes.readOn)}. They are not on the road
+            yet. New realms, careers and creatures wait too, because we finish what is in the mod first.
+          </p>
+          <p>Your votes show us where to look next, so <a href="/community/">come and vote</a>.</p>
+        </div>
+        <ol class="wishes">
+          {
+            road.votes.items.map((wish) => (
+              <li style={`--share: ${(wish.up / mostVotes) * 100}%`}>
+                <span>{wish.name}</span>
+                <span class="count">{wish.up} votes</span>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section id="change" class="split" aria-labelledby="change-title">
+        <div>
+          <h2 id="change-title">What can change this road</h2>
+          <p>
+            The order changes when you find something worse than what we knew, or when Bannerlord gets an update. An
+            update can break a mod, so we test the Public Build with it and then write if it works. If you are in the
+            middle of a campaign, wait for that line before you update the game.
           </p>
         </div>
-
-        <div class="hero-stats">
-          <p class="stat-line">
-            <span><strong>{contributorCount}</strong> contributors</span>
-            <span><strong>{totalWip}</strong> items in progress</span>
-            <span><strong>{totalNext}</strong> queued next</span>
+        <div>
+          <h2>How you move it</h2>
+          <p>
+            Reports set this order. If the game crashes, send us the crash code. If troops stick, name the settlement
+            and the side you played. Try <a href="/troubleshooting/">the known fixes</a> first, then tell us on
+            <a href="/community/">Discord</a>.
           </p>
         </div>
       </section>
 
-      <section class="timeline" aria-label="Roadmap timeline by discipline">
-        {
-          timelineLanes.map((lane) => (
-            <article class="lane" style={`--lane-accent: ${lane.theme.accent}; --lane-glow: ${lane.theme.glow};`}>
-              <header class="lane-head">
-                <h2>{lane.discipline}</h2>
-                <p class="lane-focus">{lane.focus}</p>
-                <p class="lane-lead">{lane.lead}</p>
-              </header>
+      <section id="workbench" aria-labelledby="workbench-title">
+        <h2 id="workbench-title">On the workbench</h2>
+        <p class="lead">Art, maps, scenes and code, from the lists the team keeps for itself.</p>
+        <div class="timeline">
+          {
+            timelineLanes.map((lane) => (
+              <article class="lane" style={`--lane-accent: ${lane.theme.accent}; --lane-glow: ${lane.theme.glow};`}>
+                <header class="lane-head">
+                  <h3>{lane.discipline}</h3>
+                  <p class="lane-focus">{lane.focus}</p>
+                  <p class="lane-lead">{lane.lead}</p>
+                </header>
 
-              <ol class="lane-track">
-                {lane.stages.map((stage) => (
-                  <li class:list={['stage', `stage-${stage.key}`]}>
-                    <p class="stage-title">
-                      <span class="stage-dot" aria-hidden="true" />
-                      {stage.title}
-                      <span class="stage-count">{stage.items.length}</span>
-                    </p>
-                    {stage.items.length > 0 ? (
-                      <ul class="stage-items">
-                        {stage.items.map((item) => (
-                          <li>
-                            <span class="item-name">{item.name}</span>
-                            {item.eta && <span class="item-eta">{item.eta}</span>}
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <p class="stage-empty">{stage.empty}</p>
-                    )}
-                  </li>
-                ))}
-              </ol>
-            </article>
-          ))
-        }
+                <ol class="lane-track">
+                  {lane.stages.map((stage) => (
+                    <li class:list={['stage', `stage-${stage.key}`]}>
+                      <p class="stage-title">
+                        <span class="stage-dot" aria-hidden="true" />
+                        {stage.title}
+                        <span class="stage-count">{stage.items.length}</span>
+                      </p>
+                      {stage.items.length > 0 ? (
+                        <ul class="stage-items">
+                          {stage.items.map((item) => (
+                            <li>{item}</li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p class="stage-empty">{stage.empty}</p>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              </article>
+            ))
+          }
+        </div>
       </section>
-    </main>
-  </div>
+
+      <p class="note">
+        Planned does not mean promised. Tales From the Age of Men is a free, unofficial fan project, not affiliated with
+        or endorsed by TaleWorlds Entertainment or the rights holders of the world that inspired it. Written on {
+          day(road.asOf)
+        }.
+      </p>
+    </div>
+  </main>
 </BaseLayout>
 
 <style>
@@ -194,97 +331,339 @@ const timelineLanes = [...roadmapDisciplines]
     display: block;
   }
 
-  .roadmap-page {
-    min-height: 100vh;
-    padding: 2rem;
+  .road-hero {
+    position: relative;
+    display: grid;
+    align-items: end;
+    min-height: clamp(20rem, 58vh, 36rem);
+    overflow: hidden;
+  }
+
+  .road-hero-picture {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 40%;
+  }
+
+  .road-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(8, 7, 7, 0.1) 30%, rgba(8, 7, 7, 0.78) 74%, #0f0b0a 100%);
+  }
+
+  .road-hero-copy {
+    position: relative;
+    z-index: 1;
+    width: min(100% - 2rem, 76rem);
+    margin: 0 auto;
+    padding: 6rem 0 2rem;
+  }
+
+  .road-hero h1 {
+    margin: 0;
+    color: var(--gold-bright);
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 7vw, 4.8rem);
+    font-weight: 500;
+    line-height: 1.05;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7);
+  }
+
+  .road-hero p {
+    max-width: 40rem;
+    margin: 0.8rem 0 0;
+    color: var(--text-1);
     font-family: var(--font-reading);
+    font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+    line-height: 1.5;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8);
   }
 
   .page-shell {
-    width: min(100%, 84rem);
+    width: min(100% - 2rem, 76rem);
     margin: 0 auto;
-    padding: 4rem 0 5rem;
+    padding: 1.5rem 0 4rem;
     display: grid;
-    gap: 1.5rem;
+    gap: clamp(3rem, 6vw, 4.5rem);
+    font-family: var(--font-reading);
+    font-size: 1.12rem;
+    line-height: 1.6;
+    color: var(--text-2);
   }
 
-  .hero-panel {
-    position: relative;
-    overflow: hidden;
-    display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(18rem, 0.9fr);
-    gap: 1.25rem;
-    padding: clamp(2.1rem, 4vw, 2.9rem);
-    border: 1px solid rgba(217, 180, 95, 0.48);
-    background: linear-gradient(180deg, #1c1712, #120f0b);
+  .page-shell > section {
+    scroll-margin-top: 5rem;
   }
 
-  /* Newsletter plate: the double gold rule of the Systems essays, so the text reads clearly. */
-  .hero-panel::before {
-    content: '';
-    position: absolute;
-    inset: 6px;
-    border: 1px solid rgba(217, 180, 95, 0.26);
-    pointer-events: none;
+  .page-shell p {
+    margin: 0.5rem 0 0;
   }
 
-  .hero-kicker {
-    margin: 0;
-    color: var(--gold);
-    font-family: 'Cinzel', 'Times New Roman', serif;
-    font-size: 0.8rem;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-  }
-
-  .hero-copy,
-  .hero-stats {
-    position: relative;
-    z-index: 3;
-  }
-
-  .hero-panel h1 {
+  .page-shell h2 {
     margin: 0;
     color: var(--gold-bright);
-    font-family: 'Cinzel', 'Times New Roman', serif;
-    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3.2vw, 2.1rem);
     font-weight: 500;
-    line-height: 1.05;
+    line-height: 1.2;
   }
 
-  .intro-copy {
-    max-width: 46rem;
-    margin: 1rem 0 0;
+  .page-shell h3 {
+    margin: 0;
+    color: var(--text-1);
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .page-shell a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .lead {
+    max-width: 44rem;
+  }
+
+  .short {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem 2.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .short li {
+    padding-top: 1rem;
+    border-top: 2px solid var(--gold-dim);
+  }
+
+  .page-shell .short h2 {
+    color: var(--text-1);
+    font-size: 1.3rem;
+  }
+
+  /* The state of a piece of work: the fuller the mark, the nearer it is to the player. */
+  .state {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--state-ink);
+    font-family: var(--font-table);
+    font-size: 0.86rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .state::before {
+    content: '';
+    width: 0.7rem;
+    height: 0.7rem;
+    border: 2px solid var(--state-ink);
+    border-radius: 50%;
+    background: var(--state-fill, transparent);
+  }
+
+  .state-tester {
+    --state-ink: #8fd18a;
+    --state-fill: #8fd18a;
+  }
+
+  .state-built {
+    --state-ink: #f0d68f;
+    --state-fill: #f0d68f;
+  }
+
+  .state-work {
+    --state-ink: #e0a15c;
+    --state-fill: linear-gradient(90deg, #e0a15c 50%, transparent 50%);
+  }
+
+  .state-planned {
+    --state-ink: #b5ab9c;
+  }
+
+  .now-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .now-card {
+    border: 1px solid var(--hairline);
+    background: var(--surface-card);
+  }
+
+  .now-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .now-copy {
+    padding: 1.1rem 1.3rem 1.4rem;
+  }
+
+  .now-copy h3 {
+    margin-top: 0.4rem;
+  }
+
+  .legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 0.8rem 2rem;
+    margin: 1.2rem 0 0;
+  }
+
+  .legend dd {
+    margin: 0.15rem 0 0;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+
+  .road {
+    counter-reset: step;
+    max-width: 52rem;
+    margin: 2.2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .step {
+    --mark: 2.6rem;
+    position: relative;
+    padding: 0 0 2.4rem calc(var(--mark) + 1.4rem);
+    counter-increment: step;
+  }
+
+  .step::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: -0.3rem;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: var(--mark);
+    height: var(--mark);
+    border: 2px solid var(--gold-dim);
+    border-radius: 50%;
+    background: #0d0a09;
+    color: var(--gold-bright);
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    line-height: 1;
+  }
+
+  .step-planned::before {
+    border-style: dashed;
+  }
+
+  .step::after {
+    content: '';
+    position: absolute;
+    left: calc(var(--mark) / 2 - 1px);
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--gold-dim);
+  }
+
+  .step:last-child {
+    padding-bottom: 0;
+  }
+
+  .step:last-child::after {
+    display: none;
+  }
+
+  .step-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.2rem 1.2rem;
+  }
+
+  .step .why {
+    color: var(--text-1);
+  }
+
+  .why strong {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .step-goal::before {
+    border-color: var(--gold-bright);
+    background: var(--gold);
+    color: #14100b;
+  }
+
+  .step-goal h3 {
+    color: var(--gold-bright);
+    font-size: 1.6rem;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 3.5rem;
+    align-items: start;
+  }
+
+  .wishes {
+    display: grid;
+    gap: 0.7rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .wishes li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0 0 0.5rem;
+    background:
+      linear-gradient(var(--gold), var(--gold)) 0 100% / var(--share) 3px no-repeat,
+      linear-gradient(var(--hairline), var(--hairline)) 0 100% / 100% 3px no-repeat;
+    color: var(--text-1);
+  }
+
+  .wishes .count {
+    flex: none;
     color: var(--text-2);
-    font-size: 1.02rem;
-    line-height: 1.75;
+    font-variant-numeric: tabular-nums;
   }
 
-  .hero-stats {
-    align-self: start;
-    padding: 1rem 1.25rem;
-    border: 1px solid var(--hairline-gold);
-    border-radius: 4px;
-    background: rgba(13, 9, 8, 0.92);
-  }
-
-  @media (max-width: 1080px) {
-    .hero-panel {
-      grid-template-columns: 1fr;
-    }
+  .note {
+    color: var(--text-2);
+    font-size: 1rem;
   }
 
   @media (max-width: 760px) {
-    .roadmap-page {
-      padding: 1rem;
+    .short,
+    .now-grid,
+    .split {
+      grid-template-columns: minmax(0, 1fr);
     }
 
-    .page-shell {
-      padding: 2.5rem 0 3.5rem;
-    }
-
-    .hero-panel {
-      padding: 1.4rem;
+    .step {
+      --mark: 2.2rem;
+      padding-left: calc(var(--mark) + 1rem);
     }
   }
 
@@ -292,6 +671,7 @@ const timelineLanes = [...roadmapDisciplines]
   .timeline {
     display: grid;
     gap: 1.1rem;
+    margin-top: 1.5rem;
   }
 
   .lane {
@@ -307,7 +687,7 @@ const timelineLanes = [...roadmapDisciplines]
     border-right: 1px solid var(--hairline);
   }
 
-  .lane-head h2 {
+  .lane-head h3 {
     margin: 0;
     font-family: 'Cinzel', 'Times New Roman', serif;
     font-size: 1.35rem;
@@ -424,16 +804,6 @@ const timelineLanes = [...roadmapDisciplines]
 
   .stage-next .stage-items li {
     border-style: dashed;
-  }
-
-  .item-eta {
-    margin-left: 0.45rem;
-    font-size: 0.74rem;
-    color: var(--lane-accent);
-  }
-
-  .stage-now .item-eta {
-    color: var(--gold-bright);
   }
 
   .stage-empty {
