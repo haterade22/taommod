@@ -3,21 +3,31 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
-## [4.2.6] — 23 Dec 2026 — TAOM Launcher 2.2.25
-
-- The Download page links the TAOM Launcher 2.2.25 for Windows and Linux, with the SHA-256 of each file, and names
-  v2.0.42.3 as the current Public Build.
-- A player whose launcher is blocked is sent to #community-help on Discord. The page no longer offers the ModDB download,
-  which is older, and has no direct zip link. The steps for a zip from the team stay.
-- Players who had TAOM before are told to delete the old graphics files, the step that deletes the Configs folder says to
-  set the load order again, and the Smart App Control tip says to ask on Discord first.
-
-## [4.2.5] — 22 Dec 2026 — Simpler install steps
+## [4.4.0] — 23 Dec 2026 — Simpler install steps, TAOM Launcher 2.2.25
 
 - The Download page now follows the simpler install guide on Discord: three things to do first, the TAOM Launcher as
   the one main way, numbered steps for installing and the load order, and an "If it doesn't start" list for the most
   common problems (Nexus Mods build, Workshop copies of Harmony and the other dependencies, blocked DLLs and Smart App
   Control, BLSE, old settings and graphics files).
+- It links the TAOM Launcher 2.2.25 for Windows and Linux, with the SHA-256 of each file, and names v2.0.42.3 as the
+  current Public Build.
+- Two new fixes: the launcher says "Up to date" but the mod is missing, and a patron sees only the Public build.
+- A player whose launcher is blocked is sent to #community-help on Discord. The page no longer offers the ModDB download,
+  which is older, and has no direct zip link. The steps for a zip from the team stay.
+- Players who had TAOM before are told to delete the old graphics files, the step that deletes the Configs folder says to
+  set the load order again, and the Smart App Control tip says to ask on Discord first.
+
+## [4.3.0] — 23 Dec 2026 — Which other mods work with TAOM
+
+- A new page under Mod Info lists the mods players ask about most: which come with TAOM, which players run, which need
+  the community patch, which give trouble, and where each one goes in the load order. It says who gave each answer.
+- The Download page links to it.
+
+## [4.2.4] — 23 Dec 2026 — TAOM Assistant: corrected notice
+
+- The notice about TAOM Assistant, the bot that reads some Discord channels, now says what really happens: every channel
+  it reads, that it keeps your Discord user ID, which copies stay longer than 30 days, that messages go to Anthropic, and
+  which replies go out without a person's check.
 
 ## [4.2.3] — 10 Dec 2026 — Tribute hero text
 

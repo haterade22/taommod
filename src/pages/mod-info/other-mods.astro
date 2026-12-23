@@ -1,0 +1,263 @@
+---
+import Topbar from '../../components/Topbar.astro';
+import data from '../../data/other-mods.json';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const day = (iso: string) =>
+  new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+
+const sourceText: Record<string, string> = {
+  team: 'TAOM team',
+  players: 'Player reports',
+  patch: 'Community patch page',
+};
+
+const statuses = Object.entries(data.statuses);
+const label = (key: string) => data.statuses[key as keyof typeof data.statuses].label;
+const checked = day(data.checkedOn);
+const reportsFrom = day(data.reportsFrom);
+const patchDate = day(data.patchPage.date);
+---
+
+<BaseLayout
+  title="Other mods with TAOM"
+  description="Which other Bannerlord mods work with TAOM, which need a patch, where they go in the load order, and which to leave off."
+  hideNav={true}
+  hideFooter={true}
+>
+  <Topbar />
+  <article class="other-mods">
+    <header>
+      <p class="kicker">Bannerlord {data.bannerlord} · TAOM {data.taom} · checked {checked}</p>
+      <h1>Which other mods work with TAOM?</h1>
+      <p>
+        <strong>We do not test other mods.</strong> The answers below come from what players told us on Discord between {
+          reportsFrom
+        }
+        and {checked}, from the community patch page, and from TAOM’s own files. A mod can stop working when it or TAOM
+        gets an update.
+      </p>
+    </header>
+
+    <section id="before">
+      <h2>Before you add a mod</h2>
+      <ol>
+        <li>Start TAOM once on its own, in the <a href="/download/#load-order">right load order</a>.</li>
+        <li>Copy your save files to a safe folder.</li>
+        <li>Add one mod, play a battle, then add the next. If the game crashes, you know which mod did it.</li>
+        <li>
+          Keep the order simple: TAOM’s own modules first, then the community patch if you use it, then your other mods.
+        </li>
+      </ol>
+      <p class="check">
+        <strong>Playing co-op?</strong> Use TAOM without extra mods. The server for Bannerlord {data.bannerlord} does not
+        run them yet. See the <a href="/coop-guide/">co-op guide</a>.
+      </p>
+    </section>
+
+    <section id="patch">
+      <h2>What is the community patch?</h2>
+      <p>
+        The TAOM AIO Compatibility Patch makes many popular mods fit TAOM. You turn on a switch for each mod you use. A
+        player makes it, not the TAOM team, and it is for single player only. The <a
+          href={data.patchPage.href}
+          rel="noopener">patch author’s page</a
+        > also names the version of each mod that it fits. We read its edition of {patchDate}.
+      </p>
+    </section>
+
+    <section id="list">
+      <h2>The list</h2>
+      <dl class="legend">
+        {
+          statuses.map(([key, status]) => (
+            <div>
+              <dt>
+                <span class={`state state-${key}`}>{status.label}</span>
+              </dt>
+              <dd>{status.meaning}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Mod</th>
+            <th scope="col">Does it work?</th>
+            <th scope="col">What to know</th>
+            <th scope="col">Place in the load order</th>
+            <th scope="col">Who says so</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            data.mods.map((mod) => (
+              <tr>
+                <th scope="row">{mod.name}</th>
+                <td>
+                  <span class={`state state-${mod.status}`}>{label(mod.status)}</span>
+                </td>
+                <td data-label="What to know">{mod.note || 'Tell us if you try it.'}</td>
+                <td data-label="Place in the load order">{mod.order || 'Does not apply'}</td>
+                <td data-label="Who says so">{mod.source.map((key) => sourceText[key]).join(', ')}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </section>
+
+    <section id="missing">
+      <h2>Your mod is not here?</h2>
+      <p>
+        Try it with the steps above, then tell us in <strong>other-mods-compatibility</strong> on our <a
+          href="/community/">Discord</a
+        >: the mod’s name and version, your TAOM version, and what happened. We add it to this page.
+      </p>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .other-mods {
+    max-width: 72rem;
+    margin-inline: auto;
+    padding: clamp(1rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem) 4rem;
+    color: var(--text-2);
+    line-height: 1.65;
+    overflow-wrap: break-word;
+  }
+  header,
+  #before,
+  #patch,
+  #missing {
+    max-width: 50rem;
+  }
+  .kicker {
+    color: var(--gold);
+    letter-spacing: 0.06em;
+    font-size: 0.88rem;
+  }
+  h1,
+  h2,
+  strong,
+  tbody th {
+    color: var(--text-1);
+  }
+  h1,
+  h2 {
+    line-height: 1.25;
+    margin: 0.5rem 0 1rem;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+  }
+  h2 {
+    font-size: clamp(1.3rem, 3vw, 1.65rem);
+  }
+  a {
+    text-decoration: underline;
+    text-underline-offset: 0.23em;
+  }
+  section {
+    border-top: 1px solid var(--border-color);
+    margin-top: 1.7rem;
+    padding-top: 1.2rem;
+    scroll-margin-top: 5rem;
+  }
+  ol {
+    padding-left: 1.5rem;
+  }
+  li {
+    margin-top: 0.6rem;
+  }
+  li::marker {
+    color: var(--gold);
+  }
+  .check {
+    margin-top: 1rem;
+    padding: 0.8rem 1rem;
+    border-left: 3px solid var(--gold);
+    background: var(--bg-secondary);
+  }
+  .legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: 0.9rem 1.6rem;
+    margin-bottom: 1.4rem;
+  }
+  .legend dd {
+    margin: 0.3rem 0 0;
+    font-size: 0.95rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+  th,
+  td {
+    padding: 0.75rem 0.8rem;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: top;
+  }
+  thead th {
+    color: var(--gold);
+    font-size: 0.9rem;
+  }
+  .state {
+    display: inline-block;
+    padding: 0.1rem 0.6rem;
+    border: 1px solid currentColor;
+    border-radius: 0.3rem;
+    font-size: 0.88rem;
+    white-space: nowrap;
+  }
+  .state-included,
+  .state-works {
+    color: #8fce8a;
+  }
+  .state-patch {
+    color: #8fc4e8;
+  }
+  .state-mixed {
+    color: #e8c26a;
+  }
+  .state-off {
+    color: #f09a8c;
+  }
+  .state-unknown {
+    color: #c9c2b8;
+  }
+  @media (max-width: 860px) {
+    table,
+    tbody,
+    tr,
+    tbody th,
+    td {
+      display: block;
+    }
+    thead {
+      display: none;
+    }
+    tr {
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    tbody th,
+    td {
+      border: 0;
+      padding: 0.25rem 0;
+    }
+    td[data-label]::before {
+      content: attr(data-label) ': ';
+      color: var(--gold);
+    }
+  }
+</style>
