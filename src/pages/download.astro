@@ -22,16 +22,16 @@ const loadOrder: { name: string; meta?: string; note?: string; highlight?: boole
 
 // The TAOM Launcher release on dl.taommod.com. Values from dl.taommod.com/launcher/{platform}/manifest.json.
 const launcher = {
-  version: '2.2.21',
+  version: '2.2.25',
   windows: {
     file: 'LOTRAOM.Launcher.exe',
-    url: 'https://dl.taommod.com/launcher/windows/2.2.21/LOTRAOM.Launcher.exe',
-    sha256: 'ac0602f1088dc70b0bd4dc9846b85083da96301ae48eccfcd247eef9eef807ad',
+    url: 'https://dl.taommod.com/launcher/windows/2.2.25/LOTRAOM.Launcher.exe',
+    sha256: '2e3c5fbef4dedb34360cab7029b971faa67a5d22dfa00e64a84a6972ae47694f',
   },
   linux: {
     file: 'LOTRAOM.Launcher',
-    url: 'https://dl.taommod.com/launcher/linux/2.2.21/LOTRAOM.Launcher',
-    sha256: '6db2704f53ab24cb6ea173d15c947a7ace9fa8252f6f6f7181312e33030c3561',
+    url: 'https://dl.taommod.com/launcher/linux/2.2.25/LOTRAOM.Launcher',
+    sha256: '098629120c0a4e2e3386f0468ed0ab6ac424fa8f2affc3bd7e83de3eb00cbfc1',
   },
 };
 
@@ -66,7 +66,7 @@ const finalChecks = [
           <h1>Download and install TAOM for Bannerlord 1.5.7</h1>
           <span class="ring-rule" aria-hidden="true"></span>
           <p class="intro-copy">
-            The current Public Build is v2.0.42, for Bannerlord 1.5.7. Install it with the TAOM Launcher, which
+            The current Public Build is v2.0.42.3, for Bannerlord 1.5.7. Install it with the TAOM Launcher, which
             downloads the mod and puts every file in the right place. Do the steps on this page in order. Most install
             problems come from skipping one.
           </p>
@@ -136,8 +136,9 @@ const finalChecks = [
               <h3>TAOM Launcher {launcher.version}</h3>
               <p>
                 Download the TAOM Launcher for <a href={launcher.windows.url}>Windows</a> or
-                <a href={launcher.linux.url}>Linux</a>. It installs and updates v2.0.42 for you, and it updates itself.
-                Both files are digitally signed; Windows shows the publisher when the launcher asks for admin rights.
+                <a href={launcher.linux.url}>Linux</a>. It installs and updates v2.0.42.3 for you, and it updates
+                itself. Both files are digitally signed; Windows shows the publisher when the launcher asks for admin
+                rights.
               </p>
               <p class="note note-inline">
                 SHA-256, to check your download:<br />
@@ -243,9 +244,13 @@ const finalChecks = [
               <h3>“Cannot load … .dll”</h3>
               <p>
                 Click the wrench icon in the TAOM Launcher, then Unblock Files. If Windows says Smart App Control
-                blocked the file, unblocking won’t help: open Windows Security, then App &amp; browser control, Smart
-                App Control settings, and set it to Off. On some PCs Windows won’t let you turn it back on without a
-                reset.
+                blocked the file, unblocking won’t help. Ask in <a
+                  href="https://discord.gg/taom"
+                  target="_blank"
+                  rel="noopener">#community-help on our Discord</a
+                > first: Smart App Control protects your PC. To turn it off, open Windows Security, then App &amp; browser
+                control, Smart App Control settings, and set it to Off. On some PCs Windows won’t let you turn it back on
+                without a reset.
               </p>
             </div>
             <div class="stack-item">
@@ -274,7 +279,8 @@ const finalChecks = [
                 <li>Click the wrench icon in the TAOM Launcher, then Clear Shader Cache.</li>
                 <li>
                   Open your Documents, then <code>Mount and Blade II Bannerlord</code>, and delete the
-                  <code>Configs</code> folder. This resets your game settings. Your saves stay.
+                  <code>Configs</code> folder. This resets your game settings and your mod list. Your saves stay. Set the
+                  load order again afterwards (step 4).
                 </li>
                 <li>
                   In Steam, right-click Bannerlord, then Properties, Installed Files, Verify integrity of game files.
@@ -291,8 +297,8 @@ const finalChecks = [
           <h2>Other ways to install</h2>
           <p>
             Use these only if the TAOM Launcher doesn’t work for you: the
-            <a href="https://dl.taommod.com/zips/TAOM-Public-2.0.42.zip">direct download (zip)</a>, v2.0.42, about 22
-            GB, or
+            <a href="https://dl.taommod.com/zips/TAOM-Public-2.0.42.3.zip">direct download (zip)</a>, v2.0.42.3, about
+            22 GB, or
             <a href="https://www.moddb.com/mods/tales-from-the-age-of-men/downloads" target="_blank" rel="noopener"
               >ModDB</a
             >, which still has v2.0.41.
@@ -316,6 +322,11 @@ const finalChecks = [
               Paste this line into the window that opens and press Enter. It unblocks the DLL files and shows no
               message:
               <code class="code-block">gci -Recurse | Unblock-File</code>
+            </li>
+            <li>
+              If you had TAOM before, delete the old graphics files too: see <a href="/troubleshooting/#shader-cleanup"
+                >Shader cleanup</a
+              >.
             </li>
             <li>Set the load order as in <a href="#load-order">step 4</a>.</li>
           </ol>
