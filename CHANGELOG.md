@@ -3,6 +3,11 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.3.3] — 23 Dec 2026 — TAOM Assistant: crash reports you attach
+
+- The notice now says that we can save a crash report or a log you attach when you ask for help, how long we keep it, and
+  that it goes at once if you opt out.
+
 ## [4.3.2] — 23 Dec 2026 — Plainer words for the Development Build
 
 - The December newsletter, the three system deep dives and the Updater guide now speak of the Development Build and of
