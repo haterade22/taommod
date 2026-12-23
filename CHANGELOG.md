@@ -3,6 +3,12 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.3.0] — 23 Dec 2026 — Which other mods work with TAOM
+
+- A new page under Mod Info lists the mods players ask about most: which come with TAOM, which players run, which need
+  the community patch, which give trouble, and where each one goes in the load order. It says who gave each answer.
+- The Download page links to it.
+
 ## [4.2.4] — 23 Dec 2026 — TAOM Assistant: corrected notice
 
 - The notice about TAOM Assistant, the bot that reads some Discord channels, now says what really happens: every channel
