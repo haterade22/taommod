@@ -3,6 +3,11 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.5.1] — 23 Dec 2026 — TAOM Assistant: backup copies
+
+- The notice now also names the backup copies on our own computers from December 15 to 22, which can still hold older
+  messages, and says that an opt-out does not reach them yet.
+
 ## [4.5.0] — 23 Dec 2026 — The road ahead
 
 - The Roadmap page now opens with what testers play today, with pictures from the game, and then shows the steps to the
