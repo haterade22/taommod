@@ -135,8 +135,8 @@ const mostVotes = Math.max(...road.votes.items.map((wish) => wish.up));
       <section id="now" aria-labelledby="now-title">
         <h2 id="now-title">Already made</h2>
         <p class="lead">
-          Testers get new work first. None of this is in the Public Build yet. It comes to everyone together with the
-          road below.
+          Testers get new work first. None of this is in the Public Build yet. It comes to everyone in the next Public
+          Build.
         </p>
         <ul class="now-grid">
           {
@@ -196,7 +196,7 @@ const mostVotes = Math.max(...road.votes.items.map((wish) => wish.up));
               <h3>One new Public Build</h3>
             </div>
             <p>
-              Everything above, for everyone, in one version. It comes when new starts, old campaigns and sieges pass
+              The finished steps, for everyone, in one version. It comes when new starts, old campaigns and sieges pass
               our tests.
             </p>
           </li>
@@ -207,8 +207,9 @@ const mostVotes = Math.max(...road.votes.items.map((wish) => wish.up));
         <div>
           <h2 id="votes-title">What you voted for</h2>
           <p>
-            These open wishes had the most votes in our Discord on {day(road.votes.readOn)}. They are not on the road
-            yet. New realms, careers and creatures wait too, because we finish what is in the mod first.
+            Of the open wishes that are not in the mod yet, these had the most votes in our Discord on{' '}
+            {day(road.votes.readOn)}. They are not on the road yet. New realms, careers and creatures wait too, because
+            we finish what is in the mod first.
           </p>
           <p>Your votes show us where to look next, so <a href="/community/">come and vote</a>.</p>
         </div>
