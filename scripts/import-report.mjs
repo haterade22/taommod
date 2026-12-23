@@ -50,7 +50,7 @@ export function reportPage(markdown) {
   const header = pictures.get(1);
   if (!header) throw new Error('the notes name no Picture 1');
   const used = [...pictures.keys()].filter((n) => n <= messages.length).length;
-  if (used !== (notes.match(/^- Picture /gm) ?? []).length)
+  if (used !== (notes.match(/^\s*[-*]?\s*picture\s*\d/gim) ?? []).length)
     throw new Error('a picture line would be lost: one line for each message, no space in a file name');
 
   const teaser = messages[0].split('\n')[0].replace(/\*/g, '');

@@ -3,11 +3,28 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
-## [4.3.0] — 23 Dec 2026 — Progress reports on the News page
+## [4.4.0] — 23 Dec 2026 — Progress reports on the News page
 
 - The News page now also lists our progress reports: what we built since the last one, what you can play today, and in
   which build. Each report has its own page with the same text as in our Discord, plus its pictures.
 - Dates on the News page are now right in every time zone.
+
+## [4.3.2] — 23 Dec 2026 — Plainer words for the Development Build
+
+- The December newsletter, the three system deep dives and the Updater guide now speak of the Development Build and of
+  access to it.
+- The check that runs after each site build now stops on the former wording too.
+
+## [4.3.1] — 23 Dec 2026 — TAOM Assistant: answers about the game
+
+- The notice now also names answers to questions about the game among the replies that can go out after the check of a
+  second AI chat, without a person's check.
+
+## [4.3.0] — 23 Dec 2026 — Which other mods work with TAOM
+
+- A new page under Mod Info lists the mods players ask about most: which come with TAOM, which players run, which need
+  the community patch, which give trouble, and where each one goes in the load order. It says who gave each answer.
+- The Download page links to it.
 
 ## [4.2.4] — 23 Dec 2026 — TAOM Assistant: corrected notice
 
@@ -42,7 +59,7 @@ or mod data, patches (2.5.1) are small fixes.
 ## [4.1.1] — 9 Dec 2026 — TAOM Assistant: eight channels and opt-out
 
 - The TAOM Assistant section on the Discord bot page lists the eight channels the reader bot reads, now with
-  #install-instructions and the paid members' general chat.
+  #install-instructions and the general chat for the Development Build.
 - It says how to opt out (ask a moderator), and that saved messages are stored encrypted on the team's own computer
   and deleted after 30 days.
 
@@ -54,10 +71,10 @@ or mod data, patches (2.5.1) are small fixes.
   the Development Build, as on the Features page.
 - A short guide on the page says how tiers, passives, keystones, forks, points and retraining work.
 
-## [4.0.5] — 9 Dec 2026 — Paid members and the Development Build, everywhere
+## [4.0.5] — 9 Dec 2026 — The Development Build, everywhere
 
-- The newsletter, the three system deep dives, the Updater guide, News, the Systems list and its RSS feed now say
-  "paid members", and older changelog entries say "Development Build".
+- The newsletter, the three system deep dives, the Updater guide, News, the Systems list and its RSS feed use
+  one name for the people with access, and older changelog entries say "Development Build".
 - On the Features page, the address now says ?build=development when you switch builds. Old links with the former
   name still open the Development Build.
 - Every build now checks the finished site and stops if a retired name for the builds or their members shows on any

@@ -84,6 +84,8 @@ describe('reportPage', () => {
     expect(() => reportPage(REPORT.replace('2_ballista.jpg', '2 ballista.jpg'))).toThrow(/picture line/);
     expect(() => reportPage(REPORT.replace('- Picture 2:', '- Picture 3:'))).toThrow(/picture line/);
     expect(() => reportPage(REPORT.replace('- Picture 2:', '- Picture 1:'))).toThrow(/picture line/);
+    expect(() => reportPage(REPORT.replace('- Picture 2:', '* Picture 2:'))).toThrow(/picture line/);
+    expect(() => reportPage(REPORT.replace('- Picture 2:', '- picture 2:'))).toThrow(/picture line/);
   });
 
   it('stops at text that only Discord understands', () => {
