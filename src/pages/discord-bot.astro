@@ -7,7 +7,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const termsUpdated = 'Oct 17, 2026';
 const privacyUpdated = 'Nov 11, 2026';
 // TAOM Assistant (#taom-assistant): the reader bot's notice, the same text as the one pinned in #faq.
-const assistantUpdated = 'Dec 9, 2026';
+const assistantUpdated = 'Dec 23, 2026';
 const privacyEmail = 'thegreateyeprivacy@gmail.com';
 // Permanent invite to the TAOM appeals server (banned members join it to get an Appeal button from the bot).
 const appealServer = 'https://discord.gg/3a8vcVK4VW';
@@ -342,32 +342,90 @@ const retention = [
         <h2 id="taom-assistant-heading">About TAOM Assistant (our reader bot)</h2>
         <p class="updated">Last updated {assistantUpdated}</p>
         <p class="lead">
-          TAOM Assistant reads new messages in #feedback, #community-help, #paid-members-feedback,
-          #other-mods-compatibility, #mod-progression, #general-chat, #install-instructions and the paid members'
-          general chat. It helps our small team find bug reports and answer questions we would otherwise miss.
+          TAOM Assistant is a bot that reads some channels of our Discord server, so that our small team finds bug
+          reports and questions we would otherwise miss. It is run by Haterade Holdings LLC, the company behind TAOM.
+          Contact: any moderator on the Discord server.
         </p>
         <p>
-          <strong>What it keeps:</strong> your display name, your message text, the time and links to your attachments. Nothing
-          else, and only from those eight channels. Never your DMs.
+          <strong>Corrected on {assistantUpdated}.</strong> The earlier text named only eight channels. It said that the bot
+          posts nothing on its own, that nothing else is kept, that everything is gone after 30 days, and that your messages
+          are never shared or used to train any AI. Some of that was wrong, and some is more than we can promise. This is
+          what happens today.
         </p>
+        <h3>What it reads</h3>
+        <p>New messages in:</p>
+        <ul>
+          <li>
+            #feedback, #community-help, #install-instructions, #mod-progression, #general-chat and
+            #other-mods-compatibility, with the co-op thread in it
+          </li>
+          <li>
+            the four private channels for patrons: feedback (with its co-op thread), general chat, polls and other mods
+          </li>
+          <li>
+            the testers' channels #tester-reports, #tester-chat, #tester-objectives (the channel and the forum) and
+            #development-download
+          </li>
+        </ul>
+        <p>It also reads the suggestions and their vote counts. It never reads your DMs.</p>
+        <h3>What it keeps</h3>
         <p>
-          <strong>How long:</strong> 30 days, then it is deleted. Saved messages are stored encrypted on the team's own computer
-          and deleted after 30 days.
+          Your display name, your Discord user ID, your message, the channel or thread, the time, and links to your
+          attachments. When you ask for help with access, it can look up your roles on the server. It counts how many
+          people hold a patron role, without names.
         </p>
+        <h3>What we use it for</h3>
+        <p>To find and repair faults, to answer questions, to decide what to build next, and to count wishes.</p>
+        <h3>How long</h3>
         <p>
-          <strong>Who reads it:</strong> the TAOM team and our AI assistant (Claude, made by Anthropic), which sorts reports
-          and drafts answers. A person checks every reply before it is posted. The bot never posts by itself.
+          The list of saved messages is encrypted on the team's own computer, and each message is deleted from it after
+          30 days. What we learn from it stays: the fault or the wish in our own words, and how many players told us
+          about it. With these notes we can compare one year with the next.
         </p>
+        <p>Some other copies are not encrypted, and some stay longer:</p>
+        <ul>
+          <li>
+            The work logs and notes of our AI assistant can hold a message it read. The logs stay for up to 360 days.
+            The notes have no fixed end date yet.
+          </li>
+          <li>
+            An older file with reports from the testers' channels, from August 2025 to December 2026, stays until we
+            remove it.
+          </li>
+          <li>Test copies of 256 messages from December 2026 stay until we remove them.</li>
+          <li>When you report a bug, we write it into our private bug list on GitHub. That entry stays.</li>
+        </ul>
+        <h3>Who reads it</h3>
         <p>
-          <strong>What we never do:</strong> sell your messages, share them with anyone else, or use them to train any AI.
+          The TAOM team and our AI assistant, Claude, made by Anthropic. Claude sorts reports and writes answers. For
+          that, the messages it reads are sent to Anthropic. <a href="https://www.anthropic.com/legal/privacy"
+            >Anthropic's own privacy terms</a
+          > apply to them there, also on how long they are kept and whether they are used to train its models. Our rules do
+          not allow giving your messages to any other AI service.
         </p>
+        <h3>Who writes the posts and replies</h3>
         <p>
-          <strong>Want your messages removed sooner?</strong> Ask any moderator and we will delete them.
+          An AI writes most of the bot's posts and replies. A person or a second AI chat checks each one before it goes
+          out. These can go out without a person's check:
         </p>
+        <ul>
+          <li>news about the mod in our own channels</li>
+          <li>answers to co-op questions</li>
+          <li>troubleshooting steps for a player who cannot play</li>
+          <li>corrections of this notice</li>
+        </ul>
+        <p>If a post or a reply is wrong, say so in the thread or tell a moderator.</p>
+
+        <h3>What we never do</h3>
+        <p>We never sell your messages.</p>
+        <h3>Removal and opt-out</h3>
         <p>
-          You can opt out at any time: ask a moderator. We add your Discord account to the bot's opt-out list, the bot
-          never saves your messages again, and we delete the ones it saved.
+          Ask any moderator. We add your Discord account to the bot's opt-out list, delete the messages it saved, and it
+          saves no new ones. This does not yet reach the work logs, the notes, the older testers' file, the test copies
+          and the bug list: tell us if you want your messages removed there too.
         </p>
+        <h3>Changes</h3>
+        <p>When this text changes, we also post the change in #faq on the Discord server.</p>
       </article>
     </main>
   </div>

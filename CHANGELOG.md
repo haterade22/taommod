@@ -9,6 +9,12 @@ or mod data, patches (2.5.1) are small fixes.
   the community patch, which give trouble, and where each one goes in the load order. It says who gave each answer.
 - The Download page links to it.
 
+## [4.2.4] — 23 Dec 2026 — TAOM Assistant: corrected notice
+
+- The notice about TAOM Assistant, the bot that reads some Discord channels, now says what really happens: every channel
+  it reads, that it keeps your Discord user ID, which copies stay longer than 30 days, that messages go to Anthropic, and
+  which replies go out without a person's check.
+
 ## [4.2.3] — 10 Dec 2026 — Tribute hero text
 
 - The biography of Chägermeister, the Rivendell tribute hero, now calls the donor "a high-rank Patreon patron of
