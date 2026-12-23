@@ -1,7 +1,7 @@
 ---
 import Topbar from '../components/Topbar.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-// Two sources. src/data/road-ahead.json holds the road to the next Public Build: change a state or a text there.
+// Two sources. src/data/road-ahead.json holds the steps of the road ahead: change a state or a text there.
 // src/data/roadmap.json holds the art, map and code lists, which the team edits through the Discord bot.
 import roadmap from '../data/roadmap.json';
 import road from '../data/road-ahead.json';
@@ -91,7 +91,7 @@ const mostVotes = Math.max(...road.votes.items.map((wish) => wish.up));
 
 <BaseLayout
   title="Roadmap"
-  description="What the TAOM team builds next: what testers play today, the road to the next Public Build, and why the steps come in this order."
+  description="What the TAOM team builds next: what testers and patrons play today, the steps that follow, and why they come in this order."
   image="/images/roadmap/battle-line-1280w.webp"
   hideNav={true}
   bodyClass="taom-roadmap-body"
@@ -127,16 +127,16 @@ const mostVotes = Math.max(...road.votes.items.map((wish) => wish.up));
           <p>The mod should start, your campaign should survive, and every siege should end.</p>
         </li>
         <li>
-          <h2>One big Public Build</h2>
-          <p>It is not close yet. We name a day only when it is ready, so you will find no dates here.</p>
+          <h2>The Public Build gets repairs</h2>
+          <p>New work goes to testers and patrons first. The next big Public Build is a long way off.</p>
         </li>
       </ul>
 
       <section id="now" aria-labelledby="now-title">
         <h2 id="now-title">Already made</h2>
         <p class="lead">
-          Testers get new work first. None of this is in the Public Build yet. It comes to everyone in the next Public
-          Build.
+          Testers and patrons get new work first. None of this is in the free Public Build. That build gets repairs for
+          now. New features come to it with its next big version, and that is a long way off.
         </p>
         <ul class="now-grid">
           {
@@ -163,7 +163,11 @@ const mostVotes = Math.max(...road.votes.items.map((wish) => wish.up));
       </section>
 
       <section id="road" aria-labelledby="road-title">
-        <h2 id="road-title">The road to the next Public Build</h2>
+        <h2 id="road-title">The road, step by step</h2>
+        <p class="lead">
+          Each finished step goes to testers and patrons first. A repair that works on its own can reach the Public
+          Build sooner. You will find no dates here, because we name a day only when a build is ready.
+        </p>
         <dl class="legend">
           {
             Object.entries(road.states).map(([key, state]) => (
@@ -193,11 +197,11 @@ const mostVotes = Math.max(...road.votes.items.map((wish) => wish.up));
           }
           <li class="step step-goal">
             <div class="step-head">
-              <h3>One new Public Build</h3>
+              <h3>One big Public Build</h3>
             </div>
             <p>
-              The finished steps, for everyone, in one version. It comes when new starts, old campaigns and sieges pass
-              our tests.
+              At the end of this road, the finished steps come to everyone in one free version. That is a long way off.
+              Until then the Public Build gets repairs.
             </p>
           </li>
         </ol>
