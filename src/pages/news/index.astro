@@ -10,11 +10,13 @@ const formatter = new Intl.DateTimeFormat('en-US', {
   year: 'numeric',
   month: 'long',
   day: 'numeric',
+  timeZone: 'UTC',
 });
 
 const shortFormatter = new Intl.DateTimeFormat('en-US', {
   month: 'long',
   day: 'numeric',
+  timeZone: 'UTC',
 });
 
 const stripMarkdown = (value = '') =>
@@ -33,37 +35,52 @@ const estimateReadingTime = (value = '') => {
 
 const systemEntries = await getCollection('systems');
 
-const posts = [...systemEntries]
-  .sort((left, right) => right.data.date.getTime() - left.data.date.getTime() || right.data.order - left.data.order)
-  .map((entry, index) => {
-    const bodyText = stripMarkdown(entry.body ?? '');
-    const textSource =
-      bodyText.length > entry.data.teaser.length ? `${entry.data.teaser} ${bodyText}` : entry.data.teaser;
-    const href = `/systems/${entry.id}/`;
+const reportEntries = await getCollection('reports');
+
+const items = [
+  ...systemEntries.map((entry) => ({
+    ...entry.data,
+    href: `/systems/${entry.id}/`,
+    shareUrl: essayUrl(entry.id),
+    label: STATUS_LABELS[entry.data.status] as string,
+    headerAlt: entry.data.title,
+    body: entry.body ?? '',
+  })),
+  ...reportEntries.map((entry) => ({
+    ...entry.data,
+    order: 0,
+    href: `/news/${entry.id}/`,
+    shareUrl: `https://taommod.com/news/${entry.id}/`,
+    label: 'Progress report',
+    body: entry.body ?? '',
+  })),
+];
+
+const posts = items
+  .sort((left, right) => right.date.getTime() - left.date.getTime() || right.order - left.order)
+  .map((item, index) => {
+    const bodyText = stripMarkdown(item.body);
+    // A report opens with its teaser, so only an essay needs more text after it.
+    const isReport = item.href.startsWith('/news/');
+    const text = isReport || bodyText.length <= item.teaser.length ? item.teaser : `${item.teaser} ${bodyText}`;
 
     return {
-      slug: entry.id,
-      title: entry.data.title,
-      track: entry.data.track,
-      statusLabel: STATUS_LABELS[entry.data.status],
-      header: entry.data.header,
-      href,
-      shareUrl: essayUrl(entry.id),
-      publishedLabel: formatter.format(entry.data.date),
-      shortLabel: shortFormatter.format(entry.data.date),
-      summary: truncateExcerpt(textSource, index === 0 ? 520 : 180),
-      readingTime: estimateReadingTime(entry.body || entry.data.teaser),
+      ...item,
+      publishedLabel: formatter.format(item.date),
+      shortLabel: shortFormatter.format(item.date),
+      summary: truncateExcerpt(text, index === 0 ? 520 : 180),
+      readingTime: estimateReadingTime(item.body || item.teaser),
     };
   });
 
 const featuredPost = posts[0] ?? null;
 const feedPosts = posts.slice(1);
-const latestEssays = posts.slice(0, 5);
+const latestEssays = posts.filter((post) => post.href.startsWith('/systems/')).slice(0, 5);
 ---
 
 <BaseLayout
   title="News"
-  description="Recent TAOM development updates and system essays on taommod.com."
+  description="TAOM progress reports and system essays on taommod.com."
   hideNav={true}
   hideFooter={true}
   bodyClass="taom-news-body"
@@ -94,14 +111,14 @@ const latestEssays = posts.slice(0, 5);
               {featuredPost && (
                 <article class="featured-post news-entry">
                   <a class="featured-media" href={featuredPost.href}>
-                    <Image src={featuredPost.header} alt={featuredPost.title} width={960} loading="eager" />
+                    <Image src={featuredPost.header} alt={featuredPost.headerAlt} width={960} loading="eager" />
                   </a>
 
                   <div class="featured-body">
                     <div class="post-meta-line">
                       <span>{featuredPost.shortLabel}</span>
                       <span>{featuredPost.readingTime} min read</span>
-                      <span>{featuredPost.statusLabel}</span>
+                      <span>{featuredPost.label}</span>
                     </div>
 
                     <h2>
@@ -132,14 +149,14 @@ const latestEssays = posts.slice(0, 5);
                 {feedPosts.map((post) => (
                   <article class="post-card news-entry">
                     <a class="post-thumb" href={post.href}>
-                      <Image src={post.header} alt={post.title} width={480} loading="lazy" />
+                      <Image src={post.header} alt={post.headerAlt} width={480} loading="lazy" />
                     </a>
 
                     <div class="post-copy">
                       <div class="post-meta-line">
                         <span>{post.shortLabel}</span>
                         <span>{post.readingTime} min read</span>
-                        <span>{post.statusLabel}</span>
+                        <span>{post.label}</span>
                       </div>
 
                       <h3>
@@ -196,7 +213,7 @@ const latestEssays = posts.slice(0, 5);
 
               <section class="sidebar-card feed-rss-card">
                 <h2>Follow by RSS</h2>
-                <p>{posts.length} system essays published on the site.</p>
+                <p>{systemEntries.length} system essays published on the site.</p>
                 <a class="primary-link" href="/systems/rss.xml">
                   Subscribe via RSS
                 </a>
