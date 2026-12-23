@@ -24,17 +24,20 @@ function keepLines(text) {
 
 /** The page of one report: title, teaser, header picture, the other pictures and the Markdown text. */
 export function reportPage(markdown) {
-  // The site never says "supporter" (scripts/banned-words.mjs); it says patron.
+  // The site never says "supporter" (scripts/banned-words.mjs); it says patron. Web addresses and picture names stay.
   const text = markdown
     .replace(/\r\n/g, '\n')
-    .replace(/\bsupporter/g, 'patron')
-    .replace(/\bSupporter/g, 'Patron');
+    .replace(/https?:\/\/\S+|^- Picture \d+: [^|\n]+|\bsupporter/gim, (m) =>
+      /^supporter$/i.test(m) ? (m[0] === 'S' ? 'Patron' : 'patron') : m,
+    );
   const [inside, notes = ''] = text.split(/^=+ END =+$/m);
   const messages = inside
     .split(/^=+ MESSAGE \d+ of \d+ =+$/m)
     .slice(1)
     .map((m) => m.trim());
   if (!messages.length) throw new Error('no message in the report');
+  const discordOnly = inside.match(/<(?:[#@:]|a:|t:)[^>]*>|\|\|/);
+  if (discordOnly) throw new Error(`only Discord understands ${discordOnly[0]}: write it in words`);
 
   const [first, ...rest] = messages[0].split('\n');
   const title = first.match(/^# [^\p{L}]*(.+)$/u)?.[1];
@@ -46,13 +49,16 @@ export function reportPage(markdown) {
   );
   const header = pictures.get(1);
   if (!header) throw new Error('the notes name no Picture 1');
+  const used = [...pictures.keys()].filter((n) => n <= messages.length).length;
+  if (used !== (notes.match(/^- Picture /gm) ?? []).length)
+    throw new Error('a picture line would be lost: one line for each message, no space in a file name');
 
   const teaser = messages[0].split('\n')[0].replace(/\*/g, '');
   const body = messages.map((message, i) => {
     const picture = i > 0 && pictures.get(i + 1);
     return (picture ? `![${picture.alt}](./${webp(picture.file)})\n\n` : '') + keepLines(message);
   });
-  const later = [...pictures].filter(([n]) => n > 1 && n <= messages.length).map(([, p]) => p.file);
+  const later = [...pictures].filter(([n]) => n > 1).map(([, p]) => p.file);
   return { title, teaser, header, pictures: later, body: body.join('\n\n') + '\n' };
 }
 

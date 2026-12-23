@@ -71,4 +71,23 @@ describe('reportPage', () => {
     expect(() => reportPage(REPORT.replace('# 🏹 TAOM', 'TAOM'))).toThrow(/title/);
     expect(() => reportPage(REPORT.replace('- Picture 1:', '- Bild 1:'))).toThrow(/Picture 1/);
   });
+
+  it('leaves web addresses and picture names as they are when it writes patron', () => {
+    const other = reportPage(
+      REPORT.replace('- A crash.', '- A crash: https://example.com/supporter_a').replace('2_ballista', 'supporter_b'),
+    );
+    expect(other.body).toContain('https://example.com/supporter_a');
+    expect(other.pictures).toEqual(['supporter_b.jpg']);
+  });
+
+  it('stops when a picture line would be lost', () => {
+    expect(() => reportPage(REPORT.replace('2_ballista.jpg', '2 ballista.jpg'))).toThrow(/picture line/);
+    expect(() => reportPage(REPORT.replace('- Picture 2:', '- Picture 3:'))).toThrow(/picture line/);
+    expect(() => reportPage(REPORT.replace('- Picture 2:', '- Picture 1:'))).toThrow(/picture line/);
+  });
+
+  it('stops at text that only Discord understands', () => {
+    expect(() => reportPage(REPORT.replace('- A crash.', '- See <#123>.'))).toThrow(/Discord/);
+    expect(() => reportPage(REPORT.replace('- A crash.', '- ||hidden||'))).toThrow(/Discord/);
+  });
 });
