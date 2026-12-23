@@ -3,6 +3,11 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.7.1] — 23 Dec 2026 — Roadmap: the glowing blades are built
+
+- The Roadmap page now says that one of the five most voted wishes, Elvish blades that glow blue when orcs are near, is
+  built and not in a build yet. Before, it said that none of the five was started.
+
 ## [4.7.0] — 23 Dec 2026 — Progress reports on the News page
 
 - The News page now also lists our progress reports: what we built since the last one, what you can play today, and in
