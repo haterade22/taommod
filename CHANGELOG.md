@@ -3,11 +3,56 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
-## [4.4.0] — 23 Dec 2026 — Progress reports on the News page
+## [4.7.0] — 23 Dec 2026 — Progress reports on the News page
 
 - The News page now also lists our progress reports: what we built since the last one, what you can play today, and in
-  which build. Each report has its own page with the same text as in our Discord, plus its pictures.
+  which build. Each report has its own page with the same text as in our Discord, plus its pictures. Its date reads
+  "As of", because the build of a feature can change after the report.
 - Dates on the News page are now right in every time zone.
+
+## [4.6.2] — 23 Dec 2026 — Install guide: War Sails must be off
+
+- Step 6 of the Install guide now says that TAOM does not run with War Sails (NavalDLC). Before, it read as if War Sails
+  could be switched on again after a first campaign.
+
+## [4.6.1] — 23 Dec 2026 — Troubleshooting names the current build
+
+- The Troubleshooting page now names v2.0.42.3 and sends a player with an older build, from ModDB or Nexus Mods, to the
+  Download page first. Its fixes without the launcher stay.
+- On the Download page the module list no longer touches the last step above it.
+- The notes for the people and the AI tools that work on this site now point to the TAOM brand and UI manual.
+
+## [4.6.0] — 23 Dec 2026 — Simpler install steps, TAOM Launcher 2.2.25
+
+- The Download page now follows the simpler install guide on Discord: three things to do first, the TAOM Launcher as
+  the one main way, numbered steps for installing and the load order, and an "If it doesn't start" list for the most
+  common problems (Nexus Mods build, Workshop copies of Harmony and the other dependencies, blocked DLLs and Smart App
+  Control, BLSE, old settings and graphics files).
+- It links the TAOM Launcher 2.2.25 for Windows and Linux, with the SHA-256 of each file, and names v2.0.42.3 as the
+  current Public Build.
+- Two new fixes: the launcher says "Up to date" but the mod is missing, and a patron sees only the Public build.
+- A player whose launcher is blocked is sent to #community-help on Discord. The page no longer offers the ModDB download,
+  which is older, and has no direct zip link. The steps for a zip from the team stay.
+- Players who had TAOM before are told to delete the old graphics files, the step that deletes the Configs folder says to
+  set the load order again, and the Smart App Control tip says to ask on Discord first.
+- It asks for about 28 GB of free space, as the Install guide does.
+
+## [4.5.1] — 23 Dec 2026 — TAOM Assistant: backup copies
+
+- The notice now also names the backup copies on our own computers from December 15 to 22, which can still hold older
+  messages, and says that an opt-out does not reach them yet.
+
+## [4.5.0] — 23 Dec 2026 — The road ahead
+
+- The Roadmap page now opens with what testers play today, with pictures from the game, and then shows the steps to the
+  next Public Build: each with its state and the reason for its place.
+- It lists the most voted wishes from Discord and says what can change the order. It names no dates.
+- The lists of art, maps, scenes and code stay below, as the team keeps them.
+
+## [4.3.3] — 23 Dec 2026 — TAOM Assistant: crash reports you attach
+
+- The notice now says that we can save a crash report or a log you attach when you ask for help, how long we keep it, and
+  that it goes at once if you opt out.
 
 ## [4.3.2] — 23 Dec 2026 — Plainer words for the Development Build
 
