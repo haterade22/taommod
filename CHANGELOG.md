@@ -3,6 +3,12 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.2.5] — 23 Dec 2026 — Plainer words for the Development Build
+
+- The December newsletter, the three system deep dives and the Updater guide now speak of the Development Build and of
+  access to it.
+- The check that runs after each site build now stops on the former wording too.
+
 ## [4.2.4] — 23 Dec 2026 — TAOM Assistant: corrected notice
 
 - The notice about TAOM Assistant, the bot that reads some Discord channels, now says what really happens: every channel
@@ -36,7 +42,7 @@ or mod data, patches (2.5.1) are small fixes.
 ## [4.1.1] — 9 Dec 2026 — TAOM Assistant: eight channels and opt-out
 
 - The TAOM Assistant section on the Discord bot page lists the eight channels the reader bot reads, now with
-  #install-instructions and the paid members' general chat.
+  #install-instructions and the general chat for the Development Build.
 - It says how to opt out (ask a moderator), and that saved messages are stored encrypted on the team's own computer
   and deleted after 30 days.
 
@@ -48,10 +54,10 @@ or mod data, patches (2.5.1) are small fixes.
   the Development Build, as on the Features page.
 - A short guide on the page says how tiers, passives, keystones, forks, points and retraining work.
 
-## [4.0.5] — 9 Dec 2026 — Paid members and the Development Build, everywhere
+## [4.0.5] — 9 Dec 2026 — The Development Build, everywhere
 
-- The newsletter, the three system deep dives, the Updater guide, News, the Systems list and its RSS feed now say
-  "paid members", and older changelog entries say "Development Build".
+- The newsletter, the three system deep dives, the Updater guide, News, the Systems list and its RSS feed use
+  one name for the people with access, and older changelog entries say "Development Build".
 - On the Features page, the address now says ?build=development when you switch builds. Old links with the former
   name still open the Development Build.
 - Every build now checks the finished site and stops if a retired name for the builds or their members shows on any

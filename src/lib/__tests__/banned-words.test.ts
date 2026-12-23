@@ -25,6 +25,12 @@ describe('visibleBannedHits', () => {
     expect(visibleBannedHits(page)).toEqual([]);
   });
 
+  it('finds "paid members", because no text names readers by payment', () => {
+    expect(visibleBannedHits('<p>For our Paid Members.</p>')).toEqual(['For our Paid Members.']);
+    expect(visibleBannedHits('<p>One paid-member build.</p>')).toEqual(['One paid-member build.']);
+    expect(visibleBannedHits('<p>The members of the team are not paid.</p>')).toEqual([]);
+  });
+
   it('ignores HTML comments', () => {
     expect(visibleBannedHits('<!-- supporter build --><p>ok</p>')).toEqual([]);
   });
@@ -37,7 +43,7 @@ describe('jsonBannedHits', () => {
   });
 
   it('ignores object keys that hold the word', () => {
-    const json = JSON.stringify({ supporter: 'Development Build', nested: { supporters: 'paid members' } });
+    const json = JSON.stringify({ supporter: 'Development Build', nested: { supporters: 'patrons' } });
     expect(jsonBannedHits(json)).toEqual([]);
   });
 
