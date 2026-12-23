@@ -1,0 +1,202 @@
+{
+  "checkedOn": "2026-12-23",
+  "bannerlord": "1.5.7",
+  "taom": "2.0.42.3",
+  "reportsFrom": "2026-11-23",
+  "patchPage": { "href": "https://minimalcash63.github.io/TAOM-MODS/", "date": "2026-12-08" },
+  "statuses": {
+    "included": {
+      "label": "Already in TAOM",
+      "meaning": "You do not need this mod. TAOM brings it, or does the same thing."
+    },
+    "works": { "label": "Players say it works", "meaning": "Players run it with TAOM. We have not tested it." },
+    "patch": {
+      "label": "Use the community patch",
+      "meaning": "The community patch covers this mod. Players make the patch, not the TAOM team."
+    },
+    "mixed": {
+      "label": "Mixed reports",
+      "meaning": "It works for some players and gives trouble to others. Save first."
+    },
+    "off": { "label": "Leave it off", "meaning": "TAOM does not run with it." },
+    "unknown": { "label": "Not known yet", "meaning": "Players asked, but nobody has reported a result." }
+  },
+  "mods": [
+    {
+      "name": "Harmony, ButterLib, UIExtenderEx and MCM",
+      "status": "included",
+      "note": "They come with TAOM.Dependencies. Tick the four entries marked “provided by TAOM.Dependencies” and remove other copies.",
+      "order": "Entries 2 to 5, right below TAOM.Dependencies",
+      "source": ["team"]
+    },
+    {
+      "name": "Dual Wield",
+      "status": "included",
+      "note": "It comes with TAOM as its own entry. In co-op, several groups could not join with it on. They could join after everyone, the server too, turned it off.",
+      "order": "Below LOTRLOME_Armory, above TAOM_Map",
+      "source": ["team", "players"]
+    },
+    {
+      "name": "Serve as Soldier",
+      "status": "included",
+      "note": "TAOM has its own enlistment: you can serve in a lord’s army without another mod.",
+      "order": "",
+      "source": ["team"]
+    },
+    {
+      "name": "Mods that change a town’s culture",
+      "status": "included",
+      "note": "A conquered town takes the culture of its new owner, by default after one day. You set the days in Mod Options.",
+      "order": "",
+      "source": ["team"]
+    },
+    {
+      "name": "RTS Camera and RTS Command",
+      "status": "works",
+      "note": "Take the newest files for 1.5.7 from Nexus Mods. Players could not get the older Steam Workshop copy to work.",
+      "order": "Below TAOM",
+      "source": ["players"]
+    },
+    {
+      "name": "Immortalis",
+      "status": "works",
+      "note": "Use its TAOM version. It replaces RTS Camera and Limitless, so leave those two off. If troops stand still in a siege, set its battle AI back to Off.",
+      "order": "Last",
+      "source": ["players", "patch"]
+    },
+    {
+      "name": "Retinues",
+      "status": "works",
+      "note": "Use the libraries that TAOM brings. One player overwrote them with other copies and broke the setup. The community patch also has a switch for Retinues.",
+      "order": "Below TAOM",
+      "source": ["players", "patch"]
+    },
+    {
+      "name": "Hold the Line (Infantry AI)",
+      "status": "works",
+      "note": "The community patch has a switch for it. One player with several AI mods saw soldiers break their line, so add one AI mod at a time.",
+      "order": "Below TAOM",
+      "source": ["players", "patch"]
+    },
+    {
+      "name": "Character Reload",
+      "status": "works",
+      "note": "Use the “fix” version for 1.5.7. A player warns: do not touch its sliders for custom races.",
+      "order": "Below TAOM",
+      "source": ["players"]
+    },
+    {
+      "name": "Cavalry Charge AI and Delirium Body Physics",
+      "status": "works",
+      "note": "One player runs both together.",
+      "order": "Body Physics above Cavalry Charge AI",
+      "source": ["players"]
+    },
+    {
+      "name": "Diplomacy",
+      "status": "patch",
+      "note": "Players had no success without the patch.",
+      "order": "Below the patch",
+      "source": ["players", "patch"]
+    },
+    {
+      "name": "Dismemberment Plus",
+      "status": "patch",
+      "note": "Turn on its switch in the patch.",
+      "order": "Below the patch",
+      "source": ["patch"]
+    },
+    {
+      "name": "Artem’s mods",
+      "status": "patch",
+      "note": "The patch covers most of them. With Better UI Visuals, one player could not go back to the main menu.",
+      "order": "Below the patch. Only Artem’s Chariots goes above it",
+      "source": ["players", "patch"]
+    },
+    {
+      "name": "Xorberax’s Legacy",
+      "status": "mixed",
+      "note": "The community patch has a switch for it. One player had crashes in sieges and battles, and one patch version did not fit TAOM 2.0.42.3.",
+      "order": "Below the patch",
+      "source": ["players", "patch"]
+    },
+    {
+      "name": "Limitless and other battle size mods",
+      "status": "mixed",
+      "note": "Some players fight battles of thousands. One had crashes in sieges. It does not lift the limit of 1,000 in custom battles.",
+      "order": "Below TAOM",
+      "source": ["players"]
+    },
+    {
+      "name": "Improved Garrisons",
+      "status": "mixed",
+      "note": "Version 4.3.1.0 works for one player. For another it crashed and broke the save. Copy your save first. The community patch has a switch for it.",
+      "order": "Below the patch",
+      "source": ["players", "patch"]
+    },
+    {
+      "name": "Realistic Battle Mod (RBM)",
+      "status": "mixed",
+      "note": "Some players use it, but it can change how TAOM weapons work. The community patch page no longer lists it.",
+      "order": "Below TAOM",
+      "source": ["players", "patch"]
+    },
+    {
+      "name": "AI Influence",
+      "status": "mixed",
+      "note": "It needs its own TAOM patch. A player says to turn off its AI diplomacy, because wars and events of TAOM can go wrong.",
+      "order": "Below TAOM",
+      "source": ["players"]
+    },
+    {
+      "name": "My Little Warband",
+      "status": "mixed",
+      "note": "Several players could not start it. Retinues does nearly the same and works for more players.",
+      "order": "Below TAOM",
+      "source": ["players"]
+    },
+    {
+      "name": "Immersive Battlefields",
+      "status": "mixed",
+      "note": "The community patch has a switch for it. For one player it crashed the game when they selected troops in battle.",
+      "order": "Below the patch",
+      "source": ["players", "patch"]
+    },
+    {
+      "name": "Party and clan limit mods",
+      "status": "mixed",
+      "note": "With one of them the game fell from 174 to under 20 frames per second. That player changed to Character Reload.",
+      "order": "Below TAOM",
+      "source": ["players"]
+    },
+    {
+      "name": "Create a Kingdom",
+      "status": "mixed",
+      "note": "It runs, but a settlement that you build keeps its first culture.",
+      "order": "Below TAOM",
+      "source": ["players"]
+    },
+    {
+      "name": "War Sails (NavalDLC)",
+      "status": "off",
+      "note": "You can own it. Untick it in the launcher before you play, also after a Steam update.",
+      "order": "",
+      "source": ["team"]
+    },
+    {
+      "name": "Banner mods",
+      "status": "unknown",
+      "note": "One player has two of them in a running campaign. We have no other reports. TAOM adds its own banner icons.",
+      "order": "",
+      "source": ["players"]
+    },
+    { "name": "Nemesis Bloodfeuds", "status": "unknown", "note": "", "order": "", "source": ["players"] },
+    {
+      "name": "BLSE launcher",
+      "status": "unknown",
+      "note": "One player could not use it with TAOM. Use the Bannerlord launcher.",
+      "order": "",
+      "source": ["players"]
+    }
+  ]
+}
