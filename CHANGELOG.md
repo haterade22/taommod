@@ -3,6 +3,13 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.6.1] — 23 Dec 2026 — Troubleshooting names the current build
+
+- The Troubleshooting page now names v2.0.42.3 and sends a player with an older build, from ModDB or Nexus Mods, to the
+  Download page first. Its fixes without the launcher stay.
+- On the Download page the module list no longer touches the last step above it.
+- The notes for the people and the AI tools that work on this site now point to the TAOM brand and UI manual.
+
 ## [4.6.0] — 23 Dec 2026 — Simpler install steps, TAOM Launcher 2.2.25
 
 - The Download page now follows the simpler install guide on Discord: three things to do first, the TAOM Launcher as
