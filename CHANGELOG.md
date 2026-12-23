@@ -10,6 +10,11 @@ or mod data, patches (2.5.1) are small fixes.
 - It lists the most voted wishes from Discord and says what can change the order. It names no dates.
 - The lists of art, maps, scenes and code stay below, as the team keeps them.
 
+## [4.3.3] — 23 Dec 2026 — TAOM Assistant: crash reports you attach
+
+- The notice now says that we can save a crash report or a log you attach when you ask for help, how long we keep it, and
+  that it goes at once if you opt out.
+
 ## [4.3.2] — 23 Dec 2026 — Plainer words for the Development Build
 
 - The December newsletter, the three system deep dives and the Updater guide now speak of the Development Build and of
