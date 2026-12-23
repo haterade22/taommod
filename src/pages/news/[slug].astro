@@ -1,0 +1,63 @@
+---
+import { getImage } from 'astro:assets';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import EssayArticle from '../../components/EssayArticle.astro';
+import SystemsStyles from '../../components/SystemsStyles.astro';
+import Topbar from '../../components/Topbar.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('reports');
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+interface Props {
+  entry: CollectionEntry<'reports'>;
+}
+
+const { entry } = Astro.props;
+const report = entry.data;
+const { Content } = await render(entry);
+const preview = await getImage({ src: report.header, width: 1200, format: 'jpeg' });
+---
+
+<BaseLayout
+  title={report.title}
+  description={report.teaser}
+  image={preview.src}
+  hideNav={true}
+  hideFooter={true}
+  bodyClass="taom-systems-body"
+  mainClass="taom-systems-main"
+>
+  <SystemsStyles />
+  <div class="systems-page">
+    <Topbar />
+
+    <main class="systems-shell report-shell">
+      <nav class="page-breadcrumb"><a href="/news/">News</a> / Progress report</nav>
+
+      <EssayArticle
+        kicker="TAOM progress report"
+        title={report.title}
+        date={report.date}
+        header={report.header}
+        headerAlt={report.headerAlt}
+      >
+        <Content />
+      </EssayArticle>
+
+      <a class="systems-button" href="/news/">All news</a>
+    </main>
+  </div>
+</BaseLayout>
+
+<style>
+  :global(body.taom-systems-body) {
+    background-color: var(--surface-deep);
+  }
+
+  .report-shell {
+    width: min(100%, 60rem);
+  }
+</style>

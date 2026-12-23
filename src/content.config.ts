@@ -24,4 +24,21 @@ const systems = defineCollection({
     }),
 });
 
-export const collections = { systems };
+// One folder per progress report that went out in Discord; scripts/import-report.mjs writes it.
+const reports = defineCollection({
+  loader: glob({
+    pattern: '*/index.md',
+    base: './src/content/reports',
+    generateId: ({ entry }) => entry.split('/')[0],
+  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      teaser: z.string(),
+      header: image(),
+      headerAlt: z.string(),
+      date: z.coerce.date(),
+    }),
+});
+
+export const collections = { systems, reports };

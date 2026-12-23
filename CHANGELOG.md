@@ -3,6 +3,12 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.3.0] — 23 Dec 2026 — Progress reports on the News page
+
+- The News page now also lists our progress reports: what we built since the last one, what you can play today, and in
+  which build. Each report has its own page with the same text as in our Discord, plus its pictures.
+- Dates on the News page are now right in every time zone.
+
 ## [4.2.4] — 23 Dec 2026 — TAOM Assistant: corrected notice
 
 - The notice about TAOM Assistant, the bot that reads some Discord channels, now says what really happens: every channel
