@@ -3,6 +3,11 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.6.2] — 23 Dec 2026 — Install guide: War Sails must be off
+
+- Step 6 of the Install guide now says that TAOM does not run with War Sails (NavalDLC). Before, it read as if War Sails
+  could be switched on again after a first campaign.
+
 ## [4.6.1] — 23 Dec 2026 — Troubleshooting names the current build
 
 - The Troubleshooting page now names v2.0.42.3 and sends a player with an older build, from ModDB or Nexus Mods, to the
