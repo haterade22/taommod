@@ -17,6 +17,11 @@ or mod data, patches (2.5.1) are small fixes.
 - Players who had TAOM before are told to delete the old graphics files, the step that deletes the Configs folder says to
   set the load order again, and the Smart App Control tip says to ask on Discord first.
 
+## [4.3.1] — 23 Dec 2026 — TAOM Assistant: answers about the game
+
+- The notice now also names answers to questions about the game among the replies that can go out after the check of a
+  second AI chat, without a person's check.
+
 ## [4.3.0] — 23 Dec 2026 — Which other mods work with TAOM
 
 - A new page under Mod Info lists the mods players ask about most: which come with TAOM, which players run, which need
