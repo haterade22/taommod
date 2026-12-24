@@ -8,7 +8,7 @@ const REPORT = `# Paste-ready Discord post: progress
 
 # 🏹 TAOM progress report: 8 to 22 December
 
-Two weeks of battles, for testers and supporters.
+Two weeks of battles, for testers and patrons.
 
 **The short version**
 🌲 New armour
@@ -46,7 +46,7 @@ describe('reportPage', () => {
   });
 
   it('uses the first paragraph as the line under the title', () => {
-    expect(page.teaser).toBe('Two weeks of battles, for testers and patrons.');
+    expect(page.teaser).toBe('Two weeks of battles, for testers and supporters.');
   });
 
   it('keeps the line breaks Discord shows, and starts a new paragraph after a list', () => {
@@ -61,9 +61,9 @@ describe('reportPage', () => {
     expect(page.body).toContain('![A ballista behind a shield wall](./2_ballista.webp)\n\n**🛠️ Fixed**');
   });
 
-  it('writes patron, because the site never says supporter', () => {
-    expect(page.body).toContain('testers and patrons');
-    expect(page.body).not.toMatch(/supporter/i);
+  it('writes supporter, because the site never says patron', () => {
+    expect(page.body).toContain('testers and supporters');
+    expect(page.body).not.toMatch(/patron/i);
   });
 
   it('refuses a report without messages, a title or a first picture', () => {
@@ -72,12 +72,12 @@ describe('reportPage', () => {
     expect(() => reportPage(REPORT.replace('- Picture 1:', '- Bild 1:'))).toThrow(/Picture 1/);
   });
 
-  it('leaves web addresses and picture names as they are when it writes patron', () => {
+  it('leaves web addresses and picture names as they are when it writes supporter', () => {
     const other = reportPage(
-      REPORT.replace('- A crash.', '- A crash: https://example.com/supporter_a').replace('2_ballista', 'supporter_b'),
+      REPORT.replace('- A crash.', '- A crash: https://example.com/patron_a').replace('2_ballista', 'patron_b'),
     );
-    expect(other.body).toContain('https://example.com/supporter_a');
-    expect(other.pictures).toEqual(['supporter_b.jpg']);
+    expect(other.body).toContain('https://example.com/patron_a');
+    expect(other.pictures).toEqual(['patron_b.jpg']);
   });
 
   it('stops when a picture line would be lost', () => {

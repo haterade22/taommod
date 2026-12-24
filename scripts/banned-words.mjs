@@ -1,13 +1,14 @@
 // Fails the build when a word we never use shows in text a reader sees: page text, alt, title, aria-label,
 // placeholder and meta content, and RSS text. Scripts, styles, comments, class names and data attributes are not
 // read, so a code key may keep its name. Runs after every build (package.json "postbuild"), so a deploy stops on it.
-// The words: no build is sold, so no build or reader is named for supporters (Mike, 2026-12-06 and 2026-12-09),
-// and no text names readers by payment (Mike, 2026-12-10).
+// The words: no build is sold, so no build is named for supporters (Mike, 2026-12-06), and no text names readers by
+// payment (Mike, 2026-12-10). People are "testers and supporters", never patrons (Mike, 2026-12-24: "Ensure we state
+// Testers and SUPPORTERS not Patreons"). The name of the page Patreon stays.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export const BANNED = /supporter|paid[\s-]+member/i;
+export const BANNED = /\bpatrons?\b|\bpatreons\b|\bsupporters?['’]?\s+builds?\b|paid[\s-]+member/i;
 
 const READ_ATTRIBUTES = /\b(?:alt|title|aria-label|placeholder|content)\s*=\s*"([^"]*)"/gi;
 
@@ -69,7 +70,9 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
     return hits.map((hit) => `${relative(root, file)}: ${hit.slice(0, 160)}`);
   });
   if (found.length) {
-    console.error(`Banned word in visible text (${found.length}). Write "Development Build", or "patrons" for people:`);
+    console.error(
+      `Banned word in visible text (${found.length}). Write "Development Build", or "supporters" for people:`,
+    );
     for (const line of found) console.error(`  ${line}`);
     process.exit(1);
   }
