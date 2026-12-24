@@ -1017,6 +1017,26 @@
         </Pieces>
     </CraftedItem>
 
+    <!-- KEY TEST 2026-11-22: the hill troll war hammer as a ONE-handed mace at 0.7 scale, for testing the troll 1h animations -->
+    <CraftedItem
+        id="wm_hill_troll_1h_hammer_test"
+        name="{=!}[KEY TEST] Hill Troll Hammer (1h)"
+        crafting_template="Mace"
+        culture="Culture.mordor"
+        is_merchandise="false"
+        modifier_group="false">
+        <Pieces>
+            <Piece
+                id="wm_hill_troll_2h_hammer_head"
+                Type="Blade"
+                scale_factor="70" />
+            <Piece
+                id="wm_hill_troll_2h_hammer_handle"
+                Type="Handle"
+                scale_factor="70" />
+        </Pieces>
+    </CraftedItem>
+
     <CraftedItem
         id="wm_cave_troll_spear_a"
         name="{=aom_wm_cave_troll_spear_a_name}[Mordor] Troll Spear I"
@@ -9636,6 +9656,52 @@
             </Weapon>
         </ItemComponent>
         <Flags ForceAttachOffHandPrimaryItemBone="true" />
+    </Item>
+
+
+    <!-- KEY TEST 2026-11-23: troll throwing stone (user: 'add a troll throwing stone, like a catapult stone; Throwing 400 so
+         normal people cannot use it, only trolls'). Vanilla throwing_stone usage (item_usage stone -> the troll's
+         key_troll_ready_stone / release_stone clips) with the mangonel boulder's rock mesh; difficulty = Throwing 400. -->
+    <Item
+        id="troll_throwing_stone"
+        name="{=!}[KEY TEST] Troll Boulder"
+        is_merchandise="false"
+        body_name="bo_projectile_rock"
+        holster_body_name="bo_axe_short"
+        holster_mesh=""
+        mesh="projectile_rock"
+        value="50"
+        weight="6"
+        difficulty="400"
+        appearance="1"
+        culture="Culture.mordor"
+        Type="Thrown"
+        item_holsters="">
+        <ItemComponent>
+            <Weapon
+                weapon_class="Stone"
+                ammo_class="Stone"
+                stack_amount="5"
+                physics_material="boulder_stone"
+                accuracy="60"
+                thrust_speed="85"
+                speed_rating="85"
+                missile_speed="28"
+                weapon_length="60"
+                thrust_damage="70"
+                item_usage="stone"
+                flying_sound_code="event:/mission/combat/boulder/passby"
+                rotation_speed="2, 0.5, 0">
+                <WeaponFlags
+                    AttachAmmoToVisual="true"
+                    RangedWeapon="true"
+                    Consumable="true"
+                    AutoReload="true"
+                    UnloadWhenSheathed="true"
+                    UseHandAsThrowBase="true" />
+            </Weapon>
+        </ItemComponent>
+        <Flags />
     </Item>
 
 </Items>
