@@ -3,6 +3,11 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.7.4] — 24 Dec 2026 — Co-op Guide: tools v1.2.37
+
+- The Co-op Guide and its PDF now name Coodsz TAOM Tools v1.2.37. A new step 28 says what to do when a friend has 0
+  soldiers in the first battle: update the tools, install or repair TAOM, and prepare the server again.
+
 ## [4.7.3] — 23 Dec 2026 — Roadmap: who gets new work first
 
 - The Roadmap page now says that testers and patrons get new work first, and that the free Public Build gets repairs
