@@ -17,8 +17,6 @@ or mod data, patches (2.5.1) are small fixes.
 - Three Coming soon cards: role pictures on troop cards, armour made for your race, and skill effects on the character
   screen.
 - The Careers page and the special resource price tables of the Development Build now follow v2.0.44.
-- The features checker can read the TAOM repository again, which is now private (it takes a GitHub token), and it
-  understands four-part versions such as v2.0.42.3.
 
 ## [4.7.3] — 23 Dec 2026 — Roadmap: who gets new work first
 

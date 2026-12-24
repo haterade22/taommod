@@ -37,12 +37,18 @@ const api = async (url) => {
   const response = await fetch(`https://api.github.com/repos/${REPO}/${url}`, {
     headers: { 'User-Agent': 'taommod-features-refresh', Accept: 'application/vnd.github+json', ...auth },
   });
-  if (!response.ok) throw new Error(`GitHub ${url}: HTTP ${response.status}`);
+  if (!response.ok)
+    throw new Error(
+      `GitHub ${url}: HTTP ${response.status}${token ? '' : ' (no GITHUB_TOKEN set: the TAOM repo is private)'}`,
+    );
   return response.json();
 };
 const raw = async (ref, file) => {
   const response = await fetch(`https://raw.githubusercontent.com/${REPO}/${ref}/${file}`, { headers: auth });
-  if (!response.ok) throw new Error(`${ref}/${file}: HTTP ${response.status}`);
+  if (!response.ok)
+    throw new Error(
+      `${ref}/${file}: HTTP ${response.status}${token ? '' : ' (no GITHUB_TOKEN set: the TAOM repo is private)'}`,
+    );
   return response.text();
 };
 
