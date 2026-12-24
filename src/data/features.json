@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-24",
   "builds": {
     "public": {
       "label": "Public",
       "game": "Bannerlord 1.5.7",
-      "modVersion": "v2.0.42",
-      "released": "2026-11-20",
+      "modVersion": "v2.0.42.3",
+      "released": "2026-12-11",
       "careerCount": 91,
       "modOptionsCount": "500+"
     },
     "supporter": {
       "label": "Development",
       "game": "Bannerlord 1.5.7",
-      "modVersion": "v2.0.43",
-      "released": "2026-11-25",
+      "modVersion": "v2.0.44",
+      "released": "2026-12-15",
       "careerCount": 91,
       "modOptionsCount": "500+"
     }
@@ -116,16 +116,7 @@
               "name": "Offer Story Missions",
               "default": "On"
             }
-          ],
-          "public": {
-            "points": [
-              "Choose Defend the walls or Let fate decide",
-              "A lost defence gives Isengard the fortress",
-              "The fight has its own music track, “Isengard vs. Rohan”",
-              "Aragorn, Legolas and Gimli stand on the walls with the garrison",
-              "The offer follows your side of the war, so a Mordor or Harad player is not asked to defend the Hornburg"
-            ]
-          }
+          ]
         },
         {
           "title": "The Breaking of the Fellowship",
@@ -141,7 +132,6 @@
               "default": "On"
             }
           ],
-          "only": "supporter",
           "new": "v2.0.43"
         },
         {
@@ -284,8 +274,7 @@
               "name": "Allow Player Alliances With Anyone",
               "default": "Off"
             }
-          ],
-          "new": "v2.0.41"
+          ]
         },
         {
           "title": "Fair Fief Grants",
@@ -400,15 +389,7 @@
             "Troop Weight, whether the war can be won, Eye of Sauron hunters, large AI armies and an Alignment rules preset (Standard, Strict or Relaxed)",
             "The TAOM mod options now set the rules for new campaigns; a campaign started before v2.0.41 still follows them",
             "Enable Birth and Aging is on the same screen (on by default), so no separate module is needed"
-          ],
-          "new": "v2.0.41",
-          "public": {
-            "points": [
-              "War of the Ring or Sandbox (no scripted war), and when the war starts: Early, Standard, Late or Custom",
-              "Troop Weight, whether the war can be won, Eye of Sauron hunters, large AI armies and an Alignment rules preset (Standard, Strict or Relaxed)",
-              "The TAOM mod options now set the rules for new campaigns; a campaign started before v2.0.41 still follows them"
-            ]
-          }
+          ]
         },
         {
           "title": "Careers",
@@ -658,6 +639,16 @@
           ]
         },
         {
+          "title": "Mirkwood Armour and House Abarmano",
+          "summary": "New armour by KEYforce for the elves of the Woodland Realm: new helmets, chests, bracers and pauldrons across the common, guard and noble troops.",
+          "points": [
+            "House Abarmano joins the realm",
+            "A new campaign is best: in an older one some Mirkwood troops can lose levels or armour, and two Mirkwood twin-blade troops are retired (yours stay, no new ones join)"
+          ],
+          "only": "supporter",
+          "new": "v2.0.44"
+        },
+        {
           "title": "Erebor War Chariots",
           "summary": "The Ironpass ram line has a second branch: a Ram Vanguard can become an Ironpass War Chariot.",
           "points": [
@@ -716,7 +707,7 @@
             "Its defenders take 20% less damage, 35% in a stronghold, in battle and in auto-resolve",
             "Under attack, 6 to 40 militia rally to it; an older refuge with a bigger garrison draws more",
             "Dismantle a refuge to take its warden, troops, prisoners and goods back into your party",
-            "Enemy raids on refuges are an experimental option, off by default"
+            "Enemy raids on refuges are an experimental option, on by default"
           ],
           "settings": [
             {
@@ -733,9 +724,41 @@
             },
             {
               "name": "Enable Enemy Raids",
-              "default": "Off"
+              "default": "On"
             }
-          ]
+          ],
+          "public": {
+            "points": [
+              "Founding a refuge costs 2,000 gold and it takes 6 hours to raise. It must stand at least 16 map units from any town or castle",
+              "Choose a companion as its warden, or promote one of your soldiers to the post",
+              "Leave troops and prisoners in its garrison and goods in its stash. The garrison eats from the stash, so keep it stocked",
+              "Manage a refuge from up to 4 map units away; the clan screen lists every refuge with your garrisons",
+              "One refuge at first and up to 3 as your clan tier rises",
+              "Upgrade a refuge into a stronghold for 5,000 gold, at least 26 units from any town or castle",
+              "Its defenders take 20% less damage, 35% in a stronghold, in battle and in auto-resolve",
+              "Under attack, 6 to 40 militia rally to it; an older refuge with a bigger garrison draws more",
+              "Dismantle a refuge to take its warden, troops, prisoners and goods back into your party",
+              "Enemy raids on refuges are an experimental option, off by default"
+            ],
+            "settings": [
+              {
+                "name": "Enable Refuges",
+                "default": "On"
+              },
+              {
+                "name": "Found Cost",
+                "default": "2000"
+              },
+              {
+                "name": "Stronghold Upgrade Cost",
+                "default": "5000"
+              },
+              {
+                "name": "Enable Enemy Raids",
+                "default": "Off"
+              }
+            ]
+          }
         },
         {
           "title": "Troops and Gear on the Base Game’s Scale",
@@ -747,8 +770,26 @@
             "The best troop armour is 54 head, 67 body, 57 arm and 44 leg, and lords wear at most 5 more",
             "No upgrade gives a troop weaker armour or a weaker weapon, and elite troops whose people have no fitting weapon get one made for their tier",
             "Lords wear armour close to the best elite troops of their own people"
+          ]
+        },
+        {
+          "title": "Role Pictures on Troop Cards",
+          "summary": "Troop cards and party rows show each troop’s role as a picture, coloured by the rarity of the role.",
+          "points": [
+            "A troop’s tooltip groups its bonuses by where they come from: role, armour, rank, people and fighting style"
           ],
-          "new": "v2.0.41"
+          "coming": true,
+          "watch": ["Role Icons on Troop Cards", "Troop Tooltip by Source"]
+        },
+        {
+          "title": "Armour Made for Your Race",
+          "summary": "You and your clan heroes can no longer wear body, leg or hand armour made for another people (Men, Elves, Dwarves, Orcs or Trolls).",
+          "points": [
+            "The inventory shows such a piece as unusable, with the race it was made for. Helmets, capes, weapons and mounts stay free",
+            "On an old save, a piece already worn that does not fit goes to the party inventory",
+            "Lord gear from the armoury is swapped for the best elite piece of the hero’s own people"
+          ],
+          "coming": true
         }
       ]
     },
@@ -757,6 +798,63 @@
       "title": "Battle",
       "intro": "Each race and culture fights its own way, and big creatures hit like big creatures.",
       "cards": [
+        {
+          "title": "Troop Roles",
+          "summary": "Every troop fights by its role: a weight (light, medium or heavy) and a function, such as shock infantry, spearman, pikeman, shieldbearer, berserker, archer, crossbowman, horse archer or charioteer.",
+          "points": [
+            "A role gives its soldiers traits, such as a charge that hits harder at speed, extra damage against riders or a chance to turn aside missiles",
+            "Troop cards show each troop’s role with a coloured border and a tooltip that explains it, and every kingdom has roles it is known for",
+            "Role effects: berserkers make men bleed, spears, pikes and bolts puncture, shock infantry dent armour, the arrows and blades of the orcs, Dol Guldur and the spiders poison, archers drain morale, and spearmen slow a rider’s mount",
+            "Riders who charge a man on foot can unsteady him for a few seconds; shieldbearers in a shield wall or square are not ridden down from the front",
+            "Enemies do the same to you, and your screen shows each effect while it lasts",
+            "When you lead the army, your troops form up by role, and AI spear formations stop and form a square when cavalry rides at them"
+          ],
+          "settings": [
+            {
+              "name": "Enable Troop Roles",
+              "default": "On"
+            },
+            {
+              "name": "Role Formations For Your Troops",
+              "default": "On"
+            },
+            {
+              "name": "AI Spearmen Stand Against A Charge",
+              "default": "On"
+            },
+            {
+              "name": "Enable Role Effects",
+              "default": "On"
+            }
+          ],
+          "only": "supporter",
+          "new": "v2.0.44"
+        },
+        {
+          "title": "Fighting Styles and Lord Techniques",
+          "summary": "Most troops fight in a style of their own, from Normal to Unique, and every culture has a way of war: elves cut through armour, dwarves strike harder once wounded, the men of Gondor take less damage.",
+          "points": [
+            "Named lords add a technique of their own: Galadriel and Elrond foresee and turn aside some blows, Boromir fights harder when wounded, and the Witch-king’s blow can kill outright",
+            "Hosts that serve a master (Mordor, Dol Guldur, Gundabad and the goblins of the mountains) crumble: when their side has lost half its strength and is losing, each soldier takes one morale blow, once a battle",
+            "The Men of Mordor serve by their own will and do not crumble, but they lose heart when their general falls"
+          ],
+          "settings": [
+            {
+              "name": "Enable Fighting Styles",
+              "default": "On"
+            },
+            {
+              "name": "Enable Lord Techniques",
+              "default": "On"
+            },
+            {
+              "name": "Enable Crumble When Broken",
+              "default": "On"
+            }
+          ],
+          "only": "supporter",
+          "new": "v2.0.44"
+        },
         {
           "title": "Combat Mechanics",
           "summary": "A pack of combat rules that make weight, skill and size matter.",
@@ -781,7 +879,7 @@
           "points": [
             "Each enemy after the first takes less damage. Armour slows the blade, and a kill or a clear skill lead over the victim carries it further",
             "Up to 3 enemies per swing by default. Thrusts, shield blocks and swings from horseback never cleave",
-            "Only the character you control, unless AI two-handers are switched on too"
+            "AI soldiers with two-handed axes, maces and swords cleave by the same rules, so every two-handed troop in both armies hits a packed line harder"
           ],
           "settings": [
             {
@@ -790,18 +888,38 @@
             },
             {
               "name": "Cleaving Blows for AI Two-Handers",
-              "default": "Off"
+              "default": "On"
             },
             {
               "name": "Cleaving Blows Max Targets",
               "default": "3"
             }
           ],
-          "new": "v2.0.41"
+          "public": {
+            "points": [
+              "Each enemy after the first takes less damage. Armour slows the blade, and a kill or a clear skill lead over the victim carries it further",
+              "Up to 3 enemies per swing by default. Thrusts, shield blocks and swings from horseback never cleave",
+              "Only the character you control, unless AI two-handers are switched on too"
+            ],
+            "settings": [
+              {
+                "name": "Cleaving Blows",
+                "default": "On"
+              },
+              {
+                "name": "Cleaving Blows for AI Two-Handers",
+                "default": "Off"
+              },
+              {
+                "name": "Cleaving Blows Max Targets",
+                "default": "3"
+              }
+            ]
+          }
         },
         {
           "title": "Combat Stamina",
-          "summary": "An experimental stamina system, off by default. Every swing, shot, throw, jump, kick, shield bash and blocked blow costs stamina, and running on foot drains it.",
+          "summary": "An experimental stamina system, on by default. Every swing, shot, throw, jump, kick, shield bash and blocked blow costs stamina, and running on foot drains it.",
           "points": [
             "A tired soldier swings and handles his weapon more slowly. An exhausted one cannot attack, block, kick or jump and slows to a walk until he is back at about a third",
             "Higher tier troops and heroes have more stamina. Elves, dwarves, Uruk-hai and trolls have more than most Men, orcs and goblins less, and the Nazgûl do not tire",
@@ -811,7 +929,7 @@
           "settings": [
             {
               "name": "Enable Combat Stamina",
-              "default": "Off"
+              "default": "On"
             },
             {
               "name": "Stamina Applies To You",
@@ -830,14 +948,38 @@
               "default": "On"
             }
           ],
-          "new": "v2.0.41"
+          "public": {
+            "summary": "An experimental stamina system, off by default. Every swing, shot, throw, jump, kick, shield bash and blocked blow costs stamina, and running on foot drains it.",
+            "settings": [
+              {
+                "name": "Enable Combat Stamina",
+                "default": "Off"
+              },
+              {
+                "name": "Stamina Applies To You",
+                "default": "On"
+              },
+              {
+                "name": "Stamina Applies To AI Soldiers",
+                "default": "On"
+              },
+              {
+                "name": "Stamina Cost Scale",
+                "default": "1.0"
+              },
+              {
+                "name": "Show Stamina Bar",
+                "default": "On"
+              }
+            ]
+          }
         },
         {
           "title": "Marshal's Word",
           "summary": "Richer orders for your companies in a battle.",
           "points": [
             "Hold Left Shift while giving an order and the company carries it out after its current one",
-            "Several selected companies move as one body and keep their places; a drag turns and stretches the whole group, and nearer companies slow down so all arrive together",
+            "Click the ground and several selected companies move there as one body, keeping their places, and nearer companies slow down so all arrive together. A drag lines them up side by side along the line you draw",
             "Your selected companies get a gold outline and the enemy company they mark or charge a red one; hold Left Ctrl on a charge order to mark a target without moving",
             "The Square order forms a plain hollow square instead of a packed schiltron",
             "Companies carrying javelins or other throwing weapons stop short on an Advance, throw, then go in to melee"
@@ -867,7 +1009,16 @@
               "name": "Throwers Throw First",
               "default": "On"
             }
-          ]
+          ],
+          "public": {
+            "points": [
+              "Hold Left Shift while giving an order and the company carries it out after its current one",
+              "Several selected companies move as one body and keep their places; a drag turns and stretches the whole group, and nearer companies slow down so all arrive together",
+              "Your selected companies get a gold outline and the enemy company they mark or charge a red one; hold Left Ctrl on a charge order to mark a target without moving",
+              "The Square order forms a plain hollow square instead of a packed schiltron",
+              "Companies carrying javelins or other throwing weapons stop short on an Advance, throw, then go in to melee"
+            ]
+          }
         },
         {
           "title": "Hero Auras",
@@ -951,7 +1102,25 @@
               "name": "Enable Race Abilities",
               "default": "On"
             }
-          ]
+          ],
+          "only": "public"
+        },
+        {
+          "title": "Hero Abilities",
+          "summary": "A hero who uses a battle ability shouts a war cry.",
+          "points": ["Optional: a coloured outline and sparks show while a hero’s ability is active"],
+          "settings": [
+            {
+              "name": "War Cries",
+              "default": "On"
+            },
+            {
+              "name": "Ability Glow and Sparks",
+              "default": "Off"
+            }
+          ],
+          "only": "supporter",
+          "new": "v2.0.44"
         },
         {
           "title": "Dwarf Attacks",
@@ -978,7 +1147,7 @@
           "points": [
             "Dwarves, Elves, Isengard, Gundabad and Dol Guldur never rout",
             "Orcs attack on sight and rarely cover; Dwarves and Gondor raise shields and hold; Elves shoot straighter; Rohan commits to a charge from further out",
-            "Optional culture doctrines for whole battles (off by default): Dwarves hold a shield wall on high ground, Elves ring their archers with infantry, Rohan leads with cavalry"
+            "Culture doctrines for whole battles, on by default: Dwarves hold a shield wall on high ground, Elves ring their archers with infantry, Rohan leads with cavalry"
           ],
           "settings": [
             {
@@ -991,16 +1160,37 @@
             },
             {
               "name": "Enable Culture Doctrine",
-              "default": "Off"
+              "default": "On"
             }
-          ]
+          ],
+          "public": {
+            "points": [
+              "Dwarves, Elves, Isengard, Gundabad and Dol Guldur never rout",
+              "Orcs attack on sight and rarely cover; Dwarves and Gondor raise shields and hold; Elves shoot straighter; Rohan commits to a charge from further out",
+              "Optional culture doctrines for whole battles (off by default): Dwarves hold a shield wall on high ground, Elves ring their archers with infantry, Rohan leads with cavalry"
+            ],
+            "settings": [
+              {
+                "name": "Culture Morale",
+                "default": "On"
+              },
+              {
+                "name": "Culture Aggression",
+                "default": "On"
+              },
+              {
+                "name": "Enable Culture Doctrine",
+                "default": "Off"
+              }
+            ]
+          }
         },
         {
           "title": "Hammerhand and Horse Stand",
           "summary": "Two more battle changes.",
           "points": [
             "Hammerhand: a shield bash or a kick can knock a man down; the chance grows with the attacker’s Athletics lead, and trolls never fall",
-            "Horse Stand: outnumbered against an army of mostly horse, AI Dwarves, Isengard and Dale make their stand at a choke point, a forest or a slope, and riders on ordinary horses dismount to join the shield wall (needs Enable Culture Doctrine, which is off by default)"
+            "Horse Stand: outnumbered against an army of mostly horse, AI Dwarves, Isengard and Dale make their stand at a choke point, a forest or a slope, and riders on ordinary horses dismount to join the shield wall (needs Enable Culture Doctrine)"
           ],
           "settings": [
             {
@@ -1011,7 +1201,13 @@
               "name": "Horse Stand",
               "default": "On"
             }
-          ]
+          ],
+          "public": {
+            "points": [
+              "Hammerhand: a shield bash or a kick can knock a man down; the chance grows with the attacker’s Athletics lead, and trolls never fall",
+              "Horse Stand: outnumbered against an army of mostly horse, AI Dwarves, Isengard and Dale make their stand at a choke point, a forest or a slope, and riders on ordinary horses dismount to join the shield wall (needs Enable Culture Doctrine, which is off by default)"
+            ]
+          }
         },
         {
           "title": "Sauron and the Nine",
@@ -1093,6 +1289,28 @@
           ]
         },
         {
+          "title": "Weapon Choice",
+          "summary": "An AI foot soldier who carries both a polearm and a sword, axe or mace picks the one that suits the fight.",
+          "points": [
+            "In a siege or sally-out he prefers the sidearm, since a spear is a poor weapon in the press on the walls",
+            "In a field battle he prefers the weapon he is more skilled with",
+            "When enemy cavalry rides at his formation he draws the polearm and keeps it until the horses are clear",
+            "Applies to both sides, never to you. Archers, banner carriers and riders are left out"
+          ],
+          "settings": [
+            {
+              "name": "Weapon Favour by Situation",
+              "default": "On"
+            },
+            {
+              "name": "Polearms Against Cavalry",
+              "default": "On"
+            }
+          ],
+          "only": "supporter",
+          "new": "v2.0.44"
+        },
+        {
           "title": "Fairer Auto-Resolve",
           "summary": "Auto-resolved battles know about TAOM's tier 7 to 10 troops, and each culture has its own survival rate.",
           "points": [
@@ -1125,6 +1343,40 @@
           ]
         },
         {
+          "title": "Larger Battles",
+          "summary": "Field battles and Custom Battles can start with more soldiers than the Battle Size option allows, counted in slots: a foot soldier takes one, a rider two.",
+          "points": [
+            "Up to 2,000 slots by default, and up to 20,000 when the engine holds more",
+            "Host Size Limit raises the engine’s own limit of 2,040 people in one battle, in single player only. It is off by default; the highest values are experimental and can freeze a battle",
+            "Lighten the Host: once a field battle reaches 1,500 people and mounts, six graphics options are lowered for that battle and come back when it ends",
+            "Very large battles need much more memory and processor time and can run slowly"
+          ],
+          "settings": [
+            {
+              "name": "Enable Large Battles",
+              "default": "On"
+            },
+            {
+              "name": "Battle Size in Slots",
+              "default": "2000"
+            },
+            {
+              "name": "Host Size Limit",
+              "default": "Off"
+            },
+            {
+              "name": "Lighten the Host",
+              "default": "On"
+            },
+            {
+              "name": "Host Size (agents)",
+              "default": "1500"
+            }
+          ],
+          "only": "supporter",
+          "new": "v2.0.44"
+        },
+        {
           "title": "Battle Gear Loot",
           "summary": "An optional loot rule, off by default: after a battle your side wins, the enemies your party beat drop the gear they fought in.",
           "points": [
@@ -1142,7 +1394,6 @@
               "default": "10"
             }
           ],
-          "only": "supporter",
           "new": "v2.0.43"
         }
       ]
@@ -1172,13 +1423,7 @@
               "name": "Arachnophobia Mode",
               "default": "Off"
             }
-          ],
-          "public": {
-            "points": [
-              "Spider Riders can climb to brown and pale spiders on the party screen",
-              "Arachnophobia Mode takes the giant spiders out of the game: spider riders ride wargs instead, and spider broods leave the map"
-            ]
-          }
+          ]
         },
         {
           "title": "War Elephants and Mûmakil",
@@ -1194,8 +1439,16 @@
           "summary": "Cave and hill trolls tower over the field, shrug off small hits and cleave through lines.",
           "points": [
             "They cost their realm's special resource to recruit from prisoners and to keep",
-            "In sieges they break gates instead of climbing ladders"
-          ]
+            "In sieges they break gates instead of climbing ladders",
+            "Hill trolls have their own animations: a swing hits up to five men in its arc for 50 to 70 damage, and shield bearers take half",
+            "Their kick is a stomp that floors the men around them, and they roar and slam the ground, the AI ones too"
+          ],
+          "public": {
+            "points": [
+              "They cost their realm's special resource to recruit from prisoners and to keep",
+              "In sieges they break gates instead of climbing ladders"
+            ]
+          }
         },
         {
           "title": "Wild Creatures",
@@ -1234,20 +1487,7 @@
             "Choose Normal or Hard after picking the fortress. Hard sends a quarter more attackers in every wave and the endless waves grow stronger faster; each difficulty keeps its own best run",
             "When your lord falls, he rises at the keep in his own body at the next cleared wave",
             "Gear bought at the armoury goes onto your lord where he stands, refills his arrows and mends his shield"
-          ],
-          "public": {
-            "points": [
-              "Start as Sword and Board, Two Handed Infantry, Archer or Cavalry",
-              "Between waves, buy reinforcements and fortifications in the shop (B): field care, a stronger gate and gate repairs",
-              "Every third wave, pick one of three boons; from wave 5 the waves gain named powers",
-              "Enemy captains, lieutenants and generals lead every fourth wave, and the bigger ones call in more Uruk-hai",
-              "Sound the horn (H) to start the next wave early for extra gold, and speed the battle up to 10 times (M)",
-              "A kill feed shows while you fight",
-              "The defenders split into groups at the start of each wave, and siege engines you destroy come back each wave",
-              "The Cavalry class rides out from the slope outside the Deeping Wall"
-            ],
-            "summary": "Hold Helm’s Deep against wave after wave of Isengard. Ten set waves, and after that the waves never end and keep getting stronger."
-          }
+          ]
         },
         {
           "title": "Fords of War",
@@ -1270,7 +1510,6 @@
             "Legolas’s arrows fly true and pass through shields. His abilities make him shoot faster, loose two extra arrows or speed up the archers around him, and he steps back from melee and draws his sword when cornered",
             "Legolas speaks one of his lines when he joins the defence"
           ],
-          "new": "v2.0.41",
           "public": {
             "points": [
               "Between waves of The Long Defeat the shop sells Aragorn for 350 gold, and Legolas and Gimli for 300 each. A hero who falls can be called again",
@@ -1287,8 +1526,25 @@
             "Westfold Militia to Axemen for 15 gold a soldier, then Veteran or Heavy Axemen (25) and Helmingas (40)",
             "Eastfold Yeomen to Bowmen (15), then Veteran Bowmen (25)",
             "King’s Knights to the King’s Royal Guard (60) or the Riders of Rohan (90)"
+          ]
+        },
+        {
+          "title": "The Board Is Set",
+          "summary": "A new mode on the main menu: a battle in turns on a small hex board. Pick a kingdom, place six squads of its real troops and fight the AI.",
+          "points": [
+            "Each squad has three action points a turn",
+            "Every living soldier of an attacking squad rolls a die, and the soldiers act the result out on the field: the hit, the parry, the block, the miss or the fall",
+            "Troop roles drive the play: volleys pin their target, shock troops shove it back a hex, and skirmishers strike and slip away in the same turn",
+            "Bleed, poison, stun and the other role effects work on the board too"
           ],
-          "new": "v2.0.41"
+          "settings": [
+            {
+              "name": "End Turn in Gold",
+              "default": "On"
+            }
+          ],
+          "only": "supporter",
+          "new": "v2.0.44"
         }
       ]
     },
@@ -1430,18 +1686,7 @@
               "name": "Tidings of the Lists",
               "default": "On"
             }
-          ],
-          "public": {
-            "points": [
-              "Gift troops to a friendly lord through a donate screen",
-              "Ask a lord who knows you where his clan’s lands are, and see them on your map",
-              "Mercenary clans stay with a kingdom for at least 30 days",
-              "On the clan screen, unhappy companions are tinted red before they leave, and each child’s age is shown",
-              "Named companions set their own hire price (Gimli asks 50,000 gold, Aragorn 75,000) and have more to talk about",
-              "In a new campaign every lord gets a face of his own",
-              "For a small fee, the arena master names the nearest towns holding a tournament now"
-            ]
-          }
+          ]
         },
         {
           "title": "Lord Retinue",
@@ -1562,8 +1807,27 @@
               "name": "AI Realms Fly Title Banners",
               "default": "On"
             }
+          ]
+        },
+        {
+          "title": "Executing an Enemy Lord",
+          "summary": "When you execute a lord of the other side of the war and a blood feud starts, one message sums it up, and the clans of your own side think better of you.",
+          "points": [
+            "Each clan of your side gains 2 relation with you, once per new blood feud",
+            "Executing a lord of your own side or of a neutral realm works as before. Single player only"
           ],
-          "new": "v2.0.41"
+          "settings": [
+            {
+              "name": "One Summary For An Enemy Execution",
+              "default": "On"
+            },
+            {
+              "name": "Relation Gained With Each Clan Of Your Side",
+              "default": "2"
+            }
+          ],
+          "only": "supporter",
+          "new": "v2.0.44"
         }
       ]
     },
@@ -1572,6 +1836,17 @@
       "title": "Fiefs and Economy",
       "intro": "Running a realm without riding back to every town.",
       "cards": [
+        {
+          "title": "Stronger Garrisons",
+          "summary": "Every garrison can hold more men: 30% more in a normal fort, 50% in a key fort and 85% in the crown fort of a realm, such as Minas Tirith, Edoras or Barad-dûr.",
+          "points": [
+            "Garrison wages are 45% lower and the men eat a third less, so a fort can pay for and feed the larger garrison",
+            "A castle under 60% of its limit takes one local recruit a day, a town two, while food grows and recruitment is on",
+            "AI realms send more men to their crown forts, key forts and forts near the enemy"
+          ],
+          "only": "supporter",
+          "new": "v2.0.44"
+        },
         {
           "title": "Fief Management",
           "summary": "Manage every fief you own from anywhere: press F6 or use the Fiefs button on the map bar to queue buildings.",
@@ -1665,10 +1940,7 @@
               "name": "Enable Caravan Trade Overhaul",
               "default": "On"
             }
-          ],
-          "public": {
-            "points": ["Garrison food is corrected so elite garrisons do not starve their towns"]
-          }
+          ]
         },
         {
           "title": "Smithing",
@@ -1713,10 +1985,7 @@
               "name": "Keep Enemy Sides Out",
               "default": "On"
             }
-          ],
-          "public": {
-            "points": ["Arena fighters carry the weapons of the town’s own culture, not Calradian ones"]
-          }
+          ]
         },
         {
           "title": "Training Grounds",
@@ -1737,7 +2006,6 @@
               "default": "On"
             }
           ],
-          "only": "supporter",
           "new": "v2.0.43"
         }
       ]
@@ -1809,13 +2077,41 @@
           "points": [
             "Sell All opens a menu: sell damaged items, low-value items and more",
             "A search box in the inventory",
+            "A search box on each side of the party screen filters the troops by name",
             "Save up to 10 equipment presets per hero",
             "Companion roles ([BOW], [INF] and so on) on the party and battle-order screens",
             "The encyclopedia shows every character from the start",
             "Filter the encyclopedia’s heroes by race and by life stage",
             "A Family Tree button on the clan screen and on a hero’s encyclopedia page",
             "The clan, kingdom, character, inventory, party and quest screens open at once instead of sliding in"
-          ]
+          ],
+          "public": {
+            "points": [
+              "Sell All opens a menu: sell damaged items, low-value items and more",
+              "A search box in the inventory",
+              "Save up to 10 equipment presets per hero",
+              "Companion roles ([BOW], [INF] and so on) on the party and battle-order screens",
+              "The encyclopedia shows every character from the start",
+              "Filter the encyclopedia’s heroes by race and by life stage",
+              "A Family Tree button on the clan screen and on a hero’s encyclopedia page",
+              "The clan, kingdom, character, inventory, party and quest screens open at once instead of sliding in"
+            ]
+          }
+        },
+        {
+          "title": "Interface Tour",
+          "summary": "When you load a campaign, TAOM offers a tour: short hints that point out the screens and controls the mod adds, each shown once when you reach its screen.",
+          "points": [
+            "Say no thanks and that campaign does not ask again. A button in the Mod Options starts the tour at any time"
+          ],
+          "settings": [
+            {
+              "name": "Offer the Interface Tour",
+              "default": "On"
+            }
+          ],
+          "only": "supporter",
+          "new": "v2.0.44"
         },
         {
           "title": "Battle HUD",
@@ -1892,6 +2188,13 @@
               "name": "Themed Loading Screens",
               "default": "On"
             }
+          ],
+          "public": {
+            "points": []
+          },
+          "points": [
+            "Broadsheet is the default look of the campaign screens: party, clan, kingdom, quests, inventory, character, encyclopedia troop pages, the escape menu, the main menu and the map bar",
+            "The main menu shows news cards in black and gold"
           ]
         },
         {
@@ -1906,8 +2209,7 @@
               "name": "Pause the input method outside text fields",
               "default": "On"
             }
-          ],
-          "new": "v2.0.41"
+          ]
         },
         {
           "title": "Cheat Menu",
@@ -1925,8 +2227,7 @@
               "name": "Enable Cheat Menu",
               "default": "Off"
             }
-          ],
-          "new": "v2.0.41"
+          ]
         },
         {
           "title": "Loading and Startup Notices",
@@ -1935,8 +2236,12 @@
             "If the game is not Bannerlord 1.5.7, a notice at the main menu says so and TAOM stays switched off, instead of the engine’s error box",
             "When a battle’s first load compiles 50 or more shaders, a small counter shows how many are done and the loading screen says the game is not frozen",
             "At the main menu, one notice warns when War Sails, or a separate copy of Harmony, ButterLib, UIExtenderEx or MCM, is installed next to TAOM"
-          ],
-          "new": "v2.0.41"
+          ]
+        },
+        {
+          "title": "Skill Effects on the Character Screen",
+          "summary": "The character screen lists what the selected skill does: its description and its effect lines, above the perk columns.",
+          "coming": true
         }
       ]
     },
@@ -1984,7 +2289,8 @@
           "points": [
             "Male elves fight, shout orders and die in their own elf voice, recorded by TierOneTemplar",
             "Sauron, Saruman and the Nine greet you, demand surrender, yield and take leave in their own words",
-            "The ruler of each realm speaks in the realm’s own voice when you ask for release from homage, end a mercenary contract, or take a vassal or mercenary offer"
+            "The ruler of each realm speaks in the realm’s own voice when you ask for release from homage, end a mercenary contract, or take a vassal or mercenary offer",
+            "Lords and companions who know each other in the books greet each other by lore: Thranduil greets Legolas as his son, Elrond greets Aragorn as Estel"
           ],
           "only": "supporter",
           "new": "v2.0.43"
@@ -2042,18 +2348,6 @@
             "A player whose mods load in another order than the host’s gets a warning at join",
             "Guests keep TAOM’s banners, and the themed map bar and Camp icon show in co-op"
           ],
-          "public": {
-            "points": [
-              "Every player needs the same TAOM version, mod list and Mod Options settings",
-              "StoryMode must be on and War Sails off; Coop goes last in the load order",
-              "Host-a-game only: a dedicated server does not work",
-              "In co-op the host controls time, and TAOM's diplomacy rules stand down",
-              "With Bannerlord Coop, also enable TAOM.CoopCompat (the same version as TAOM) below Coop",
-              "A Long Defeat run can be hosted and joined, if your Coop version has the session support it needs",
-              "A guest can buy from the Elite Emissary and improve gear at a town armoury"
-            ],
-            "settings": []
-          },
           "settings": [
             {
               "name": "Warn players whose load order differs from the host's",
@@ -2068,6 +2362,37 @@
               "default": "On"
             }
           ]
+        },
+        {
+          "title": "Horde Plunder",
+          "summary": "Gundabad, the Misty Mountain Orcs, the Goblins and Blue Craig take more from each raid (more gold and loot, extra grain and more of their special resource), and their lords raid villages more often.",
+          "points": ["You get the bonus too when your culture is one of these realms"],
+          "settings": [
+            {
+              "name": "Enable Horde Plunder",
+              "default": "On"
+            },
+            {
+              "name": "Apply To Player",
+              "default": "On"
+            },
+            {
+              "name": "Apply To AI Lords",
+              "default": "On"
+            }
+          ],
+          "only": "supporter",
+          "new": "v2.0.44"
+        },
+        {
+          "title": "Middle-earth Incidents",
+          "summary": "The base game’s random map incidents now read as events of Middle-earth that fit your side and your people, written by Luiz.",
+          "points": [
+            "Some have a Free Peoples and a Shadow version, and some show only to the peoples they fit",
+            "Words for gods and holy things follow your people: the Valar for Men of the West and elves, Aulë for dwarves, the White Hand for Isengard, the Dark Lord for orcs"
+          ],
+          "only": "supporter",
+          "new": "v2.0.44"
         }
       ]
     }

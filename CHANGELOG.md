@@ -3,6 +3,23 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.8.0] — 24 Dec 2026 — Features: Public Build v2.0.42.3, Development Build v2.0.44
+
+- The Features page now describes the Public Build v2.0.42.3 and the Development Build v2.0.44.
+- The Public Build view now also shows The Breaking of the Fellowship, Battle Gear Loot and the Training Grounds, plus
+  the newer points on Helm's Deep, The Long Defeat, the giant spider, caravans and co-op that were Development Build
+  only before.
+- 12 new Development Build cards, among them Troop Roles, Fighting Styles and Lord Techniques, Weapon Choice, Larger
+  Battles, The Board Is Set, Mirkwood armour, Stronger Garrisons, Horde Plunder and the Interface Tour. Race Abilities
+  now show only in the Public Build, since the Development Build no longer has them.
+- Cards whose Mod Options are now on by default in the Development Build show that: Combat Stamina, AI two-handers that
+  cleave, culture doctrines and enemy raids on refuges.
+- Three Coming soon cards: role pictures on troop cards, armour made for your race, and skill effects on the character
+  screen.
+- The Careers page and the special resource price tables of the Development Build now follow v2.0.44.
+- The features checker can read the TAOM repository again, which is now private (it takes a GitHub token), and it
+  understands four-part versions such as v2.0.42.3.
+
 ## [4.7.3] — 23 Dec 2026 — Roadmap: who gets new work first
 
 - The Roadmap page now says that testers and patrons get new work first, and that the free Public Build gets repairs
