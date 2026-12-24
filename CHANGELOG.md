@@ -3,6 +3,12 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.7.5] — 24 Dec 2026 — TAOM Assistant: old copies deleted
+
+- Ten old backup copies of the messages our Discord reader bot saved are deleted, and so are the testers' reports older
+  than 30 days. The younger reports go when they are 30 days old.
+- The page now says what is left: test copies of messages, one of them in three backups of December 19 to 22.
+
 ## [4.7.4] — 24 Dec 2026 — Co-op Guide: tools v1.2.37
 
 - The Co-op Guide and its PDF now name Coodsz TAOM Tools v1.2.37. A new step 28 says what to do when a friend has 0
