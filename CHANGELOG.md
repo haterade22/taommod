@@ -3,6 +3,10 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.7.6] — 24 Dec 2026 — TAOM Assistant: test copies deleted
+
+- The test copies of messages that the page named are deleted too, so the page no longer lists them.
+
 ## [4.7.5] — 24 Dec 2026 — TAOM Assistant: old copies deleted
 
 - Ten old backup copies of the messages our Discord reader bot saved are deleted, and so are the testers' reports older
