@@ -3,6 +3,10 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.7.9] — 24 Dec 2026 — Other mods: recruits of troop mods
+
+- The page about other mods says why the recruits of a mod that adds troops hardly turn up in TAOM's towns and villages.
+
 ## [4.7.8] — 24 Dec 2026 — Wording: testers and supporters
 
 - The site says "testers and supporters" for the people who play the Tester Build and the Development Build.

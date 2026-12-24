@@ -24,6 +24,11 @@ describe('other mods page', () => {
     expect(text).toContain('We do not test other mods.');
   });
 
+  it('says why the recruits of a troop mod do not turn up', () => {
+    const page = read('src/pages/mod-info/other-mods.astro').replace(/\s+/g, ' ');
+    expect(page).toContain('TAOM gives almost every town, castle and village its own list of recruits');
+  });
+
   it('is linked from Mod Info and the Download page, and its own links exist', () => {
     for (const page of ['mod-info/index', 'download']) {
       expect(read(`src/pages/${page}.astro`), page).toContain('/mod-info/other-mods/');
