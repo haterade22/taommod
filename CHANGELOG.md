@@ -3,6 +3,11 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.7.8] — 24 Dec 2026 — Wording: testers and supporters
+
+- The site says "testers and supporters" for the people who play the Tester Build and the Development Build.
+- The Roadmap says more plainly that the Public Build gets repairs for now, and new features with its next big version.
+
 ## [4.7.7] — 24 Dec 2026 — Troubleshooting: a battle that loads forever
 
 - The Troubleshooting page says why the first battle on a battlefield can load for about 45 minutes on a slow PC, and
@@ -26,7 +31,7 @@ or mod data, patches (2.5.1) are small fixes.
 
 ## [4.7.3] — 23 Dec 2026 — Roadmap: who gets new work first
 
-- The Roadmap page now says that testers and patrons get new work first, and that the free Public Build gets repairs
+- The Roadmap page now says that testers and supporters get new work first, and that the free Public Build gets repairs
   until its next big version, which is a long way off. Before, it read as if every step would come in the next Public
   Build.
 
@@ -69,7 +74,7 @@ or mod data, patches (2.5.1) are small fixes.
   Control, BLSE, old settings and graphics files).
 - It links the TAOM Launcher 2.2.25 for Windows and Linux, with the SHA-256 of each file, and names v2.0.42.3 as the
   current Public Build.
-- Two new fixes: the launcher says "Up to date" but the mod is missing, and a patron sees only the Public build.
+- Two new fixes: the launcher says "Up to date" but the mod is missing, and a supporter sees only the Public build.
 - A player whose launcher is blocked is sent to #community-help on Discord. The page no longer offers the ModDB download,
   which is older, and has no direct zip link. The steps for a zip from the team stay.
 - Players who had TAOM before are told to delete the old graphics files, the step that deletes the Configs folder says to
@@ -118,8 +123,8 @@ or mod data, patches (2.5.1) are small fixes.
 
 ## [4.2.3] — 10 Dec 2026 — Tribute hero text
 
-- The biography of Chägermeister, the Rivendell tribute hero, now calls the donor "a high-rank Patreon patron of
-  TAOM", the same text as the game. It shows on the Lords page and the Rivendell faction page.
+- The biography of Chägermeister, the Rivendell tribute hero, now calls the donor "a high-rank supporter of
+  TAOM". It shows on the Lords page and the Rivendell faction page.
 - The check that runs after each site build now also reads the site's data files, not only its pages.
 
 ## [4.2.2] — 9 Dec 2026 — Co-op Guide for TAOM 2.0.42.2
