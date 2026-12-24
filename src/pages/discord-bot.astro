@@ -7,7 +7,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const termsUpdated = 'Oct 17, 2026';
 const privacyUpdated = 'Nov 11, 2026';
 // TAOM Assistant (#taom-assistant): the reader bot's notice, the same text as the one pinned in #faq.
-const assistantUpdated = 'Dec 23, 2026';
+const assistantCorrected = 'Dec 23, 2026';
+const assistantUpdated = 'Dec 24, 2026';
 const privacyEmail = 'thegreateyeprivacy@gmail.com';
 // Permanent invite to the TAOM appeals server (banned members join it to get an Appeal button from the bot).
 const appealServer = 'https://discord.gg/3a8vcVK4VW';
@@ -347,8 +348,8 @@ const retention = [
           Contact: any moderator on the Discord server.
         </p>
         <p>
-          <strong>Corrected on {assistantUpdated}.</strong> The earlier text named only eight channels. It said that the bot
-          posts nothing on its own, that nothing else is kept, that everything is gone after 30 days, and that your messages
+          <strong>Corrected on {assistantCorrected}.</strong> The earlier text named only eight channels. It said that the
+          bot posts nothing on its own, that nothing else is kept, that everything is gone after 30 days, and that your messages
           are never shared or used to train any AI. Some of that was wrong, and some is more than we can promise. This is
           what happens today.
         </p>
@@ -386,17 +387,17 @@ const retention = [
         <p>Some other copies are not encrypted, and some stay longer:</p>
         <ul>
           <li>
-            Backup copies on our own computers from December 15 to 22 can still hold older messages; nobody uses them.
-          </li>
-          <li>
             The work logs and notes of our AI assistant can hold a message it read. The logs stay for up to 360 days.
             The notes have no fixed end date yet.
           </li>
           <li>
-            An older file with reports from the testers' channels, from August 2025 to December 2026, stays until we
-            remove it.
+            A file holds reports from the testers' channels from December 2 to 11, 2026. We delete each one when it is
+            30 days old.
           </li>
-          <li>Test copies of 256 messages from December 2026 stay until we remove them.</li>
+          <li>
+            Test copies of messages from December 2026 stay until we remove them: 256 in one, and a log with some posts
+            in three backups of December 19 to 22.
+          </li>
           <li>When you report a bug, we write it into our private bug list on GitHub. That entry stays.</li>
         </ul>
         <h3>Who reads it</h3>
@@ -425,11 +426,15 @@ const retention = [
         <h3>Removal and opt-out</h3>
         <p>
           Ask any moderator. We add your Discord account to the bot's opt-out list, delete the messages it saved, and it
-          saves no new ones. This does not yet reach the backup copies, the work logs, the notes, the older testers'
-          file, the test copies and the bug list: tell us if you want your messages removed there too.
+          saves no new ones. This does not yet reach the backups, the work logs, the notes, the testers' file, the test
+          copies and the bug list: tell us if you want your messages removed there too.
         </p>
         <h3>Changes</h3>
         <p>When this text changes, we also post the change in #faq on the Discord server.</p>
+        <p>
+          <strong>{assistantUpdated}:</strong> we deleted ten old backup copies of the saved messages, and the testers' reports
+          that were older than 30 days.
+        </p>
       </article>
     </main>
   </div>
