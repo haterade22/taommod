@@ -3,6 +3,11 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.7.7] — 24 Dec 2026 — Troubleshooting: a battle that loads forever
+
+- The Troubleshooting page says why the first battle on a battlefield can load for about 45 minutes on a slow PC, and
+  that closing the game in between means starting again.
+
 ## [4.7.6] — 24 Dec 2026 — TAOM Assistant: test copies deleted
 
 - The test copies of messages that the page named are deleted too, so the page no longer lists them.
