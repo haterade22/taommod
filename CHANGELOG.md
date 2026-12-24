@@ -124,7 +124,7 @@ or mod data, patches (2.5.1) are small fixes.
 ## [4.2.3] — 10 Dec 2026 — Tribute hero text
 
 - The biography of Chägermeister, the Rivendell tribute hero, now calls the donor "a high-rank supporter of
-  TAOM", the same text as the game. It shows on the Lords page and the Rivendell faction page.
+  TAOM". It shows on the Lords page and the Rivendell faction page.
 - The check that runs after each site build now also reads the site's data files, not only its pages.
 
 ## [4.2.2] — 9 Dec 2026 — Co-op Guide for TAOM 2.0.42.2

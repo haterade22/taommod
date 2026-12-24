@@ -8,7 +8,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export const BANNED = /\bpatrons?\b|\bpatreons\b|\bsupporters?['’]?\s+builds?\b|paid[\s-]+member/i;
+export const BANNED =
+  /\bpatrons?\b|\bpatreons\b|\bsupporters?(?:['’]s?)?[\s-]+(?:only[\s-]+)?builds?\b|paid[\s-]+member/i;
 
 const READ_ATTRIBUTES = /\b(?:alt|title|aria-label|placeholder|content)\s*=\s*"([^"]*)"/gi;
 

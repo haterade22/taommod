@@ -33,6 +33,9 @@ describe('visibleBannedHits', () => {
   it('lets people be supporters and the page be Patreon, but names no build for supporters', () => {
     expect(visibleBannedHits('<p>For testers and supporters, on our Patreon page.</p>')).toEqual([]);
     expect(visibleBannedHits('<p>The Supporters’ Build.</p><p>One supporter build.</p>')).toHaveLength(2);
+    for (const name of ["The supporter's build.", 'A supporters-only build.', 'One supporter-build.']) {
+      expect(visibleBannedHits(`<p>${name}</p>`)).toHaveLength(1);
+    }
   });
 
   it('ignores HTML comments', () => {
