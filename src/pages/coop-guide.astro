@@ -12,13 +12,39 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 >
   <div class="page-content coop-guide">
     <h1>Play TAOM Together</h1><div class="ver">Public Build</div><p class="pdf">
-      <a href="/coop-guide/taom-coop-guide.pdf" download>Download this guide as a PDF</a> (2.7 MB)
+      <a href="/coop-guide/taom-coop-guide.pdf" download>Download this guide as a PDF</a> (2.8 MB)
     </p>
     <div class="intro">
       You need Bannerlord 1.5.7 (Steam&#x27;s normal version, with no beta picked), TAOM 2.0.42.3 (the Public Build in
       the TAOM Launcher), Coop v0.1.8 and Coodsz TAOM Tools v1.2.37. Everyone uses the Client Launcher. The host also
       uses the Server Tool to run the server. The host and every friend need the same TAOM version, the same co-op file
       and the same mods. These steps also work for TAOM 2.0.42, 2.0.42.1 and 2.0.42.2.
+    </div>
+    <h2>You already have the tools: update to v1.2.37</h2>
+    <div class="intro update">
+      <p>
+        The update repairs the first battle of a friend who has just joined: on TAOM 2.0.42.3 they could have 0
+        soldiers. Your TAOM version stays 2.0.42.3. Is this your first time? Start at step 1 below.
+      </p>
+      <h3>Everyone, host and friends</h3>
+      <ol>
+        <li>Close Bannerlord. If you host, click Stop server in the Server Tool first.</li>
+        <li>
+          Open the Client Launcher and click Install update at the top. If you use the TAOM Launcher, close the Client
+          Launcher, then click Join a friend on the CO-OP card. That puts in the new version.
+        </li>
+        <li>In the Client Launcher, click Settings, then click Install or repair TAOM.</li>
+      </ol>
+      <h3>Host</h3>
+      <ol>
+        <li>
+          Open the Server Tool and click Install update there too. With the TAOM Launcher, close the Server Tool, then
+          click Host a server on the CO-OP card.
+        </li>
+        <li>Click Saves, then click Prepare server.</li>
+        <li>Click Dashboard, then click Start server, and wait until the status says Server online.</li>
+      </ol>
+      <p>Then friends join as before, from step 20.</p>
     </div>
     <h2>Everyone: get the tools and Coop</h2>
     <section class="step">
@@ -408,6 +434,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     border-radius: 8px;
     padding: 16px 18px;
     margin: 0 0 8px;
+  }
+  .coop-guide .update h3 {
+    margin: 14px 0 6px;
+  }
+  .coop-guide .update ol {
+    margin: 0;
+    padding-left: 24px;
+  }
+  .coop-guide .update p {
+    margin: 10px 0 0;
   }
   .coop-guide h2 {
     margin: 44px 0 14px;

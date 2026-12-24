@@ -7,6 +7,7 @@ or mod data, patches (2.5.1) are small fixes.
 
 - The Co-op Guide and its PDF now name Coodsz TAOM Tools v1.2.37. A new step 28 says what to do when a friend has 0
   soldiers in the first battle: update the tools, install or repair TAOM, and prepare the server again.
+- A new part at the top gives the update in short steps for players who already have the tools.
 
 ## [4.7.3] — 23 Dec 2026 — Roadmap: who gets new work first
 
