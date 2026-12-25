@@ -7,21 +7,21 @@ teaser: 'We are rebuilding the battle abilities of all 91 careers, and your answ
 header: ./header.webp
 date: 2026-12-25
 ---
-*From the Forge is our series on systems we are rebuilding: what a system did until now, what we did not like, and what we are making of it. Nothing new on this page is in a build yet. The pictures are our drawings, not the game.*
+*From the Forge is our series on systems we are rebuilding: what a system did until now, what we did not like, and what we are making of it. Nothing of the new work on this page is in a build yet. The pictures are our drawings, not the game.*
 
-Every career in TAOM has a battle ability on a key. You press it, and for a few seconds you and your soldiers within 50 metres fight better. There are 91 careers, from the Ranger of Ithilien to the Olog-hai Warchief. We looked at all 91 abilities side by side, and we were not happy.
+Every career in TAOM has a battle ability on a key. You press it, and for a few seconds you and the friendly soldiers within 50 metres fight better. There are 91 careers, from the Ranger of Ithilien to the Olog-hai Warchief. We looked at all 91 abilities side by side, and we were not happy.
 
 ## What it did until now
 
 Under 91 careers there were only three effects:
 
-| Your career fights | What you and your soldiers near you get |
+| Your career fights | What you and the friendly soldiers near you get |
 |---|---|
 | **On foot** | 15% more damage dealt, 10% less damage taken |
 | **With the bow** | 15% more speed on foot, 20% more damage, a 20% faster draw |
 | **On horseback** | a mount that is 20% faster, a charge that hits 25% harder, 10% more damage |
 
-The ability is ready when the battle begins. It lasts 8 seconds (10 for the Olog-hai Warchief) and then rests for 30. This is how it works in every build you can play today.
+The ability is ready when the battle begins. It lasts 8 seconds (10 for the Olog-hai Warchief) and then rests for 30. This is how it works in every build you can play today. One career has a little more: in the Tester Build the Warden's ability also heals 15% of the hero's health.
 
 ## What we did not like
 
@@ -55,7 +55,7 @@ Two examples of what we have in mind:
 
 What stays the same in this design:
 
-- **The strength stays near that of today.** We measure each ability in simulated battles, so that no career becomes the only right choice.
+- **The strength stays near that of today.** We will measure each ability in simulated battles before it goes in, so that no career becomes the only right choice.
 - **Your points in the career tree keep counting.**
 - **An option brings the old effects back** for those who like them better.
 - **In a co-op game the old effects stay at first.**
