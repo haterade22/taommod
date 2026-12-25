@@ -3,6 +3,11 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.7.10] — 25 Dec 2026 — From the Forge: careers and their abilities
+
+- A new page under Systems, also on the News page: what the battle abilities of the careers did until now, what we did
+  not like, what is being tested, what is only a design, and the question we ask our players.
+
 ## [4.7.8] — 24 Dec 2026 — Wording: testers and supporters
 
 - The site says "testers and supporters" for the people who play the Tester Build and the Development Build.
