@@ -7,7 +7,7 @@ teaser: 'We are rebuilding the battle abilities of all 91 careers, and your answ
 header: ./header.webp
 date: 2026-12-25
 ---
-*From the Forge is our series on systems we are rebuilding: what a system did until now, what we did not like, and what we are making of it. Nothing on this page is in a build yet. The pictures are our drawings, not the game.*
+*From the Forge is our series on systems we are rebuilding: what a system did until now, what we did not like, and what we are making of it. Nothing new on this page is in a build yet. The pictures are our drawings, not the game.*
 
 Every career in TAOM has a battle ability on a key. You press it, and for a few seconds you and your soldiers within 50 metres fight better. There are 91 careers, from the Ranger of Ithilien to the Olog-hai Warchief. We looked at all 91 abilities side by side, and we were not happy.
 
@@ -21,7 +21,7 @@ Under 91 careers there were only three effects:
 | **With the bow** | 15% more speed on foot, 20% more damage, a 20% faster draw |
 | **On horseback** | a mount that is 20% faster, a charge that hits 25% harder, 10% more damage |
 
-The ability is ready when the battle begins. It lasts 8 seconds and then rests for 30. This is how it works in every build you can play today.
+The ability is ready when the battle begins. It lasts 8 seconds (10 for the Olog-hai Warchief) and then rests for 30. This is how it works in every build you can play today.
 
 ## What we did not like
 
@@ -44,7 +44,7 @@ The colour is that of your people: grey for Gondor, red for Mordor, green for Mi
 
 ## What is on the drawing board: an ability of its own for each career
 
-This part is a design. Nothing of it is built yet, and that is why we ask you now.
+This part is a design. None of it is in the game yet, and that is why we ask you now.
 
 We want abilities that differ in what they do, and not only in a number. Some hold a piece of ground. Some strike fear, heal, or hunt one marked enemy. Some hide you until your first blow, break a charge, or last longer with each kill.
 
