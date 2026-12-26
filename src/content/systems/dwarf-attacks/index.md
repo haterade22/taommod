@@ -17,7 +17,7 @@ Only dwarf soldiers on foot do this, and only on enemies on foot. Your own hero 
 
 ## What we did not like
 
-One of you told us that every fight with dwarves brought a kick that nobody could avoid. That was right, for three reasons:
+One of you told us that every fight with dwarves brought a kick that nobody could avoid. They had a point, for three reasons:
 
 - **They all did it at once.** Nothing held back a dwarf's first attack, so a whole line could jump in the moment the armies met.
 - **Armour did nothing.** The blow hurt a man in plate as much as a man in a shirt.
@@ -43,7 +43,7 @@ That is one battle each, so your own count will differ.
 | **Head butt**: you stagger | 18 | 7 |
 | **Drop kick**: you go down | 25 | 11 |
 
-**A block stops it.** Face the dwarf and hold your block, with a shield or with a weapon. You take no damage and stay on your feet. Bare fists do not stop it.
+**A block stops it.** Face the dwarf and hold your block, with a shield or with a weapon. You take no damage and stay on your feet. Bare fists do not stop it. This part is tested in the code only: in our test battle nobody happened to block one.
 
 ## If you want it another way
 
