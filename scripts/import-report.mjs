@@ -24,11 +24,11 @@ function keepLines(text) {
 
 /** The page of one report: title, teaser, header picture, the other pictures and the Markdown text. */
 export function reportPage(markdown) {
-  // The site never says "supporter" (scripts/banned-words.mjs); it says patron. Web addresses and picture names stay.
+  // The site never says "patron" (scripts/banned-words.mjs); it says supporter. Web addresses and picture names stay.
   const text = markdown
     .replace(/\r\n/g, '\n')
-    .replace(/https?:\/\/\S+|^- Picture \d+: [^|\n]+|\bsupporter/gim, (m) =>
-      /^supporter$/i.test(m) ? (m[0] === 'S' ? 'Patron' : 'patron') : m,
+    .replace(/https?:\/\/\S+|^- Picture \d+: [^|\n]+|\bpatron(?=s?\b)/gim, (m) =>
+      /^patron$/i.test(m) ? (m[0] === 'P' ? 'Supporter' : 'supporter') : m,
     );
   const [inside, notes = ''] = text.split(/^=+ END =+$/m);
   const messages = inside

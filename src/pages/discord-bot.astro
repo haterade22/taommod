@@ -7,7 +7,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const termsUpdated = 'Oct 17, 2026';
 const privacyUpdated = 'Nov 11, 2026';
 // TAOM Assistant (#taom-assistant): the reader bot's notice, the same text as the one pinned in #faq.
-const assistantUpdated = 'Dec 23, 2026';
+const assistantCorrected = 'Dec 23, 2026';
+const assistantUpdated = 'Dec 24, 2026';
 const privacyEmail = 'thegreateyeprivacy@gmail.com';
 // Permanent invite to the TAOM appeals server (banned members join it to get an Appeal button from the bot).
 const appealServer = 'https://discord.gg/3a8vcVK4VW';
@@ -347,8 +348,8 @@ const retention = [
           Contact: any moderator on the Discord server.
         </p>
         <p>
-          <strong>Corrected on {assistantUpdated}.</strong> The earlier text named only eight channels. It said that the bot
-          posts nothing on its own, that nothing else is kept, that everything is gone after 30 days, and that your messages
+          <strong>Corrected on {assistantCorrected}.</strong> The earlier text named only eight channels. It said that the
+          bot posts nothing on its own, that nothing else is kept, that everything is gone after 30 days, and that your messages
           are never shared or used to train any AI. Some of that was wrong, and some is more than we can promise. This is
           what happens today.
         </p>
@@ -360,7 +361,8 @@ const retention = [
             #other-mods-compatibility, with the co-op thread in it
           </li>
           <li>
-            the four private channels for patrons: feedback (with its co-op thread), general chat, polls and other mods
+            the four private channels for supporters: feedback (with its co-op thread), general chat, polls and other
+            mods
           </li>
           <li>
             the testers' channels #tester-reports, #tester-chat, #tester-objectives (the channel and the forum) and
@@ -373,7 +375,7 @@ const retention = [
           Your display name, your Discord user ID, your message, the channel or thread, the time, and links to your
           attachments. If you attach a crash report or a log and ask for help, we can save that file to read it. It is
           encrypted, deleted after 30 days, and deleted at once if you opt out. When you ask for help with access, it
-          can look up your roles on the server. It counts how many people hold a patron role, without names.
+          can look up your roles on the server. It counts how many people hold a supporter role, without names.
         </p>
         <h3>What we use it for</h3>
         <p>To find and repair faults, to answer questions, to decide what to build next, and to count wishes.</p>
@@ -386,17 +388,13 @@ const retention = [
         <p>Some other copies are not encrypted, and some stay longer:</p>
         <ul>
           <li>
-            Backup copies on our own computers from December 15 to 22 can still hold older messages; nobody uses them.
-          </li>
-          <li>
             The work logs and notes of our AI assistant can hold a message it read. The logs stay for up to 360 days.
             The notes have no fixed end date yet.
           </li>
           <li>
-            An older file with reports from the testers' channels, from August 2025 to December 2026, stays until we
-            remove it.
+            A file holds reports from the testers' channels from December 2 to 11, 2026. We delete each one when it is
+            30 days old.
           </li>
-          <li>Test copies of 256 messages from December 2026 stay until we remove them.</li>
           <li>When you report a bug, we write it into our private bug list on GitHub. That entry stays.</li>
         </ul>
         <h3>Who reads it</h3>
@@ -425,11 +423,15 @@ const retention = [
         <h3>Removal and opt-out</h3>
         <p>
           Ask any moderator. We add your Discord account to the bot's opt-out list, delete the messages it saved, and it
-          saves no new ones. This does not yet reach the backup copies, the work logs, the notes, the older testers'
-          file, the test copies and the bug list: tell us if you want your messages removed there too.
+          saves no new ones. This does not yet reach the backups, the work logs, the notes, the testers' file and the
+          bug list: tell us if you want your messages removed there too.
         </p>
         <h3>Changes</h3>
         <p>When this text changes, we also post the change in #faq on the Discord server.</p>
+        <p>
+          <strong>{assistantUpdated}:</strong> we deleted old backup copies and test copies of saved messages, and the testers'
+          reports that were older than 30 days.
+        </p>
       </article>
     </main>
   </div>
