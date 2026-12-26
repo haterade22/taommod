@@ -3,6 +3,26 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.9.0] — 24 Dec 2026 — Mod data updated to TAOM v2.0.42.3 and Armoury v2.0.43
+
+- The Troops, Lords, Clans, Kingdoms and Factions pages now show the data of TAOM v2.0.42.3, the current Public Build.
+- The Armoury and Weaponry pages now show LOTRLOME_Armory v2.0.43. Before, they still showed v2.0.37. The armoury
+  module is not in the TAOM code, so it comes from the installed v2.0.43 module.
+- Mirkwood has a new set of armour.
+- Most armour pieces have new, mostly lower, protection values. About two in five weapons have new damage values,
+  also mostly lower.
+- Two test items of the team no longer show on the Weaponry page.
+
+### Mod data
+
+- Troops: still 1,120 in 27 troop files, 275 clans, 30 kingdoms, 1,566 lords. Eight Dol Guldur and Mordor militia
+  troops now show their realm in brackets, like the other troops ("[Dol Guldur] Militia Spearman").
+- Armour: 3,250 pieces (was 3,120). Mirkwood: 165 new pieces, 36 old pieces removed. Lothlorien: one new crown.
+  2,823 pieces have new values (2,553 lower in total, 262 higher, 8 with some values up and some down).
+- Weapons: still 667. 268 have new damage values (209 lower, 59 higher). Left out: the two "[KEY TEST]" items (the
+  one-handed Hill Troll Hammer and the Troll Boulder).
+- Every culture and kingdom id in the data has a display name.
+
 ## [4.8.0] — 24 Dec 2026 — Features: Public Build v2.0.42.3, Development Build v2.0.44
 
 - The Features page now describes the Public Build v2.0.42.3 and the Development Build v2.0.44.

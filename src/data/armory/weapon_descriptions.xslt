@@ -962,6 +962,10 @@
 			<AvailablePiece id="starter_wm_harad_spear_a01_head"/>
 			<AvailablePiece id="starter_spear_blade_15"/>
 			<!-- TAOM-STARTER-KIT:END -->
+			<!-- TAOM-COUCH-BRACE:BEGIN -->
+			<AvailablePiece id="sm_dg_khml_spear_blade_a"/>
+			<AvailablePiece id="sm_dg_khml_spear_blade_b"/>
+			<!-- TAOM-COUCH-BRACE:END -->
 		</AvailablePieces>
 	</xsl:template>
 
@@ -1226,6 +1230,10 @@
 			<AvailablePiece id="starter_wm_harad_spear_a01_head"/>
 			<AvailablePiece id="starter_spear_blade_15"/>
 			<!-- TAOM-STARTER-KIT:END -->
+			<!-- TAOM-COUCH-BRACE:BEGIN -->
+			<AvailablePiece id="sm_dg_khml_spear_blade_a"/>
+			<AvailablePiece id="sm_dg_khml_spear_blade_b"/>
+			<!-- TAOM-COUCH-BRACE:END -->
 		</AvailablePieces>
 	</xsl:template>
 
