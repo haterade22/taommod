@@ -1,11 +1,11 @@
 ---
 title: 'TAOM progress report: 8 to 22 December'
-teaser: 'Two weeks, and most of the work went into battles. What is out now is in the Tester Build, v2.0.43, which testers and patrons can play since 15 December. The rest is built and in testing with us, and you cannot play it yet. The Public Build is v2.0.42.3.'
+teaser: 'Two weeks, and most of the work went into battles. What is out now is in the Tester Build, v2.0.43, which testers and supporters can play since 15 December. The rest is built and in testing with us, and you cannot play it yet. The Public Build is v2.0.42.3.'
 header: ./header.webp
 headerAlt: 'Uruks of Isengard on the run in a field battle'
 date: 2026-12-23
 ---
-Two weeks, and most of the work went into battles. What is out now is in the **Tester Build, v2.0.43**, which testers and patrons can play since 15 December. The rest is built and in testing with us, and you cannot play it yet. The Public Build is v2.0.42.3.
+Two weeks, and most of the work went into battles. What is out now is in the **Tester Build, v2.0.43**, which testers and supporters can play since 15 December. The rest is built and in testing with us, and you cannot play it yet. The Public Build is v2.0.42.3.
 
 **The short version**  
 🌲 Out now in the Tester Build: new **Mirkwood** armour, and lords with their own way to fight  

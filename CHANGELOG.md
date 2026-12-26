@@ -23,9 +23,35 @@ or mod data, patches (2.5.1) are small fixes.
   one-handed Hill Troll Hammer and the Troll Boulder).
 - Every culture and kingdom id in the data has a display name.
 
+## [4.7.8] — 24 Dec 2026 — Wording: testers and supporters
+
+- The site says "testers and supporters" for the people who play the Tester Build and the Development Build.
+- The Roadmap says more plainly that the Public Build gets repairs for now, and new features with its next big version.
+
+## [4.7.7] — 24 Dec 2026 — Troubleshooting: a battle that loads forever
+
+- The Troubleshooting page says why the first battle on a battlefield can load for about 45 minutes on a slow PC, and
+  that closing the game in between means starting again.
+
+## [4.7.6] — 24 Dec 2026 — TAOM Assistant: test copies deleted
+
+- The test copies of messages that the page named are deleted too, so the page no longer lists them.
+
+## [4.7.5] — 24 Dec 2026 — TAOM Assistant: old copies deleted
+
+- Ten old backup copies of the messages our Discord reader bot saved are deleted, and so are the testers' reports older
+  than 30 days. The younger reports go when they are 30 days old.
+- The page now says what is left: test copies of messages, one of them in three backups of December 19 to 22.
+
+## [4.7.4] — 24 Dec 2026 — Co-op Guide: tools v1.2.37
+
+- The Co-op Guide and its PDF now name Coodsz TAOM Tools v1.2.37. A new step 28 says what to do when a friend has 0
+  soldiers in the first battle: update the tools, install or repair TAOM, and prepare the server again.
+- A new part at the top gives the update in short steps for players who already have the tools.
+
 ## [4.7.3] — 23 Dec 2026 — Roadmap: who gets new work first
 
-- The Roadmap page now says that testers and patrons get new work first, and that the free Public Build gets repairs
+- The Roadmap page now says that testers and supporters get new work first, and that the free Public Build gets repairs
   until its next big version, which is a long way off. Before, it read as if every step would come in the next Public
   Build.
 
@@ -68,7 +94,7 @@ or mod data, patches (2.5.1) are small fixes.
   Control, BLSE, old settings and graphics files).
 - It links the TAOM Launcher 2.2.25 for Windows and Linux, with the SHA-256 of each file, and names v2.0.42.3 as the
   current Public Build.
-- Two new fixes: the launcher says "Up to date" but the mod is missing, and a patron sees only the Public build.
+- Two new fixes: the launcher says "Up to date" but the mod is missing, and a supporter sees only the Public build.
 - A player whose launcher is blocked is sent to #community-help on Discord. The page no longer offers the ModDB download,
   which is older, and has no direct zip link. The steps for a zip from the team stay.
 - Players who had TAOM before are told to delete the old graphics files, the step that deletes the Configs folder says to
@@ -117,8 +143,8 @@ or mod data, patches (2.5.1) are small fixes.
 
 ## [4.2.3] — 10 Dec 2026 — Tribute hero text
 
-- The biography of Chägermeister, the Rivendell tribute hero, now calls the donor "a high-rank Patreon patron of
-  TAOM", the same text as the game. It shows on the Lords page and the Rivendell faction page.
+- The biography of Chägermeister, the Rivendell tribute hero, now calls the donor "a high-rank supporter of
+  TAOM". It shows on the Lords page and the Rivendell faction page.
 - The check that runs after each site build now also reads the site's data files, not only its pages.
 
 ## [4.2.2] — 9 Dec 2026 — Co-op Guide for TAOM 2.0.42.2
