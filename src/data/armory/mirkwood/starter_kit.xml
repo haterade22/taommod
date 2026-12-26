@@ -4,7 +4,7 @@
   tools/generate_starter_kit.py (do not hand-edit; re-run the generator).
   Each item is a stat-floored twin of a player-start roster item, same meshes,
   is_merchandise=false; crafted twins carry an explicit value=, plain items compute
-  theirs from the floored stats. Donors: wm_mirkwood_shield_a01, mkwd_inf3_chest_bronze, mirkwood_boots, mkwd_inf3_chest_silver, mirkwood_shoulder, wm_mirkwood_bow_a03, wm_mirkwood_arrow_a01, mkwd_inf3_chest, wm_mirkwood_bow_a01
+  theirs from the floored stats. Donors: wm_mirkwood_shield_a01, sk_mv_nb_chest_arc_med_a, sk_mv_nb_chest_plc_med_a, sk_mv_nb_pauld_plc_med_a, wm_mirkwood_bow_a03, wm_mirkwood_arrow_a01, sk_mv_nb_chest_med_a, wm_mirkwood_bow_a01
 -->
 <Items>
     <Item id="starter_wm_mirkwood_shield_a01" name="{=starter_wm_mirkwood_shield_a01}[Mirkwood] Heavy Shield I (Starter)" body_name="bo_cap_wm_mirkwood_shield_a01" shield_body_name="bo_wm_mirkwood_shield_a01" recalculate_body="false" mesh="wm_mirkwood_shield_a01" culture="Culture.mirkwood" using_tableau="false" is_merchandise="false" weight="4.0" appearance="0.7" Type="Shield" item_holsters="shield:shield_2:shield_3:shield_4" has_lower_holster_priority="true" holster_position_shift="-0.1,-0.1,0" difficulty="0">
@@ -15,29 +15,23 @@
         </ItemComponent>
         <Flags WoodenParry="true" HeldInOffHand="true" ForceAttachOffHandSecondaryItemBone="true" />
     </Item>
-    <Item id="starter_mkwd_inf3_chest_bronze" name="{=starter_mkwd_inf3_chest_bronze}[Mirkwood] Infantry Chestplate III (Starter)" subtype="body_armor" mesh="mkwd_inf3_chest_bronze" culture="Culture.mirkwood" is_merchandise="false" weight="8.5" difficulty="0" appearance="1.5" Type="BodyArmor">
+    <Item id="starter_sk_mv_nb_chest_arc_med_a" name="{=starter_sk_mv_nb_chest_arc_med_a}[Mirkwood] Noble Medium Archer Armour (Starter)" subtype="body_armor" mesh="sk_mv_nb_chest_arc_med_a" culture="Culture.mirkwood" is_merchandise="false" weight="8.5" difficulty="0" appearance="3" Type="BodyArmor">
         <ItemComponent>
-            <Armor body_armor="9" arm_armor="4" has_gender_variations="false" covers_body="true" modifier_group="chain" material_type="Plate" />
+            <Armor body_armor="9" has_gender_variations="true" covers_body="true" modifier_group="chain" material_type="Chainmail" />
         </ItemComponent>
         <Flags UseTeamColor="true" />
     </Item>
-    <Item id="starter_mirkwood_boots" name="{=starter_mirkwood_boots}[Mirkwood] Palace Guard Boots (Starter)" mesh="mirkwood_boots" culture="Culture.mirkwood" is_merchandise="false" weight="1.0" difficulty="0" appearance="3" Type="LegArmor">
+    <Item id="starter_sk_mv_nb_chest_plc_med_a" name="{=starter_sk_mv_nb_chest_plc_med_a}[Mirkwood] Noble Medium Palace Armour (Starter)" subtype="body_armor" mesh="sk_mv_nb_chest_plc_med_a" culture="Culture.mirkwood" is_merchandise="false" weight="5.2" difficulty="0" appearance="3" Type="BodyArmor">
         <ItemComponent>
-            <Armor leg_armor="9" covers_legs="true" modifier_group="cloth" material_type="Plate" />
-        </ItemComponent>
-        <Flags />
-    </Item>
-    <Item id="starter_mkwd_inf3_chest_silver" name="{=starter_mkwd_inf3_chest_silver}[Mirkwood] Infantry Chestplate II (Starter)" subtype="body_armor" mesh="mkwd_inf3_chest_silver" culture="Culture.mirkwood" is_merchandise="false" weight="14.3" difficulty="0" appearance="1.5" Type="BodyArmor">
-        <ItemComponent>
-            <Armor body_armor="9" arm_armor="4" has_gender_variations="false" covers_body="true" modifier_group="plate" material_type="Plate" />
+            <Armor body_armor="8" has_gender_variations="true" covers_body="true" modifier_group="leather" material_type="Leather" />
         </ItemComponent>
         <Flags UseTeamColor="true" />
     </Item>
-    <Item id="starter_mirkwood_shoulder" name="{=starter_mirkwood_shoulder}[Mirkwood] Palace Guard Shoulder (Starter)" mesh="mirkwood_shoulder" culture="Culture.mirkwood" is_merchandise="false" weight="5.9" appearance="6" Type="Cape" difficulty="0">
+    <Item id="starter_sk_mv_nb_pauld_plc_med_a" name="{=starter_sk_mv_nb_pauld_plc_med_a}[Mirkwood] Noble Medium Palace Pauldrons (Starter)" mesh="sk_mv_nb_pauld_plc_med_a" culture="Culture.mirkwood" is_merchandise="false" weight="2.0" appearance="3" Type="Cape" difficulty="0">
         <ItemComponent>
-            <Armor body_armor="6" arm_armor="2" modifier_group="chain" material_type="Plate" />
+            <Armor body_armor="2" arm_armor="0" modifier_group="cloth_unarmoured" material_type="Leather" />
         </ItemComponent>
-        <Flags />
+        <Flags UseTeamColor="true" />
     </Item>
     <Item id="starter_wm_mirkwood_bow_a03" name="{=starter_wm_mirkwood_bow_a03}[Mirkwood] LongBow - Starting  (Starter)" body_name="bo_wm_mirkwood_bow_a01" mesh="wm_mirkwood_bow_a01" is_merchandise="false" culture="Culture.mirkwood" weight="0.4" difficulty="0" appearance="0.1" Type="Bow" item_holsters="bow_hip:bow_hip_2:bow_back:bow_back_2">
         <ItemComponent>
@@ -55,9 +49,9 @@
         </ItemComponent>
         <Flags />
     </Item>
-    <Item id="starter_mkwd_inf3_chest" name="{=starter_mkwd_inf3_chest}[Mirkwood] Infantry Chestplate I (Starter)" subtype="body_armor" mesh="mkwd_inf3_chest" culture="Culture.mirkwood" is_merchandise="false" weight="5.2" difficulty="0" appearance="1.5" Type="BodyArmor">
+    <Item id="starter_sk_mv_nb_chest_med_a" name="{=starter_sk_mv_nb_chest_med_a}[Mirkwood] Noble Medium Infantry Armour (Starter)" subtype="body_armor" mesh="sk_mv_nb_chest_med_a" culture="Culture.mirkwood" is_merchandise="false" weight="8.5" difficulty="0" appearance="3" Type="BodyArmor">
         <ItemComponent>
-            <Armor body_armor="9" arm_armor="4" has_gender_variations="false" covers_body="true" modifier_group="leather" material_type="Chainmail" />
+            <Armor body_armor="9" has_gender_variations="true" covers_body="true" modifier_group="chain" material_type="Chainmail" />
         </ItemComponent>
         <Flags UseTeamColor="true" />
     </Item>

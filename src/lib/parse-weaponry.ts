@@ -258,5 +258,6 @@ export function parseWeaponry(): WeaponItem[] {
     }
   }
 
-  return items;
+  // Test-only items the team names "[KEY TEST] ..." are not part of the mod's gear.
+  return items.filter((item) => !item.name.startsWith('[KEY TEST]'));
 }
