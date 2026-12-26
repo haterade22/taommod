@@ -35,25 +35,25 @@
     </CraftedItem>
     <Item id="starter_sk_dale_chest_infrantry_b01" name="{=starter_sk_dale_chest_infrantry_b01}[Dale] Heavy Infantry Armour B01 (Starter)" subtype="body_armor" mesh="sk_dale_chest_infrantry_b01" culture="Culture.sturgia" is_merchandise="false" weight="13.7" difficulty="0" appearance="4" Type="BodyArmor">
         <ItemComponent>
-            <Armor body_armor="9" arm_armor="4" has_gender_variations="false" covers_body="true" modifier_group="chain" material_type="Plate" />
+            <Armor body_armor="9" arm_armor="0" has_gender_variations="false" covers_body="true" modifier_group="chain" material_type="Plate" />
         </ItemComponent>
         <Flags UseTeamColor="true" />
     </Item>
     <Item id="starter_sk_dale_boots_infrantry_a01" name="{=starter_sk_dale_boots_infrantry_a01}[Dale] Infantry Boots A01 (Starter)" subtype="leg_armor" mesh="sk_dale_boots_infrantry_a01" culture="Culture.sturgia" is_merchandise="false" weight="1.6" difficulty="0" appearance="1" Type="LegArmor">
         <ItemComponent>
-            <Armor leg_armor="9" covers_legs="true" modifier_group="cloth" material_type="Leather" />
+            <Armor leg_armor="3" covers_legs="true" modifier_group="cloth_unarmoured" material_type="Leather" />
         </ItemComponent>
         <Flags UseTeamColor="true" />
     </Item>
     <Item id="starter_sk_dale_chest_infrantry_a01" name="{=starter_sk_dale_chest_infrantry_a01}[Dale] Infantry Armour A01 (Starter)" subtype="body_armor" mesh="sk_dale_chest_infrantry_a01" culture="Culture.sturgia" is_merchandise="false" weight="8.4" difficulty="0" appearance="1" Type="BodyArmor">
         <ItemComponent>
-            <Armor body_armor="9" arm_armor="4" has_gender_variations="false" covers_body="true" modifier_group="leather" material_type="Leather" />
+            <Armor body_armor="7" arm_armor="0" has_gender_variations="false" covers_body="true" modifier_group="leather" material_type="Leather" />
         </ItemComponent>
         <Flags UseTeamColor="true" />
     </Item>
     <Item id="starter_sk_dale_shoulder_archer_a01" name="{=starter_sk_dale_shoulder_archer_a01}[Dale] Archer Pauldron A01 (Starter)" subtype="head_armor" mesh="sk_dale_shoulder_archer_a01" culture="Culture.sturgia" is_merchandise="false" weight="3.2" difficulty="0" appearance="1" Type="Cape">
         <ItemComponent>
-            <Armor body_armor="6" arm_armor="2" modifier_group="cloth" material_type="Leather" />
+            <Armor body_armor="2" arm_armor="0" modifier_group="cloth_unarmoured" material_type="Leather" />
         </ItemComponent>
         <Flags UseTeamColor="true" />
     </Item>
@@ -67,7 +67,7 @@
     </Item>
     <Item id="starter_sk_dale_chest_archer_a01" name="{=starter_sk_dale_chest_archer_a01}[Dale] Archer Armour A01 (Starter)" subtype="body_armor" mesh="sk_dale_chest_archer_a01" culture="Culture.sturgia" is_merchandise="false" weight="8.4" difficulty="0" appearance="1" Type="BodyArmor">
         <ItemComponent>
-            <Armor body_armor="9" arm_armor="4" has_gender_variations="false" covers_body="true" modifier_group="leather" material_type="Leather" />
+            <Armor body_armor="7" arm_armor="0" has_gender_variations="false" covers_body="true" modifier_group="leather" material_type="Leather" />
         </ItemComponent>
         <Flags UseTeamColor="true" />
     </Item>
@@ -103,19 +103,19 @@
     </CraftedItem>
     <Item id="starter_sk_dale_boots_archer_a01" name="{=starter_sk_dale_boots_archer_a01}[Dale] Archer Boots A01 (Starter)" subtype="leg_armor" mesh="sk_dale_boots_archer_a01" culture="Culture.sturgia" is_merchandise="false" weight="1.6" difficulty="0" appearance="1" Type="LegArmor">
         <ItemComponent>
-            <Armor leg_armor="9" covers_legs="true" modifier_group="cloth" material_type="Leather" />
+            <Armor leg_armor="3" covers_legs="true" modifier_group="cloth_unarmoured" material_type="Leather" />
         </ItemComponent>
         <Flags UseTeamColor="true" />
     </Item>
     <Item id="starter_sk_dale_lake_town_chest_mariner_a01" name="{=starter_sk_dale_lake_town_chest_mariner_a01}[Dale] Lake-town Mariner Armour A01 (Starter)" subtype="body_armor" mesh="sk_dale_lake_town_chest_mariner_a01" culture="Culture.sturgia" is_merchandise="false" weight="8.4" difficulty="0" appearance="1" Type="BodyArmor">
         <ItemComponent>
-            <Armor body_armor="9" arm_armor="4" has_gender_variations="false" covers_body="true" modifier_group="leather" material_type="Leather" />
+            <Armor body_armor="7" arm_armor="0" has_gender_variations="false" covers_body="true" modifier_group="leather" material_type="Leather" />
         </ItemComponent>
         <Flags UseTeamColor="true" />
     </Item>
     <Item id="starter_ladder_dale_bow_t1" name="{=starter_ladder_dale_bow_t1}[Dale] Dale Recurve Bow I (Starter)" body_name="bo_wm_dale_ws_recurve_bow_a01" mesh="wm_dale_ws_recurve_bow_a01" is_merchandise="false" culture="Culture.sturgia" weight="0.9" difficulty="0" appearance="0.1" Type="Bow" item_holsters="bow_back:bow_back_2:bow_hip:bow_hip_2">
         <ItemComponent>
-            <Weapon weapon_class="Bow" ammo_class="Arrow" ammo_limit="1" thrust_speed="78" speed_rating="92" missile_speed="71" weapon_length="142" accuracy="79" thrust_damage="38" thrust_damage_type="Pierce" item_usage="bow" physics_material="wood_weapon" center_of_mass="0.15,0,0" modifier_group="bow" position="0.01, 0.0, 0.0">
+            <Weapon weapon_class="Bow" ammo_class="Arrow" ammo_limit="1" thrust_speed="78" speed_rating="92" missile_speed="71" weapon_length="142" accuracy="79" thrust_damage="39" thrust_damage_type="Pierce" item_usage="bow" physics_material="wood_weapon" center_of_mass="0.15,0,0" modifier_group="bow" position="0.01, 0.0, 0.0">
                 <WeaponFlags RangedWeapon="true" HasString="true" StringHeldByHand="true" NotUsableWithOneHand="true" TwoHandIdleOnMount="true" AutoReload="true" UnloadWhenSheathed="true" />
             </Weapon>
         </ItemComponent>
