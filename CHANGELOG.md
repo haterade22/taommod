@@ -3,6 +3,11 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.9.3] — 26 Dec 2026 — From the Forge: the Seat of Seeing
+
+- A new page under Systems, also on the News page: the view above your own battle, what every build has of it, what is
+  new in the Tester Build, what does not work yet, and the question we ask our players.
+
 ## [4.9.2] — 26 Dec 2026 — From the Forge: careers and their abilities
 
 - A new page under Systems, also on the News page: what the battle abilities of the careers did until now, what we did
