@@ -23,6 +23,21 @@ or mod data, patches (2.5.1) are small fixes.
   one-handed Hill Troll Hammer and the Troll Boulder).
 - Every culture and kingdom id in the data has a display name.
 
+## [4.8.0] — 24 Dec 2026 — Features: Public Build v2.0.42.3, Development Build v2.0.44
+
+- The Features page now describes the Public Build v2.0.42.3 and the Development Build v2.0.44.
+- The Public Build view now also shows The Breaking of the Fellowship, Battle Gear Loot and the Training Grounds, plus
+  the newer points on Helm's Deep, The Long Defeat, the giant spider, caravans and co-op that were Development Build
+  only before.
+- 12 new Development Build cards, among them Troop Roles, Fighting Styles and Lord Techniques, Weapon Choice, Larger
+  Battles, The Board Is Set, Mirkwood armour, Stronger Garrisons, Horde Plunder and the Interface Tour. Race Abilities
+  now show only in the Public Build, since the Development Build no longer has them.
+- Cards whose Mod Options are now on by default in the Development Build show that: Combat Stamina, AI two-handers that
+  cleave, culture doctrines and enemy raids on refuges.
+- Three Coming soon cards: role pictures on troop cards, armour made for your race, and skill effects on the character
+  screen.
+- The Careers page and the special resource price tables of the Development Build now follow v2.0.44.
+
 ## [4.7.8] — 24 Dec 2026 — Wording: testers and supporters
 
 - The site says "testers and supporters" for the people who play the Tester Build and the Development Build.

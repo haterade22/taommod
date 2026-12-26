@@ -1,6 +1,7 @@
 // Checks the Features page (src/data/features.json) against the latest TAOM builds on GitHub and writes a report of
 // what changed. Used by the "refresh the features" routine; see CLAUDE.md (Features page).
 //
+// The TAOM repo is private: set GITHUB_TOKEN first (PowerShell: $env:GITHUB_TOKEN = gh auth token).
 //   node scripts/features-refresh.mjs                  download both builds, update the special resource tables, write the report
 //   node scripts/features-refresh.mjs --public=v2.0.40 the public build moved to that release (when the owner says so)
 //   node scripts/features-refresh.mjs --save           afterwards: record what was checked in src/data/features-sources.json,
@@ -29,16 +30,25 @@ const sourcesFile = path.join(dataDir, 'features-sources.json');
 const workDir = path.join(os.tmpdir(), 'taom-features-refresh');
 const save = process.argv.includes('--save');
 
+// The TAOM repo is private since Dec 2026: pass a token in GITHUB_TOKEN (for example from `gh auth token`) to read it.
+const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
+const auth = token ? { Authorization: `Bearer ${token}` } : {};
 const api = async (url) => {
   const response = await fetch(`https://api.github.com/repos/${REPO}/${url}`, {
-    headers: { 'User-Agent': 'taommod-features-refresh', Accept: 'application/vnd.github+json' },
+    headers: { 'User-Agent': 'taommod-features-refresh', Accept: 'application/vnd.github+json', ...auth },
   });
-  if (!response.ok) throw new Error(`GitHub ${url}: HTTP ${response.status}`);
+  if (!response.ok)
+    throw new Error(
+      `GitHub ${url}: HTTP ${response.status}${token ? '' : ' (no GITHUB_TOKEN set: the TAOM repo is private)'}`,
+    );
   return response.json();
 };
 const raw = async (ref, file) => {
-  const response = await fetch(`https://raw.githubusercontent.com/${REPO}/${ref}/${file}`);
-  if (!response.ok) throw new Error(`${ref}/${file}: HTTP ${response.status}`);
+  const response = await fetch(`https://raw.githubusercontent.com/${REPO}/${ref}/${file}`, { headers: auth });
+  if (!response.ok)
+    throw new Error(
+      `${ref}/${file}: HTTP ${response.status}${token ? '' : ' (no GITHUB_TOKEN set: the TAOM repo is private)'}`,
+    );
   return response.text();
 };
 
@@ -53,10 +63,16 @@ async function resolveBuilds(publicVersion) {
   const build = async (version) => {
     const heading = releases.find((m) => m[1] === version);
     const tag = tags.find((t) => t.name === version);
-    if (!heading || !tag) throw new Error(`Release ${version} is not a tagged release on ${SUPPORTER_BRANCH}`);
+    if (!tag) throw new Error(`Release ${version} has no tag`);
+    // A hotfix tag (vX.Y.Z.N) is cut on its own release branch and has no heading on the main line: use its commit date.
+    let date = heading && heading[2];
+    if (!date && /^v\d+\.\d+\.\d+\.\d+$/.test(version)) {
+      date = (await api(`commits/${tag.commit.sha}`)).commit.committer.date.slice(0, 10);
+    }
+    if (!date) throw new Error(`Release ${version} is not a tagged release on ${SUPPORTER_BRANCH}`);
     const sub = await raw(tag.commit.sha, 'Main/_Module/SubModule.xml');
     if (!SUPPORTER_GAME.test(gameOf(sub))) throw new Error(`${version} is not a Bannerlord 1.5 build (${gameOf(sub)})`);
-    return { ref: tag.commit.sha, label: `tag ${version}`, date: `${heading[2]}T00:00:00Z` };
+    return { ref: tag.commit.sha, label: `tag ${version}`, date: `${date}T00:00:00Z` };
   };
   return { public: await build(publicVersion), supporter: await build(releases[0][1]) };
 }
