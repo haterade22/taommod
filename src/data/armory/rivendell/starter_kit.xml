@@ -4,7 +4,7 @@
   tools/generate_starter_kit.py (do not hand-edit; re-run the generator).
   Each item is a stat-floored twin of a player-start roster item, same meshes,
   is_merchandise=false; crafted twins carry an explicit value=, plain items compute
-  theirs from the floored stats. Donors: wm_rivendell_sword_a01, wm_elven_shield_a, wm_rivendell_spear_a01, rivendell_torso_light_light_tier2, rivendell_boots_leather1, rivendell_torso_light_light_tier1, rivendell_cape_a, highelf_longbow_starter, wm_elven_arrow_v1_a
+  theirs from the floored stats. Donors: wm_rivendell_sword_a01, wm_elven_shield_a, wm_rivendell_spear_a01, rivendell_torso_light_light_tier2, rivendell_boots_leather1, rivendell_torso_light_light_tier1, rivendell_cape_a, highelf_longbow_starter, wm_elven_arrow_v1_a, sk_ll_rg_boots_light_a
 -->
 <Items>
     <CraftedItem id="starter_wm_rivendell_sword_a01" name="{=starter_wm_rivendell_sword_a01}[Rivendell] Rivendell Sword I (Starter)" crafting_template="OneHandedSword" is_merchandise="false" culture="Culture.rivendell" value="150">
@@ -31,25 +31,25 @@
     </CraftedItem>
     <Item id="starter_rivendell_torso_light_light_tier2" name="{=starter_rivendell_torso_light_light_tier2}[Noldor] Light Armor II (Starter)" subtype="body_armor" mesh="rivendell_torso_light_light_tier2" culture="Culture.rivendell" is_merchandise="false" weight="5.6" difficulty="0" appearance="1.5" Type="BodyArmor">
         <ItemComponent>
-            <Armor body_armor="9" arm_armor="4" has_gender_variations="false" covers_body="true" modifier_group="leather" material_type="Leather" />
+            <Armor body_armor="8" arm_armor="0" has_gender_variations="false" covers_body="true" modifier_group="leather" material_type="Leather" />
         </ItemComponent>
         <Flags UseTeamColor="true" />
     </Item>
     <Item id="starter_rivendell_boots_leather1" name="{=starter_rivendell_boots_leather1}[Noldor] Leather Boots I (Starter)" mesh="rivendell_boots_leather1" culture="Culture.rivendell" is_merchandise="false" weight="1.0" difficulty="0" appearance="3" Type="LegArmor">
         <ItemComponent>
-            <Armor leg_armor="9" covers_legs="true" modifier_group="cloth" material_type="Leather" />
+            <Armor leg_armor="4" covers_legs="true" modifier_group="cloth_unarmoured" material_type="Leather" />
         </ItemComponent>
         <Flags />
     </Item>
     <Item id="starter_rivendell_torso_light_light_tier1" name="{=starter_rivendell_torso_light_light_tier1}[Noldor] Light Armour I (Starter)" subtype="body_armor" mesh="rivendell_torso_light_light_tier1" culture="Culture.rivendell" is_merchandise="false" weight="5.6" difficulty="0" appearance="1.5" Type="BodyArmor">
         <ItemComponent>
-            <Armor body_armor="9" arm_armor="4" has_gender_variations="false" covers_body="true" modifier_group="leather" material_type="Leather" />
+            <Armor body_armor="8" arm_armor="0" has_gender_variations="false" covers_body="true" modifier_group="leather" material_type="Leather" />
         </ItemComponent>
         <Flags UseTeamColor="true" />
     </Item>
     <Item id="starter_rivendell_cape_a" name="{=starter_rivendell_cape_a}[Noldor] Cape I (Starter)" mesh="rivendell_cape_a" culture="Culture.rivendell" is_merchandise="false" weight="6.3" appearance="6" Type="Cape" difficulty="0">
         <ItemComponent>
-            <Armor body_armor="6" arm_armor="2" modifier_group="chain" material_type="Plate" />
+            <Armor body_armor="6" arm_armor="2" modifier_group="leather" material_type="Plate" />
         </ItemComponent>
         <Flags UseTeamColor="true" />
     </Item>
@@ -68,5 +68,11 @@
             </Weapon>
         </ItemComponent>
         <Flags />
+    </Item>
+    <Item id="starter_sk_ll_rg_boots_light_a" name="{=starter_sk_ll_rg_boots_light_a}[Lothlórien] Lórien Boots (Starter)" subtype="leg_armor" mesh="sk_ll_rg_boots_light_a" culture="Culture.lothlorien" is_merchandise="false" weight="1.0" difficulty="0" appearance="2" Type="LegArmor">
+        <ItemComponent>
+            <Armor leg_armor="3" covers_legs="true" modifier_group="cloth_unarmoured" material_type="Leather" />
+        </ItemComponent>
+        <Flags UseTeamColor="true" />
     </Item>
 </Items>

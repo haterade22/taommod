@@ -765,11 +765,12 @@
          mesh skinned to 59 active bones, so 54 in one mesh is safe. Cart + harness + mane ride along
          as AdditionalMeshes. chariot_ride (NOT chariot_ride_alt — alt's material has dead texture
          refs in ROT itself). is_merchandise="false" + no culture → never sold (spider_mount_a
-         convention). Horse params 1-for-1 from ROT items.xml chariot1. See docs/features/chariot.md. -->
+         convention). Horse params from the upstream pack's chariot1, retuned since: speed 55 to 70 and charge 90 to 80 (#615, 2026-09-17),
+         speed 75 (the maintainer, 2026-12-01). See docs/features/chariot.md. -->
     <Item
         id="taom_chariot_a"
         name="{=taom_chariot_a}Wainrider War Chariot"
-        mesh="chariot_horse_brown"
+        mesh="horse_chariot_brown"
         subtype="horse"
         item_category="war_horse"
         weight="370"
@@ -780,7 +781,7 @@
             <Horse
                 monster="Monster.chariot"
                 maneuver="25"
-                speed="70"
+                speed="75"
                 charge_damage="80"
                 body_length="100"
                 is_mountable="true">
@@ -791,8 +792,34 @@
                      in the always-rendered base mesh; only the mane stays optional (the barding's
                      mane_cover_type="all" hides it anyway when worn). Base = 59 active bones (≤63 cap). -->
                 <AdditionalMeshes>
-                    <Mesh name="chariot_horse_brown_mane" affected_by_cover="true" />
+                    <!-- CHARIOT-RIG: horses, mane and colours from the upstream chariot pack. The cart is the HorseHarness item. -->
+                    <Mesh name="horse_mane_2_chariot" affected_by_cover="true" />
                 </AdditionalMeshes>
+                <Materials>
+                    <Material name="horse_brown_mat">
+                        <MeshMultipliers>
+                            <MeshMultiplier mesh_multiplier="FF010101" percentage="0.75" />
+                            <MeshMultiplier mesh_multiplier="FF909090" percentage="0.25" />
+                        </MeshMultipliers>
+                    </Material>
+                    <Material name="horse_black_mat">
+                        <MeshMultipliers>
+                            <MeshMultiplier mesh_multiplier="FF010101" percentage="0.75" />
+                            <MeshMultiplier mesh_multiplier="FF909090" percentage="0.25" />
+                        </MeshMultipliers>
+                    </Material>
+                    <Material name="horse_grey_mat">
+                        <MeshMultipliers>
+                            <MeshMultiplier mesh_multiplier="FF303030" percentage="0.75" />
+                            <MeshMultiplier mesh_multiplier="FF909090" percentage="0.25" />
+                        </MeshMultipliers>
+                    </Material>
+                    <Material name="horse_white_mat">
+                        <MeshMultipliers>
+                            <MeshMultiplier mesh_multiplier="FF303030" percentage="1.0" />
+                        </MeshMultipliers>
+                    </Material>
+                </Materials>
             </Horse>
         </ItemComponent>
         <Flags Civilian="true" />
@@ -809,7 +836,112 @@
     <Item
         id="taom_chariot_armour_rhun"
         name="{=taom_chariot_armour_rhun}[Rhûn] Wainrider Chariot Barding"
-        mesh="chariot_horse_armour_rhun"
+        mesh="rhun_war_chariot"
+        culture="Culture.khuzait"
+        weight="50"
+        is_merchandise="false"
+        appearance="0.65"
+        Type="HorseHarness">
+        <ItemComponent>
+            <Armor
+                body_armor="50"
+                mane_cover_type="all"
+                family_type="4"
+                material_type="Chainmail" />
+        </ItemComponent>
+        <Flags Civilian="true" />
+    </Item>
+    <!-- The black set (2026-11-26): cart F and horse armour 5 for both horses in one mesh, rhun_war_chariot_f
+         (sources in AssetSources/creature/chariot, imported through the Kit). The values are those of
+         taom_chariot_armour_rhun. For the troop of Khamûl's line. -->
+    <Item
+        id="taom_chariot_armour_rhun_black"
+        name="{=taom_chariot_armour_rhun_black}[Rhûn] Black Easterling Chariot Barding"
+        mesh="rhun_war_chariot_f"
+        culture="Culture.khuzait"
+        weight="50"
+        is_merchandise="false"
+        appearance="0.65"
+        Type="HorseHarness">
+        <ItemComponent>
+            <Armor
+                body_armor="50"
+                mane_cover_type="all"
+                family_type="4"
+                material_type="Chainmail" />
+        </ItemComponent>
+        <Flags Civilian="true" />
+    </Item>
+    <!-- The raider set (2026-11-26): cart B and horse armour 1 for both horses in one mesh, rhun_war_chariot_b
+         (sources in AssetSources/creature/chariot, imported through the Kit). The values are those of
+         taom_chariot_armour_rhun. No troop wears it yet. -->
+    <Item
+        id="taom_chariot_armour_rhun_raider"
+        name="{=taom_chariot_armour_rhun_raider}[Rhûn] Raider Chariot Barding"
+        mesh="rhun_war_chariot_b"
+        culture="Culture.khuzait"
+        weight="50"
+        is_merchandise="false"
+        appearance="0.65"
+        Type="HorseHarness">
+        <ItemComponent>
+            <Armor
+                body_armor="50"
+                mane_cover_type="all"
+                family_type="4"
+                material_type="Chainmail" />
+        </ItemComponent>
+        <Flags Civilian="true" />
+    </Item>
+    <!-- The sun set (2026-11-27): cart C and horse armour 2 for both horses in one mesh, rhun_war_chariot_c
+         (sources in AssetSources/creature/chariot, imported through the Kit). The values are those of
+         taom_chariot_armour_rhun. No troop wears it yet. -->
+    <Item
+        id="taom_chariot_armour_rhun_sun"
+        name="{=taom_chariot_armour_rhun_sun}[Rhûn] Sun Chariot Barding"
+        mesh="rhun_war_chariot_c"
+        culture="Culture.khuzait"
+        weight="50"
+        is_merchandise="false"
+        appearance="0.65"
+        Type="HorseHarness">
+        <ItemComponent>
+            <Armor
+                body_armor="50"
+                mane_cover_type="all"
+                family_type="4"
+                material_type="Chainmail" />
+        </ItemComponent>
+        <Flags Civilian="true" />
+    </Item>
+    <!-- The lacquer set (2026-11-27): cart D and horse armour 3 for both horses in one mesh, rhun_war_chariot_d
+         (sources in AssetSources/creature/chariot, imported through the Kit). The values are those of
+         taom_chariot_armour_rhun. No troop wears it yet. -->
+    <Item
+        id="taom_chariot_armour_rhun_lacquer"
+        name="{=taom_chariot_armour_rhun_lacquer}[Rhûn] Lacquer Chariot Barding"
+        mesh="rhun_war_chariot_d"
+        culture="Culture.khuzait"
+        weight="50"
+        is_merchandise="false"
+        appearance="0.65"
+        Type="HorseHarness">
+        <ItemComponent>
+            <Armor
+                body_armor="50"
+                mane_cover_type="all"
+                family_type="4"
+                material_type="Chainmail" />
+        </ItemComponent>
+        <Flags Civilian="true" />
+    </Item>
+    <!-- The horned set (2026-11-27): cart E and horse armour 4 for both horses in one mesh, rhun_war_chariot_e
+         (sources in AssetSources/creature/chariot, imported through the Kit). The values are those of
+         taom_chariot_armour_rhun. No troop wears it yet. -->
+    <Item
+        id="taom_chariot_armour_rhun_horned"
+        name="{=taom_chariot_armour_rhun_horned}[Rhûn] Horned Chariot Barding"
+        mesh="rhun_war_chariot_e"
         culture="Culture.khuzait"
         weight="50"
         is_merchandise="false"
@@ -827,7 +959,7 @@
     <Item
         id="taom_chariot_armour_imperial"
         name="{=taom_chariot_armour_imperial}[Rhûn] Imperial Chariot Barding"
-        mesh="chariot_horse_harness_imperial_b"
+        mesh="rhun_war_chariot"
         culture="Culture.khuzait"
         weight="50"
         is_merchandise="false"
@@ -841,6 +973,90 @@
                 material_type="Chainmail" />
         </ItemComponent>
         <Flags Civilian="true" />
+    </Item>
+    <!-- Dwarven war chariot. Two war rams (the Horse item) pull an iron-plated cart; the cart and the rams' harness
+         are one HorseHarness mesh. Both meshes are on horse_skeleton_chariot and use Monster.chariot, as the
+         Wainrider chariot above; the Horse row takes its values except speed 70 and maneuver 20 (75 and 25 there),
+         so the rams are slower and turn wider (the maintainer, 2026-12-01). family_type 4 is the chariot's. The
+         rams carry no mane mesh, so mane_cover_type is inert. Sources: AssetSources/creature/chariot. -->
+    <Item
+        id="taom_ram_chariot_a"
+        name="{=taom_ram_chariot_a}Dwarven War Chariot"
+        mesh="dwarf_chariot_rams"
+        subtype="horse"
+        item_category="war_horse"
+        weight="370"
+        difficulty="120"
+        is_merchandise="false"
+        Type="Horse">
+        <ItemComponent>
+            <Horse
+                monster="Monster.chariot"
+                maneuver="20"
+                speed="70"
+                charge_damage="80"
+                body_length="100"
+                is_mountable="true" />
+        </ItemComponent>
+        <Flags Civilian="true" />
+    </Item>
+    <Item
+        id="taom_chariot_armour_dwarf"
+        name="{=taom_chariot_armour_dwarf}[Erebor] War Chariot Plating"
+        mesh="dwarf_war_chariot"
+        culture="Culture.erebor"
+        weight="50"
+        is_merchandise="false"
+        appearance="0.65"
+        Type="HorseHarness">
+        <ItemComponent>
+            <Armor
+                body_armor="50"
+                mane_cover_type="all"
+                family_type="4"
+                material_type="Plate" />
+        </ItemComponent>
+        <Flags Civilian="true" UseTeamColor="true" />
+    </Item>
+    <!-- Dwarven war chariot b: the same ram team and barding as above, with a steel cart built on the ram barding's
+         own two materials (plate courses with the gold band, pointed tile fields). The cloth takes the team colour. -->
+    <Item
+        id="taom_chariot_armour_dwarf_b"
+        name="{=taom_chariot_armour_dwarf_b}[Erebor] War Chariot Steel Plating"
+        mesh="dwarf_war_chariot_b"
+        culture="Culture.erebor"
+        weight="50"
+        is_merchandise="false"
+        appearance="0.65"
+        Type="HorseHarness">
+        <ItemComponent>
+            <Armor
+                body_armor="54"
+                mane_cover_type="all"
+                family_type="4"
+                material_type="Plate" />
+        </ItemComponent>
+        <Flags Civilian="true" UseTeamColor="true" />
+    </Item>
+    <!-- Dwarven war chariot d, the lord's car: cart d with the gilt shield front, the blue scale ram barding with its
+         crinet lames on both rams, the collar and reins. One mesh on horse_skeleton_chariot. Values equal to chariot b. -->
+    <Item
+        id="taom_chariot_armour_dwarf_d"
+        name="{=taom_chariot_armour_dwarf_d}[Erebor] Lord's War Chariot Plating"
+        mesh="dwarf_war_chariot_d"
+        culture="Culture.erebor"
+        weight="50"
+        is_merchandise="false"
+        appearance="0.65"
+        Type="HorseHarness">
+        <ItemComponent>
+            <Armor
+                body_armor="54"
+                mane_cover_type="all"
+                family_type="4"
+                material_type="Plate" />
+        </ItemComponent>
+        <Flags Civilian="true" UseTeamColor="true" />
     </Item>
 
 	<!-- War elephant harnesses: KEYforce's SK_Elephant_Armor_Variations_geo.tpac (2026-09-29). Three plain armours

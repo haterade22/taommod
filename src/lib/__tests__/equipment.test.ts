@@ -54,4 +54,9 @@ describe('release equipment catalogue', () => {
     expect(armour.some((item) => item.slot === 'Starter')).toBe(true);
     expect(new Set(items.map((item) => item.id)).size).toBe(items.length);
   });
+
+  it('leaves out the team test items named [KEY TEST]', () => {
+    expect(weapons.some((item) => item.id === 'troll_throwing_stone')).toBe(false);
+    expect(weapons.some((item) => item.name.startsWith('[KEY TEST]'))).toBe(false);
+  });
 });
