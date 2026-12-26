@@ -3,6 +3,11 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.9.2] — 26 Dec 2026 — From the Forge: careers and their abilities
+
+- A new page under Systems, also on the News page: what the battle abilities of the careers did until now, what we did
+  not like, what is being tested, what is only a design, and the question we ask our players.
+
 ## [4.9.1] — 24 Dec 2026 — Other mods: recruits of troop mods
 
 - The page about other mods says why the recruits of a mod that adds troops hardly turn up in TAOM's towns and villages.
