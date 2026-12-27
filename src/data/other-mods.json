@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-23",
+  "checkedOn": "2026-12-27",
   "bannerlord": "1.5.7",
   "taom": "2.0.42.3",
   "reportsFrom": "2026-11-23",
@@ -51,6 +51,13 @@
       "source": ["team"]
     },
     {
+      "name": "Better Time",
+      "status": "included",
+      "note": "TAOM has its own faster time on the campaign map. Leave this mod off: the two get in each other’s way.",
+      "order": "",
+      "source": ["team"]
+    },
+    {
       "name": "RTS Camera and RTS Command",
       "status": "works",
       "note": "Take the newest files for 1.5.7 from Nexus Mods. The Steam Workshop copy was old when a player looked on December 20.",
@@ -82,6 +89,20 @@
       "name": "Character Reload",
       "status": "works",
       "note": "Use the “fix” version for 1.5.7. A player warns: do not touch its sliders for custom races.",
+      "order": "Below TAOM",
+      "source": ["players"]
+    },
+    {
+      "name": "Smithing Essentials",
+      "status": "works",
+      "note": "Use its TAOM version. It works on the smithing screen. A player thinks that it does not reach TAOM’s supply orders, and has seen trouble with several mods that change the interface together.",
+      "order": "Below TAOM",
+      "source": ["players"]
+    },
+    {
+      "name": "Cleave",
+      "status": "works",
+      "note": "A player runs version 2.0 with TAOM. Before you install a new version, delete the old Cleave folder: mixed files stopped a campaign from loading. Cut parts can shake on a slope.",
       "order": "Below TAOM",
       "source": ["players"]
     },
@@ -167,6 +188,13 @@
       "status": "mixed",
       "note": "With one of them the game fell from 174 to under 20 frames per second. Another player suggested Character Reload instead.",
       "order": "Below TAOM",
+      "source": ["players"]
+    },
+    {
+      "name": "Music mods",
+      "status": "mixed",
+      "note": "Several players swapped the game’s music files and like the result. With one music mod from Nexus Mods the game did not start for a player. Keep a copy of the old files.",
+      "order": "",
       "source": ["players"]
     },
     {
