@@ -3,6 +3,12 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.9.5] — 27 Dec 2026 — Gallery: four armour pictures have the right name
+
+- The orcs with the white hand are Isengard's: the bar in the picture said Mordor Orcs.
+- The orcs called Dol Guldur are Mordor's. The pictures called Bar Melui and Ost Arndir now carry the names of their
+  provinces, as in the game: the nobles of Lossarnach and of Pinnath Gelin.
+
 ## [4.9.4] — 26 Dec 2026 — From the Forge: head butts and drop kicks of the dwarves
 
 - A new page under Systems, also on the News page: what the two attacks of the dwarves did until now, what we did not
