@@ -3,6 +3,12 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.9.6] — 27 Dec 2026 — Bot page: TAOM Assistant is called The Steward on our server
+
+- The notice of our reader bot says that The Steward and TAOM Assistant are the same bot, names the new channel
+  #make-it-better, and says that answers to makers who work with us can go out without a person's check.
+- Changes to the notice are listed on the page only, no longer in #faq.
+
 ## [4.9.5] — 27 Dec 2026 — Gallery: four armour pictures have the right name
 
 - The orcs with the white hand are Isengard's: the bar in the picture said Mordor Orcs.
