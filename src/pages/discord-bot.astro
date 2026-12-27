@@ -6,9 +6,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 // These two URLs are the ones given to Discord; keep the section ids stable.
 const termsUpdated = 'Oct 17, 2026';
 const privacyUpdated = 'Nov 11, 2026';
-// TAOM Assistant (#taom-assistant): the reader bot's notice, the same text as the one pinned in #faq.
+// TAOM Assistant (#taom-assistant): the reader bot's notice, the only public copy of the text.
 const assistantCorrected = 'Dec 23, 2026';
-const assistantUpdated = 'Dec 24, 2026';
+const assistantUpdated = 'Dec 27, 2026';
 const privacyEmail = 'thegreateyeprivacy@gmail.com';
 // Permanent invite to the TAOM appeals server (banned members join it to get an Appeal button from the bot).
 const appealServer = 'https://discord.gg/3a8vcVK4VW';
@@ -344,8 +344,11 @@ const retention = [
         <p class="updated">Last updated {assistantUpdated}</p>
         <p class="lead">
           TAOM Assistant is a bot that reads some channels of our Discord server, so that our small team finds bug
-          reports and questions we would otherwise miss. It is run by Haterade Holdings LLC, the company behind TAOM.
-          Contact: any moderator on the Discord server.
+          reports and questions we would otherwise miss. Since December 27, 2026 it is called <strong
+            >The Steward</strong
+          >
+          on our server. It is the same bot, and its Discord account is still named TAOM Assistant. It is run by Haterade
+          Holdings LLC, the company behind TAOM. Contact: any moderator on the Discord server.
         </p>
         <p>
           <strong>Corrected on {assistantCorrected}.</strong> The earlier text named only eight channels. It said that the
@@ -357,7 +360,7 @@ const retention = [
         <p>New messages in:</p>
         <ul>
           <li>
-            #feedback, #community-help, #install-instructions, #mod-progression, #general-chat and
+            #feedback, #make-it-better, #community-help, #install-instructions, #mod-progression, #general-chat and
             #other-mods-compatibility, with the co-op thread in it
           </li>
           <li>
@@ -414,6 +417,7 @@ const retention = [
           <li>news about the mod in our own channels</li>
           <li>answers to co-op questions and to questions about the game</li>
           <li>troubleshooting steps for a player who cannot play</li>
+          <li>answers to makers who work with us</li>
           <li>corrections of this notice</li>
         </ul>
         <p>If a post or a reply is wrong, say so in the thread or tell a moderator.</p>
@@ -427,9 +431,13 @@ const retention = [
           bug list: tell us if you want your messages removed there too.
         </p>
         <h3>Changes</h3>
-        <p>When this text changes, we also post the change in #faq on the Discord server.</p>
+        <p>We list each change here. We used to post it in #faq on the Discord server too; that has stopped for now.</p>
         <p>
-          <strong>{assistantUpdated}:</strong> we deleted old backup copies and test copies of saved messages, and the testers'
+          <strong>{assistantUpdated}:</strong> the bot is called The Steward on our server. It also reads the new channel
+          #make-it-better. We added that answers to makers who work with us can go out without a person's check.
+        </p>
+        <p>
+          <strong>Dec 24, 2026:</strong> we deleted old backup copies and test copies of saved messages, and the testers'
           reports that were older than 30 days.
         </p>
       </article>
