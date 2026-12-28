@@ -11,8 +11,6 @@ date: 2026-12-28
 
 TAOM adds a lot that the base game does not have: roles for troops, careers, special resources, a war with two sides. The game itself explained very little of it. Now it has a window for that, the TAOM Guide.
 
-![The TAOM Guide open on the campaign map: a list of pages on the left, the page Beginning a Campaign on the right](./01_map.webp)
-
 ## What it did until now
 
 You had to ask. These are three questions that players really brought to our Discord server:
@@ -30,6 +28,8 @@ You had to ask. These are three questions that players really brought to our Dis
 ## What it does now
 
 **It opens in three places:** with a button in the main menu, and with a row in the pause menu, on the campaign map and in a battle. The game stays paused while you read.
+
+![The pause menu on the campaign map, with the row TAOM Guide below Return to the Game](./01_pause.webp)
 
 **It finds the page while you type.** The search reads the whole text of every page, not only the titles. Capital letters, spaces and hyphens do not matter. It also knows the words that players use: type "tired" and you get the page about stamina.
 
