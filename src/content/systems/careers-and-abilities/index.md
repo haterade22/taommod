@@ -2,14 +2,14 @@
 title: 'From the Forge: Careers and Their Abilities'
 order: 17
 track: 'Battle'
-status: design
-teaser: 'We are rebuilding the battle abilities of all 91 careers, and your answer can still change them.'
+status: testing
+teaser: 'Each of the 91 careers now has a battle ability of its own, and your answer can still change it.'
 header: ./header.webp
 date: 2026-12-25
 ---
-*From the Forge is our series on systems we are rebuilding: what a system did until now, what we did not like, and what we are making of it. Nothing of the new work on this page is in a build yet. The pictures are our drawings, not the game.*
+*From the Forge is our series on systems we are rebuilding: what a system did until now, what we did not like, and what we are making of it. The new work on this page is in the Tester Build since 28 December (v2.0.45). The pictures are our drawings, not the game.*
 
-Every career in TAOM has a battle ability on a key. You press it, and for a few seconds you and the friendly soldiers within 50 metres fight better. There are 91 careers, from the Ranger of Ithilien to the Olog-hai Warchief. We looked at all 91 abilities side by side, and we were not happy.
+Every career in TAOM has a battle ability on a key. There are 91 careers, from the Ranger of Ithilien to the Olog-hai Warchief. We looked at all 91 abilities side by side, and we were not happy.
 
 ## What it did until now
 
@@ -21,7 +21,7 @@ Under 91 careers there were only three effects:
 | **With the bow** | 15% more speed on foot, 20% more damage, a 20% faster draw |
 | **On horseback** | a mount that is 20% faster, a charge that hits 25% harder, 10% more damage |
 
-The ability is ready when the battle begins. It lasts 8 seconds (10 for the Olog-hai Warchief) and then rests for 30. This is how it works in every build you can play today. One career has a little more: in the Tester Build the Warden's ability also heals 15% of the hero's health.
+The ability is ready when the battle begins. It lasts 8 seconds (10 for the Olog-hai Warchief) and then rests for 30. This is how it still works in the Public Build and the Development Build. One career had a little more in the Tester Builds before v2.0.45: the Warden's ability also healed 15% of the hero's health.
 
 ## What we did not like
 
@@ -32,8 +32,6 @@ The ability is ready when the battle begins. It lasts 8 seconds (10 for the Olog
 
 ## What is being tested: you see it work
 
-This part is built and we are testing it. It is in no build yet.
-
 ![Seen from above: a wave runs out from the hero and shows how far the ability reaches](./01_wave.webp)
 
 When you use your ability, a wave runs out from your feet, as far as the ability reaches. Each soldier it strengthens then stands in a circle, until the ability ends. The round display of your ability then says how many men it reached.
@@ -42,29 +40,27 @@ The colour is that of your people: grey for Gondor, red for Mordor, green for Mi
 
 ![The same circles in the grey of Gondor, the red of Mordor and the green of Mirkwood](./02_colours.webp)
 
-## What is on the drawing board: an ability of its own for each career
+## What is being tested: an ability of its own for each career
 
-This part is a design. None of it is in the game yet, and that is why we ask you now.
+The abilities now differ in what they do, and not only in a number. Some hold a piece of ground. Some strike fear, heal, or hunt one marked enemy. Some end with a soldier's first blow, and some last longer with each kill.
 
-We want abilities that differ in what they do, and not only in a number. Some hold a piece of ground. Some strike fear, heal, or hunt one marked enemy. Some hide you until your first blow, break a charge, or last longer with each kill.
+Two of them:
 
-Two examples of what we have in mind:
+- **A captain of Osgiliath** marks a circle of ground, 15 metres in each direction. For 15 seconds his foot soldiers take less damage there, are not knocked down and do not flee, but only while they stand on it. So you choose the place before the enemy comes, and you must not chase him when he runs.
+- **An Uruk berserker** sends the foot soldiers within 20 metres into a rage. They hit harder and get hurt more easily, and each kill makes the rage last a second longer. So you use it when the lines meet, and you keep on killing.
 
-- **A captain of Osgiliath** marks a circle of ground. His men stand firm on it, but only while they stay there. So you choose the place before the enemy comes, and you must not chase him when he runs.
-- **An Uruk berserker** goes into a rage. His men hit harder and get hurt more easily, and each kill makes the rage last longer. So you use it when the lines meet, and you keep on killing.
+The career window says for each ability where it works, whom it reaches and how long it lasts.
 
-What stays the same in this design:
+What stayed the same:
 
-- **The strength stays near that of today.** We will measure each ability in simulated battles before it goes in, so that no career becomes the only right choice.
+- **The strength is near that of the old effects.** We measured the abilities in simulated battles, so that no career becomes the only right choice.
 - **Your points in the career tree keep counting.**
-- **An option brings the old effects back** for those who like them better.
-- **In a co-op game the old effects stay at first.**
+- **An option brings the old effects back** for those who like them better: A Career's Own Ability, in Mod Options.
+- **In a co-op game the old effects still play.**
 
-## What is still open
+## What we have not tried yet
 
-- Which idea belongs to which career?
-- Should an ability cost you something, for example that you stand still or take more damage?
-- Which choices in the career tree should be either this or that, with both of them good?
+We measured all 91 abilities in simulated battles, but we have played only a few of them in the game itself. If one feels much too weak or too strong, tell us which.
 
 ## Your turn
 
