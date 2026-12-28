@@ -23,7 +23,7 @@ In the base game a town belongs to whoever took it last. Nothing remembers whose
 
 **A title gives you something:**
 
-- The clans whose titles stand below yours pay you a share of what their lands bring, each day. It is 5 percent if you do not change it. You pay the clan above you in the same way.
+- The clans in your realm whose titles stand below yours pay you a share of what their lands bring, each day. It is 5 percent if you do not change it. You pay the clan above you in the same way.
 - With a duchy or a higher title you call your vassals to an army for half the influence.
 - When you rule, your realm takes the name of your highest title.
 
@@ -45,6 +45,8 @@ Greater titles cost more, and for a duchy or a realm you, your clan and your vas
 ## The empty throne
 
 ![The page of Gondor in the encyclopedia: the Kingdom of Gondor, held by right by nobody, with one claimant](./01_gondor.webp)
+
+*This picture and the one at the top are from the Tester Build.*
 
 Gondor's title starts without a holder. Denethor rules, but not by right. The heir of Isildur can take the crown up. If Aragorn is a companion in your clan while you serve Gondor, you can help him to it, for 2,500 influence.
 
