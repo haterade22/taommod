@@ -64,7 +64,7 @@ Do we need the full dump? Tick the box, and the launcher sends it in parts. We k
 _New since December 28, 2026._
 
 - The TAOM team, and AI services that help us: **Claude** (Anthropic), **Gemini** (Google) and **Grok** (xAI). **Codex** (OpenAI) and **Kimi** (Moonshot AI) can join them, but only after we have switched off the use of our texts for training there.
-- They read the cleaned text of your report and logs, to find the fault and to help us fix it. We use it for nothing else.
+- They read the cleaned text of your report and logs, to find the fault and to help us fix it. We use it for nothing else. Names of players in the game can still stand in a log.
 - Of these AI services, only Claude may read the crash dump, because the dump is not cleaned.
 - What an AI service reads is sent to the company behind it. That company's own privacy terms apply there, also on how long the text is kept and whether it is used to train its models.
 - This is for reports and logs that you send with the TAOM Launcher after this text went live. A report or a log that you attach in our Discord and ask for help with can be read by them too, but only after our own program has taken out your Windows user name, your PC name, Steam ids and IP addresses.
