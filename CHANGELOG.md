@@ -7,6 +7,8 @@ or mod data, patches (2.5.1) are small fixes.
 
 - Four "From the Forge" pages (the TAOM Guide, careers, the dwarves' attacks, the Seat of Seeing) say that their new
   work is in the Tester Build since 28 December. The page on careers describes the new abilities as they are now.
+- The road ahead shows Erebor's Field Ballista and the seven combos as "In testing", and says that the glowing Elvish
+  blades are in the Tester Build.
 
 ## [4.9.8] — 28 Dec 2026 — TAOM Launcher 2.2.26 on the Download page
 
