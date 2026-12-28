@@ -53,7 +53,7 @@ The career window says for each ability where it works, whom it reaches and how 
 
 What stayed the same:
 
-- **The strength is near that of the old effects.** We measured the abilities in simulated battles, so that no career becomes the only right choice.
+- **The strength is a little below that of the old effects for most careers.** We measured all 91 in simulated battles. None is more than a tenth stronger than the old effects, so that no career becomes the only right choice.
 - **Your points in the career tree keep counting.**
 - **An option brings the old effects back** for those who like them better: A Career's Own Ability, in Mod Options.
 - **In a co-op game the old effects still play.**
