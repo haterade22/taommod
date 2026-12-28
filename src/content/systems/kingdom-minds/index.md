@@ -2,12 +2,12 @@
 title: 'From the Forge: How Each Kingdom Thinks in Battle'
 order: 21
 track: 'Battle'
-status: design
+status: testing
 teaser: 'An army led by the computer now sees whether it is winning or losing, and each kingdom answers in its own way.'
 header: ./header.webp
 date: 2026-12-31
 ---
-*From the Forge is our series on systems we are rebuilding: what a system did until now, what we did not like, and what we are making of it. Kingdom Minds is built and we are testing it. It is in no build you can load yet. The pictures are from the game.*
+*From the Forge is our series on systems we are rebuilding: what a system did until now, what we did not like, and what we are making of it. Kingdom Minds is in the Tester Build since 28 December (v2.0.45). The pictures are from the game.*
 
 Each people in TAOM has its own battle plans: the shield wall of the dwarves, the archers of the elves in a ring, the orcs all together on foot, the riders of Rohan in front. What was missing came after that. Once an army had chosen its plan, it followed the plan to the end.
 

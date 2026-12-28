@@ -3,10 +3,15 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
-## [4.9.9] — 31 Dec 2026 — From the Forge: how each kingdom thinks in battle
+## [4.9.10] — 31 Dec 2026 — From the Forge: how each kingdom thinks in battle
 
 - A new page under Systems, also on the News page: why armies led by the computer now answer when they win or lose, how
   five kingdoms differ, a test battle told by the second, what our tests do not show, and the question we ask our players.
+
+## [4.9.9] — 28 Dec 2026 — What the Tester Build v2.0.45 holds
+
+- Four "From the Forge" pages (the TAOM Guide, careers, the dwarves' attacks, the Seat of Seeing) say that their new
+  work is in the Tester Build since 28 December. The page on careers describes the new abilities as they are now.
 
 ## [4.9.8] — 28 Dec 2026 — TAOM Launcher 2.2.26 on the Download page
 
