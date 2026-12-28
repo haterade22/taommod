@@ -3,6 +3,11 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.9.10] — 8 Jan 2027 — From the Forge: who holds a land by right
+
+- A new page under Systems, also on the News page: why a land has a title apart from its owner, what a title gives, what
+  it takes to win one, the empty throne of Gondor and the mistake we made there, and the question we ask our players.
+
 ## [4.9.9] — 3 Jan 2027 — From the Forge: events in the streets of a town
 
 - A new page under Systems, also on the News page: why a town was the same menu on every visit, how the new events come,
