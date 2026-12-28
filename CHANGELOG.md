@@ -3,6 +3,11 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.9.7] — 28 Dec 2026 — From the Forge: the guide inside the game
+
+- A new page under Systems, also on the News page: why the game explained so little until now, how the TAOM Guide opens
+  and searches, what we have not tried yet, and the question we ask our players.
+
 ## [4.9.6] — 27 Dec 2026 — Bot page: TAOM Assistant is called The Steward on our server
 
 - The notice of our reader bot says that The Steward and TAOM Assistant are the same bot, names the new channel
