@@ -3,6 +3,11 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.9.12] — 28 Dec 2026 — Two pictures of our reader bot
+
+- Two pictures for Discord's review of TAOM Assistant: one of its answers to a bug report, with the tester's name
+  covered, and its public notice. No page changed.
+
 ## [4.9.11] — 28 Dec 2026 — The bot page says which bot each promise is about
 
 - The page describes two bots, and one sentence on AI training could be read as if it covered both. It now names The
