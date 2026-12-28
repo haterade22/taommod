@@ -3,6 +3,11 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.9.10] — 28 Dec 2026 — What the Tester Build v2.0.45 holds
+
+- Four "From the Forge" pages (the TAOM Guide, careers, the dwarves' attacks, the Seat of Seeing) say that their new
+  work is in the Tester Build since 28 December. The page on careers describes the new abilities as they are now.
+
 ## [4.9.9] — 28 Dec 2026 — Who reads a crash report
 
 - The page about crash reports names the AI services that can read the cleaned text of a report or a log, what for, and
