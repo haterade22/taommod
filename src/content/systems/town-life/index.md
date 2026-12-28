@@ -2,12 +2,12 @@
 title: 'From the Forge: Something Is Going On in the Street'
 order: 22
 track: 'War and campaign'
-status: design
+status: testing
 teaser: 'Some visits to a town now bring a short story and a choice, and you see what each answer costs before you pick.'
 header: ./header.webp
 date: 2027-01-03
 ---
-*From the Forge is our series on systems we are rebuilding: what a system did until now, what we did not like, and what we are making of it. The events in towns are built and we are testing them. They are in no build you can load yet. The pictures are from the game.*
+*From the Forge is our series on systems we are rebuilding: what a system did until now, what we did not like, and what we are making of it. The events in towns are in the Tester Build since 28 December (v2.0.45). The pictures are from the game.*
 
 You ride into a town to sell, to recruit, to rest. Until now that was all that waited for you there: the same menu, on the first visit and on the twentieth.
 

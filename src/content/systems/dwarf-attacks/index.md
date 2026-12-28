@@ -2,12 +2,12 @@
 title: 'From the Forge: Head Butts and Drop Kicks of the Dwarves'
 order: 19
 track: 'Battle'
-status: design
+status: testing
 teaser: 'A dwarf can still drop-kick an orc. A whole line of them no longer does it at once.'
 header: ./header.webp
 date: 2026-12-26
 ---
-*From the Forge is our series on systems we are rebuilding: what a system did until now, what we did not like, and what we are making of it. The two attacks are in every build today. The changes on this page are built and we are testing them; they are in no build yet. The pictures are from the game.*
+*From the Forge is our series on systems we are rebuilding: what a system did until now, what we did not like, and what we are making of it. The two attacks are in every build today. The changes on this page are in the Tester Build since 28 December (v2.0.45). The pictures are from the game.*
 
 Dwarves in TAOM have two attacks that no other people has. A dwarf who stands right in front of an enemy may butt him with his helmet. A dwarf who is a few steps away may jump at him with both boots first.
 
