@@ -32,4 +32,9 @@ describe('who reads a crash report', () => {
     expect(botPage).toContain('Gemini, made by Google, and Grok, made by xAI');
     expect(botPage).toContain('/systems/crash-reports/#who-reads-your-report');
   });
+
+  it('the promise on training names the bot it is about, because the page describes two', () => {
+    expect(botPage).toContain('The data of The Great Eye is never sold, used for advertising, used to train AI models');
+    expect(botPage).toContain('These are two different bots with different rules.');
+  });
 });
