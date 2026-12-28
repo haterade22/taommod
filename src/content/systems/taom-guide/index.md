@@ -37,7 +37,7 @@ You had to ask. These are three questions that players really brought to our Dis
 
 **One page leads to the next.** A blue name in a text is a link. The page about the shield wall takes you to drained morale and to the roles of foot soldiers.
 
-**It keeps growing.** When we wrote about it on Discord on 26 December, it had about 50 pages. Two days later it has 104, from your first choices in a new campaign to playing with others.
+**It keeps growing.** When we wrote about it on Discord on 26 December, it had about 50 pages. In the Tester Build v2.0.45 it has 93, from your first choices in a new campaign to playing with others. More are written for the next build.
 
 ## An example
 
