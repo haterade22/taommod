@@ -3,10 +3,17 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
-## [4.9.10] — 28 Dec 2026 — The bot page says which bot each promise is about
+## [4.9.11] — 28 Dec 2026 — The bot page says which bot each promise is about
 
 - The page describes two bots, and one sentence on AI training could be read as if it covered both. It now names The
   Great Eye, and the top of the page says how the two differ. No promise changed.
+
+## [4.9.10] — 28 Dec 2026 — What the Tester Build v2.0.45 holds
+
+- Four "From the Forge" pages (the TAOM Guide, careers, the dwarves' attacks, the Seat of Seeing) say that their new
+  work is in the Tester Build since 28 December. The page on careers describes the new abilities as they are now.
+- The road ahead shows Erebor's Field Ballista and the seven combos as "In testing", and says that the glowing Elvish
+  blades are in the Tester Build.
 
 ## [4.9.9] — 28 Dec 2026 — Who reads a crash report
 

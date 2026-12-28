@@ -2,12 +2,12 @@
 title: 'From the Forge: The Guide Inside the Game'
 order: 20
 track: 'Tools'
-status: design
+status: testing
 teaser: 'What does this do? TAOM now answers in the game itself: open the guide, type a word, read the page.'
 header: ./header.webp
 date: 2026-12-28
 ---
-*From the Forge is our series on systems we are rebuilding: what a system did until now, what we did not like, and what we are making of it. On 28 December the guide is built and we are testing it. It is in no build you can load yet. The pictures are from the game.*
+*From the Forge is our series on systems we are rebuilding: what a system did until now, what we did not like, and what we are making of it. The guide is in the Tester Build since 28 December (v2.0.45). The pictures are from the game.*
 
 TAOM adds a lot that the base game does not have: roles for troops, careers, special resources, a war with two sides. The game itself explained very little of it. Now it has a window for that, the TAOM Guide.
 
@@ -37,7 +37,7 @@ You had to ask. These are three questions that players really brought to our Dis
 
 **One page leads to the next.** A blue name in a text is a link. The page about the shield wall takes you to drained morale and to the roles of foot soldiers.
 
-**It keeps growing.** When we wrote about it on Discord on 26 December, it had about 50 pages. Two days later it has 104, from your first choices in a new campaign to playing with others.
+**It keeps growing.** When we wrote about it on Discord on 26 December, it had about 50 pages. In the Tester Build v2.0.45 it has 93, from your first choices in a new campaign to playing with others. More are written for the next build.
 
 ## An example
 
