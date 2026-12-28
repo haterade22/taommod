@@ -1,5 +1,6 @@
 ---
 import Topbar from '../components/Topbar.astro';
+import launcher from '../data/launcher.json';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const loadOrder: { name: string; meta?: string; note?: string; highlight?: boolean; sub?: boolean }[] = [
@@ -19,21 +20,6 @@ const loadOrder: { name: string; meta?: string; note?: string; highlight?: boole
   { name: 'TAOM_Map' },
   { name: 'TAOM', highlight: true },
 ];
-
-// The TAOM Launcher release on dl.taommod.com. Values from dl.taommod.com/launcher/{platform}/manifest.json.
-const launcher = {
-  version: '2.2.25',
-  windows: {
-    file: 'LOTRAOM.Launcher.exe',
-    url: 'https://dl.taommod.com/launcher/windows/2.2.25/LOTRAOM.Launcher.exe',
-    sha256: '2e3c5fbef4dedb34360cab7029b971faa67a5d22dfa00e64a84a6972ae47694f',
-  },
-  linux: {
-    file: 'LOTRAOM.Launcher',
-    url: 'https://dl.taommod.com/launcher/linux/2.2.25/LOTRAOM.Launcher',
-    sha256: '098629120c0a4e2e3386f0468ed0ab6ac424fa8f2affc3bd7e83de3eb00cbfc1',
-  },
-};
 
 const finalChecks = [
   'Bannerlord is on 1.5.7 (Betas set to None).',
