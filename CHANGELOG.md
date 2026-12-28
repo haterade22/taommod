@@ -3,6 +3,11 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.9.9] — 28 Dec 2026 — What the Tester Build v2.0.45 holds
+
+- Four "From the Forge" pages (the TAOM Guide, careers, the dwarves' attacks, the Seat of Seeing) say that their new
+  work is in the Tester Build since 28 December. The page on careers describes the new abilities as they are now.
+
 ## [4.9.8] — 28 Dec 2026 — TAOM Launcher 2.2.26 on the Download page
 
 - The Download page links the TAOM Launcher 2.2.26 for Windows and Linux, with the SHA-256 of each file.

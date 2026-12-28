@@ -53,7 +53,7 @@ Two things to know before you try it:
 ## What does not work yet
 
 - **In a co-op game** you can rise, look around and use the order panel. The orders with the mouse, the time and taking over a soldier work only in single player.
-- **In the direct attack on a hideout** the time keys do nothing in the builds of today. We have repaired that, and the repair is in no build yet.
+- **In the direct attack on a hideout** the time keys do nothing in the Public Build and the Development Build. In the Tester Build they work since 28 December (v2.0.45).
 
 ## Your turn
 
