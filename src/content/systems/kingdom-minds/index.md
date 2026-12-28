@@ -28,7 +28,7 @@ Each people in TAOM has its own battle plans: the shield wall of the dwarves, th
 | **Gondor** | when it is 6 points ahead | stops and closes its ranks, 14 points behind |
 | **Erebor** | when it is 3 points ahead | notices after 3 seconds, 8 points behind, and closes its ranks |
 | **Gundabad** | when it is 2 points ahead | notices only after 12 seconds, 20 points behind, stops once, then attacks again |
-| **Mordor** | after 30 seconds of waiting, whatever the odds | closes up for about 15 seconds and sends the next wave |
+| **Mordor** | after 30 seconds of waiting; a small orc army holds back longer | closes up for about 15 seconds and sends the next wave |
 | **Rohan** | when it is 5 points ahead | attacks |
 
 Some kingdoms have more reasons to attack than the table shows. Many also attack when they have enough men more than you.
@@ -58,9 +58,9 @@ You can use this. Gundabad is too proud to see that it is losing, so hold your l
 - **Fewer battles stand still.** The same 26 battles with Kingdom Minds: 3 stood still at the end, not 9.
 - **Armies do not win more often with it.** In 23 of the 26 battles the same side was ahead with it and without it. It makes a kingdom fight differently, not better.
 - **Not every change comes in time.** When Erebor and Gundabad met in equal numbers, both armies changed what they did in only 3 of 10 battles. An army that notices when half its men are down has few left to answer with.
-- **We have not seen it in a battle of a co-op game.**
+- **We have not seen it in a battle of a co-op game,** and we have not yet seen a small orc army of Mordor hold back.
 
-To switch it off: Mod Options, Battle Tactics, Kingdom Minds.
+To switch it off: Mod Options, Battle Tactics, Culture Doctrine, Kingdom Minds.
 
 ## Your turn
 
