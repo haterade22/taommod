@@ -3,6 +3,13 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.9.9] — 28 Dec 2026 — Who reads a crash report
+
+- The page about crash reports names the AI services that can read the cleaned text of a report or a log, what for, and
+  what stays with the team and Claude: the crash dump, older reports, reports from the co-op tools and the text of
+  Discord messages.
+- The notice of our reader bot says the same about reports and logs attached in Discord, and links to that part.
+
 ## [4.9.8] — 28 Dec 2026 — TAOM Launcher 2.2.26 on the Download page
 
 - The Download page links the TAOM Launcher 2.2.26 for Windows and Linux, with the SHA-256 of each file.

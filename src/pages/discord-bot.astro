@@ -8,7 +8,7 @@ const termsUpdated = 'Oct 17, 2026';
 const privacyUpdated = 'Nov 11, 2026';
 // TAOM Assistant (#taom-assistant): the reader bot's notice, the only public copy of the text.
 const assistantCorrected = 'Dec 23, 2026';
-const assistantUpdated = 'Dec 27, 2026';
+const assistantUpdated = 'Dec 28, 2026';
 const privacyEmail = 'thegreateyeprivacy@gmail.com';
 // Permanent invite to the TAOM appeals server (banned members join it to get an Appeal button from the bot).
 const appealServer = 'https://discord.gg/3a8vcVK4VW';
@@ -406,7 +406,15 @@ const retention = [
           that, the messages it reads are sent to Anthropic. <a href="https://www.anthropic.com/legal/privacy"
             >Anthropic's own privacy terms</a
           > apply to them there, also on how long they are kept and whether they are used to train its models. Our rules do
-          not allow giving your messages to any other AI service.
+          not allow giving the text of your messages to any other AI service.
+        </p>
+        <p>
+          A crash report or a log is different. If you attach one and ask for help, other AI services can read it too,
+          to help us find the fault: Gemini, made by Google, and Grok, made by xAI. This is for files you attach after
+          December 28, 2026, and only after our own program has taken out your Windows user name, your PC name, Steam
+          ids and IP addresses. A crash dump goes to Claude only. The page <a
+            href="/systems/crash-reports/#who-reads-your-report">Who reads your report</a
+          > says more, also about reports that you send with the TAOM Launcher.
         </p>
         <h3>Who writes the posts and replies</h3>
         <p>
@@ -433,8 +441,12 @@ const retention = [
         <h3>Changes</h3>
         <p>We list each change here. We used to post it in #faq on the Discord server too; that has stopped for now.</p>
         <p>
-          <strong>{assistantUpdated}:</strong> the bot is called The Steward on our server. It also reads the new channel
-          #make-it-better. We added that answers to makers who work with us can go out without a person's check.
+          <strong>{assistantUpdated}:</strong> a crash report or a log that you attach and ask for help with can now be read
+          by more AI services than Claude, after we have cleaned it. The text of your messages still goes to Claude only.
+        </p>
+        <p>
+          <strong>Dec 27, 2026:</strong> the bot is called The Steward on our server. It also reads the new channel #make-it-better.
+          We added that answers to makers who work with us can go out without a person's check.
         </p>
         <p>
           <strong>Dec 24, 2026:</strong> we deleted old backup copies and test copies of saved messages, and the testers'
