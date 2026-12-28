@@ -3,6 +3,10 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.9.8] — 28 Dec 2026 — TAOM Launcher 2.2.26 on the Download page
+
+- The Download page links the TAOM Launcher 2.2.26 for Windows and Linux, with the SHA-256 of each file.
+
 ## [4.9.7] — 28 Dec 2026 — From the Forge: the guide inside the game
 
 - A new page under Systems, also on the News page: why the game explained so little until now, how the TAOM Guide opens
