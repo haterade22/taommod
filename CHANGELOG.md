@@ -8,7 +8,8 @@ or mod data, patches (2.5.1) are small fixes.
 - The Download page no longer shows the install video of November. It was made for Bannerlord 1.5.6 and copies the files
   by hand; today the TAOM Launcher installs the mod for Bannerlord 1.5.7. The written steps on the page show
   today's way.
-- The cookie policy no longer names that video.
+- The cookie policy no longer names that video, and says when the armour videos on the Armoury page load.
+- The Community page no longer promises install guides on YouTube.
 
 ## [4.9.12] — 28 Dec 2026 — Two pictures of our reader bot
 
