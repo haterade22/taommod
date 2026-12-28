@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Topbar from '../components/Topbar.astro';
 import galleryDates from '../data/gallery-dates.json';
+import { PEOPLES, peoplePicture } from '../data/peoples';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { parseGalleryCaption } from '../lib/gallery-caption';
 
@@ -256,9 +257,44 @@ const galleryItems: GalleryItem[] = readdirSync(galleryDirectory, { withFileType
         <p class="intro-copy">Screenshots and artwork from the mod.</p>
       </section>
 
+      <section class="peoples" aria-labelledby="peoples-title">
+        <h2 id="peoples-title">Peoples of Middle-earth</h2>
+        <p class="peoples-copy">Three soldiers of each, rendered from the models you meet in the game.</p>
+        <ul class="peoples-grid">
+          {
+            PEOPLES.map((people, index) => (
+              <li>
+                <figure>
+                  <a href={peoplePicture(people)} target="_blank" rel="noopener">
+                    <img
+                      src={peoplePicture(people, 960)}
+                      srcset={`${peoplePicture(people, 960)} 960w, ${peoplePicture(people)} 1920w`}
+                      sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 27rem"
+                      alt={people.alt}
+                      loading={index < 3 ? 'eager' : 'lazy'}
+                      fetchpriority={index === 0 ? 'high' : undefined}
+                      decoding="async"
+                      width="1920"
+                      height="1080"
+                    />
+                  </a>
+                  <figcaption>
+                    <span class="gallery-title">{people.name}</span>
+                    <a class="peoples-link" href={`/factions/${people.faction}/`}>
+                      Troops and lords
+                    </a>
+                  </figcaption>
+                </figure>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <h2 class="gallery-heading">Screenshots and artwork</h2>
       <section class="gallery-grid" aria-label="TAOM gallery">
         {
-          galleryItems.map((item, index) => (
+          galleryItems.map((item) => (
             <article class:list={['gallery-card', `gallery-card-${item.orientation}`, `gallery-card-${item.kind}`]}>
               <figure>
                 <div class="gallery-media">
@@ -267,8 +303,7 @@ const galleryItems: GalleryItem[] = readdirSync(galleryDirectory, { withFileType
                       <img
                         src={item.thumbHref}
                         alt={item.alt}
-                        loading={index < 3 ? 'eager' : 'lazy'}
-                        fetchpriority={index === 0 ? 'high' : undefined}
+                        loading="lazy"
                         decoding="async"
                         width={item.width}
                         height={item.height}
@@ -364,6 +399,65 @@ const galleryItems: GalleryItem[] = readdirSync(galleryDirectory, { withFileType
     color: var(--text-2);
   }
 
+  .peoples h2,
+  .gallery-heading {
+    margin: 0;
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    font-weight: 500;
+    color: var(--text-1);
+  }
+
+  .gallery-heading {
+    margin: 3rem 0 1.25rem;
+  }
+
+  .peoples-copy {
+    margin: 0.5rem 0 1.25rem;
+    color: var(--text-2);
+  }
+
+  .peoples-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .peoples-grid figure {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
+    background: var(--surface-card);
+    transition: border-color 180ms ease;
+  }
+
+  .peoples-grid figure:hover {
+    border-color: var(--hairline-gold);
+  }
+
+  .peoples-grid img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .peoples-grid figcaption {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 0.85rem 0.8rem;
+  }
+
+  .peoples-link {
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
   .gallery-grid {
     column-width: 30rem;
     column-gap: 1.25rem;
@@ -457,6 +551,12 @@ const galleryItems: GalleryItem[] = readdirSync(galleryDirectory, { withFileType
     white-space: nowrap;
   }
 
+  @media (max-width: 1100px) {
+    .peoples-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
   @media (max-width: 980px) {
     .gallery-grid {
       column-width: 22rem;
@@ -478,6 +578,10 @@ const galleryItems: GalleryItem[] = readdirSync(galleryDirectory, { withFileType
 
     .gallery-grid {
       columns: 1;
+    }
+
+    .peoples-grid {
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .gallery-card figcaption {
