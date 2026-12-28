@@ -90,31 +90,7 @@ const finalChecks = [
         </div>
       </section>
 
-      <section class="section-grid section-grid-two section-grid-video" id="install-video">
-        <article class="content-card content-card-large video-card">
-          <h2>Follow the setup step by step</h2>
-          <p class="lead-copy">Every step of the install, shown on video.</p>
-          <div class="video-frame">
-            <!-- Nothing loads from YouTube until play is pressed; then the privacy-enhanced (no-cookie) player replaces the button. -->
-            <button
-              class="install-video video-facade"
-              type="button"
-              data-youtube-id="pMM9Hr0OFFk"
-              aria-label="Play the TAOM install video (loads from YouTube)"
-            >
-              <span class="video-facade-play" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg
-                >
-              </span>
-              <span class="video-facade-title">TAOM: How to Install</span>
-              <span class="video-facade-note">Plays from YouTube</span>
-            </button>
-          </div>
-          <p class="video-link">
-            <a href="https://www.youtube.com/watch?v=pMM9Hr0OFFk" target="_blank" rel="noopener">Watch on YouTube</a>
-          </p>
-        </article>
-
+      <section class="section-grid section-grid-single">
         <article class="content-card content-card-large plain-section" id="download-options">
           <h2>2. Download TAOM</h2>
           <div class="stack-list">
@@ -402,34 +378,6 @@ const finalChecks = [
   </div>
 </BaseLayout>
 
-<script is:inline>
-  (() => {
-    // Swap the play button for the privacy-enhanced YouTube player only when it is pressed.
-    const bindVideoFacades = () => {
-      document.querySelectorAll('.video-facade[data-youtube-id]').forEach((button) => {
-        if (button.dataset.bound) return;
-        button.dataset.bound = '1';
-        button.addEventListener('click', () => {
-          const iframe = document.createElement('iframe');
-          iframe.className = 'install-video video-embed';
-          iframe.src = `https://www.youtube-nocookie.com/embed/${button.dataset.youtubeId}?autoplay=1`;
-          iframe.title = 'TAOM: How to Install';
-          iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-          iframe.allowFullscreen = true;
-          button.replaceWith(iframe);
-        });
-      });
-    };
-
-    if (!window.__taomDownloadVideoBound) {
-      window.__taomDownloadVideoBound = true;
-      document.addEventListener('astro:page-load', bindVideoFacades);
-    }
-
-    bindVideoFacades();
-  })();
-</script>
-
 <style>
   .hash {
     overflow-wrap: anywhere;
@@ -660,11 +608,6 @@ const finalChecks = [
     background: none;
   }
 
-  .section-grid-video {
-    align-items: start;
-    grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 0.8fr);
-  }
-
   .content-card p {
     margin: 0.85rem 0 0;
     line-height: 1.65;
@@ -681,98 +624,6 @@ const finalChecks = [
 
   .button-row {
     margin-top: 1.25rem;
-  }
-
-  .video-card {
-    display: grid;
-    gap: 1rem;
-  }
-
-  .video-frame {
-    margin-top: 0.35rem;
-    overflow: hidden;
-    border: 1px solid var(--hairline);
-    background: rgba(11, 9, 8, 0.97);
-    max-height: 42rem;
-  }
-
-  /* The play button and the YouTube player that replaces it share one 16:9 box.
-     :global because the player is added by the script and carries no scoped attribute. */
-  .video-frame :global(.install-video) {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-height: 42rem;
-    aspect-ratio: 16 / 9;
-    border: 0;
-    background: #050404;
-  }
-
-  .video-facade {
-    display: grid;
-    place-content: center;
-    justify-items: center;
-    gap: 0.75rem;
-    padding: 1rem;
-    font: inherit;
-    color: var(--text-1);
-    background:
-      linear-gradient(180deg, rgba(12, 9, 8, 0.58), rgba(8, 7, 7, 0.84)),
-      url('/images/installinstructions-poster.webp') center / cover no-repeat,
-      var(--surface-deep);
-    cursor: pointer;
-    transition: background 180ms ease;
-  }
-
-  .video-facade-play {
-    display: grid;
-    place-items: center;
-    width: 4.5rem;
-    height: 4.5rem;
-    padding-left: 0.2rem;
-    border-radius: 50%;
-    border: 1px solid var(--accent);
-    background: var(--accent);
-    color: #15120b;
-    transition:
-      background 180ms ease,
-      border-color 180ms ease;
-  }
-
-  .video-facade-title {
-    font-family: 'Cinzel', 'Times New Roman', serif;
-    font-size: clamp(1.1rem, 2vw, 1.5rem);
-    font-weight: 600;
-    letter-spacing: 0.02em;
-  }
-
-  .video-facade-note {
-    color: var(--text-2);
-    font-size: 0.85rem;
-  }
-
-  .video-facade:hover,
-  .video-facade:focus-visible {
-    background:
-      linear-gradient(180deg, rgba(12, 9, 8, 0.44), rgba(8, 7, 7, 0.74)),
-      url('/images/installinstructions-poster.webp') center / cover no-repeat,
-      var(--surface-raised);
-  }
-
-  .video-facade:hover .video-facade-play,
-  .video-facade:focus-visible .video-facade-play {
-    border-color: var(--accent-hover);
-    background: var(--accent-hover);
-  }
-
-  .video-facade:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: -2px;
-  }
-
-  .content-card p.video-link {
-    margin: 0;
-    font-size: 0.9rem;
   }
 
   .warning-box {
@@ -1014,8 +865,7 @@ const finalChecks = [
 
   @media (max-width: 1180px) {
     .hero-panel,
-    .section-grid-two,
-    .section-grid-video {
+    .section-grid-two {
       grid-template-columns: 1fr;
     }
   }
