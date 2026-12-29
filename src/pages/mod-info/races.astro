@@ -46,8 +46,7 @@ const playableRaces: EntryCard[] = [
   {
     name: 'Elf',
     family: 'free',
-    status: 'wip',
-    tags: [{ label: 'WIP', kind: 'status', tone: 'wip' }],
+    status: 'current',
     text: 'The standard Elven race found across all Elven realms. Elves are agile, disciplined, and long-lived, excelling in archery.',
   },
   {
@@ -111,11 +110,8 @@ const factionBreeds: EntryCard[] = [
   {
     name: 'Snow Orc',
     family: 'shadow',
-    status: 'planned',
-    tags: [
-      { label: 'Gundabad', kind: 'faction' },
-      { label: 'Planned', kind: 'status', tone: 'planned' },
-    ],
+    status: 'current',
+    tags: [{ label: 'Gundabad', kind: 'faction' }],
     text: 'A cold-adapted Orc strain native to high mountain regions. Snow Orcs focus on endurance, resilience, and survival in extreme climates.',
   },
   {
@@ -181,8 +177,7 @@ const creatureSections: EntrySection[] = [
       {
         name: 'Hill Troll',
         family: 'creature',
-        status: 'planned',
-        tags: [{ label: 'Planned', kind: 'status', tone: 'planned' }],
+        status: 'current',
         text: 'Leaner and faster Trolls commonly found in hilly and forested regions. Less armored but more aggressive.',
       },
       {
@@ -195,8 +190,7 @@ const creatureSections: EntrySection[] = [
       {
         name: 'Cave Troll',
         family: 'creature',
-        status: 'wip',
-        tags: [{ label: 'WIP', kind: 'status', tone: 'wip' }],
+        status: 'current',
         text: 'Massive Trolls bred or captured for underground warfare and siege assaults.',
       },
       {
@@ -220,30 +214,26 @@ const creatureSections: EntrySection[] = [
       {
         name: 'Fell Warg',
         family: 'creature',
-        status: 'wip',
-        tags: [{ label: 'WIP', kind: 'status', tone: 'wip' }],
+        status: 'current',
         text: 'Larger, more vicious Wargs found in the wild or corrupted regions. Less disciplined but extremely aggressive.',
       },
       {
         name: 'Forest Spider',
         family: 'creature',
-        status: 'wip',
-        tags: [{ label: 'WIP', kind: 'status', tone: 'wip' }],
+        status: 'current',
         text: 'Giant spiders native to dense forests. Effective ambush predators.',
       },
       {
         name: 'Mountain Spider',
         family: 'creature',
-        status: 'wip',
-        tags: [{ label: 'WIP', kind: 'status', tone: 'wip' }],
+        status: 'current',
         text: 'Larger and more heavily armored spiders adapted to rocky terrain and highlands.',
       },
       {
         name: 'Spider Brood-Mother',
         family: 'creature',
-        status: 'wip',
-        tags: [{ label: 'WIP', kind: 'status', tone: 'wip' }],
-        text: 'Enormous spiders capable of spawning or commanding lesser spiders. Rare terror units.',
+        status: 'current',
+        text: 'Enormous pale spiders that lead a brood of lesser ones. Rare terror units.',
       },
     ],
   },
@@ -253,29 +243,38 @@ const creatureSections: EntrySection[] = [
       {
         name: 'War Elephants',
         family: 'creature',
-        status: 'wip',
-        tags: [{ label: 'WIP', kind: 'status', tone: 'wip' }],
+        status: 'current',
         text: 'Armored elephants equipped with platforms for archers or spear troops. They are used mainly by Harad.',
       },
       {
         name: 'Oliphaunts',
         family: 'creature',
-        status: 'wip',
-        tags: [{ label: 'WIP', kind: 'status', tone: 'wip' }],
+        status: 'current',
         text: 'Colossal beasts of war used primarily for terror and huge effect on the battlefield.',
       },
       {
         name: 'Chariots',
         family: 'creature',
-        status: 'planned',
-        tags: [{ label: 'Planned', kind: 'status', tone: 'planned' }],
-        text: 'Fast, high-impact units designed for open terrain and shock warfare. Multiple factions may field unique chariot variants, including Khand, Rhun, Harad, Erebor, some Elven factions, and some Orc factions.',
+        status: 'current',
+        text: 'Fast, high-impact units designed for open terrain and shock warfare. The Wainriders of Rhun field them now. Other factions may field their own variants, including Khand, Harad, Erebor, some Elven factions, and some Orc factions.',
       },
     ],
   },
 ];
 
-const currentPlayableCount = playableRaces.filter((race) => race.status === 'current').length;
+// Every Orc breed a new character can choose: `races` in the mod's charactercreation/cultures.json. Snaga and Snow Orc
+// are troops only.
+const playableOrcBreeds = [
+  'Goblin',
+  'Orc',
+  'Black Uruk',
+  'Uruk-Hai',
+  'Uruk-Hai Berserker',
+  'Pale Uruk',
+  'Guldur Uruks',
+];
+const currentPlayableCount =
+  playableRaces.filter((race) => race.status === 'current').length + playableOrcBreeds.length;
 const plannedPlayableCount = playableRaces.filter((race) => race.status === 'planned').length;
 const orcBreedCount = genericOrcs.length + factionBreeds.length;
 const creatureCount = creatureSections.reduce((sum, section) => sum + section.cards.length, 0);
@@ -283,7 +282,7 @@ const creatureCount = creatureSections.reduce((sum, section) => sum + section.ca
 
 <BaseLayout
   title="Races & Creatures"
-  description="Playable races, orc breeds, and planned creatures for Tales From the Age of Men"
+  description="Playable races, orc breeds, and creatures of Tales From the Age of Men"
   hideNav={true}
   hideFooter={true}
   bodyClass="taom-races-body"
@@ -331,8 +330,8 @@ const creatureCount = creatureSections.reduce((sum, section) => sum + section.ca
               <p>Shared Orc stock plus faction-specific breeds shaped by region, breeding, and battlefield purpose.</p>
             </article>
             <article class="taxonomy-card is-creature">
-              <h3>Creature Pipeline</h3>
-              <p>WIP and planned monsters, mounts, and war assets intended to deepen faction flavor over time.</p>
+              <h3>Creatures</h3>
+              <p>Monsters, mounts, and war beasts. A tag marks the ones that are still planned or in the works.</p>
             </article>
           </div>
         </article>
@@ -351,7 +350,7 @@ const creatureCount = creatureSections.reduce((sum, section) => sum + section.ca
           <div class="status-list">
             <div class="status-row">
               <span class="meta-pill is-current">Current</span>
-              <p>Established concepts already represented as part of the core race or creature plan.</p>
+              <p>In the Public Build now. An entry with no Planned or WIP tag is current.</p>
             </div>
             <div class="status-row">
               <span class="meta-pill is-planned">Planned</span>
@@ -473,11 +472,11 @@ const creatureCount = creatureSections.reduce((sum, section) => sum + section.ca
       <section class="section-block">
         <div class="section-heading">
           <div>
-            <h2>Planned Creatures</h2>
+            <h2>Creatures</h2>
           </div>
           <p class="section-copy">
-            Large units, mounts, war beasts, and battlefield assets intended to expand tactical variety and faction
-            flavor without becoming universal across every realm.
+            Large units, mounts, war beasts, and battlefield assets that expand tactical variety and faction flavor
+            without becoming universal across every realm.
           </p>
         </div>
 
