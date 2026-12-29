@@ -3,6 +3,18 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.10.2] — 29 Dec 2026 — Facts set right
+
+- Races & Creatures: Elves, Snow Orcs, Hill and Cave Trolls, Fell Wargs, the spiders, war elephants, Oliphaunts and
+  chariots are in the Public Build, so they no longer carry a Planned or WIP tag. You can play 10 races now.
+- Troubleshooting: the Public Build comes in thirteen languages, Helm’s Deep has music of its own, and the switch for
+  the AI’s campaign planning is under Mod Options, TAOM.
+- Recruitment: the old percentages were a plan. The page now shows what Dol Amroth and Gondor’s other towns really give.
+- The balance pages say when their figures were worked out and where today’s numbers are, and the lines about troops
+  that exist by now are corrected.
+- Features: the price tables show the name of every troop and realm instead of internal names.
+- The launcher letter names the words you see today above the Switch button.
+
 ## [4.10.0] — 28 Dec 2026 — Peoples of Middle-earth in the gallery
 
 - The gallery opens with nine new group pictures: Gondor's Ithil Guard, Rohan, Lothlórien, Erebor, Rhûn, Mordor,

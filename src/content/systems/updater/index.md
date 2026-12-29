@@ -35,7 +35,7 @@ New to TAOM, or helping a friend? Here is every step, one click at a time. The n
 3. The launcher says **Admin Privileges Needed**. Click **Restart as administrator**.
 4. Windows asks if this app may make changes to your PC. Check the line **Verified publisher: Michael Williams**, then click **Yes**. Another name? Click **No** and tell us in the TAOM Discord.
 5. Everyone can play the Public Build. With development access you can also play the Development Build: click the gear at the top right, click **Link Discord Account**, and sign in to Discord in your browser.
-6. When you see **You have development access!**, click **Switch**.
+6. When you see **Thank you for supporting TAOM**, click **Switch**. The picture below still shows the older words, “You have development access!”; the button is the same.
 7. Click **Download Update**. The first time, this button installs TAOM. Wait until you see **Update Complete**.
 
 ![start](./03_get_started.webp)
