@@ -58,22 +58,43 @@ const xml = new XMLParser({
 });
 
 // Creatures that live outside the troop files the site reads.
-const NAME_OVERRIDES: Record<string, string> = {
+export const NAME_OVERRIDES: Record<string, string> = {
   taom_spider_creature: 'Giant Spider',
   cave_troll: 'Cave Troll',
   hill_troll: 'Hill Troll',
   taom_spider_rider_brown: 'Brown Spider Rider',
   taom_spider_rider_pale: 'Pale Spider Rider',
   arthedain_kings_guard: "Arthedain King's Guard",
+  // Troops of the newer build in the price tables that the site's troop files (the Public Build) do not hold yet.
+  gundabad_mountain_troll: '[Gundabad] Mountain Troll',
+  ironpass_ram_chariot: '[Ironpass] Ram Chariot',
+  ironpass_war_chariot: '[Ironpass] War Chariot',
+  ironpass_steel_chariot: '[Ironpass] Steel Chariot',
+  mirkwood_nb_palace_guard: '[Mirkwood] Royal Palace Guard',
+  mirkwood_nb_palace_marksman: '[Mirkwood] Palace Marksman',
+  mirkwood_nb_palace_knight: '[Mirkwood] Palace Knight',
+  mirkwood_lg_ambusher: '[Lasgalen] Ambusher',
+  mirkwood_lg_greenwood_shade: '[Lasgalen] Greenwood Shade',
+  mirkwood_lg_wildrider: '[Lasgalen] Wildrider',
+  mirkwood_ed_grey_guard: '[Emyn Duir] Grey Guard',
+  mirkwood_ed_shadowbow: '[Emyn Duir] Shadowbow',
+  mirkwood_ed_grey_lancer: '[Emyn Duir] Grey Lancer',
+  wainrider_raider_chariot: '[Rhûn] Wainrider Raider-Chariot',
+  wainrider_war_chariot: '[Rhûn] Wainrider War-Chariot',
+  wainrider_sun_chariot: '[Rhûn] Wainrider Sun-Chariot',
+  rhun_khamul_black_chariot: '[Rhûn] Khamûl’s Black Chariot',
 };
+
+// Some names carry a sorting letter before their realm ("[AMordor] Hill Troll"), so the game lists them first.
+const REALM_FIXES: Record<string, string> = { AMordor: 'Mordor', ARhûn: 'Rhûn', Aharad: 'Harad' };
 
 // Troop names carry their realm in brackets ("[Mordor] Black Uruk Captain"); the tables group by realm already.
 const cleanName = (name: string) => name.replace(/^\[[^\]]*\]\s*/, '');
 
 /** "[Iron Hills] Royal Warden" -> "Iron Hills"; else the troop's culture; else a known id prefix. */
 function realmOf(id: string, troop?: { name: string; culture: string }): string | undefined {
-  const bracket = troop?.name.match(/^\[([^\]]+)\]/)?.[1];
-  if (bracket) return bracket;
+  const bracket = [NAME_OVERRIDES[id], troop?.name].map((name) => name?.match(/^\[([^\]]+)\]/)?.[1]).find(Boolean);
+  if (bracket) return REALM_FIXES[bracket] ?? bracket;
   if (troop) return getCultureDisplayName(troop.culture);
   if (id.startsWith('arthedain_')) return 'Arthedain';
   if (id.startsWith('taom_spider')) return 'Dol Guldur';
@@ -118,7 +139,7 @@ export function parseSpecialResources(build: Build = 'supporter'): SpecialResour
   const troops: SpecialTroop[] = (xml.parse(costXml).TroopResourceCosts?.Troop ?? []).map(
     (t: Record<string, string>) => ({
       id: t['@_id'],
-      name: NAME_OVERRIDES[t['@_id']] ?? cleanName(troopById.get(t['@_id'])?.name ?? titleCase(t['@_id'])),
+      name: cleanName(NAME_OVERRIDES[t['@_id']] ?? troopById.get(t['@_id'])?.name ?? titleCase(t['@_id'])),
       realm: realmOf(t['@_id'], troopById.get(t['@_id'])),
       resourceId: t['@_resource_id'],
       buy: num(t['@_merchant_cost']),

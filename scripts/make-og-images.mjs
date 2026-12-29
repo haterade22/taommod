@@ -12,7 +12,7 @@ const outDir = path.join(pub, 'og');
 fs.mkdirSync(outDir, { recursive: true });
 
 // Hero art used by src/pages/factions/[id].astro (HERO_IMAGES) and how to frame it.
-const FIT = new Set(['gondor_web_ready', 'faction-mirkwood']); // whole picture on dark background
+const FIT = new Set(['faction-mirkwood']); // whole picture on dark background
 const TOP = new Set(['faction-rivendell']); // crop from the top (keeps the helmets)
 const sources = [
   'faction-dolguldur',
@@ -25,8 +25,9 @@ const sources = [
   'faction-mordor',
   'faction-rhun',
   'faction-rivendell',
-  'faction-rohan',
-  'gondor_web_ready',
+  'peoples/gondor',
+  'peoples/lothlorien',
+  'peoples/rohan',
 ];
 
 for (const name of sources) {
@@ -44,7 +45,7 @@ for (const name of sources) {
     filter,
     '-q:v',
     '3',
-    path.join(outDir, `${name}.jpg`),
+    path.join(outDir, `${path.basename(name)}.jpg`),
   ]);
-  console.log(`  og/${name}.jpg`);
+  console.log(`  og/${path.basename(name)}.jpg`);
 }

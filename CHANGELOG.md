@@ -3,20 +3,60 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
-## [4.9.13] — 8 Jan 2027 — From the Forge: who holds a land by right
+## [4.10.4] — 29 Dec 2026 — Larger text
 
-- A new page under Systems, also on the News page: why a land has a title apart from its owner, what a title gives, what
-  it takes to win one, the empty throne of Gondor and the mistake we made there, and the question we ask our players.
+- The text on the home, Download, News, Troops and Roadmap pages is larger, and so are the numbers in the troop table.
+- The Troops page and the home page on a phone no longer slide sideways by a few pixels.
 
-## [4.9.12] — 3 Jan 2027 — From the Forge: events in the streets of a town
+## [4.10.3] — 29 Dec 2026 — The Public Build is v2.0.42.4
 
-- A new page under Systems, also on the News page: why a town was the same menu on every visit, how the new events come,
-  one event told by a free town and by a town of the Shadow, what it does not do, and the question we ask our players.
+- The Download, Troubleshooting, Features and Careers pages and the home page name the current Public Build, v2.0.42.4.
+  It only repairs faults, so the list of features stays as it was.
 
-## [4.9.11] — 31 Dec 2026 — From the Forge: how each kingdom thinks in battle
+## [4.10.2] — 29 Dec 2026 — Facts set right
 
-- A new page under Systems, also on the News page: why armies led by the computer now answer when they win or lose, how
-  five kingdoms differ, a test battle told by the second, what our tests do not show, and the question we ask our players.
+- Races & Creatures: Elves, Snow Orcs, Hill and Cave Trolls, Fell Wargs, the spiders, war elephants, Oliphaunts and
+  chariots are in the Public Build, so they no longer carry a Planned or WIP tag. You can play 10 races now.
+- Troubleshooting: the Public Build comes in thirteen languages, Helm’s Deep has music of its own, and the switch for
+  the AI’s campaign planning is under Mod Options, TAOM.
+- Recruitment: the old percentages were a plan. The page now shows what Dol Amroth and Gondor’s other towns really give.
+- The balance pages say when their figures were worked out and where today’s numbers are, and the lines about troops
+  that exist by now are corrected.
+- Features: the price tables show the name of every troop and realm instead of internal names.
+- The launcher letter names the words you see today above the Switch button.
+
+## [4.10.1] — 29 Dec 2026 — Co-op Guide: tools v1.2.38 for TAOM 2.0.42.4
+
+- The Co-op Guide and its PDF now name the current versions: TAOM 2.0.42.4 and Coodsz TAOM Tools v1.2.38.
+- The part for groups that already play together says to update TAOM and the tools together, because a friend on another
+  TAOM version cannot join.
+- New help at the end: what to do when Ready stays grey before a battle.
+
+## [4.10.0] — 28 Dec 2026 — Peoples of Middle-earth in the gallery
+
+- The gallery opens with nine new group pictures: Gondor's Ithil Guard, Rohan, Lothlórien, Erebor, Rhûn, Mordor,
+  Isengard, Gundabad and Dol Guldur, three soldiers each. They are rendered from the game's own models, and each
+  picture leads to the troops and lords of that people.
+- The pages of Gondor, Rohan and Lothlórien show their own soldiers when you share a link to them. Until now that was a
+  table of banners, a building and the general picture.
+
+## [4.9.13] — 28 Dec 2026 — The old install video leaves the Download page
+
+- The Download page no longer shows the install video of November. It was made for Bannerlord 1.5.6 and copies the files
+  by hand; today the TAOM Launcher installs the mod for Bannerlord 1.5.7. The written steps on the page show
+  today's way.
+- The cookie policy no longer names that video, and says when the armour videos on the Armoury page load.
+- The Community page no longer promises install guides on YouTube.
+
+## [4.9.12] — 28 Dec 2026 — Two pictures of our reader bot
+
+- Two pictures for Discord's review of TAOM Assistant: one of its answers to a bug report, with the tester's name
+  covered, and its public notice. No page changed.
+
+## [4.9.11] — 28 Dec 2026 — The bot page says which bot each promise is about
+
+- The page describes two bots, and one sentence on AI training could be read as if it covered both. It now names The
+  Great Eye, and the top of the page says how the two differ. No promise changed.
 
 ## [4.9.10] — 28 Dec 2026 — What the Tester Build v2.0.45 holds
 
