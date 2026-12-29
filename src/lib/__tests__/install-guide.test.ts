@@ -8,6 +8,12 @@ describe('public installation guide', () => {
     expect(readPage('download')).toContain('href="/install/"');
   });
 
+  it('shows none of the five install videos made for an older game version', () => {
+    const old = /tFoxtnFctds|8ab2bjnhOGk|cu7K5skn2Fo|pMM9Hr0OFFk|E613WjjwD0Q/;
+    for (const name of ['download', 'install', 'community', 'coop-guide'])
+      expect(readPage(name), name).not.toMatch(old);
+  });
+
   it('walks a first-time player through setup before optional co-op', () => {
     const page = readPage('install');
     const steps = [...page.matchAll(/<section id="([^"]+)"/g)].map((match) => match[1]);

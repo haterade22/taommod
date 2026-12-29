@@ -11,6 +11,14 @@ or mod data, patches (2.5.1) are small fixes.
 - The pages of Gondor, Rohan and Lothlórien show their own soldiers when you share a link to them. Until now that was a
   table of banners, a building and the general picture.
 
+## [4.9.13] — 28 Dec 2026 — The old install video leaves the Download page
+
+- The Download page no longer shows the install video of November. It was made for Bannerlord 1.5.6 and copies the files
+  by hand; today the TAOM Launcher installs the mod for Bannerlord 1.5.7. The written steps on the page show
+  today's way.
+- The cookie policy no longer names that video, and says when the armour videos on the Armoury page load.
+- The Community page no longer promises install guides on YouTube.
+
 ## [4.9.12] — 28 Dec 2026 — Two pictures of our reader bot
 
 - Two pictures for Discord's review of TAOM Assistant: one of its answers to a bug report, with the tester's name

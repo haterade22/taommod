@@ -87,6 +87,7 @@ const day = (iso: string) =>
   });
 const stateLabel = (key: string) => road.states[key as keyof typeof road.states].label;
 const mostVotes = Math.max(...road.votes.items.map((wish) => wish.up));
+const mostPercent = Math.max(...road.poll.items.map((choice) => choice.percent));
 ---
 
 <BaseLayout
@@ -208,9 +209,37 @@ const mostVotes = Math.max(...road.votes.items.map((wish) => wish.up));
         </ol>
       </section>
 
+      <section id="poll" class="split" aria-labelledby="poll-title">
+        <div>
+          <h2 id="poll-title">What you want us to work on first</h2>
+          <p>
+            We asked on Discord what TAOM should focus on. The vote closed on {day(road.poll.closedOn)} with{' '}
+            {road.poll.total.toLocaleString('en-GB')} votes. Better sieges and battles won by a wide margin.
+          </p>
+          <p>
+            So when we choose what to do next, your top three go first: battles and sieges, then polish for what is
+            already in the mod, then armour and weapons for single kingdoms, after the sets we already planned.
+          </p>
+          <p>
+            "Better" can mean many things. Tell us what it means to you in #make-it-better on our{' '}
+            <a href="/community/">Discord</a>.
+          </p>
+        </div>
+        <ol class="wishes">
+          {
+            road.poll.items.map((choice) => (
+              <li style={`--share: ${(choice.percent / mostPercent) * 100}%`}>
+                <span>{choice.name}</span>
+                <span class="count">{choice.percent}%</span>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
       <section id="votes" class="split" aria-labelledby="votes-title">
         <div>
-          <h2 id="votes-title">What you voted for</h2>
+          <h2 id="votes-title">Your open wishes</h2>
           <p>
             Of the open wishes that are not in the mod yet, these had the most votes in our Discord on{' '}
             {day(road.votes.readOn)}. We have built the glowing blades since then. They are in the Tester Build since 28
