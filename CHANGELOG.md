@@ -3,6 +3,11 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.10.7] — 29 Dec 2026 — A new campaign only for new players
+
+- The last checks on the Download page told every player to start a new campaign. That holds for a first install only: a
+  campaign of the last version goes on in Public v2.0.42.4.
+
 ## [4.10.6] — 29 Dec 2026 — Installing from a zip file
 
 - The Download page says how a player who had TAOM before installs a zip file: delete the five old folders first. Left in
