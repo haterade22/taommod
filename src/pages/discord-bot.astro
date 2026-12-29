@@ -8,7 +8,7 @@ const termsUpdated = 'Oct 17, 2026';
 const privacyUpdated = 'Nov 11, 2026';
 // TAOM Assistant (#taom-assistant): the reader bot's notice, the only public copy of the text.
 const assistantCorrected = 'Dec 23, 2026';
-const assistantUpdated = 'Dec 28, 2026';
+const assistantUpdated = 'Dec 29, 2026';
 const privacyEmail = 'thegreateyeprivacy@gmail.com';
 // Permanent invite to the TAOM appeals server (banned members join it to get an Appeal button from the bot).
 const appealServer = 'https://discord.gg/3a8vcVK4VW';
@@ -115,7 +115,8 @@ const retention = [
         <p class="intro-copy">
           These are two different bots with different rules. The Great Eye moderates the server; its
           <a href="#privacy">Privacy Policy</a> is on this page. TAOM Assistant, called The Steward on our server, finds bug
-          reports and questions. An AI, Claude, reads the messages it collects; what that means stands under
+          reports and questions. AI models read the messages it collects: Claude, Gemini, Codex, Grok and Kimi. What that
+          means stands under
           <a href="#taom-assistant">About TAOM Assistant</a>.
         </p>
         <nav class="jump-links" aria-label="On this page">
@@ -401,6 +402,7 @@ const retention = [
             The work logs and notes of our AI assistant can hold a message it read. The logs stay for up to 360 days.
             The notes have no fixed end date yet.
           </li>
+          <li>We keep a copy of what we give Gemini, Codex, Grok or Kimi to read. It has no fixed end date yet.</li>
           <li>
             A file holds reports from the testers' channels from December 2 to 11, 2026. We delete each one when it is
             30 days old.
@@ -409,19 +411,21 @@ const retention = [
         </ul>
         <h3>Who reads it</h3>
         <p>
-          The TAOM team and our AI assistant, Claude, made by Anthropic. Claude sorts reports and writes answers. For
-          that, the messages it reads are sent to Anthropic. <a href="https://www.anthropic.com/legal/privacy"
-            >Anthropic's own privacy terms</a
-          > apply to them there, also on how long they are kept and whether they are used to train its models. Our rules do
-          not allow giving the text of your messages to any other AI service.
+          The TAOM team and the AI models that work for it: Claude, made by Anthropic; Gemini, made by Google; Codex,
+          made by OpenAI; Grok, made by xAI; and Kimi, made by Moonshot AI. They sort reports, look for faults and help
+          with the answers. All five can read the messages, crash reports, logs and crash dumps that you give us, also
+          those from before December 29, 2026.
         </p>
         <p>
-          A crash report or a log is different. If you attach one and ask for help, other AI services can read it too,
-          to help us find the fault: Gemini, made by Google, and Grok, made by xAI. This is for files you attach after
-          December 28, 2026, and only after our own program has taken out your Windows user name, your PC name, Steam
-          ids and IP addresses. A crash dump goes to Claude only. The page <a
-            href="/systems/crash-reports/#who-reads-your-report">Who reads your report</a
-          > says more, also about reports that you send with the TAOM Launcher.
+          What a model reads is sent to the company behind it. That company's own privacy terms apply there, also on how
+          long it is kept and whether it is used to train its models. For Claude these are <a
+            href="https://www.anthropic.com/legal/privacy">Anthropic's privacy terms</a
+          >.
+        </p>
+        <p>
+          We do not clean a file that you attach. It can hold your Windows user name, your PC name, Steam ids and IP
+          addresses. The page <a href="/systems/crash-reports/#who-reads-your-report">Who reads your report</a> says more,
+          also about reports that you send with the TAOM Launcher.
         </p>
         <h3>Who writes the posts and replies</h3>
         <p>
@@ -443,13 +447,19 @@ const retention = [
         <p>
           Ask any moderator. We add your Discord account to the bot's opt-out list, delete the messages it saved, and it
           saves no new ones. This does not yet reach the backups, the work logs, the notes, the testers' file and the
-          bug list: tell us if you want your messages removed there too.
+          bug list: tell us if you want your messages removed there too. We cannot promise that the company behind an AI
+          model deletes what it has read.
         </p>
         <h3>Changes</h3>
         <p>We list each change here. We used to post it in #faq on the Discord server too; that has stopped for now.</p>
         <p>
-          <strong>{assistantUpdated}:</strong> a crash report or a log that you attach and ask for help with can now be read
-          by more AI services than Claude, after we have cleaned it. The text of your messages still goes to Claude only.
+          <strong>{assistantUpdated}:</strong> Gemini, Codex, Grok and Kimi can now read what Claude reads: the text of your
+          messages, reports, logs and crash dumps, also from before this day. We no longer clean a file before they read it.
+          The earlier text said that your messages go to no other AI service than Claude. That no longer holds.
+        </p>
+        <p>
+          <strong>Dec 28, 2026:</strong> a crash report or a log that you attach and ask for help with can be read by more
+          AI services than Claude, after we have cleaned it.
         </p>
         <p>
           <strong>Dec 27, 2026:</strong> the bot is called The Steward on our server. It also reads the new channel #make-it-better.
