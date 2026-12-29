@@ -24,7 +24,7 @@ const loadOrder: { name: string; meta?: string; note?: string; highlight?: boole
 const finalChecks = [
   'Bannerlord is on 1.5.7 (Betas set to None).',
   'You have played Bannerlord without mods once, up to the campaign map.',
-  'You installed with the TAOM Launcher, not from Nexus Mods.',
+  'You installed with the TAOM Launcher or our own zip file, not from Nexus Mods.',
   'You deleted the old TAOM folders before installing.',
   'No Workshop copies of Harmony, ButterLib, UIExtenderEx or MCM.',
   'The DLL files are unblocked.',
@@ -296,8 +296,8 @@ const finalChecks = [
               <span class="note">Your saves are in your Documents folder. They stay.</span>
             </li>
             <li>
-              In the unpacked folder, open <code>Modules</code>. Move the five folders in it into the game’s own
-              <code>Modules</code>.
+              In the unpacked folder, open <code>Modules</code>. Move all nine folders in it into the game’s own
+              <code>Modules</code>. If Windows asks about files that are already there, choose Replace.
               <span class="note">Opening Modules\TAOM should show SubModule.xml. You don’t need manifest.json.</span>
             </li>
             <li>

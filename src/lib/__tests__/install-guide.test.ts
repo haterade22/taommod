@@ -35,7 +35,7 @@ describe('public installation guide', () => {
 
   it('has the old folders deleted before the new ones of a zip go in', () => {
     const way = readPage('download').split('id="other-ways"')[1].split('</article>')[0];
-    const [old, fresh] = [way.indexOf('and delete the old'), way.indexOf('Move the five folders')];
+    const [old, fresh] = [way.indexOf('and delete the old'), way.indexOf('Move all nine folders')];
     expect(old).toBeGreaterThan(0);
     expect(fresh).toBeGreaterThan(old);
     for (const folder of ['TAOM', 'TAOM.Dependencies', 'TAOM_Map', 'LOTRLOME_Armory', 'DualWield'])

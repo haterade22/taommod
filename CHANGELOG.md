@@ -7,6 +7,8 @@ or mod data, patches (2.5.1) are small fixes.
 
 - The Download page says how a player who had TAOM before installs a zip file: delete the five old folders first. Left in
   place, old files would stay between the new ones. Saves are kept.
+- The next step names all nine folders of the zip. It named only our own five, and left out the four small mods that come
+  with TAOM.
 
 ## [4.10.5] — 29 Dec 2026 — Who reads your report
 
