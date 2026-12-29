@@ -20,6 +20,7 @@ or mod data, patches (2.5.1) are small fixes.
 - The Co-op Guide and its PDF now name the current versions: TAOM 2.0.42.4 and Coodsz TAOM Tools v1.2.38.
 - The part for groups that already play together says to update TAOM and the tools together, because a friend on another
   TAOM version cannot join.
+- New help at the end: what to do when Ready stays grey before a battle.
 
 ## [4.10.0] — 28 Dec 2026 — Peoples of Middle-earth in the gallery
 
