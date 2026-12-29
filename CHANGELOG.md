@@ -3,6 +3,13 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.10.6] — 29 Dec 2026 — Installing from a zip file
+
+- The Download page says how a player who had TAOM before installs a zip file: delete the five old folders first. Left in
+  place, old files would stay between the new ones. Saves are kept.
+- The next step names all nine folders of the zip. It named only our own five, and left out the four small mods that come
+  with TAOM.
+
 ## [4.10.5] — 29 Dec 2026 — Who reads your report
 
 - The crash report page and the page of our Discord bot name every AI model that reads what you give us: Claude, Gemini,

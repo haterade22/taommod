@@ -33,6 +33,16 @@ describe('public installation guide', () => {
       expect(page).toContain(label);
   });
 
+  it('has the old folders deleted before the new ones of a zip go in', () => {
+    const way = readPage('download').split('id="other-ways"')[1].split('</article>')[0];
+    const [old, fresh] = [way.indexOf('and delete the old'), way.indexOf('Move all nine folders')];
+    expect(old).toBeGreaterThan(0);
+    expect(fresh).toBeGreaterThan(old);
+    for (const folder of ['TAOM', 'TAOM.Dependencies', 'TAOM_Map', 'LOTRLOME_Armory', 'DualWield'])
+      expect(way.slice(old, fresh)).toContain('<code>' + folder + '</code>');
+    expect(way.slice(old, fresh)).toContain('Your saves are in your Documents folder. They stay.');
+  });
+
   it('keeps public links local and release-specific downloads on their source pages', () => {
     const page = readPage('install');
     expect(page).toContain('href="/download/#download-options"');
