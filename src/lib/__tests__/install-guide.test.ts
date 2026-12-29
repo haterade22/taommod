@@ -43,6 +43,11 @@ describe('public installation guide', () => {
     expect(way.slice(old, fresh)).toContain('Your saves are in your Documents folder. They stay.');
   });
 
+  it('asks only a new player for a new campaign, for an update keeps the old one', () => {
+    const lines = readPage('download').match(/^.*new campaign.*$/gm) ?? [];
+    expect(lines).toEqual(["  'If this is your first time with TAOM, you started a new campaign.',"]);
+  });
+
   it('keeps public links local and release-specific downloads on their source pages', () => {
     const page = readPage('install');
     expect(page).toContain('href="/download/#download-options"');
