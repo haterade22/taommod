@@ -426,7 +426,7 @@ const mostPercent = Math.max(...road.poll.items.map((choice) => choice.percent))
     display: grid;
     gap: clamp(3rem, 6vw, 4.5rem);
     font-family: var(--font-reading);
-    font-size: 1.12rem;
+    font-size: max(16px, 1.12rem);
     line-height: 1.6;
     color: var(--text-2);
   }
@@ -492,7 +492,7 @@ const mostPercent = Math.max(...road.poll.items.map((choice) => choice.percent))
     gap: 0.45rem;
     color: var(--state-ink);
     font-family: var(--font-table);
-    font-size: 0.86rem;
+    font-size: var(--letter-body);
     font-weight: 600;
     white-space: nowrap;
   }
@@ -564,7 +564,7 @@ const mostPercent = Math.max(...road.poll.items.map((choice) => choice.percent))
 
   .legend dd {
     margin: 0.15rem 0 0;
-    font-size: 1rem;
+    font-size: var(--letter-body);
     line-height: 1.45;
   }
 
@@ -687,7 +687,7 @@ const mostPercent = Math.max(...road.poll.items.map((choice) => choice.percent))
 
   .note {
     color: var(--text-2);
-    font-size: 1rem;
+    font-size: var(--letter-body);
   }
 
   @media (max-width: 760px) {
@@ -732,13 +732,13 @@ const mostPercent = Math.max(...road.poll.items.map((choice) => choice.percent))
 
   .lane-focus {
     margin: 0.3rem 0 0;
-    font-size: 0.85rem;
+    font-size: var(--letter-body);
     color: var(--lane-accent);
   }
 
   .lane-lead {
     margin: 0.55rem 0 0;
-    font-size: 0.8rem;
+    font-size: var(--letter-body);
     color: rgba(231, 222, 214, 0.6);
   }
 
@@ -758,7 +758,7 @@ const mostPercent = Math.max(...road.poll.items.map((choice) => choice.percent))
     position: absolute;
     left: 1.4rem;
     right: 1.4rem;
-    top: calc(1.3rem + 0.45rem);
+    top: calc(1.3rem + var(--letter-body) * 0.8 - 1px);
     height: 2px;
     background: linear-gradient(90deg, var(--lane-accent) 0 40%, rgba(214, 176, 106, 0.25) 70%, transparent);
   }
@@ -771,7 +771,7 @@ const mostPercent = Math.max(...road.poll.items.map((choice) => choice.percent))
     gap: 0.5rem;
     margin: 0;
     font-family: 'Cinzel', 'Times New Roman', serif;
-    font-size: 0.9rem;
+    font-size: var(--letter-body);
     letter-spacing: 0.02em;
     color: var(--text-1);
     /* Backing so the lane line stops at the label instead of striking through it. */
@@ -819,7 +819,7 @@ const mostPercent = Math.max(...road.poll.items.map((choice) => choice.percent))
     border: 1px solid var(--hairline);
     border-radius: 4px;
     background: rgba(255, 255, 255, 0.03);
-    font-size: 0.86rem;
+    font-size: var(--letter-body);
     color: rgba(231, 222, 214, 0.86);
   }
 
@@ -844,7 +844,7 @@ const mostPercent = Math.max(...road.poll.items.map((choice) => choice.percent))
 
   .stage-empty {
     margin: 0.8rem 0 0;
-    font-size: 0.84rem;
+    font-size: var(--letter-body);
     font-style: italic;
     color: rgba(231, 222, 214, 0.45);
   }
