@@ -3,6 +3,11 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.10.4] — 29 Dec 2026 — Larger text
+
+- The text on the home, Download, News, Troops and Roadmap pages is larger, and so are the numbers in the troop table.
+- The Troops page and the home page on a phone no longer slide sideways by a few pixels.
+
 ## [4.10.3] — 29 Dec 2026 — The Public Build is v2.0.42.4
 
 - The Download, Troubleshooting, Features and Careers pages and the home page name the current Public Build, v2.0.42.4.
