@@ -29,7 +29,12 @@ export function launcherFrom(windows, linux) {
 export function changelogWith(text, version, now) {
   const top = text.match(/^## \[(\d+)\.(\d+)\.(\d+)\]/m);
   if (!top) throw new Error('CHANGELOG.md has no version heading');
-  const day = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'America/Chicago' });
+  const day = now.toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'America/Chicago',
+  });
   const entry =
     `## [${top[1]}.${top[2]}.${Number(top[3]) + 1}] — ${day} — TAOM Launcher ${version} on the Download page\n\n` +
     `- The Download page links the TAOM Launcher ${version} for Windows and Linux, with the SHA-256 of each file.\n\n`;
