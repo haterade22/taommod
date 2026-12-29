@@ -3,6 +3,11 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.10.3] — 29 Dec 2026 — The Public Build is v2.0.42.4
+
+- The Download, Troubleshooting, Features and Careers pages and the home page name the current Public Build, v2.0.42.4.
+  It only repairs faults, so the list of features stays as it was.
+
 ## [4.10.0] — 28 Dec 2026 — Peoples of Middle-earth in the gallery
 
 - The gallery opens with nine new group pictures: Gondor's Ithil Guard, Rohan, Lothlórien, Erebor, Rhûn, Mordor,
