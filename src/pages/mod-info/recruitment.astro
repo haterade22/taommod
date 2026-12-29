@@ -14,23 +14,23 @@ const tiers: RecruitmentTier[] = [
   {
     id: 'regular',
     title: 'Regular Units',
-    share: '40-50%',
+    share: 'Most common',
     summary: 'The dependable core of every faction roster.',
     detail:
-      'Regular troops form the foundation of every army. They appear consistently across all settlements within a faction and provide the stable baseline that keeps campaigns moving.',
+      'Regular troops form the foundation of every army: the levies and line soldiers who fill most of its ranks.',
   },
   {
     id: 'noble',
     title: 'Noble Units',
-    share: '10-20%',
-    summary: 'Elite households and officer retinues available faction-wide in small numbers.',
+    share: 'Fewer',
+    summary: 'Elite households and officer retinues, in smaller numbers.',
     detail:
-      'Noble troops still follow the classic Bannerlord expectation of being globally recruitable inside a faction, but they remain deliberately scarce and represent aristocratic or officer-class warriors.',
+      'Noble troops are aristocratic or officer-class warriors. In Gondor they belong to a town or a castle: the Swan Knights come from Dol Amroth, the Citadel Guard from Minas Tirith.',
   },
   {
     id: 'regional',
     title: 'Regional Units',
-    share: '30-40%',
+    share: 'By place',
     summary: 'Homeland-tied specialists tied to geography, culture, and local identity.',
     detail:
       'Regional units only appear in specific cities, castles, or villages connected to their place of origin. They are more specialized than regular troops and reward map knowledge and territorial control.',
@@ -106,8 +106,8 @@ const tacticalNotes = [
               <h2>A New Four-Tier Structure</h2>
             </div>
             <p class="panel-copy">
-              Every faction uses the same broad recruitment logic, but local geography and faction identity now decide
-              which parts of that structure are most accessible.
+              Each settlement has its own pool of recruits. Where it lies and who holds it decide which troops you find
+              there.
             </p>
           </div>
 
@@ -190,40 +190,31 @@ const tacticalNotes = [
       <section class="section-block">
         <div class="section-heading">
           <div>
-            <h2>Typical Recruit Composition</h2>
+            <h2>An Example: Dol Amroth</h2>
           </div>
           <p class="section-copy">
-            A normal settlement pool should lean on regular troops, keep noble access narrow, and use regional troops to
-            make the location itself feel distinct.
+            The mix differs from realm to realm and from town to town. This is the pool of one town in Gondor.
           </p>
         </div>
 
         <div class="composition-card">
-          <div class="bar-chart" aria-label="Typical settlement recruit composition">
-            <div class="bar-segment is-regular" style="flex: 45">
-              <span>Regular</span>
-              <span>~45%</span>
+          <div class="bar-chart" aria-label="Recruits in Dol Amroth: 60% Belfalas troops, 40% troops of Dol Amroth">
+            <div class="bar-segment is-regional" style="flex: 60">
+              <span>Belfalas</span>
+              <span>60%</span>
             </div>
-            <div class="bar-segment is-noble" style="flex: 15">
-              <span>Noble</span>
-              <span>~15%</span>
-            </div>
-            <div class="bar-segment is-regional" style="flex: 35">
-              <span>Regional</span>
-              <span>~35%</span>
-            </div>
-            <div class="bar-segment is-unique" style="flex: 5">
-              <span>Unique</span>
+            <div class="bar-segment is-noble" style="flex: 40">
+              <span>Dol Amroth</span>
+              <span>40%</span>
             </div>
           </div>
 
           <div class="composition-copy">
             <p>
-              In practice, most settlements should show roughly
-              <strong class="is-regular-text"> 40-50% Regular</strong>,
-              <strong class="is-noble-text"> 10-20% Noble</strong>, and
-              <strong class="is-regional-text"> 30-40% Regional</strong> troops, with
-              <strong class="is-unique-text"> Unique</strong> units remaining highly restricted.
+              Most of Gondor’s towns with troops of their own share their pool like this: 60% from the region and 40%
+              from the town. Minas Tirith and Osgiliath give 50% Anórien troops, 40% of their own and 10% Ithilien
+              Rangers. A castle with troops of its own gives only those, but for Cair Andros, where 10% are Ithilien
+              Rangers too. Most villages give the troops of their region.
             </p>
             <p>
               The result is a recruitment map where controlling the right homelands matters just as much as holding a
