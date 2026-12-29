@@ -3,6 +3,12 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.10.5] — 29 Dec 2026 — Who reads your report
+
+- The crash report page and the page of our Discord bot name every AI model that reads what you give us: Claude, Gemini,
+  Codex, Grok and Kimi. All five can read messages, reports, logs and crash dumps, also older ones. Both pages say what
+  they said before and what is not cleaned.
+
 ## [4.10.4] — 29 Dec 2026 — Larger text
 
 - The text on the home, Download, News, Troops and Roadmap pages is larger, and so are the numbers in the troop table.
