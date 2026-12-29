@@ -3,6 +3,14 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.10.0] — 28 Dec 2026 — Peoples of Middle-earth in the gallery
+
+- The gallery opens with nine new group pictures: Gondor's Ithil Guard, Rohan, Lothlórien, Erebor, Rhûn, Mordor,
+  Isengard, Gundabad and Dol Guldur, three soldiers each. They are rendered from the game's own models, and each
+  picture leads to the troops and lords of that people.
+- The pages of Gondor, Rohan and Lothlórien show their own soldiers when you share a link to them. Until now that was a
+  table of banners, a building and the general picture.
+
 ## [4.9.13] — 28 Dec 2026 — The old install video leaves the Download page
 
 - The Download page no longer shows the install video of November. It was made for Bannerlord 1.5.6 and copies the files
