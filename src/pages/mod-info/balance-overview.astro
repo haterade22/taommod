@@ -363,19 +363,24 @@ const shockTroopTiers = [
         name: 'Dunland',
         color: '#9a7a5a',
         reason:
-          'Zero 2H troops — all infantry carry throwing weapons. Hill clans fight as skirmishers, not shock infantry',
+          '6 troops with two-handed axes out of 45. Most carry javelins: hill clans fight as skirmishers, not shock infantry',
       },
       {
         name: 'Rhun',
         color: '#d4a24c',
-        reason: 'Zero 2H troops — Easterlings fight in disciplined spear formations, not as berserkers',
+        reason:
+          '6 troops with two-handed maces or axes out of 116. Easterlings fight in disciplined spear formations, not as berserkers',
       },
       {
         name: 'Harad',
         color: '#c43c3c',
         reason: 'Zero 2H troops — Haradrim fight mounted or with javelin, not heavy infantry',
       },
-      { name: 'Umbar', color: '#5a8a8a', reason: '1 shock troop only. Small roster, weapons not yet implemented' },
+      {
+        name: 'Umbar',
+        color: '#5a8a8a',
+        reason: '2 troops with two-handed swords. Small roster, with no melee weapons of its own yet',
+      },
     ],
   },
 ];
@@ -455,12 +460,12 @@ const lineBreakerTiers = [
       {
         name: 'Dunland',
         color: '#9a7a5a',
-        reason: 'Zero heavy weapon troops — all infantry carry throwing weapons instead',
+        reason: '6 troops with two-handed axes. Most infantry carry throwing weapons instead',
       },
       {
         name: 'Rhun',
         color: '#d4a24c',
-        reason: 'Zero heavy weapon troops — Easterlings fight with spears and swords in formation',
+        reason: '6 troops with two-handed maces or axes. Most Easterlings fight with spears and swords in formation',
       },
       {
         name: 'Harad',
@@ -549,7 +554,7 @@ const skirmisherTiers = [
       {
         name: 'Erebor',
         color: '#6a9fd4',
-        reason: 'Zero throwing troops — dwarves equip axes/hammers as melee weapons, not thrown',
+        reason: '5 troops with throwing axes. The other dwarves keep their axes and hammers in hand',
       },
       {
         name: 'Iron Hills',
@@ -757,12 +762,12 @@ const cavalryTiers = [
   {
     tier: 'D',
     color: '#d46a6a',
-    label: 'None',
+    label: 'Few or none',
     cultures: [
       {
         name: 'Erebor',
         color: '#6a9fd4',
-        reason: 'Zero cavalry — dwarves fight exclusively on foot. All troops are infantry',
+        reason: '6 cavalry troops, the ram riders of the Ironpass. Every other dwarf of Erebor fights on foot',
       },
       {
         name: 'Iron Hills',
@@ -969,6 +974,12 @@ const detailedPages = [
         <p class="intro-copy">
           This archive compares how TAOM factions are tuned across troop skill, armor, and weapon quality. Use it as the
           top-level briefing before diving into the dedicated balancing pages for the full formulas and supporting data.
+        </p>
+        <p class="intro-copy">
+          The figures on this page were worked out in September 2026. TAOM has gained troops, weapons and armour since
+          then; today’s numbers for the Public Build are on the <a href="/troops/">Troops</a>, <a href="/weaponry/"
+            >Weaponry</a
+          > and <a href="/armoury/">Armoury</a> pages.
         </p>
         <nav class="page-breadcrumb"><a href="/mod-info/">Mod Info</a> / Balance Overview</nav>
       </section>

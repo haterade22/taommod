@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { parseSpecialResources } from '../parse-special-resources';
+import { NAME_OVERRIDES, parseSpecialResources } from '../parse-special-resources';
+import { parseTroops } from '../parse-troops';
 
 describe('parseSpecialResources', () => {
   const data = parseSpecialResources();
@@ -30,5 +31,16 @@ describe('parseSpecialResources', () => {
     expect(pub.resources.length).toBeGreaterThanOrEqual(11);
     expect(pub.troopsByResource.flatMap((g) => g.troops).length).toBeGreaterThan(50);
     expect(pub.emissaryTowns.length).toBeGreaterThan(0);
+  });
+
+  it('shows no raw troop id and no sorting letter before a realm', () => {
+    const known = new Set(parseTroops().map((t) => t.id));
+    for (const build of ['public', 'supporter'] as const) {
+      const all = parseSpecialResources(build).troopsByResource.flatMap((g) => g.troops);
+      const guessed = all.filter((t) => !known.has(t.id) && !(t.id in NAME_OVERRIDES));
+      expect(guessed.map((t) => t.id)).toEqual([]);
+      expect(all.filter((t) => ['AMordor', 'ARhûn', 'Aharad'].includes(t.realm ?? '')).map((t) => t.id)).toEqual([]);
+      expect(all.filter((t) => !t.realm).map((t) => t.id)).toEqual([]);
+    }
   });
 });
