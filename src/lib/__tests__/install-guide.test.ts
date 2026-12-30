@@ -50,6 +50,7 @@ describe('public installation guide', () => {
       expect(named.length, name).toBeGreaterThan(0);
       expect(new Set(named), name).toEqual(new Set([modVersion]));
     }
+    expect(readPage('download')).toContain('https://dl.taommod.com/zips/TAOM-Public-' + modVersion.slice(1) + '.zip');
     const newest = game.match(/\d+\.\d+\.\d+/)[0];
     expect(readPage('download')).toContain('Download and install TAOM for Bannerlord ' + newest + '</h1>');
     expect(readPage('install')).toContain('Bannerlord ' + newest + '</p>');

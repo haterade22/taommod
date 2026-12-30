@@ -3,6 +3,11 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.10.14] — 30 Dec 2026 — The Public Build as a zip file
+
+- The zip file of v2.0.42.5 is up. The Download page links it, with its size, the free space it needs and its SHA-256, for
+  players who cannot use the TAOM Launcher.
+
 ## [4.10.13] — 30 Dec 2026 — Co-op Guide: tools v1.2.39 for TAOM 2.0.42.5
 
 - The co-op tools v1.2.39 are out and accept TAOM 2.0.42.5. The Co-op Guide, its PDF and the Download page no longer say
