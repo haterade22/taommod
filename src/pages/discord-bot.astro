@@ -8,7 +8,7 @@ const termsUpdated = 'Oct 17, 2026';
 const privacyUpdated = 'Nov 11, 2026';
 // TAOM Assistant (#taom-assistant): the reader bot's notice, the only public copy of the text.
 const assistantCorrected = 'Dec 23, 2026';
-const assistantUpdated = 'Dec 29, 2026';
+const assistantUpdated = 'Dec 30, 2026';
 const privacyEmail = 'thegreateyeprivacy@gmail.com';
 // Permanent invite to the TAOM appeals server (banned members join it to get an Appeal button from the bot).
 const appealServer = 'https://discord.gg/3a8vcVK4VW';
@@ -435,6 +435,7 @@ const retention = [
         <ul>
           <li>news about the mod in our own channels</li>
           <li>answers to co-op questions and to questions about the game</li>
+          <li>answers to testers in #tester-reports</li>
           <li>troubleshooting steps for a player who cannot play</li>
           <li>answers to makers who work with us</li>
           <li>corrections of this notice</li>
@@ -453,9 +454,13 @@ const retention = [
         <h3>Changes</h3>
         <p>We list each change here. We used to post it in #faq on the Discord server too; that has stopped for now.</p>
         <p>
-          <strong>{assistantUpdated}:</strong> Gemini, Codex, Grok and Kimi can now read what Claude reads: the text of your
-          messages, reports, logs and crash dumps, also from before this day. We no longer clean a file before they read it.
-          The earlier text said that your messages go to no other AI service than Claude. That no longer holds.
+          <strong>{assistantUpdated}:</strong> we added that answers to testers in #tester-reports can go out without a person's
+          check.
+        </p>
+        <p>
+          <strong>Dec 29, 2026:</strong> Gemini, Codex, Grok and Kimi can now read what Claude reads: the text of your messages,
+          reports, logs and crash dumps, also from before this day. We no longer clean a file before they read it. The earlier
+          text said that your messages go to no other AI service than Claude. That no longer holds.
         </p>
         <p>
           <strong>Dec 28, 2026:</strong> a crash report or a log that you attach and ask for help with can be read by more
