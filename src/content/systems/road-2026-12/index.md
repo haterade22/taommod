@@ -208,7 +208,7 @@ All of the campaign work below is in the Development Build.
 
 ## Development Build: new battles to fight
 
-*Development Build, in v2.0.43. Needs Bannerlord v1.5.7 (Steam's default branch). Your v2.0.42 campaigns still load.*
+*Development Build, in v2.0.43. Needs Bannerlord v1.5.7 (in Steam: Properties, Betas, v1.5.7). Your v2.0.42 campaigns still load.*
 
 - **The Long Defeat: Minas Tirith.** The second fortress. You are Prince Imrahil, holding the first circle against Mordor, and Gorbag, Gothmog and the Witch-king lead every fourth wave. Choose Normal or Hard. Hard sends a quarter more enemies, and each difficulty keeps its own best run.
 - **The Breaking of the Fellowship.** For 10 days, the War Chronicle offers the fight at Parth Galen. Free Peoples players stand with the Fellowship and keep Boromir alive. Shadow players lead 20 Uruk-hai and hunt him. **Boromir can live.**
