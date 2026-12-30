@@ -3,6 +3,13 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.10.13] — 30 Dec 2026 — Co-op Guide: tools v1.2.39 for TAOM 2.0.42.5
+
+- The co-op tools v1.2.39 are out and accept TAOM 2.0.42.5. The Co-op Guide, its PDF and the Download page no longer say
+  "wait". They say: update the tools first, then TAOM, and stay on Bannerlord 1.5.7 for co-op.
+- The Co-op Guide says that everyone needs the Steam version of Bannerlord. The tools refuse an Epic Games copy.
+- The Download page tells players on a Tester Build to stay on Bannerlord 1.5.7 until that build has its own update.
+
 ## [4.10.12] — 30 Dec 2026 — The Public Build runs on Bannerlord 1.5.8
 
 - Public v2.0.42.5 is out. It runs on Bannerlord 1.5.8 and still on 1.5.7. The Download page, the install guide, the

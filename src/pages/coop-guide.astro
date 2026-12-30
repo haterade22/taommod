@@ -15,32 +15,45 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <a href="/coop-guide/taom-coop-guide.pdf" download>Download this guide as a PDF</a> (2.8 MB)
     </p>
     <div class="intro">
-      You need Bannerlord 1.5.7 (in Steam, right-click Bannerlord, choose Properties, open Betas and pick v1.5.7;
-      Steam&#x27;s normal version is 1.5.8 since 30 December, and co-op still needs 1.5.7), TAOM 2.0.42.4 (not the new
-      2.0.42.5, see below), Coop v0.1.8 and Coodsz TAOM Tools v1.2.38. Everyone uses the Client Launcher. The host also
-      uses the Server Tool to run the server. The host and every friend need the same TAOM version, the same co-op file
-      and the same mods. These steps also work for TAOM 2.0.42 to 2.0.42.3.
+      You need the Steam version of Bannerlord on 1.5.7 (right-click Bannerlord in Steam, choose Properties, open Betas
+      and pick v1.5.7; Steam&#x27;s normal version is 1.5.8, and co-op still needs 1.5.7), TAOM 2.0.42.5 (the Public
+      Build in the TAOM Launcher), Coop v0.1.8 and Coodsz TAOM Tools v1.2.39. Everyone uses the Client Launcher. The
+      host also uses the Server Tool to run the server. The host and every friend need the same Bannerlord version, the
+      same TAOM version, the same co-op file and the same mods. These steps also work for TAOM 2.0.42 to 2.0.42.4.
     </div>
-    <h2>Wait with TAOM 2.0.42.5</h2>
+    <h2>You already play together: update to TAOM 2.0.42.5</h2>
     <div class="intro update">
       <p>
-        TAOM 2.0.42.5 is the Public Build in the TAOM Launcher since 30 December. The co-op tools v1.2.38 don’t accept
-        it. The tools v1.2.39 will, and they are not out yet.
+        TAOM 2.0.42.5 needs the tools v1.2.39 or newer, so update the tools first. The whole group updates together: a
+        friend on another TAOM version cannot join. Is this your first time? Start at step 1 below.
       </p>
-      <h3>You already play together</h3>
-      <p>
-        Stay on the TAOM version you all have, and on Bannerlord 1.5.7: don’t click Download Update in the TAOM
-        Launcher. When the tools v1.2.39 are out, the whole group updates together. A friend on another TAOM version
-        cannot join.
-      </p>
-      <h3>You are new to co-op, or you already have TAOM 2.0.42.5</h3>
-      <p>Wait for the tools v1.2.39 before you start with step 1. Until then you can play alone.</p>
+      <h3>Everyone, host and friends</h3>
+      <ol>
+        <li>Close Bannerlord. If you host, click Stop server in the Server Tool first.</li>
+        <li>
+          Open the Client Launcher and click Install update at the top. If you use the TAOM Launcher, close the Client
+          Launcher, then click Join a friend on the CO-OP card. That puts in the new version.
+        </li>
+        <li>Update TAOM to 2.0.42.5 in the TAOM Launcher.</li>
+        <li>Stay on Bannerlord 1.5.7. If Steam updated your game to 1.5.8, pick v1.5.7 under Betas again.</li>
+        <li>In the Client Launcher, click Settings, then click Install or repair TAOM.</li>
+      </ol>
+      <h3>Host</h3>
+      <ol>
+        <li>
+          Open the Server Tool and click Install update there too. With the TAOM Launcher, close the Server Tool, then
+          click Host a server on the CO-OP card.
+        </li>
+        <li>Click Saves, then click Prepare server.</li>
+        <li>Click Dashboard, then click Start server, and wait until the status says Server online.</li>
+      </ol>
+      <p>Then friends join as before, from step 20.</p>
     </div>
     <h2>Everyone: get the tools and Coop</h2>
     <section class="step">
       <div class="head">
         <div class="num">1</div><div class="txt">
-          Download Coodsz-TAOM-Tools-v1.2.38.zip from <a
+          Download Coodsz-TAOM-Tools-v1.2.39.zip from <a
             href="https://github.com/haterade22/TAOM-CoopTools-Releases/releases/latest"
             >https://github.com/haterade22/TAOM-CoopTools-Releases/releases/latest</a
           > and unzip it into a folder of its own.
@@ -388,7 +401,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="head">
         <div class="num">28</div><div class="txt">
           A friend has 0 soldiers in the first battle, or the battle closes for them: everyone updates the tools to
-          v1.2.38, then clicks Settings and Install or repair TAOM in the Client Launcher.
+          v1.2.39, then clicks Settings and Install or repair TAOM in the Client Launcher.
         </div>
       </div><div class="note">
         The host also clicks Prepare server in the Server Tool, then starts the server again.
