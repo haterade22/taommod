@@ -3,6 +3,14 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.10.12] — 30 Dec 2026 — The Public Build runs on Bannerlord 1.5.8
+
+- Public v2.0.42.5 is out. It runs on Bannerlord 1.5.8 and still on 1.5.7. The Download page, the install guide, the
+  Troubleshooting page and the Features page told players to go back to 1.5.7; they now say that 1.5.8 is right.
+- Co-op players wait with this update: the tools v1.2.38 don't accept it. The Co-op Guide and its PDF say so, and no longer
+  tell a group to update in the TAOM Launcher.
+- The Download page says that the zip file of v2.0.42.5 is not up yet.
+
 ## [4.10.11] — 30 Dec 2026 — What Bannerlord 1.5.8 can look like
 
 - The Troubleshooting page promised one notice when the game is on 1.5.8. Two players saw something else: the game's own
