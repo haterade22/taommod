@@ -3,6 +3,12 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.10.10] — 30 Dec 2026 — Bannerlord 1.5.8 is out, TAOM needs 1.5.7
+
+- Steam updated Bannerlord to 1.5.8 on 30 December, and the current Public Build runs on 1.5.7 only. The Download page, the
+  install guide, the Co-op Guide and the Troubleshooting page told players to pick "None" under Betas, which now gives
+  1.5.8. They now say: pick v1.5.7.
+
 ## [4.10.8] — 30 Dec 2026 — Three newsletters say what is really there
 
 - The letter on the co-op tools calls the look "Lamplight on Stone" what it is: a design, in no release.

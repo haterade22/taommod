@@ -22,7 +22,7 @@ const loadOrder: { name: string; meta?: string; note?: string; highlight?: boole
 ];
 
 const finalChecks = [
-  'Bannerlord is on 1.5.7 (Betas set to None).',
+  'Bannerlord is on 1.5.7 (in Steam: Properties, Betas, v1.5.7).',
   'You have played Bannerlord without mods once, up to the campaign map.',
   'You installed with the TAOM Launcher or our own zip file, not from Nexus Mods.',
   'You deleted the old TAOM folders before installing.',
@@ -56,6 +56,10 @@ const finalChecks = [
             downloads the mod and puts every file in the right place. Do the steps on this page in order. Most install
             problems come from skipping one.
           </p>
+          <p class="intro-copy">
+            <strong>Steam updated Bannerlord to 1.5.8 on 30 December.</strong> This TAOM build doesn’t run on 1.5.8. Go back
+            to 1.5.7 with step 1 on this page.
+          </p>
 
           <div class="hero-actions">
             <a class="taom-btn taom-btn-primary hero-button" href={launcher.windows.url}>
@@ -71,7 +75,8 @@ const finalChecks = [
           <ol class="hero-card-list">
             <li>
               Set Bannerlord to version 1.5.7: in your Steam library, right-click Bannerlord, choose Properties, open
-              Betas and pick None.
+              Betas and pick <strong>v1.5.7</strong>. Wait until Steam has finished the change. Steam’s normal version
+              (None) is 1.5.8 now.
             </li>
             <li>
               Play Bannerlord once without mods: start a campaign, play until you see the campaign map, then quit.
