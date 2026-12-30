@@ -170,8 +170,6 @@ In the Development Build, **every chariot is its own troop**: six for Rhûn and 
 
 ![Nine chariots, two lines](./10_chariot_lines.webp)
 
-Next in the chariot workshop: more dwarven ram chariots, then **orc warg chariots for Gundabad**.
-
 ## Command from above
 
 *Development Build. Single-player battles.*

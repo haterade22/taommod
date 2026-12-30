@@ -3,6 +3,12 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.10.8] — 30 Dec 2026 — Three newsletters say what is really there
+
+- The letter on the co-op tools calls the look "Lamplight on Stone" what it is: a design, in no release.
+- The December letter no longer names a plan for more chariots.
+- The letter on Gondor's techniques says that 14 of them are in the Tester Build.
+
 ## [4.10.7] — 29 Dec 2026 — A new campaign only for new players
 
 - The last checks on the Download page told every player to start a new campaign. That holds for a first install only: a
