@@ -1,8 +1,8 @@
 ---
 // The Features page. Its cards live in src/data/features.json (hand-written from the mod's code and the team's
 // Discord posts); the special resource tables are read from the mod's own files (src/lib/parse-special-resources.ts).
-// A switch at the top shows either the Public Build or the Development Build and Tester Build (both Bannerlord 1.5.7 since
-// 10 Nov 2026): a card with "only": "supporter" is hidden in the public view, and a card's "public" fields replace its
+// A switch at the top shows either the Public Build or the Development Build and Tester Build (each build's Bannerlord
+// version is in features.json): a card with "only": "supporter" is hidden in the public view, and a card's "public" fields replace its
 // own there.
 import { getCollection } from 'astro:content';
 import Topbar from '../../components/Topbar.astro';
@@ -93,7 +93,7 @@ const date = (iso: string) =>
 
 <BaseLayout
   title="Features"
-  description="Every gameplay system in TAOM for Bannerlord 1.5.7, in the Public Build and the Development Build: the War of the Ring, careers, enlistment, special resources, creatures, battle and more."
+  description="Every gameplay system in TAOM for Bannerlord, in the Public Build and the Development Build: the War of the Ring, careers, enlistment, special resources, creatures, battle and more."
   hideNav={true}
   hideFooter={true}
   bodyClass="taom-features-body"

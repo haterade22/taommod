@@ -8,10 +8,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <h1>Troubleshooting</h1>
     <span class="ring-rule" aria-hidden="true"></span>
     <p class="intro">
-      Having issues with TAOM? Check the fixes below. They are for the current Public Build, v2.0.42.4 for Bannerlord
-      1.5.7. Do you have an older build, for example from ModDB or Nexus Mods? Install the current one first: the <a
-        href="/download/">Download page</a
-      > has the steps.
+      Having issues with TAOM? Check the fixes below. They are for the current Public Build, v2.0.42.5 for Bannerlord
+      1.5.8 and 1.5.7. Do you have an older build, for example from ModDB or Nexus Mods? Install the current one first:
+      the <a href="/download/">Download page</a> has the steps.
     </p>
 
     <section class="tip-section" id="load-order">
@@ -19,11 +18,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <p>
         Most problems at start-up come from the load order. The full list of 15 entries is on the
         <a href="/download/#load-order">Download page</a>. Tick exactly those modules, untick the rest, and keep them in
-        that order. If your game is not on 1.5.7, TAOM says so in a notice at the main menu and stays switched off.
-        Steam updated Bannerlord to 1.5.8 on 30 December. Two players on 1.5.8 did not get as far as that notice: one
-        saw the game's own message about a missing or conflicting dependency, the other a loading picture that never
-        ended. The way out is the same each time: right-click Bannerlord in Steam, choose Properties, open Betas and
-        pick v1.5.7.
+        that order. If your TAOM is not made for your Bannerlord version, TAOM says so in a notice at the main menu and
+        stays switched off.
+      </p>
+      <p>
+        <strong>Bannerlord 1.5.8 and an older TAOM:</strong> TAOM runs on 1.5.8 from v2.0.42.5 on. With v2.0.42.4 two players
+        on 1.5.8 did not get as far as our notice: one saw the game's own message about a missing or conflicting dependency,
+        the other a loading picture that never ended. The way out is the same each time: update TAOM in the TAOM Launcher.
+        If your build has no update for 1.5.8 yet, right-click Bannerlord in Steam, choose Properties, open Betas and pick
+        v1.5.7.
       </p>
     </section>
 
@@ -102,10 +105,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <p>Check that:</p>
       <ul class="steps-list">
         <li>
-          You have the current Public Build, v2.0.42.4, from the TAOM Launcher, with no files mixed in from older
+          You have the current Public Build, v2.0.42.5, from the TAOM Launcher, with no files mixed in from older
           releases.
         </li>
-        <li>Bannerlord is on 1.5.7 (in Steam: Properties, Betas, v1.5.7).</li>
+        <li>Bannerlord is on 1.5.8 (in Steam: Properties, Betas, None) or on 1.5.7.</li>
         <li>
           Your load order matches the one on the <a href="/download/#load-order">Download page</a>, and everything above
           TAOM is ticked.
@@ -206,8 +209,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <section class="tip-section" id="version-warning">
       <h2>Version warning in the BUTR or BLSE launcher</h2>
       <p>
-        TAOM is marked as built for Bannerlord 1.5.7, so these launchers may warn about the game version. On 1.5.7 you
-        can ignore it.
+        TAOM v2.0.42.5 is marked as built for Bannerlord 1.5.7 and 1.5.8. If one of these launchers still warns about
+        the game version on one of these two, you can ignore it.
       </p>
     </section>
 

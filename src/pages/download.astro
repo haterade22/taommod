@@ -22,7 +22,7 @@ const loadOrder: { name: string; meta?: string; note?: string; highlight?: boole
 ];
 
 const finalChecks = [
-  'Bannerlord is on 1.5.7 (in Steam: Properties, Betas, v1.5.7).',
+  'Bannerlord is on 1.5.8 (in Steam: Properties, Betas, None). TAOM runs on 1.5.7 too.',
   'You have played Bannerlord without mods once, up to the campaign map.',
   'You installed with the TAOM Launcher or our own zip file, not from Nexus Mods.',
   'You deleted the old TAOM folders before installing.',
@@ -49,16 +49,17 @@ const finalChecks = [
       <section class="hero-panel">
         <div class="hero-copy">
           <p class="hero-kicker">Tales From the Age of Men</p>
-          <h1>Download and install TAOM for Bannerlord 1.5.7</h1>
+          <h1>Download and install TAOM for Bannerlord 1.5.8</h1>
           <span class="ring-rule" aria-hidden="true"></span>
           <p class="intro-copy">
-            The current Public Build is v2.0.42.4, for Bannerlord 1.5.7. Install it with the TAOM Launcher, which
-            downloads the mod and puts every file in the right place. Do the steps on this page in order. Most install
-            problems come from skipping one.
+            The current Public Build is v2.0.42.5. It runs on Bannerlord 1.5.8, and on 1.5.7 if you stay there. Install
+            it with the TAOM Launcher, which downloads the mod and puts every file in the right place. Do the steps on
+            this page in order. Most install problems come from skipping one.
           </p>
           <p class="intro-copy">
-            <strong>Steam updated Bannerlord to 1.5.8 on 30 December.</strong> This TAOM build doesn’t run on 1.5.8. Go back
-            to 1.5.7 with step 1 on this page.
+            <strong>Do you play co-op? Wait with this update.</strong> The co-op tools v1.2.38 don’t accept v2.0.42.5. Stay
+            on the TAOM you have and on Bannerlord 1.5.7 until the tools v1.2.39 are out. See the
+            <a href="/coop-guide/">Co-op Guide</a>.
           </p>
 
           <div class="hero-actions">
@@ -74,9 +75,9 @@ const finalChecks = [
           <h2>1. Before you start</h2>
           <ol class="hero-card-list">
             <li>
-              Set Bannerlord to version 1.5.7: in your Steam library, right-click Bannerlord, choose Properties, open
-              Betas and pick <strong>v1.5.7</strong>. Wait until Steam has finished the change. Steam’s normal version
-              (None) is 1.5.8 now.
+              Use Bannerlord 1.5.8, Steam’s normal version: in your Steam library, right-click Bannerlord, choose
+              Properties, open Betas and pick <strong>None</strong>. Wait until Steam has finished the change. Is your
+              game on v1.5.7? You can stay there, or update TAOM first and then pick None.
             </li>
             <li>
               Play Bannerlord once without mods: start a campaign, play until you see the campaign map, then quit.
@@ -103,7 +104,7 @@ const finalChecks = [
               <h3>TAOM Launcher {launcher.version}</h3>
               <p>
                 Download the TAOM Launcher for <a href={launcher.windows.url}>Windows</a> or
-                <a href={launcher.linux.url}>Linux</a>. It installs and updates v2.0.42.4 for you, and it updates
+                <a href={launcher.linux.url}>Linux</a>. It installs and updates v2.0.42.5 for you, and it updates
                 itself. Both files are digitally signed; Windows shows the publisher when the launcher asks for admin
                 rights.
               </p>
@@ -116,8 +117,8 @@ const finalChecks = [
             <div class="stack-item warning-box">
               <h3>Don’t download TAOM from Nexus Mods</h3>
               <p>
-                Nexus Mods still has an old build for Bannerlord 1.4.8, and it won’t run on 1.5.7. Don’t install TAOM
-                with Vortex either.
+                Nexus Mods still has an old build for Bannerlord 1.4.8, and it won’t run on 1.5.8 or 1.5.7. Don’t
+                install TAOM with Vortex either.
               </p>
             </div>
             <div class="stack-item">
@@ -286,7 +287,8 @@ const finalChecks = [
           <h2>If the launcher doesn’t work for you</h2>
           <p>
             Ask in <a href="https://discord.gg/taom" target="_blank" rel="noopener">#community-help on our Discord</a>.
-            If you have the mod as a zip file, install it like this:
+            The zip file of v2.0.42.5 is coming; it is not up yet. If you have the mod as a zip file, install it like
+            this:
           </p>
           <ol class="install-steps">
             <li>Close Bannerlord.</li>
@@ -335,7 +337,7 @@ const finalChecks = [
             <li>In the Bannerlord launcher, tick it and place it below TAOM.</li>
           </ol>
           <p>
-            Use only mods made for Bannerlord 1.5.7. Don’t add another Harmony, ButterLib, UIExtenderEx or MCM:
+            Use only mods made for your Bannerlord version. Don’t add another Harmony, ButterLib, UIExtenderEx or MCM:
             TAOM.Dependencies provides them, and they show in the launcher as their own entries. Don’t combine TAOM with
             overhauls that change kingdoms, cultures or combat, such as RBM. Mods that change recruitment or troop
             colours override TAOM’s rules; Recruit Your Own Culture, Lowborn and POC Color Randomizer are known

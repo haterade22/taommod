@@ -19,7 +19,7 @@ describe('public installation guide', () => {
     const steps = [...page.matchAll(/<section id="([^"]+)"/g)].map((match) => match[1]);
     expect(steps).toEqual(['requirements', 'launcher', 'install', 'files', 'blocked', 'mods', 'first-start', 'coop']);
     for (const label of [
-      '1.5.7',
+      '1.5.8',
       'Check for Updates',
       'Download Update',
       'Up to Date',
@@ -41,6 +41,18 @@ describe('public installation guide', () => {
     for (const folder of ['TAOM', 'TAOM.Dependencies', 'TAOM_Map', 'LOTRLOME_Armory', 'DualWield'])
       expect(way.slice(old, fresh)).toContain('<code>' + folder + '</code>');
     expect(way.slice(old, fresh)).toContain('Your saves are in your Documents folder. They stay.');
+  });
+
+  it('names the Public Build of the feature list on every page that names one', () => {
+    const { modVersion, game } = JSON.parse(readFileSync('src/data/features.json', 'utf8')).builds.public;
+    for (const name of ['download', 'troubleshooting']) {
+      const named = [...readPage(name).matchAll(/Public Build(?: is|,) (v[\d.]*\d)/g)].map((match) => match[1]);
+      expect(named.length, name).toBeGreaterThan(0);
+      expect(new Set(named), name).toEqual(new Set([modVersion]));
+    }
+    const newest = game.match(/\d+\.\d+\.\d+/)[0];
+    expect(readPage('download')).toContain('Download and install TAOM for Bannerlord ' + newest + '</h1>');
+    expect(readPage('install')).toContain('Bannerlord ' + newest + '</p>');
   });
 
   it('asks only a new player for a new campaign, for an update keeps the old one', () => {
