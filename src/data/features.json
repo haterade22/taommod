@@ -443,7 +443,7 @@
           "points": [
             "Objectives: win battles or tournaments, capture settlements, defeat lords, visit places, reach skill, renown or gold goals",
             "Rewards: an early tier, renown, influence or an item",
-            "Quests are offered as a prompt; say Not now and the quest is offered again after 10 days",
+            "Quests are offered as a prompt; say Not now and the quest is offered again later",
             "More careers are getting quests over time"
           ],
           "public": {
@@ -562,8 +562,8 @@
           "summary": "In the base game every soldier takes one party slot. In TAOM powerful units take more, so you cannot field an army of nothing but legends. Evil realms lean on numbers, good realms on quality.",
           "points": [
             "241 troops take more than one slot: elites take 2, or 3 from level 41",
-            "Warg riders 2, hill trolls and spider riders 4, a war elephant 12 (the beast and its two archers), a mûmak 20",
-            "Most 3-slot troops are elves, dwarves, Black Númenóreans and Khamûl's guard; Rohan, Dale, Dunland and Rhûn have none",
+            "Dol Guldur’s warg riders and Gundabad’s dire wolf riders 2, hill trolls and spider riders 4, a war elephant 12 (the beast and its two archers), a mûmak 20",
+            "Most 3-slot troops are elves, dwarves, Black Númenóreans and Khamûl's guard; Rohan, Dale and Dunland have none",
             "Your party count shows the weighted total everywhere you see it",
             "AI lords obey the same limit and shed their weakest troops when they upgrade",
             "Weight limits how many elites you field, not how well they fight",
@@ -578,7 +578,7 @@
           "public": {
             "points": [
               "206 troops take more than one slot: elites take 2, or 3 from level 41",
-              "Warg riders 2, hill trolls and spider riders 4, a war elephant 12 (the beast and its two archers), a mûmak 20",
+              "Dol Guldur’s warg riders and Gundabad’s dire wolf riders 2, hill trolls and spider riders 4, a war elephant 12 (the beast and its two archers), a mûmak 20",
               "Most 3-slot troops are elves, dwarves, Black Númenóreans and Khamûl's guard; Rohan, Dale, Dunland and Rhûn have none",
               "Your party count shows the weighted total everywhere you see it",
               "AI lords obey the same limit and shed their weakest troops when they upgrade",
@@ -592,7 +592,7 @@
           "points": [
             "Earned from battles, raids, sieges, prisoners, tournaments, hideouts and a little every day per town; each realm earns in its own way",
             "Spent to buy elites, to upgrade into them, and as daily upkeep",
-            "At 0, a tenth of each upkeep troop type deserts per day (with a warning a day ahead)",
+            "At 0, a tenth of each upkeep troop type deserts per day; a warning on each of the last three days names who would leave first",
             "Your balance and a breakdown are on the map bar",
             "Elite Troops Cost Gold Only (off by default): no resource is charged to upgrade, recruit or keep troops and nobody deserts; the Elite Emissary then sells for gold at 200 per resource point",
             "The full tables are below"
@@ -606,7 +606,17 @@
               "name": "Emissary Gold Per Resource",
               "default": "200"
             }
-          ]
+          ],
+          "public": {
+            "points": [
+              "Earned from battles, raids, sieges, prisoners, tournaments, hideouts and a little every day per town; each realm earns in its own way",
+              "Spent to buy elites, to upgrade into them, and as daily upkeep",
+              "At 0, a tenth of each upkeep troop type deserts per day (with a warning a day ahead)",
+              "Your balance and a breakdown are on the map bar",
+              "Elite Troops Cost Gold Only (off by default): no resource is charged to upgrade, recruit or keep troops and nobody deserts; the Elite Emissary then sells for gold at 200 per resource point",
+              "The full tables are below"
+            ]
+          }
         },
         {
           "title": "The Elite Emissary",
@@ -710,7 +720,7 @@
           "title": "Mirkwood Armour",
           "summary": "New armour by KEYforce for the elves of the Woodland Realm: new helmets, chests, bracers and pauldrons across the common, guard and noble troops.",
           "points": [
-            "A new campaign is best: in an older one some Mirkwood troops can lose levels or armour, and two Mirkwood twin-blade troops are retired (yours stay, no new ones join)"
+            "A new campaign is best. In an older one the old Mirkwood troops and the two with twin blades are retired: yours stay, some lose levels or armour, and no new ones join. New Mirkwood troops take their place"
           ],
           "only": "supporter",
           "new": "v2.0.44"
@@ -1033,7 +1043,7 @@
             "Click the ground and several selected companies move there as one body, keeping their places, and nearer companies slow down so all arrive together. A drag lines them up side by side along the line you draw",
             "Your selected companies get a gold outline and the enemy company they mark or charge a red one; hold Left Ctrl on a charge order to mark a target without moving",
             "The Square order forms a plain hollow square instead of a packed schiltron",
-            "Companies carrying javelins or other throwing weapons stop short on an Advance, throw, then go in to melee"
+            "Companies whose soldiers mostly carry javelins or other throwing weapons stop short on an Advance in a field battle, throw, then go in to melee"
           ],
           "settings": [
             {
@@ -1067,7 +1077,7 @@
               "Several selected companies move as one body and keep their places; a drag turns and stretches the whole group, and nearer companies slow down so all arrive together",
               "Your selected companies get a gold outline and the enemy company they mark or charge a red one; hold Left Ctrl on a charge order to mark a target without moving",
               "The Square order forms a plain hollow square instead of a packed schiltron",
-              "Companies carrying javelins or other throwing weapons stop short on an Advance, throw, then go in to melee"
+              "Companies whose soldiers mostly carry javelins or other throwing weapons stop short on an Advance in a field battle, throw, then go in to melee"
             ]
           }
         },
@@ -1526,7 +1536,7 @@
           "points": [
             "They cost their realm's special resource to recruit from prisoners and to keep",
             "In sieges they break gates instead of climbing ladders",
-            "Hill trolls have their own animations: a swing hits up to five men in its arc for 50 to 70 damage, and shield bearers take half",
+            "Hill trolls have their own animations. One swing of a cave or hill troll strikes up to ten enemies for 60 to 80 damage each, or 42 to 56 with a one-handed weapon; a shield bearer takes half",
             "Their kick is a stomp that floors the men around them, and they roar and slam the ground, the AI ones too"
           ],
           "public": {
@@ -2450,12 +2460,11 @@
           "title": "Co-op",
           "summary": "TAOM works with the Bannerlord Coop mod. The Co-op Guide on this site shows each step for the host and for friends.",
           "points": [
-            "Every player needs the same TAOM version, mod list and Mod Options settings",
+            "Every player needs Bannerlord 1.5.7 for now (not 1.5.8), and the same TAOM version, mod list and Mod Options settings",
             "War Sails must be off",
             "The host runs a server with our co-op tools, and friends join it with the same tools",
-            "In co-op the host controls time, and TAOM's diplomacy rules stand down",
-            "With Bannerlord Coop, also enable TAOM.CoopCompat (the same version as TAOM) below Coop",
-            "A Long Defeat run can be hosted and joined, if your Coop version has the session support it needs",
+            "Any player can pause or change the speed, unless the host turns that off. TAOM’s diplomacy and the War of the Ring run on the server, the same for everyone",
+            "Our co-op tools install TAOM.CoopCompat for you. If you order your mods by hand, put it below Coop",
             "A guest can buy from the Elite Emissary and improve gear at a town armoury",
             "Your TAOM career reaches the co-op server and stays in its save, so it is there when you join again and other players see it",
             "Co-op players find their culture’s lord’s materials after a won battle, and the armoury climbs the lord’s gear ladder",
