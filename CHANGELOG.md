@@ -3,6 +3,12 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.10.11] — 30 Dec 2026 — What Bannerlord 1.5.8 can look like
+
+- The Troubleshooting page promised one notice when the game is on 1.5.8. Two players saw something else: the game's own
+  message about a dependency, or a loading picture that never ended. The page now names both, with the same way out.
+- The December letter called 1.5.7 Steam's default version. It now says where to pick it.
+
 ## [4.10.10] — 30 Dec 2026 — Bannerlord 1.5.8 is out, TAOM needs 1.5.7
 
 - Steam updated Bannerlord to 1.5.8 on 30 December, and the current Public Build runs on 1.5.7 only. The Download page, the
