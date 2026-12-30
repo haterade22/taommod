@@ -8,9 +8,11 @@ or mod data, patches (2.5.1) are small fixes.
 - The Features and Careers pages describe the Tester Build v2.0.45 of 27 December (they still showed v2.0.44).
 - Corrected on the Features page for both builds: what moves the War Momentum score, when the raiding hosts ride and who sends
   them, how firmly an army keeps its siege target, which towns call you for aid, how many troops take more than one slot, and the
-  Co-op card, which said that a co-op server does not work. It now leads to the Co-op Guide.
+  Co-op card, which said that a co-op server does not work, that The Long Defeat can be played in co-op and that camps show there.
+  It now leads to the Co-op Guide.
 - Corrected for the Tester Build: the new battle display, dwarf attacks, which peoples never rout, the Seat of Seeing's Delete key,
-  hero abilities, enemy raids on refuges and Lighten the Host (both off by default), and staged sieges in towns.
+  hero abilities, troll blows, the warning before elite troops leave, the retired Mirkwood troops, enemy raids on refuges and
+  Lighten the Host (both off by default), and staged sieges in towns.
 - Role pictures on troop cards are in the Tester Build and no longer stand under Coming soon.
 - The page on other mods says that its player reports are from before Bannerlord 1.5.8, and has the newest reports on Limitless,
   Retinues, Improved Garrisons and BLSE.
