@@ -1,19 +1,19 @@
 ---
-title: 'A New Look for the Co-op Tools'
+title: 'A Design for the Co-op Tools'
 order: 14
 track: 'Tools'
 status: tools
-teaser: 'A first look at Lamplight on Stone, the new look for the co-op tools, and how to play co-op today, step by step.'
+teaser: 'Lamplight on Stone, a design for the co-op tools, and how to play co-op today, step by step.'
 header: ./header.webp
 date: 2026-12-06
 source: '2026-12-systems/text/3-lamplight.md'
 ---
 Friends of the Free Peoples, and servants of the Shadow,
 
-This one is a first look at something that is not out yet. Now that the co-op tools are ours to look after, we gave them a look that belongs to TAOM. We call it **Lamplight on Stone**. After the look, this letter shows how to play co-op today, step by step.
+This one shows a design. It is in no release of the co-op tools, so the tools you download look different. Now that they are ours to look after, we drew a look for them that belongs to TAOM. We call it **Lamplight on Stone**. After the design, this letter shows how to play co-op today, step by step.
 
 **The short version**
-- **Coming with a later co-op tools release:** a new look for the Client Launcher and the Server Tool
+- **A design, in no release:** a new look for the Client Launcher and the Server Tool
 - Warm gold on dark stone
 - Solid cards that you can read over every background picture
 - Clear colour marks for ready, problem, information and warning
@@ -26,7 +26,7 @@ This one is a first look at something that is not out yet. Now that the co-op to
 
 The tools let you pick a background picture, such as Minas Tirith. We tried colours that change with each picture, and in 6 of the 11 backgrounds some text became hard to read. So Lamplight keeps one set of colours over every background. The cards are solid, and a flat shade lies over the picture, so the text stays clear and the art still shows.
 
-## What you will see
+## What the design shows
 
 - **Dark stone and warm gold.** Page titles and the TAOM mark use a carved capital letter. All other text stays plain and easy to read.
 - **Colour marks that mean one thing each.** Green for ready, red for a problem, blue for information, amber for a warning. We checked them for the two common kinds of red-green colour blindness, and we dropped our first colours because they failed that check.
@@ -37,13 +37,9 @@ The tools let you pick a background picture, such as Minas Tirith. We tried colo
 
 ![play](./03_lamplight_play.webp)
 
-## When
-
-The new look is built and passes our tests. It comes with a later release of the co-op tools. It changes only how the tools look: your settings, campaigns and servers stay as they are.
-
 ## How to play co-op
 
-You can play co-op today, with the tools you have now. Here is every step, one click at a time. The new look keeps the same buttons in the same places, so these steps stay the same.
+You can play co-op today, with the tools you have now. Here is every step, one click at a time.
 
 ![map](./04_coop_tools_numbered.webp)
 

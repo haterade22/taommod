@@ -12,14 +12,14 @@ Friends of the Free Peoples, and servants of the Shadow,
 
 This newsletter is about one part of the new troop design: **techniques**. A technique is what the soldiers of one region do best: the axe of Lossarnach, the glaive of Methir, the long draw of Lebennin. Gondor is the first kingdom they were designed for. Each one has a name, a rarity, some skill points and one to three small traits.
 
-*Status: in design. Techniques are not in any build yet, and nothing here is final. Every test result below comes from our battle simulator.*
+*Status: 14 techniques for Gondor are in the Tester Build. This letter shows the design of 5 December with 35, so names and numbers in the build differ, and nothing here is final. Every test result below comes from our battle simulator.*
 
 **The short version**
 - **35 techniques** from **24 regions** of Gondor, carried by 65 of its 188 troops
 - **Five rarities**: Normal, Uncommon, Rare, Legendary and Unique
 - Each gives **skill points** and **one to three small traits**, in the words the game uses for traits
 - **9 tested in their band** in our simulator's melee and ranged tests. The mounted test has no bands yet, and 21 wait for a test that can measure all they give
-- In design, not in a build: we show it early so you can tell us what you think
+- A first part is in the Tester Build, the rest is a design: we show it early so you can tell us what you think
 
 ## The whole system at a glance
 
@@ -46,7 +46,7 @@ Our first draft had 18 techniques on 52 troops, and some of them were shared: on
 
 ![Methir's line in a recorded battle: the glaive line against Harad, the glaive square, and the archers](./03_fight.webp)
 
-These pictures come from a battle we recorded in the game on 5 December: Methir's line against the Serpent troops of Harad. Techniques are not in the game yet, so you see today's troops. In the design, the Sun Wardens and Sun Knights at the front carry the Methir Sun-Glaive (+2% melee damage), and the Composite Archers behind them carry the Methir Sun Shot (they shoot from up to 8% farther away).
+These pictures come from a battle we recorded in the game on 5 December: Methir's line against the Serpent troops of Harad. No technique was in the game on that day, so you see the troops without one. In the design, the Sun Wardens and Sun Knights at the front carry the Methir Sun-Glaive (+2% melee damage), and the Composite Archers behind them carry the Methir Sun Shot (they shoot from up to 8% farther away).
 
 **Try this**, once it is in: give the glaive line room. A glaive needs space for the sweep, so they are a poor choice to hold a doorway.
 
