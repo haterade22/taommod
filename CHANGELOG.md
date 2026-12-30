@@ -3,6 +3,22 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.11.0] — 31 Dec 2026 — Features, careers and other mods match today's builds
+
+- The Features and Careers pages describe the Tester Build v2.0.45 of 27 December (they still showed v2.0.44).
+- Corrected on the Features page for both builds: what moves the War Momentum score, when the raiding hosts ride and who sends
+  them, how firmly an army keeps its siege target, which towns call you for aid, how many troops take more than one slot, and the
+  Co-op card, which said that a co-op server does not work. It now leads to the Co-op Guide.
+- Corrected for the Tester Build: the new battle display, dwarf attacks, which peoples never rout, the Seat of Seeing's Delete key,
+  hero abilities, enemy raids on refuges and Lighten the Host (both off by default), and staged sieges in towns.
+- Role pictures on troop cards are in the Tester Build and no longer stand under Coming soon.
+- The page on other mods says that its player reports are from before Bannerlord 1.5.8, and has the newest reports on Limitless,
+  Retinues, Improved Garrisons and BLSE.
+
+### Mod data
+
+- Careers, abilities, special resources and the Elite Emissary's list of the Tester Build come from v2.0.45.
+
 ## [4.10.14] — 30 Dec 2026 — The Public Build as a zip file
 
 - The zip file of v2.0.42.5 is up. The Download page links it, with its size, the free space it needs and its SHA-256, for

@@ -83,6 +83,12 @@ export const NAME_OVERRIDES: Record<string, string> = {
   wainrider_war_chariot: '[Rhûn] Wainrider War-Chariot',
   wainrider_sun_chariot: '[Rhûn] Wainrider Sun-Chariot',
   rhun_khamul_black_chariot: '[Rhûn] Khamûl’s Black Chariot',
+  mirkwood_nb_royal_guard: '[Mirkwood] Royal Guard',
+  mirkwood_nb_royal_marksman: '[Mirkwood] Royal Marksman',
+  mirkwood_nb_royal_knight: '[Mirkwood] Royal Knight',
+  dw_cave_troll_twinmaces: '[Mordor] Armored Troll with Twin Maces',
+  dw_imladris_blademaiden: '[Rivendell] Imladris Blade-Maiden',
+  cardolan_steel_bowman: '[Cardolan] Dúnedain Steel Bowman',
 };
 
 // Some names carry a sorting letter before their realm ("[AMordor] Hill Troll"), so the game lists them first.

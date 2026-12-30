@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-30",
   "builds": {
     "public": {
       "label": "Public",
@@ -12,10 +12,10 @@
     "supporter": {
       "label": "Development",
       "game": "Bannerlord 1.5.7",
-      "modVersion": "v2.0.44",
-      "released": "2026-12-15",
+      "modVersion": "v2.0.45",
+      "released": "2026-12-27",
       "careerCount": 91,
-      "modOptionsCount": "500+"
+      "modOptionsCount": "600+"
     }
   },
   "sections": [
@@ -49,11 +49,11 @@
         },
         {
           "title": "War Momentum",
-          "summary": "Battles, sieges, raids, armies and overall strength move a Good-versus-Evil score, shown as a slider on the campaign map. Click it for the full breakdown.",
+          "summary": "Battles, sieges, raids and armies move a Good-versus-Evil score, shown as a slider on the campaign map. Click it for the full breakdown.",
           "points": [
-            "Events you take part in count 1.5 times as much",
+            "A won battle or a taken town or castle counts 1.5 times as much when you take part, or when a party of your kingdom leads your side",
             "The war is endless by default: momentum is tracked, but nobody wins",
-            "Turn on Victory and a side wins at a 500-point lead, after you have fought in at least 5 momentum events"
+            "Turn on Victory and a side wins at a 500-point lead, but not before the full war has lasted 168 days (two years) and 5 battles or sieges count for you"
           ],
           "settings": [
             {
@@ -64,7 +64,14 @@
               "name": "Enable Victory (End the War)",
               "default": "Off"
             }
-          ]
+          ],
+          "public": {
+            "points": [
+              "Events you take part in count 1.5 times as much",
+              "The war is endless by default: momentum is tracked, but nobody wins",
+              "Turn on Victory and a side wins at a 500-point lead, after you have fought in at least 5 momentum events"
+            ]
+          }
         },
         {
           "title": "The Eye of Sauron",
@@ -154,9 +161,9 @@
         },
         {
           "title": "Fire and Tribute",
-          "summary": "Once the war is in full swing, raiding hosts ride out of their homelands to burn the villages of the other side.",
+          "summary": "From 45 days after the war is in full swing, raiding hosts ride out of their homelands to burn the villages of the other side.",
           "points": [
-            "Shadow: the hosts of Gundabad, Rhûn, Harad and Dunland, and the Blacklocks of Erebor",
+            "Shadow: the hosts of Gundabad, Rhûn, Harad and Dunland, and the Blacklocks of the East",
             "Free Peoples: the outlaw bands of Gondor and Mirkwood",
             "Neutral: the Corsair Host of Umbar rides against either side",
             "If your clan owns villages, a host sends an envoy asking for gold; the price grows with each envoy you seize"
@@ -197,7 +204,7 @@
           "title": "AI Strategic Intelligence",
           "summary": "In the base game an army re-scores every target every 3 hours and abandons its march the moment another town scores slightly higher. TAOM gives armies a plan.",
           "points": [
-            "Commitment: once an army picks a siege target, another target must score 4 times better before it turns away",
+            "Commitment: once an army picks a siege target, another target must score about 5 times better before it turns away",
             "Priority lists: each major realm pushes toward its lore objectives in order, such as Mordor to East Osgiliath, West Osgiliath, Minas Tirith, then Pelargir, or Isengard to Helm's Deep, then Edoras",
             "Aggression: evil realms besiege at even strength instead of waiting for a 2-to-1 advantage",
             "Reach: far-off priority targets stay on the table on TAOM's large map",
@@ -286,7 +293,7 @@
             "The clan that carried the assault gets 2.5 times the claim; clans that were absent get half",
             "Landless clans are favoured, and each fief a clan already holds weakens its next claim",
             "Clans of the settlement's culture are favoured, so an orc clan rarely ends up holding an elven city",
-            "A king holding more than a third of the realm's fiefs can no longer overrule the council",
+            "An AI ruler holding more than a third of the realm’s fiefs can no longer overrule the council",
             "The vote shows how many towns and castles each clan already holds"
           ],
           "settings": [
@@ -298,10 +305,10 @@
         },
         {
           "title": "Lords Hold Their Hosts",
-          "summary": "AI lords keep the large armies they spawn with instead of being trimmed back to the base game's 50 to 150 men within a day.",
+          "summary": "Settings that let AI lords and garrisons hold larger armies than the base game allows. At the default numbers nothing changes: raise them to see a difference.",
           "points": [
-            "Optional multipliers for lord parties and garrisons (neutral by default)",
-            "Optional food and wage relief for very large AI parties"
+            "Multipliers for the size limits of lord parties and garrisons",
+            "Food and wage relief for very large AI parties"
           ],
           "settings": [
             {
@@ -335,7 +342,7 @@
         },
         {
           "title": "Siege Defence Events",
-          "summary": "When a watched realm's settlement is besieged, you get 3 days to ride to its defence.",
+          "summary": "When a town of your own kingdom, or of the kingdom that hired you, is besieged, you get 3 days to ride to its defence.",
           "points": [],
           "settings": [
             {
@@ -364,7 +371,7 @@
               "default": "On"
             },
             {
-              "name": "Call armies during your siege",
+              "name": "Call parties to your army during your siege",
               "default": "On"
             },
             {
@@ -375,7 +382,31 @@
               "name": "Good armies hold captured forts",
               "default": "On"
             }
-          ]
+          ],
+          "public": {
+            "settings": [
+              {
+                "name": "Lords stop fleeing sieges",
+                "default": "On"
+              },
+              {
+                "name": "Enable Watchful Holds",
+                "default": "On"
+              },
+              {
+                "name": "Call armies during your siege",
+                "default": "On"
+              },
+              {
+                "name": "Rulers call hosts for less influence",
+                "default": "On"
+              },
+              {
+                "name": "Good armies hold captured forts",
+                "default": "On"
+              }
+            ]
+          }
         }
       ]
     },
@@ -412,9 +443,17 @@
           "points": [
             "Objectives: win battles or tournaments, capture settlements, defeat lords, visit places, reach skill, renown or gold goals",
             "Rewards: an early tier, renown, influence or an item",
-            "Quests are offered as a prompt; turn one down and it will not ask again",
+            "Quests are offered as a prompt; say Not now and the quest is offered again after 10 days",
             "More careers are getting quests over time"
-          ]
+          ],
+          "public": {
+            "points": [
+              "Objectives: win battles or tournaments, capture settlements, defeat lords, visit places, reach skill, renown or gold goals",
+              "Rewards: an early tier, renown, influence or an item",
+              "Quests are offered as a prompt; turn one down and it will not ask again",
+              "More careers are getting quests over time"
+            ]
+          }
         },
         {
           "title": "Enlistment",
@@ -462,7 +501,7 @@
           "title": "Play as an Existing Lord",
           "summary": "At character creation, pick a lord of your culture and play the campaign as him: his face, gear, skills, clan, fiefs and kingdom, and his throne if he has one.",
           "points": [
-            "Lists the ruling house, the clan leaders and the wanderers of your culture",
+            "Lists the ruler, the ruler's family, the clan leaders and the wanderers of your culture",
             "Click a lord to preview him; click again to get your own character back",
             "A wanderer joins your own named clan instead, under the banner you designed",
             "The backstory questions are skipped; your career choice carries over",
@@ -474,15 +513,36 @@
               "default": "On"
             },
             {
-              "name": "Allow Sauron and the Nazgul",
+              "name": "Allow Sauron and the Nazgûl",
               "default": "On"
             }
-          ]
+          ],
+          "public": {
+            "points": [
+              "Lists the ruling house, the clan leaders and the wanderers of your culture",
+              "Click a lord to preview him; click again to get your own character back",
+              "A wanderer joins your own named clan instead, under the banner you designed",
+              "The backstory questions are skipped; your career choice carries over",
+              "Sauron and the Nazgûl are on the list too; a player-controlled dark lord can be captured and ransomed like any other lord, so turn them off if you would rather keep them out"
+            ],
+            "settings": [
+              {
+                "name": "Enable Player Switcher",
+                "default": "On"
+              },
+              {
+                "name": "Allow Sauron and the Nazgul",
+                "default": "On"
+              }
+            ]
+          }
         },
         {
           "title": "Themed Character Creation",
           "summary": "Kysaro's faction screen with painted portraits, a map and a hero picker, plus reskinned face, backstory, banner, naming and options screens.",
-          "points": ["Each screen can be switched back to the base game's look in Mod Options"],
+          "points": [
+            "Each screen can be switched back to the base game's look in Mod Options"
+          ],
           "settings": [
             {
               "name": "Themed Faction & Hero Picker",
@@ -501,7 +561,7 @@
           "title": "Troop Weight",
           "summary": "In the base game every soldier takes one party slot. In TAOM powerful units take more, so you cannot field an army of nothing but legends. Evil realms lean on numbers, good realms on quality.",
           "points": [
-            "133 troops take more than one slot: elites take 2, or 3 from level 41",
+            "241 troops take more than one slot: elites take 2, or 3 from level 41",
             "Warg riders 2, hill trolls and spider riders 4, a war elephant 12 (the beast and its two archers), a mûmak 20",
             "Most 3-slot troops are elves, dwarves, Black Númenóreans and Khamûl's guard; Rohan, Dale, Dunland and Rhûn have none",
             "Your party count shows the weighted total everywhere you see it",
@@ -517,7 +577,7 @@
           ],
           "public": {
             "points": [
-              "133 troops take more than one slot: elites take 2, or 3 from level 41",
+              "206 troops take more than one slot: elites take 2, or 3 from level 41",
               "Warg riders 2, hill trolls and spider riders 4, a war elephant 12 (the beast and its two archers), a mûmak 20",
               "Most 3-slot troops are elves, dwarves, Black Númenóreans and Khamûl's guard; Rohan, Dale, Dunland and Rhûn have none",
               "Your party count shows the weighted total everywhere you see it",
@@ -551,7 +611,9 @@
         {
           "title": "The Elite Emissary",
           "summary": "At each realm's capital, an emissary sells that realm's elite troops for its special resource. Conquer the capital and the offer changes to the new owner's troops.",
-          "points": ["The towns and prices are in the tables below"],
+          "points": [
+            "The towns and prices are in the tables below"
+          ],
           "settings": [
             {
               "name": "Enable Elite Emissary",
@@ -592,7 +654,10 @@
         {
           "title": "Supply Lines",
           "summary": "Order supply convoys from a town, castle or friendly lord: goods from real market stock and troops from volunteers, delivered to you on the map.",
-          "points": ["A small markup and a delivery fee by distance", "Hire a mercenary escort for dangerous roads"],
+          "points": [
+            "A small markup and a delivery fee by distance",
+            "Hire a mercenary escort for dangerous roads"
+          ],
           "settings": [
             {
               "name": "Enable Supply Lines",
@@ -709,7 +774,7 @@
             "Its defenders take 20% less damage, 35% in a stronghold, in battle and in auto-resolve",
             "Under attack, 6 to 40 militia rally to it; an older refuge with a bigger garrison draws more",
             "Dismantle a refuge to take its warden, troops, prisoners and goods back into your party",
-            "Enemy raids on refuges are an experimental option, on by default"
+            "Enemy raids on refuges are an experimental option, off by default"
           ],
           "settings": [
             {
@@ -726,41 +791,9 @@
             },
             {
               "name": "Enable Enemy Raids",
-              "default": "On"
+              "default": "Off"
             }
-          ],
-          "public": {
-            "points": [
-              "Founding a refuge costs 2,000 gold and it takes 6 hours to raise. It must stand at least 16 map units from any town or castle",
-              "Choose a companion as its warden, or promote one of your soldiers to the post",
-              "Leave troops and prisoners in its garrison and goods in its stash. The garrison eats from the stash, so keep it stocked",
-              "Manage a refuge from up to 4 map units away; the clan screen lists every refuge with your garrisons",
-              "One refuge at first and up to 3 as your clan tier rises",
-              "Upgrade a refuge into a stronghold for 5,000 gold, at least 26 units from any town or castle",
-              "Its defenders take 20% less damage, 35% in a stronghold, in battle and in auto-resolve",
-              "Under attack, 6 to 40 militia rally to it; an older refuge with a bigger garrison draws more",
-              "Dismantle a refuge to take its warden, troops, prisoners and goods back into your party",
-              "Enemy raids on refuges are an experimental option, off by default"
-            ],
-            "settings": [
-              {
-                "name": "Enable Refuges",
-                "default": "On"
-              },
-              {
-                "name": "Found Cost",
-                "default": "2000"
-              },
-              {
-                "name": "Stronghold Upgrade Cost",
-                "default": "5000"
-              },
-              {
-                "name": "Enable Enemy Raids",
-                "default": "Off"
-              }
-            ]
-          }
+          ]
         },
         {
           "title": "Troops and Gear on the Base Game’s Scale",
@@ -780,8 +813,18 @@
           "points": [
             "A troop’s tooltip groups its bonuses by where they come from: role, armour, rank, people and fighting style"
           ],
-          "coming": true,
-          "watch": ["Role Icons on Troop Cards", "Troop Tooltip by Source"]
+          "only": "supporter",
+          "new": "v2.0.45",
+          "settings": [
+            {
+              "name": "Role Icons on Troop Cards",
+              "default": "On"
+            },
+            {
+              "name": "Troop Tooltip by Source",
+              "default": "On"
+            }
+          ]
         },
         {
           "title": "Armour Made for Your Race",
@@ -926,7 +969,7 @@
             "A tired soldier swings and handles his weapon more slowly. An exhausted one cannot attack, block, kick or jump and slows to a walk until he is back at about a third",
             "Higher tier troops and heroes have more stamina. Elves, dwarves, Uruk-hai and trolls have more than most Men, orcs and goblins less, and the Nazgûl do not tire",
             "Soldiers working a siege engine pay nothing, and horses are not affected",
-            "A bar beside the battle HUD rings shows your own stamina"
+            "An arc on the battle display shows your own stamina"
           ],
           "settings": [
             {
@@ -973,6 +1016,12 @@
                 "name": "Show Stamina Bar",
                 "default": "On"
               }
+            ],
+            "points": [
+              "A tired soldier swings and handles his weapon more slowly. An exhausted one cannot attack, block, kick or jump and slows to a walk until he is back at about a third",
+              "Higher tier troops and heroes have more stamina. Elves, dwarves, Uruk-hai and trolls have more than most Men, orcs and goblins less, and the Nazgûl do not tire",
+              "Soldiers working a siege engine pay nothing, and horses are not affected",
+              "A bar beside the battle HUD rings shows your own stamina"
             ]
           }
         },
@@ -1043,7 +1092,7 @@
         },
         {
           "title": "Lost Footing",
-          "summary": "Soldiers stuck off walkable ground or in water step back to firm ground instead of standing there for the rest of the battle.",
+          "summary": "Soldiers stuck off walkable ground or in deep water step back to firm ground instead of standing there for the rest of the battle.",
           "points": [
             "After 10 seconds the soldier moves to the nearest good spot",
             "After 30 seconds he goes to his place in his formation, if you are not close"
@@ -1053,7 +1102,10 @@
               "name": "Lost Footing Rescue",
               "default": "On"
             }
-          ]
+          ],
+          "public": {
+            "summary": "Soldiers stuck off walkable ground or in water step back to firm ground instead of standing there for the rest of the battle."
+          }
         },
         {
           "title": "The Seat of Seeing",
@@ -1061,7 +1113,7 @@
           "points": [
             "Your hero stands fast while you are up, or fights on under the AI if you turn that on",
             "With the order panel open in the Seat, a cursor shows and orders land where it points",
-            "After your hero falls, press Delete in the Seat to take over the soldier in the middle of the screen",
+            "After your hero falls, press Delete in the Seat to take over the nearest soldier of the company you keep to. If you keep to none, it is the soldier under the cursor or in the middle of the screen",
             "Optional: begin every battle in the Seat, and lift the view a few metres over the ranks whenever the order panel is open"
           ],
           "settings": [
@@ -1089,7 +1141,15 @@
               "name": "Rise to give orders",
               "default": "Off"
             }
-          ]
+          ],
+          "public": {
+            "points": [
+              "Your hero stands fast while you are up, or fights on under the AI if you turn that on",
+              "With the order panel open in the Seat, a cursor shows and orders land where it points",
+              "After your hero falls, press Delete in the Seat to take over the soldier in the middle of the screen",
+              "Optional: begin every battle in the Seat, and lift the view a few metres over the ranks whenever the order panel is open"
+            ]
+          }
         },
         {
           "title": "Race Abilities",
@@ -1109,8 +1169,10 @@
         },
         {
           "title": "Hero Abilities",
-          "summary": "A hero who uses a battle ability shouts a war cry.",
-          "points": ["Optional: a coloured outline and sparks show while a hero’s ability is active"],
+          "summary": "Aragorn, Gimli and Legolas shout a war cry when they use a battle ability, in The Long Defeat and the story missions.",
+          "points": [
+            "Optional: a coloured outline and sparks show while a hero’s ability is active"
+          ],
           "settings": [
             {
               "name": "War Cries",
@@ -1126,10 +1188,11 @@
         },
         {
           "title": "Dwarf Attacks",
-          "summary": "AI dwarves on foot head-butt an enemy right in front of them and drop-kick one a few steps away, each on its own cooldown.",
+          "summary": "AI dwarves on foot now and then head-butt an enemy right in front of them or drop-kick one a few steps away.",
           "points": [
-            "The head butt staggers; the drop kick knocks the enemy down unless a shield blocks it",
-            "Armour does not reduce their damage, which can be scaled from 0 to full",
+            "Each side does it at most once in 10 seconds. After either attack a dwarf waits at least 3 minutes before the next head butt and 5 minutes before the next drop kick",
+            "The head butt staggers; the drop kick knocks the enemy down. A shield or a weapon held in a block stops both",
+            "Armour reduces their damage, which can be scaled from 0 to full",
             "Your own character never does either"
           ],
           "settings": [
@@ -1141,13 +1204,21 @@
               "name": "Dwarf Attack Damage (%)",
               "default": "100"
             }
-          ]
+          ],
+          "public": {
+            "summary": "AI dwarves on foot head-butt an enemy right in front of them and drop-kick one a few steps away, each on its own cooldown.",
+            "points": [
+              "The head butt staggers; the drop kick knocks the enemy down unless a shield blocks it",
+              "Armour does not reduce their damage, which can be scaled from 0 to full",
+              "Your own character never does either"
+            ]
+          }
         },
         {
           "title": "Culture Battle Styles",
           "summary": "Each culture holds under fear and fights in melee its own way.",
           "points": [
-            "Dwarves, Elves, Isengard, Gundabad and Dol Guldur never rout",
+            "Dwarves, Elves, Isengard, Dol Guldur and the Feral Orcs never rout, and neither do Gundabad’s troops from tier 6 up",
             "Orcs attack on sight and rarely cover; Dwarves and Gondor raise shields and hold; Elves shoot straighter; Rohan commits to a charge from further out",
             "Culture doctrines for whole battles, on by default: Dwarves hold a shield wall on high ground, Elves ring their archers with infantry, Rohan leads with cavalry"
           ],
@@ -1192,7 +1263,7 @@
           "summary": "Two more battle changes.",
           "points": [
             "Hammerhand: a shield bash or a kick can knock a man down; the chance grows with the attacker’s Athletics lead, and trolls never fall",
-            "Horse Stand: outnumbered against an army of mostly horse, AI Dwarves, Isengard and Dale make their stand at a choke point, a forest or a slope, and riders on ordinary horses dismount to join the shield wall (needs Enable Culture Doctrine)"
+            "Horse Stand: outnumbered against an army of mostly horse, AI Dwarves, Isengard, Dale, Anduin Vale, Angáladh and Dorwinion make their stand at a choke point, a forest or a slope, and riders on ordinary horses dismount to join the shield wall (needs Enable Culture Doctrine)"
           ],
           "settings": [
             {
@@ -1260,7 +1331,7 @@
             "Before an assault or a defence, pick your troops on the Manage Troops screen; trolls start unticked",
             "Trolls stay off ladders and towers: attacking trolls break the gate, defending trolls hold the ground behind it",
             "Your horse goes to your inventory for a siege and comes back afterwards",
-            "Staged sieges (off by default): in a castle assault on a scene with recorded capture points, the attackers take points A to D in order, each bringing fresh troops to both sides, and in the campaign the fight ends in the lord’s hall"
+            "Staged sieges (off by default): in the assault of a castle or town on a scene with recorded capture points, the attackers take points A to D in order, each bringing fresh troops to both sides, and in the campaign the fight ends in the lord’s hall"
           ],
           "settings": [
             {
@@ -1275,7 +1346,15 @@
               "name": "Staged Sieges (Capture Points)",
               "default": "Off"
             }
-          ]
+          ],
+          "public": {
+            "points": [
+              "Before an assault or a defence, pick your troops on the Manage Troops screen; trolls start unticked",
+              "Trolls stay off ladders and towers: attacking trolls break the gate, defending trolls hold the ground behind it",
+              "Your horse goes to your inventory for a siege and comes back afterwards",
+              "Staged sieges (off by default): in a castle assault on a scene with recorded capture points, the attackers take points A to D in order, each bringing fresh troops to both sides, and in the campaign the fight ends in the lord’s hall"
+            ]
+          }
         },
         {
           "title": "Mixed Formations",
@@ -1332,7 +1411,9 @@
         {
           "title": "Smoother Big Battles",
           "summary": "Fallen soldiers fade after a minute and a battle keeps at most 25 bodies; dead mounts are removed after 5 seconds. This keeps big battles, cavalry battles above all, running smoothly.",
-          "points": ["On the first start, the game offers to lower your ragdoll and corpse settings if they are high"],
+          "points": [
+            "On the first start, the game offers to lower your ragdoll and corpse settings if they are high"
+          ],
           "settings": [
             {
               "name": "Clean Up Battle Corpses",
@@ -1349,8 +1430,8 @@
           "summary": "Field battles and Custom Battles can start with more soldiers than the Battle Size option allows, counted in slots: a foot soldier takes one, a rider two.",
           "points": [
             "Up to 2,000 slots by default, and up to 20,000 when the engine holds more",
-            "Host Size Limit raises the engine’s own limit of 2,040 people in one battle, in single player only. It is off by default; the highest values are experimental and can freeze a battle",
-            "Lighten the Host: once a field battle reaches 1,500 people and mounts, six graphics options are lowered for that battle and come back when it ends",
+            "Host Size Limit raises the engine’s own limit of 2,040 people and mounts in one battle, in single player only. It is off by default; the highest values are experimental and can freeze a battle",
+            "Lighten the Host, off by default: once a field battle reaches 1,500 people and mounts, six graphics options are lowered for that battle and come back when it ends",
             "Very large battles need much more memory and processor time and can run slowly"
           ],
           "settings": [
@@ -1368,7 +1449,7 @@
             },
             {
               "name": "Lighten the Host",
-              "default": "On"
+              "default": "Off"
             },
             {
               "name": "Host Size (agents)",
@@ -1645,7 +1726,9 @@
               "default": "On"
             }
           ],
-          "points": ["On the party screen, a captured lord shows his clan and kingdom banners"]
+          "points": [
+            "On the party screen, a captured lord shows his clan and kingdom banners"
+          ]
         },
         {
           "title": "Messengers",
@@ -2123,18 +2206,38 @@
         },
         {
           "title": "Battle HUD",
-          "summary": "A round battle HUD replaces the base game’s health bars: rings for your health, your horse and your shield, with your career ability’s charge, icon and key in the middle.",
+          "summary": "A new battle display takes the place of the base game’s health bars: your health as a sword blade, a flag for each of your companies, both armies along the top edge of the screen, and your career ability as a round picture.",
           "points": [
-            "The horse and shield rings show only while you have one",
-            "Arrows, bolts and javelins are counted in a small capsule beside it"
+            "Most parts show when an enemy is near or something happens, and fade when it is quiet. Hold the Show Indicators key to see them all",
+            "Each part has its own switch. Turn New Battle Display off and the round stone display comes back"
+          ],
+          "public": {
+            "summary": "A round battle HUD replaces the base game’s health bars: rings for your health, your horse and your shield, with your career ability’s charge, icon and key in the middle.",
+            "points": [
+              "The horse and shield rings show only while you have one",
+              "Arrows, bolts and javelins are counted in a small capsule beside it"
+            ],
+            "settings": []
+          },
+          "settings": [
+            {
+              "name": "New Battle Display",
+              "default": "On"
+            }
           ]
         },
         {
           "title": "Battle HUD Colours",
-          "summary": "The rings of the round battle HUD can be drawn in flat colours that are easier to tell apart with Deuteranopia, Protanopia or Tritanopia.",
+          "summary": "The battle display can be drawn in colours that are easier to tell apart with Deuteranopia, Protanopia or Tritanopia.",
           "points": [
-            "Set under Accessibility, Battle HUD Colours. It changes your health, mount health and shield rings, and applies in the current battle"
-          ]
+            "Set under Accessibility, Battle HUD Colours. On the new battle display it changes your health bar and the colours of the three sides; on the round one, your health, mount and shield rings. It applies in the current battle"
+          ],
+          "public": {
+            "summary": "The rings of the round battle HUD can be drawn in flat colours that are easier to tell apart with Deuteranopia, Protanopia or Tritanopia.",
+            "points": [
+              "Set under Accessibility, Battle HUD Colours. It changes your health, mount health and shield rings, and applies in the current battle"
+            ]
+          }
         },
         {
           "title": "Custom Battle Muster Screen",
@@ -2158,7 +2261,9 @@
         {
           "title": "Banner Editor",
           "summary": "A layered banner editor replaces the base game’s, in character creation and in a running campaign.",
-          "points": ["New banners for Lindon, Ered Luin, Nos Nowë, Nos Thavn a Minas Loss and the House of Telcontar"],
+          "points": [
+            "New banners for Lindon, Ered Luin, Nos Nowë, Nos Thavn a Minas Loss and the House of Telcontar"
+          ],
           "settings": [
             {
               "name": "Themed Banner Editor",
@@ -2201,7 +2306,6 @@
             "points": []
           },
           "points": [
-            "Broadsheet is the default look of the campaign screens: party, clan, kingdom, quests, inventory, character, encyclopedia troop pages, the escape menu, the main menu and the map bar",
             "The main menu shows news cards in black and gold"
           ]
         },
@@ -2338,15 +2442,17 @@
         {
           "title": "Cardolan and Rhudaur",
           "summary": "The other two kingdoms of divided Arnor join Arthedain in the campaign, as Neutral realms with their own cultures, troop trees, lords and colours.",
-          "points": ["New campaigns only"]
+          "points": [
+            "New campaigns only"
+          ]
         },
         {
           "title": "Co-op",
-          "summary": "TAOM works with the Bannerlord Coop and Bannerlord Together mods (one or the other, never both). The TAOM team does not provide co-op support.",
+          "summary": "TAOM works with the Bannerlord Coop mod. The Co-op Guide on this site shows each step for the host and for friends.",
           "points": [
             "Every player needs the same TAOM version, mod list and Mod Options settings",
-            "StoryMode must be on and War Sails off; Coop goes last in the load order",
-            "Host-a-game only: a dedicated server does not work",
+            "War Sails must be off",
+            "The host runs a server with our co-op tools, and friends join it with the same tools",
             "In co-op the host controls time, and TAOM's diplomacy rules stand down",
             "With Bannerlord Coop, also enable TAOM.CoopCompat (the same version as TAOM) below Coop",
             "A Long Defeat run can be hosted and joined, if your Coop version has the session support it needs",
@@ -2369,12 +2475,18 @@
               "name": "Lords' Ladder for co-op players",
               "default": "On"
             }
-          ]
+          ],
+          "link": {
+            "href": "/coop-guide/",
+            "label": "Open the Co-op Guide"
+          }
         },
         {
           "title": "Horde Plunder",
           "summary": "Gundabad, the Misty Mountain Orcs, the Goblins and Blue Craig take more from each raid (more gold and loot, extra grain and more of their special resource), and their lords raid villages more often.",
-          "points": ["You get the bonus too when your culture is one of these realms"],
+          "points": [
+            "You get the bonus too when your culture is one of these realms"
+          ],
           "settings": [
             {
               "name": "Enable Horde Plunder",

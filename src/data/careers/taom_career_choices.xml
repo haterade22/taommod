@@ -5,7 +5,7 @@
   <!-- ║ GONDOR — Ranger of Ithilien (Ranged)                            ║ -->
   <!-- ╚═══════════════════════════════════════════════════════════════════╝ -->
 
-  <!-- career-forks:begin ranger_of_ithilien sha256=b6ba776a09f9fecb043b2040155e5ad91649e0b7fe0841aafddfa49fb77875a7 -->
+  <!-- career-forks:begin ranger_of_ithilien sha256=841e099bb8a8e85e8ef6fa064a5fabe274b3b317430319b4aaa42559fea8d9fc -->
   <Choice id="ranger_of_ithilien_root" type="Passive"
           description="{=taom_cf_ranger_of_ithilien_root}+5% ranged damage.">
     <PassiveEffect type="Damage" magnitude="0.05" attack_type_mask="Ranged" />
@@ -13,79 +13,90 @@
 
   <ChoiceGroup id="ranger_of_ithilien_f1" display_name="{=taom_career_grp_ranger_of_ithilien_f1}Oath of Henneth Annun" career_id="ranger_of_ithilien" tier="1" max_picks="1">
     <Choice id="ranger_of_ithilien_f1_a" type="Passive"
-            description="{=taom_cf_ranger_of_ithilien_f1_a}+15% ranged damage.">
+            description="{=taom_cf_ranger_of_ithilien_f1_a}+15% ranged damage and 20% more ammunition.">
       <PassiveEffect type="Damage" magnitude="0.15" attack_type_mask="Ranged" />
+      <PassiveEffect type="Ammo" magnitude="0.2" />
     </Choice>
     <Choice id="ranger_of_ithilien_f1_b" type="Passive"
-            description="{=taom_cf_ranger_of_ithilien_f1_b}Your ranged troops deal 8% more damage.">
+            description="{=taom_cf_ranger_of_ithilien_f1_b}Your ranged troops deal 8% more damage, and your party has 10% more morale.">
       <PassiveEffect type="TroopDamage" magnitude="0.08" troop_class="Ranged" />
+      <PassiveEffect type="TroopMorale" magnitude="0.1" />
     </Choice>
   </ChoiceGroup>
 
   <ChoiceGroup id="ranger_of_ithilien_f2" display_name="{=taom_career_grp_ranger_of_ithilien_f2}Steward's Ledger" career_id="ranger_of_ithilien" tier="1" max_picks="1">
     <Choice id="ranger_of_ithilien_f2_a" type="Passive"
-            description="{=taom_cf_ranger_of_ithilien_f2_a}+25% renown, and +25% influence while you serve a kingdom.">
-      <PassiveEffect type="RenownGain" magnitude="0.25" />
-      <PassiveEffect type="InfluenceGain" magnitude="0.25" />
+            description="{=taom_cf_ranger_of_ithilien_f2_a}+50% battle renown, and +50% battle influence while you serve a kingdom.">
+      <PassiveEffect type="RenownGain" magnitude="0.5" />
+      <PassiveEffect type="InfluenceGain" magnitude="0.5" />
     </Choice>
     <Choice id="ranger_of_ithilien_f2_b" type="Passive"
-            description="{=taom_cf_ranger_of_ithilien_f2_b}Your elite troops cost no daily upkeep in your realm's special resource.">
-      <PassiveEffect type="SpecialResourceUpkeepModifier" magnitude="-1" />
+            description="{=taom_cf_ranger_of_ithilien_f2_b}Your elite troops cost half as much of your realm's resource each day. Those above half of the men your party can hold still cost the full price. All your troops take 25% less wages.">
+      <PassiveEffect type="SpecialResourceUpkeepModifier" magnitude="-0.5" />
+      <PassiveEffect type="TroopWages" magnitude="-0.25" />
     </Choice>
   </ChoiceGroup>
 
   <ChoiceGroup id="ranger_of_ithilien_f3" display_name="{=taom_career_grp_ranger_of_ithilien_f3}Muster of the Fiefs" career_id="ranger_of_ithilien" tier="2" max_picks="1">
     <Choice id="ranger_of_ithilien_f3_a" type="Passive"
-            description="{=taom_cf_ranger_of_ithilien_f3_a}+50 party size.">
-      <PassiveEffect type="PartySize" magnitude="50" />
+            description="{=taom_cf_ranger_of_ithilien_f3_a}+75 party size, and your party has 35% more morale.">
+      <PassiveEffect type="PartySize" magnitude="75" />
+      <PassiveEffect type="TroopMorale" magnitude="0.35" />
     </Choice>
     <Choice id="ranger_of_ithilien_f3_b" type="Passive"
-            description="{=taom_cf_ranger_of_ithilien_f3_b}Double your realm's special resource from every source.">
+            description="{=taom_cf_ranger_of_ithilien_f3_b}Double your realm's special resource from every source, and 180 gold each day.">
       <PassiveEffect type="SpecialResourceGain" magnitude="1" />
+      <PassiveEffect type="DailyGold" magnitude="180" />
     </Choice>
   </ChoiceGroup>
 
   <ChoiceGroup id="ranger_of_ithilien_f4" display_name="{=taom_career_grp_ranger_of_ithilien_f4}Ward of the White Tower" career_id="ranger_of_ithilien" tier="2" max_picks="1">
     <Choice id="ranger_of_ithilien_f4_a" type="Passive"
-            description="{=taom_cf_ranger_of_ithilien_f4_a}Your troops lose 60% less morale to dread and terror.">
+            description="{=taom_cf_ranger_of_ithilien_f4_a}Your troops lose 60% less morale to dread and terror, and +50% healing on the map for the heroes of your party.">
       <PassiveEffect type="TroopFearResistance" magnitude="0.6" />
+      <PassiveEffect type="HeroHealing" magnitude="0.5" />
     </Choice>
     <Choice id="ranger_of_ithilien_f4_b" type="Passive"
-            description="{=taom_cf_ranger_of_ithilien_f4_b}Your troops' blocks hold against a crush-through half the time.">
+            description="{=taom_cf_ranger_of_ithilien_f4_b}Your troops' blocks hold against a crush-through half the time, and -25% troop deaths.">
       <PassiveEffect type="TroopCrushHold" magnitude="0.5" />
+      <PassiveEffect type="TroopSurvival" magnitude="0.25" />
     </Choice>
     <Choice id="ranger_of_ithilien_f4_c" type="Passive"
-            description="{=taom_cf_ranger_of_ithilien_f4_c}Your troops resist knockdown from blows and light charges 50% better.">
+            description="{=taom_cf_ranger_of_ithilien_f4_c}Your troops resist knockdown from blows and light charges 50% better, and your party sees 25% farther on the map.">
       <PassiveEffect type="TroopKnockdownResistance" magnitude="0.5" />
+      <PassiveEffect type="PartySpottingRange" magnitude="0.25" />
     </Choice>
   </ChoiceGroup>
 
   <ChoiceGroup id="ranger_of_ithilien_f5" display_name="{=taom_career_grp_ranger_of_ithilien_f5}Watch on the Poros" career_id="ranger_of_ithilien" tier="3" max_picks="1">
     <Choice id="ranger_of_ithilien_f5_a" type="Passive"
-            description="{=taom_cf_ranger_of_ithilien_f5_a}Your ranged troops gain 15 experience each day.">
-      <PassiveEffect type="TroopTraining" magnitude="15" troop_class="Ranged" />
+            description="{=taom_cf_ranger_of_ithilien_f5_a}Your ranged troops gain 24 experience each day, and your wounded troops recover 60% faster.">
+      <PassiveEffect type="TroopTraining" magnitude="24" troop_class="Ranged" />
+      <PassiveEffect type="WoundRecovery" magnitude="0.6" />
     </Choice>
     <Choice id="ranger_of_ithilien_f5_b" type="Passive"
-            description="{=taom_cf_ranger_of_ithilien_f5_b}+20 party size, and recruits cost 30% less.">
-      <PassiveEffect type="PartySize" magnitude="20" />
-      <PassiveEffect type="RecruitCost" magnitude="-0.3" />
+            description="{=taom_cf_ranger_of_ithilien_f5_b}Recruits cost half as much, and your prisoners become ready to join you 90% faster.">
+      <PassiveEffect type="RecruitCost" magnitude="-0.5" />
+      <PassiveEffect type="PrisonerConversion" magnitude="0.9" />
     </Choice>
   </ChoiceGroup>
 
   <ChoiceGroup id="ranger_of_ithilien_f6" display_name="{=taom_career_grp_ranger_of_ithilien_f6}Shadow of Ithilien" career_id="ranger_of_ithilien" tier="3" max_picks="1">
     <Choice id="ranger_of_ithilien_f6_a" type="Passive"
-            description="{=taom_cf_ranger_of_ithilien_f6_a}You take 20% less damage.">
+            description="{=taom_cf_ranger_of_ithilien_f6_a}You take 20% less damage and have 30 more health.">
       <PassiveEffect type="Resistance" magnitude="0.2" />
+      <PassiveEffect type="Health" magnitude="30" />
     </Choice>
     <Choice id="ranger_of_ithilien_f6_b" type="Passive"
-            description="{=taom_cf_ranger_of_ithilien_f6_b}Your ranged troops take 12% less damage.">
+            description="{=taom_cf_ranger_of_ithilien_f6_b}Your ranged troops take 12% less damage, and your party eats 25% less food.">
       <PassiveEffect type="TroopResistance" magnitude="0.12" troop_class="Ranged" />
+      <PassiveEffect type="FoodConsumption" magnitude="-0.25" />
     </Choice>
     <Choice id="ranger_of_ithilien_f6_c" type="Keystone"
-            description="{=taom_cf_ranger_of_ithilien_f6_c}Ambush lasts 8 seconds longer and its radius is 20 m larger.">
+            description="{=taom_cf_ranger_of_ithilien_f6_c}Ambush lasts 12 seconds longer and its radius is 35 m larger.">
       <Mutations>
-        <Mutation target_id="ranger_of_ithilien_ability" property="Duration" calculator="flat" value="8" operation="Add" />
-        <Mutation target_id="ranger_of_ithilien_ability" property="Radius" calculator="flat" value="20" operation="Add" />
+        <Mutation target_id="ranger_of_ithilien_ability" property="Duration" calculator="flat" value="12" operation="Add" />
+        <Mutation target_id="ranger_of_ithilien_ability" property="Radius" calculator="flat" value="35" operation="Add" />
       </Mutations>
     </Choice>
   </ChoiceGroup>
@@ -95,7 +106,7 @@
   <!-- ║ GONDOR — Captain of Osgiliath (Melee / Maritime)                 ║ -->
   <!-- ╚═══════════════════════════════════════════════════════════════════╝ -->
 
-  <!-- career-forks:begin captain_of_osgiliath sha256=d39279d3da5f6a1153f635292b65c24107568914fd20773eefb4166e5a41f144 -->
+  <!-- career-forks:begin captain_of_osgiliath sha256=23d4296e1b4205484632e456f41da83aeddaa7e2f528583023ca3f2449b035b5 -->
   <Choice id="captain_of_osgiliath_root" type="Passive"
           description="{=taom_cf_captain_of_osgiliath_root}+5% melee damage.">
     <PassiveEffect type="Damage" magnitude="0.05" attack_type_mask="Melee" />
@@ -103,79 +114,90 @@
 
   <ChoiceGroup id="captain_of_osgiliath_f1" display_name="{=taom_career_grp_captain_of_osgiliath_f1}Oath of the Crossing" career_id="captain_of_osgiliath" tier="1" max_picks="1">
     <Choice id="captain_of_osgiliath_f1_a" type="Passive"
-            description="{=taom_cf_captain_of_osgiliath_f1_a}+15% melee damage.">
+            description="{=taom_cf_captain_of_osgiliath_f1_a}+15% melee damage and +10% swing speed.">
       <PassiveEffect type="Damage" magnitude="0.15" attack_type_mask="Melee" />
+      <PassiveEffect type="SwingSpeed" magnitude="0.1" />
     </Choice>
     <Choice id="captain_of_osgiliath_f1_b" type="Passive"
-            description="{=taom_cf_captain_of_osgiliath_f1_b}Your infantry deal 8% more damage.">
+            description="{=taom_cf_captain_of_osgiliath_f1_b}Your infantry deal 8% more damage, and your party has 10% more morale.">
       <PassiveEffect type="TroopDamage" magnitude="0.08" troop_class="Infantry" />
+      <PassiveEffect type="TroopMorale" magnitude="0.1" />
     </Choice>
   </ChoiceGroup>
 
   <ChoiceGroup id="captain_of_osgiliath_f2" display_name="{=taom_career_grp_captain_of_osgiliath_f2}Steward's Ledger" career_id="captain_of_osgiliath" tier="1" max_picks="1">
     <Choice id="captain_of_osgiliath_f2_a" type="Passive"
-            description="{=taom_cf_captain_of_osgiliath_f2_a}+25% renown, and +25% influence while you serve a kingdom.">
-      <PassiveEffect type="RenownGain" magnitude="0.25" />
-      <PassiveEffect type="InfluenceGain" magnitude="0.25" />
+            description="{=taom_cf_captain_of_osgiliath_f2_a}+50% battle renown, and +50% battle influence while you serve a kingdom.">
+      <PassiveEffect type="RenownGain" magnitude="0.5" />
+      <PassiveEffect type="InfluenceGain" magnitude="0.5" />
     </Choice>
     <Choice id="captain_of_osgiliath_f2_b" type="Passive"
-            description="{=taom_cf_captain_of_osgiliath_f2_b}Your elite troops cost no daily upkeep in your realm's special resource.">
-      <PassiveEffect type="SpecialResourceUpkeepModifier" magnitude="-1" />
+            description="{=taom_cf_captain_of_osgiliath_f2_b}Your elite troops cost half as much of your realm's resource each day. Those above half of the men your party can hold still cost the full price. All your troops take 25% less wages.">
+      <PassiveEffect type="SpecialResourceUpkeepModifier" magnitude="-0.5" />
+      <PassiveEffect type="TroopWages" magnitude="-0.25" />
     </Choice>
   </ChoiceGroup>
 
   <ChoiceGroup id="captain_of_osgiliath_f3" display_name="{=taom_career_grp_captain_of_osgiliath_f3}Muster of the Fiefs" career_id="captain_of_osgiliath" tier="2" max_picks="1">
     <Choice id="captain_of_osgiliath_f3_a" type="Passive"
-            description="{=taom_cf_captain_of_osgiliath_f3_a}+50 party size.">
-      <PassiveEffect type="PartySize" magnitude="50" />
+            description="{=taom_cf_captain_of_osgiliath_f3_a}+75 party size, and your party has 35% more morale.">
+      <PassiveEffect type="PartySize" magnitude="75" />
+      <PassiveEffect type="TroopMorale" magnitude="0.35" />
     </Choice>
     <Choice id="captain_of_osgiliath_f3_b" type="Passive"
-            description="{=taom_cf_captain_of_osgiliath_f3_b}Double your realm's special resource from every source.">
+            description="{=taom_cf_captain_of_osgiliath_f3_b}Double your realm's special resource from every source, and 180 gold each day.">
       <PassiveEffect type="SpecialResourceGain" magnitude="1" />
+      <PassiveEffect type="DailyGold" magnitude="180" />
     </Choice>
   </ChoiceGroup>
 
   <ChoiceGroup id="captain_of_osgiliath_f4" display_name="{=taom_career_grp_captain_of_osgiliath_f4}Ward of the White Tower" career_id="captain_of_osgiliath" tier="2" max_picks="1">
     <Choice id="captain_of_osgiliath_f4_a" type="Passive"
-            description="{=taom_cf_captain_of_osgiliath_f4_a}Your troops lose 60% less morale to dread and terror.">
+            description="{=taom_cf_captain_of_osgiliath_f4_a}Your troops lose 60% less morale to dread and terror, and +50% healing on the map for the heroes of your party.">
       <PassiveEffect type="TroopFearResistance" magnitude="0.6" />
+      <PassiveEffect type="HeroHealing" magnitude="0.5" />
     </Choice>
     <Choice id="captain_of_osgiliath_f4_b" type="Passive"
-            description="{=taom_cf_captain_of_osgiliath_f4_b}Your troops' blocks hold against a crush-through half the time.">
+            description="{=taom_cf_captain_of_osgiliath_f4_b}Your troops' blocks hold against a crush-through half the time, and -25% troop deaths.">
       <PassiveEffect type="TroopCrushHold" magnitude="0.5" />
+      <PassiveEffect type="TroopSurvival" magnitude="0.25" />
     </Choice>
     <Choice id="captain_of_osgiliath_f4_c" type="Passive"
-            description="{=taom_cf_captain_of_osgiliath_f4_c}Your troops resist knockdown from blows and light charges 50% better.">
+            description="{=taom_cf_captain_of_osgiliath_f4_c}Your troops resist knockdown from blows and light charges 50% better, and your party sees 25% farther on the map.">
       <PassiveEffect type="TroopKnockdownResistance" magnitude="0.5" />
+      <PassiveEffect type="PartySpottingRange" magnitude="0.25" />
     </Choice>
   </ChoiceGroup>
 
   <ChoiceGroup id="captain_of_osgiliath_f5" display_name="{=taom_career_grp_captain_of_osgiliath_f5}Tower Guard Drill" career_id="captain_of_osgiliath" tier="3" max_picks="1">
     <Choice id="captain_of_osgiliath_f5_a" type="Passive"
-            description="{=taom_cf_captain_of_osgiliath_f5_a}Your infantry gain 15 experience each day.">
-      <PassiveEffect type="TroopTraining" magnitude="15" troop_class="Infantry" />
+            description="{=taom_cf_captain_of_osgiliath_f5_a}Your infantry gain 24 experience each day, and your wounded troops recover 60% faster.">
+      <PassiveEffect type="TroopTraining" magnitude="24" troop_class="Infantry" />
+      <PassiveEffect type="WoundRecovery" magnitude="0.6" />
     </Choice>
     <Choice id="captain_of_osgiliath_f5_b" type="Passive"
-            description="{=taom_cf_captain_of_osgiliath_f5_b}+20 party size, and recruits cost 30% less.">
-      <PassiveEffect type="PartySize" magnitude="20" />
-      <PassiveEffect type="RecruitCost" magnitude="-0.3" />
+            description="{=taom_cf_captain_of_osgiliath_f5_b}Recruits cost half as much, and your prisoners become ready to join you 90% faster.">
+      <PassiveEffect type="RecruitCost" magnitude="-0.5" />
+      <PassiveEffect type="PrisonerConversion" magnitude="0.9" />
     </Choice>
   </ChoiceGroup>
 
   <ChoiceGroup id="captain_of_osgiliath_f6" display_name="{=taom_career_grp_captain_of_osgiliath_f6}Endurance of Westernesse" career_id="captain_of_osgiliath" tier="3" max_picks="1">
     <Choice id="captain_of_osgiliath_f6_a" type="Passive"
-            description="{=taom_cf_captain_of_osgiliath_f6_a}You take 20% less damage.">
+            description="{=taom_cf_captain_of_osgiliath_f6_a}You take 20% less damage and have 30 more health.">
       <PassiveEffect type="Resistance" magnitude="0.2" />
+      <PassiveEffect type="Health" magnitude="30" />
     </Choice>
     <Choice id="captain_of_osgiliath_f6_b" type="Passive"
-            description="{=taom_cf_captain_of_osgiliath_f6_b}Your infantry take 12% less damage.">
+            description="{=taom_cf_captain_of_osgiliath_f6_b}Your infantry take 12% less damage, and upgrading your troops costs 30% less gold.">
       <PassiveEffect type="TroopResistance" magnitude="0.12" troop_class="Infantry" />
+      <PassiveEffect type="TroopUpgradeCost" magnitude="-0.3" />
     </Choice>
     <Choice id="captain_of_osgiliath_f6_c" type="Keystone"
-            description="{=taom_cf_captain_of_osgiliath_f6_c}Hold the Line lasts 8 seconds longer and its radius is 20 m larger.">
+            description="{=taom_cf_captain_of_osgiliath_f6_c}Hold the Line lasts 12 seconds longer and its radius is 35 m larger.">
       <Mutations>
-        <Mutation target_id="captain_of_osgiliath_ability" property="Duration" calculator="flat" value="8" operation="Add" />
-        <Mutation target_id="captain_of_osgiliath_ability" property="Radius" calculator="flat" value="20" operation="Add" />
+        <Mutation target_id="captain_of_osgiliath_ability" property="Duration" calculator="flat" value="12" operation="Add" />
+        <Mutation target_id="captain_of_osgiliath_ability" property="Radius" calculator="flat" value="35" operation="Add" />
       </Mutations>
     </Choice>
   </ChoiceGroup>
@@ -185,7 +207,7 @@
   <!-- ║ GONDOR — Knight of Belfalas (Cavalry / Heavy Tank)              ║ -->
   <!-- ╚═══════════════════════════════════════════════════════════════════╝ -->
 
-  <!-- career-forks:begin knight_of_belfalas sha256=9a0672ac5379dac49566e98407daf42042e93537f9d7818ceb4b8bb280a8d039 -->
+  <!-- career-forks:begin knight_of_belfalas sha256=8f29d36c27b67a4196369453e0433c358d6fef3ca582a98dd3465031a6c94e73 -->
   <Choice id="knight_of_belfalas_root" type="Passive"
           description="{=taom_cf_knight_of_belfalas_root}+5% melee damage.">
     <PassiveEffect type="Damage" magnitude="0.05" attack_type_mask="Melee" />
@@ -193,79 +215,90 @@
 
   <ChoiceGroup id="knight_of_belfalas_f1" display_name="{=taom_career_grp_knight_of_belfalas_f1}Oath of the Swan" career_id="knight_of_belfalas" tier="1" max_picks="1">
     <Choice id="knight_of_belfalas_f1_a" type="Passive"
-            description="{=taom_cf_knight_of_belfalas_f1_a}Your mount's charge deals 10% more damage.">
+            description="{=taom_cf_knight_of_belfalas_f1_a}Your mount's charge deals 10% more damage, and your mount has 7% more health.">
       <PassiveEffect type="MountChargeDamage" magnitude="0.1" />
+      <PassiveEffect type="MountHealth" magnitude="0.07" />
     </Choice>
     <Choice id="knight_of_belfalas_f1_b" type="Passive"
-            description="{=taom_cf_knight_of_belfalas_f1_b}Your cavalry deal 8% more damage.">
+            description="{=taom_cf_knight_of_belfalas_f1_b}Your cavalry deal 8% more damage, and your party has 10% more morale.">
       <PassiveEffect type="TroopDamage" magnitude="0.08" troop_class="Cavalry" />
+      <PassiveEffect type="TroopMorale" magnitude="0.1" />
     </Choice>
   </ChoiceGroup>
 
   <ChoiceGroup id="knight_of_belfalas_f2" display_name="{=taom_career_grp_knight_of_belfalas_f2}Steward's Ledger" career_id="knight_of_belfalas" tier="1" max_picks="1">
     <Choice id="knight_of_belfalas_f2_a" type="Passive"
-            description="{=taom_cf_knight_of_belfalas_f2_a}+25% renown, and +25% influence while you serve a kingdom.">
-      <PassiveEffect type="RenownGain" magnitude="0.25" />
-      <PassiveEffect type="InfluenceGain" magnitude="0.25" />
+            description="{=taom_cf_knight_of_belfalas_f2_a}+50% battle renown, and +50% battle influence while you serve a kingdom.">
+      <PassiveEffect type="RenownGain" magnitude="0.5" />
+      <PassiveEffect type="InfluenceGain" magnitude="0.5" />
     </Choice>
     <Choice id="knight_of_belfalas_f2_b" type="Passive"
-            description="{=taom_cf_knight_of_belfalas_f2_b}Your elite troops cost no daily upkeep in your realm's special resource.">
-      <PassiveEffect type="SpecialResourceUpkeepModifier" magnitude="-1" />
+            description="{=taom_cf_knight_of_belfalas_f2_b}Your elite troops cost half as much of your realm's resource each day. Those above half of the men your party can hold still cost the full price. All your troops take 25% less wages.">
+      <PassiveEffect type="SpecialResourceUpkeepModifier" magnitude="-0.5" />
+      <PassiveEffect type="TroopWages" magnitude="-0.25" />
     </Choice>
   </ChoiceGroup>
 
   <ChoiceGroup id="knight_of_belfalas_f3" display_name="{=taom_career_grp_knight_of_belfalas_f3}Muster of the Fiefs" career_id="knight_of_belfalas" tier="2" max_picks="1">
     <Choice id="knight_of_belfalas_f3_a" type="Passive"
-            description="{=taom_cf_knight_of_belfalas_f3_a}+50 party size.">
-      <PassiveEffect type="PartySize" magnitude="50" />
+            description="{=taom_cf_knight_of_belfalas_f3_a}+75 party size, and your party has 35% more morale.">
+      <PassiveEffect type="PartySize" magnitude="75" />
+      <PassiveEffect type="TroopMorale" magnitude="0.35" />
     </Choice>
     <Choice id="knight_of_belfalas_f3_b" type="Passive"
-            description="{=taom_cf_knight_of_belfalas_f3_b}Double your realm's special resource from every source.">
+            description="{=taom_cf_knight_of_belfalas_f3_b}Double your realm's special resource from every source, and 180 gold each day.">
       <PassiveEffect type="SpecialResourceGain" magnitude="1" />
+      <PassiveEffect type="DailyGold" magnitude="180" />
     </Choice>
   </ChoiceGroup>
 
   <ChoiceGroup id="knight_of_belfalas_f4" display_name="{=taom_career_grp_knight_of_belfalas_f4}Ward of the White Tower" career_id="knight_of_belfalas" tier="2" max_picks="1">
     <Choice id="knight_of_belfalas_f4_a" type="Passive"
-            description="{=taom_cf_knight_of_belfalas_f4_a}Your troops lose 60% less morale to dread and terror.">
+            description="{=taom_cf_knight_of_belfalas_f4_a}Your troops lose 60% less morale to dread and terror, and +50% healing on the map for the heroes of your party.">
       <PassiveEffect type="TroopFearResistance" magnitude="0.6" />
+      <PassiveEffect type="HeroHealing" magnitude="0.5" />
     </Choice>
     <Choice id="knight_of_belfalas_f4_b" type="Passive"
-            description="{=taom_cf_knight_of_belfalas_f4_b}Your troops' blocks hold against a crush-through half the time.">
+            description="{=taom_cf_knight_of_belfalas_f4_b}Your troops' blocks hold against a crush-through half the time, and -25% troop deaths.">
       <PassiveEffect type="TroopCrushHold" magnitude="0.5" />
+      <PassiveEffect type="TroopSurvival" magnitude="0.25" />
     </Choice>
     <Choice id="knight_of_belfalas_f4_c" type="Passive"
-            description="{=taom_cf_knight_of_belfalas_f4_c}Your troops resist knockdown from blows and light charges 50% better.">
+            description="{=taom_cf_knight_of_belfalas_f4_c}Your troops resist knockdown from blows and light charges 50% better, and your party sees 25% farther on the map.">
       <PassiveEffect type="TroopKnockdownResistance" magnitude="0.5" />
+      <PassiveEffect type="PartySpottingRange" magnitude="0.25" />
     </Choice>
   </ChoiceGroup>
 
   <ChoiceGroup id="knight_of_belfalas_f5" display_name="{=taom_career_grp_knight_of_belfalas_f5}Stables of Dol Amroth" career_id="knight_of_belfalas" tier="3" max_picks="1">
     <Choice id="knight_of_belfalas_f5_a" type="Passive"
-            description="{=taom_cf_knight_of_belfalas_f5_a}Your cavalry gain 15 experience each day.">
-      <PassiveEffect type="TroopTraining" magnitude="15" troop_class="Cavalry" />
+            description="{=taom_cf_knight_of_belfalas_f5_a}Your cavalry gain 24 experience each day, and your wounded troops recover 60% faster.">
+      <PassiveEffect type="TroopTraining" magnitude="24" troop_class="Cavalry" />
+      <PassiveEffect type="WoundRecovery" magnitude="0.6" />
     </Choice>
     <Choice id="knight_of_belfalas_f5_b" type="Passive"
-            description="{=taom_cf_knight_of_belfalas_f5_b}+20 party size, and recruits cost 30% less.">
-      <PassiveEffect type="PartySize" magnitude="20" />
-      <PassiveEffect type="RecruitCost" magnitude="-0.3" />
+            description="{=taom_cf_knight_of_belfalas_f5_b}Recruits cost half as much, and your prisoners become ready to join you 90% faster.">
+      <PassiveEffect type="RecruitCost" magnitude="-0.5" />
+      <PassiveEffect type="PrisonerConversion" magnitude="0.9" />
     </Choice>
   </ChoiceGroup>
 
   <ChoiceGroup id="knight_of_belfalas_f6" display_name="{=taom_career_grp_knight_of_belfalas_f6}The Silver Swan" career_id="knight_of_belfalas" tier="3" max_picks="1">
     <Choice id="knight_of_belfalas_f6_a" type="Passive"
-            description="{=taom_cf_knight_of_belfalas_f6_a}You take 20% less damage.">
+            description="{=taom_cf_knight_of_belfalas_f6_a}You take 20% less damage and have 30 more health.">
       <PassiveEffect type="Resistance" magnitude="0.2" />
+      <PassiveEffect type="Health" magnitude="30" />
     </Choice>
     <Choice id="knight_of_belfalas_f6_b" type="Passive"
-            description="{=taom_cf_knight_of_belfalas_f6_b}Your cavalry take 12% less damage.">
+            description="{=taom_cf_knight_of_belfalas_f6_b}Your cavalry take 12% less damage, and your party rides 9% faster on the map.">
       <PassiveEffect type="TroopResistance" magnitude="0.12" troop_class="Cavalry" />
+      <PassiveEffect type="PartyMovementSpeed" magnitude="0.09" />
     </Choice>
     <Choice id="knight_of_belfalas_f6_c" type="Keystone"
-            description="{=taom_cf_knight_of_belfalas_f6_c}Stampede lasts 8 seconds longer and its radius is 20 m larger.">
+            description="{=taom_cf_knight_of_belfalas_f6_c}Stampede lasts 12 seconds longer and its radius is 35 m larger.">
       <Mutations>
-        <Mutation target_id="knight_of_belfalas_ability" property="Duration" calculator="flat" value="8" operation="Add" />
-        <Mutation target_id="knight_of_belfalas_ability" property="Radius" calculator="flat" value="20" operation="Add" />
+        <Mutation target_id="knight_of_belfalas_ability" property="Duration" calculator="flat" value="12" operation="Add" />
+        <Mutation target_id="knight_of_belfalas_ability" property="Radius" calculator="flat" value="35" operation="Add" />
       </Mutations>
     </Choice>
   </ChoiceGroup>
@@ -436,7 +469,7 @@
     </Choice>
     <Choice id="black_uruk_captain_t2_b_p1" type="Passive"
             display_name="{=taom_buc_t2_b_p1}Rampaging Terror"
-            description="{=taom_buc_t2_b_p1_desc}Your presence demoralises enemies and heartens your own. +6% troop morale."
+            description="{=taom_buc_t2_b_p1_desc}Your presence heartens your own warriors. +6% troop morale."
             icon_sprite="career_choice_buc_t2_b_p1">
       <PassiveEffects>
         <PassiveEffect type="TroopMorale" value="0.06" />
@@ -565,7 +598,7 @@
   <!-- ╚══════════════════════════════════════════════════════════════════╝ -->
 
   <Choice id="mulkerhili_cultist_root" group_id="" type="Passive"
-          description="{=taom_mc_root_desc}Voice of the One grants +5% ranged damage and channels Sauron's dark whispers."
+          description="{=taom_mc_root_desc}+5% ranged damage."
           icon_sprite="career_choice_mulkerhili_cultist_root">
     <PassiveEffects>
       <PassiveEffect type="Damage" attack_type_mask="Ranged" value="0.05" />
@@ -586,7 +619,7 @@
     </Choice>
     <Choice id="mulkerhili_cultist_t1_a_p1" type="Passive"
             display_name="{=taom_mc_t1_a_p1}Dark Whisper"
-            description="{=taom_mc_t1_a_p1_desc}Your chants unsettle the enemy. +10% troop resistance."
+            description="{=taom_mc_t1_a_p1_desc}Your chants harden your followers. +10% troop resistance."
             icon_sprite="career_choice_mc_t1_a_p1">
       <PassiveEffects>
         <PassiveEffect type="TroopResistance" value="0.10" />
@@ -724,7 +757,7 @@
     </Choice>
     <Choice id="mulkerhili_cultist_t2_b_p1" type="Passive"
             display_name="{=taom_mc_t2_b_p1}Dread Mantra"
-            description="{=taom_mc_t2_b_p1_desc}The chanting saps enemy will. +8% troop morale."
+            description="{=taom_mc_t2_b_p1_desc}The chanting steels your followers. +8% troop morale."
             icon_sprite="career_choice_mc_t2_b_p1">
       <PassiveEffects>
         <PassiveEffect type="TroopMorale" value="0.08" />
@@ -740,7 +773,7 @@
     </Choice>
     <Choice id="mulkerhili_cultist_t2_b_p3" type="Passive"
             display_name="{=taom_mc_t2_b_p3}Shadow Network"
-            description="{=taom_mc_t2_b_p3_desc}Cultists slip through the dark unmolested. +6% party spotting range."
+            description="{=taom_mc_t2_b_p3_desc}Your cultists see far through the dark. +6% party spotting range."
             icon_sprite="career_choice_mc_t2_b_p3">
       <PassiveEffects>
         <PassiveEffect type="PartySpottingRange" value="0.06" />
@@ -898,7 +931,7 @@
     </Choice>
     <Choice id="snaga_rider_t1_a_p4" type="Passive"
             display_name="{=taom_sr_t1_a_p4}Hit and Fade"
-            description="{=taom_sr_t1_a_p4_desc}Strike fast and disappear. +5% melee damage on horseback."
+            description="{=taom_sr_t1_a_p4_desc}Strike fast and disappear. +5% melee damage."
             icon_sprite="career_choice_sr_t1_a_p4">
       <PassiveEffects>
         <PassiveEffect type="Damage" attack_type_mask="Melee" value="0.05" />
@@ -990,10 +1023,10 @@
     </Choice>
     <Choice id="snaga_rider_t2_a_p4" type="Passive"
             display_name="{=taom_sr_t2_a_p4}Warg-Bred Endurance"
-            description="{=taom_sr_t2_a_p4_desc}Your mount endures beyond normal beasts. +6 health."
+            description="{=taom_sr_t2_a_p4_desc}Your mount endures beyond normal beasts. +10% mount health."
             icon_sprite="career_choice_sr_t2_a_p4">
       <PassiveEffects>
-        <PassiveEffect type="Health" value="6" />
+        <PassiveEffect type="MountHealth" value="0.10" />
       </PassiveEffects>
     </Choice>
   </ChoiceGroup>
@@ -1012,7 +1045,7 @@
     </Choice>
     <Choice id="snaga_rider_t2_b_p1" type="Passive"
             display_name="{=taom_sr_t2_b_p1}Screaming Descent"
-            description="{=taom_sr_t2_b_p1_desc}Your war-cry demoralises all but the bravest. +6% troop morale."
+            description="{=taom_sr_t2_b_p1_desc}Your war-cry stirs your riders. +6% troop morale."
             icon_sprite="career_choice_sr_t2_b_p1">
       <PassiveEffects>
         <PassiveEffect type="TroopMorale" value="0.06" />
@@ -1036,7 +1069,7 @@
     </Choice>
     <Choice id="snaga_rider_t2_b_p4" type="Passive"
             display_name="{=taom_sr_t2_b_p4}Iron Saddle"
-            description="{=taom_sr_t2_b_p4_desc}Mordor leather and iron rings protect rider and beast. +7 health."
+            description="{=taom_sr_t2_b_p4_desc}Mordor leather and iron rings protect you. +7 health."
             icon_sprite="career_choice_sr_t2_b_p4">
       <PassiveEffects>
         <PassiveEffect type="Health" value="7" />
@@ -1082,10 +1115,10 @@
     </Choice>
     <Choice id="snaga_rider_t3_a_p4" type="Passive"
             display_name="{=taom_sr_t3_a_p4}Terror of Mordor"
-            description="{=taom_sr_t3_a_p4_desc}Your raids bring great fear and renown. +12% battle renown gain."
+            description="{=taom_sr_t3_a_p4_desc}Your riders take heart from every raid. +12% troop morale."
             icon_sprite="career_choice_sr_t3_a_p4">
       <PassiveEffects>
-        <PassiveEffect type="RenownGain" value="0.12" />
+        <PassiveEffect type="TroopMorale" value="0.12" />
       </PassiveEffects>
     </Choice>
   </ChoiceGroup>
@@ -1170,7 +1203,7 @@
     </Choice>
     <Choice id="olog_hai_warchief_t1_a_p2" type="Passive"
             display_name="{=taom_ohw_t1_a_p2}Stone Skin"
-            description="{=taom_ohw_t1_a_p2_desc}Troll hide turns aside most blades. +6% blunt resistance."
+            description="{=taom_ohw_t1_a_p2_desc}Troll hide dulls the heaviest blows. +6% blunt resistance."
             icon_sprite="career_choice_ohw_t1_a_p2">
       <PassiveEffects>
         <PassiveEffect type="Resistance" attack_type_mask="Blunt" value="0.06" />
@@ -1262,7 +1295,7 @@
     </Choice>
     <Choice id="olog_hai_warchief_t2_a_p2" type="Passive"
             display_name="{=taom_ohw_t2_a_p2}Fear Made Flesh"
-            description="{=taom_ohw_t2_a_p2_desc}Your presence alone demoralises enemies. +8% troop morale."
+            description="{=taom_ohw_t2_a_p2_desc}Your presence alone emboldens your troops. +8% troop morale."
             icon_sprite="career_choice_ohw_t2_a_p2">
       <PassiveEffects>
         <PassiveEffect type="TroopMorale" value="0.08" />
@@ -1392,7 +1425,7 @@
     </Choice>
     <Choice id="olog_hai_warchief_t3_b_p1" type="Passive"
             display_name="{=taom_ohw_t3_b_p1}Dark Age Terror"
-            description="{=taom_ohw_t3_b_p1_desc}The mere sight of you breaks enemy morale. +12% troop morale."
+            description="{=taom_ohw_t3_b_p1_desc}The mere sight of you lifts your troops. +12% troop morale."
             icon_sprite="career_choice_ohw_t3_b_p1">
       <PassiveEffects>
         <PassiveEffect type="TroopMorale" value="0.12" />
@@ -1428,7 +1461,7 @@
   <!-- ╚══════════════════════════════════════════════════════════════════╝ -->
 
   <Choice id="marksman_of_aldburg_root" group_id="" type="Passive"
-          description="{=taom_moa_root_desc}Light Fletching grants +5% ranged damage, making every shaft count."
+          description="{=taom_moa_root_desc}+5% ranged damage."
           icon_sprite="career_choice_marksman_of_aldburg_root">
     <PassiveEffects>
       <PassiveEffect type="Damage" attack_type_mask="Ranged" value="0.05" />
@@ -1541,7 +1574,7 @@
     </Choice>
     <Choice id="marksman_of_aldburg_t2_a_p1" type="Passive"
             display_name="{=taom_moa_t2_a_p1}Pin the Line"
-            description="{=taom_moa_t2_a_p1_desc}Your volleys suppress enemy advances. +13% troop resistance."
+            description="{=taom_moa_t2_a_p1_desc}Your troops stand firm behind your volleys. +13% troop resistance."
             icon_sprite="career_choice_moa_t2_a_p1">
       <PassiveEffects>
         <PassiveEffect type="TroopResistance" value="0.13" />
@@ -1716,7 +1749,7 @@
   <!-- ╚══════════════════════════════════════════════════════════════════╝ -->
 
   <Choice id="eotheod_windrider_root" group_id="" type="Passive"
-          description="{=taom_ew_root_desc}Warcry of Eorl grants +10% horse charge damage, summoning the thunder of the ancestors."
+          description="{=taom_ew_root_desc}+10% mount charge damage."
           icon_sprite="career_choice_eotheod_windrider_root">
     <PassiveEffects>
       <PassiveEffect type="MountChargeDamage" value="0.10" />
@@ -1783,7 +1816,7 @@
     </Choice>
     <Choice id="eotheod_windrider_t1_b_p1" type="Passive"
             display_name="{=taom_ew_t1_b_p1}Swift Plains"
-            description="{=taom_ew_t1_b_p1_desc}The Eotheod ride the wind itself. +5% movement speed."
+            description="{=taom_ew_t1_b_p1_desc}The Éothéod ride the wind itself. +5% movement speed."
             icon_sprite="career_choice_ew_t1_b_p1">
       <PassiveEffects>
         <PassiveEffect type="MovementSpeed" value="0.05" />
@@ -1791,7 +1824,7 @@
     </Choice>
     <Choice id="eotheod_windrider_t1_b_p2" type="Passive"
             display_name="{=taom_ew_t1_b_p2}Rohan Warband"
-            description="{=taom_ew_t1_b_p2_desc}Eotheod ride in close formation. +2% troop damage."
+            description="{=taom_ew_t1_b_p2_desc}Éothéod ride in close formation. +2% troop damage."
             icon_sprite="career_choice_ew_t1_b_p2">
       <PassiveEffects>
         <PassiveEffect type="TroopDamage" value="0.02" />
@@ -1864,7 +1897,7 @@
   <ChoiceGroup id="eotheod_windrider_t2_b" display_name="{=taom_career_grp_eotheod_windrider_t2_b}Lord of the Mearas" career_id="eotheod_windrider" tier="2">
     <Choice id="eotheod_windrider_t2_b_key" type="Keystone"
             display_name="{=taom_ew_t2_b_key}Riding Song"
-            description="{=taom_ew_t2_b_key_desc}The song of the Eotheod carries the riders onward. +13% mount charge damage; Warcry of Eorl lasts 2 seconds longer."
+            description="{=taom_ew_t2_b_key_desc}The song of the Éothéod carries the riders onward. +13% mount charge damage; Warcry of Eorl lasts 2 seconds longer."
             icon_sprite="career_choice_ew_t2_b_key">
       <Mutations>
         <Mutation target_id="eotheod_windrider_ability" property="Duration" calculator="flat" value="2" operation="Add" />
@@ -1945,10 +1978,10 @@
     </Choice>
     <Choice id="eotheod_windrider_t3_a_p4" type="Passive"
             display_name="{=taom_ew_t3_a_p4}Rohan's Glory"
-            description="{=taom_ew_t3_a_p4_desc}Your deeds bring glory to the Mark. +12% battle renown gain."
+            description="{=taom_ew_t3_a_p4_desc}Your deeds bring glory to the Mark. +12% troop morale."
             icon_sprite="career_choice_ew_t3_a_p4">
       <PassiveEffects>
-        <PassiveEffect type="RenownGain" value="0.12" />
+        <PassiveEffect type="TroopMorale" value="0.12" />
       </PassiveEffects>
     </Choice>
   </ChoiceGroup>
@@ -1975,7 +2008,7 @@
     </Choice>
     <Choice id="eotheod_windrider_t3_b_p2" type="Passive"
             display_name="{=taom_ew_t3_b_p2}Swift as the Wind"
-            description="{=taom_ew_t3_b_p2_desc}The Eotheod are faster than legend. +8% party movement speed."
+            description="{=taom_ew_t3_b_p2_desc}The Éothéod are faster than legend. +8% party movement speed."
             icon_sprite="career_choice_ew_t3_b_p2">
       <PassiveEffects>
         <PassiveEffect type="PartyMovementSpeed" value="0.08" />
@@ -1983,7 +2016,7 @@
     </Choice>
     <Choice id="eotheod_windrider_t3_b_p3" type="Passive"
             display_name="{=taom_ew_t3_b_p3}Songs of the Riddermark"
-            description="{=taom_ew_t3_b_p3_desc}The deeds of the Eotheod are sung for ages. +14% battle renown gain."
+            description="{=taom_ew_t3_b_p3_desc}The deeds of the Éothéod are sung for ages. +14% battle renown gain."
             icon_sprite="career_choice_ew_t3_b_p3">
       <PassiveEffects>
         <PassiveEffect type="RenownGain" value="0.14" />
@@ -1991,7 +2024,7 @@
     </Choice>
     <Choice id="eotheod_windrider_t3_b_p4" type="Passive"
             display_name="{=taom_ew_t3_b_p4}The Great Host"
-            description="{=taom_ew_t3_b_p4_desc}The full host of the Eotheod rides to war. +6 party size."
+            description="{=taom_ew_t3_b_p4_desc}The full host of the Éothéod rides to war. +6 party size."
             icon_sprite="career_choice_ew_t3_b_p4">
       <PassiveEffects>
         <PassiveEffect type="PartySize" magnitude="6" operation="Add" />
@@ -2233,10 +2266,10 @@
     </Choice>
     <Choice id="watchman_of_stangard_t3_a_p4" type="Passive"
             display_name="{=taom_ws_t3_a_p4}Defender's Glory"
-            description="{=taom_ws_t3_a_p4_desc}Victory in defence brings great honour. +12% battle renown gain."
+            description="{=taom_ws_t3_a_p4_desc}Victory in defence brings great honour. +12% troop morale."
             icon_sprite="career_choice_ws_t3_a_p4">
       <PassiveEffects>
-        <PassiveEffect type="RenownGain" value="0.12" />
+        <PassiveEffect type="TroopMorale" value="0.12" />
       </PassiveEffects>
     </Choice>
   </ChoiceGroup>
@@ -2291,7 +2324,7 @@
   <!-- ╚══════════════════════════════════════════════════════════════════╝ -->
 
   <Choice id="avanc_luth_raider_root" group_id="" type="Passive"
-          description="{=taom_alr_root_desc}Savage Rush grants +5% melee damage and channels the fury of the Dunlending clans."
+          description="{=taom_alr_root_desc}+5% melee damage."
           icon_sprite="career_choice_avanc_luth_raider_root">
     <PassiveEffects>
       <PassiveEffect type="Damage" attack_type_mask="Melee" value="0.05" />
@@ -2520,10 +2553,10 @@
     </Choice>
     <Choice id="avanc_luth_raider_t3_a_p4" type="Passive"
             display_name="{=taom_alr_t3_a_p4}Raider's Fame"
-            description="{=taom_alr_t3_a_p4_desc}Your name is feared from the Isen to the Misty Mountains. +12% battle renown gain."
+            description="{=taom_alr_t3_a_p4_desc}Your name is feared from the Isen to the Misty Mountains. +12% troop morale."
             icon_sprite="career_choice_alr_t3_a_p4">
       <PassiveEffects>
-        <PassiveEffect type="RenownGain" value="0.12" />
+        <PassiveEffect type="TroopMorale" value="0.12" />
       </PassiveEffects>
     </Choice>
   </ChoiceGroup>
@@ -2808,10 +2841,10 @@
     </Choice>
     <Choice id="wolfskin_hunter_t3_a_p4" type="Passive"
             display_name="{=taom_wh_t3_a_p4}Feared Across the Fords"
-            description="{=taom_wh_t3_a_p4_desc}Your name is whispered in enemy camps. +12% battle renown gain."
+            description="{=taom_wh_t3_a_p4_desc}Your name is whispered in enemy camps. +12% troop morale."
             icon_sprite="career_choice_wh_t3_a_p4">
       <PassiveEffects>
-        <PassiveEffect type="RenownGain" value="0.12" />
+        <PassiveEffect type="TroopMorale" value="0.12" />
       </PassiveEffects>
     </Choice>
   </ChoiceGroup>
@@ -2867,7 +2900,7 @@
   <!-- ╚══════════════════════════════════════════════════════════════════╝ -->
 
   <Choice id="clanguard_rider_root" group_id="" type="Passive"
-          description="{=taom_cr_root_desc}Warpack Charge grants +10% horse charge damage and drives enemy lines into chaos."
+          description="{=taom_cr_root_desc}+10% mount charge damage."
           icon_sprite="career_choice_clanguard_rider_root">
     <PassiveEffects>
       <PassiveEffect type="MountChargeDamage" value="0.10" />
@@ -2934,7 +2967,7 @@
     </Choice>
     <Choice id="clanguard_rider_t1_b_p1" type="Passive"
             display_name="{=taom_cr_t1_b_p1}Hill Pony Speed"
-            description="{=taom_cr_t1_b_p1_desc}Dunlending mounts are faster on broken ground. +5% movement speed."
+            description="{=taom_cr_t1_b_p1_desc}Dunlendings move fast over broken ground. +5% movement speed."
             icon_sprite="career_choice_cr_t1_b_p1">
       <PassiveEffects>
         <PassiveEffect type="MovementSpeed" value="0.05" />
@@ -3004,10 +3037,10 @@
     </Choice>
     <Choice id="clanguard_rider_t2_a_p4" type="Passive"
             display_name="{=taom_cr_t2_a_p4}Iron Pony"
-            description="{=taom_cr_t2_a_p4_desc}Your mount endures beyond normal beasts. +7 health."
+            description="{=taom_cr_t2_a_p4_desc}Your mount endures beyond normal beasts. +10% mount health."
             icon_sprite="career_choice_cr_t2_a_p4">
       <PassiveEffects>
-        <PassiveEffect type="Health" value="7" />
+        <PassiveEffect type="MountHealth" value="0.10" />
       </PassiveEffects>
     </Choice>
   </ChoiceGroup>
@@ -3034,7 +3067,7 @@
     </Choice>
     <Choice id="clanguard_rider_t2_b_p2" type="Passive"
             display_name="{=taom_cr_t2_b_p2}Dunlending Veteran"
-            description="{=taom_cr_t2_b_p2_desc}Decades of riding make you all but impossible to unseat. +10% resistance to ranged."
+            description="{=taom_cr_t2_b_p2_desc}Decades of riding teach you to turn arrows aside. +10% resistance to ranged."
             icon_sprite="career_choice_cr_t2_b_p2">
       <PassiveEffects>
         <PassiveEffect type="Resistance" attack_type_mask="Ranged" value="0.10" />
@@ -3096,10 +3129,10 @@
     </Choice>
     <Choice id="clanguard_rider_t3_a_p4" type="Passive"
             display_name="{=taom_cr_t3_a_p4}Dunlending Legend"
-            description="{=taom_cr_t3_a_p4_desc}Songs of your charge echo from the Misty Mountains. +12% battle renown gain."
+            description="{=taom_cr_t3_a_p4_desc}Songs of your charge echo from the Misty Mountains. +12% troop morale."
             icon_sprite="career_choice_cr_t3_a_p4">
       <PassiveEffects>
-        <PassiveEffect type="RenownGain" value="0.12" />
+        <PassiveEffect type="TroopMorale" value="0.12" />
       </PassiveEffects>
     </Choice>
   </ChoiceGroup>
@@ -3153,7 +3186,7 @@
   <!-- ╚═══════════════════════════════════════════════════════════════════╝ -->
 
   <Choice id="blademaster_of_ren_root" group_id="" type="Passive"
-          description="{=taom_blademaster_of_ren_root_desc}Twin Strike grants +5% melee damage and heightens dueling precision."
+          description="{=taom_blademaster_of_ren_root_desc}+5% melee damage."
           icon_sprite="career_choice_blademaster_of_ren_root">
     <PassiveEffect type="Damage" magnitude="0.05" operation="Add" is_percentage="true" attack_type_mask="Melee" />
   </Choice>
@@ -3982,7 +4015,7 @@
 
   <!-- Côdyan Legionaire root + tiers -->
   <Choice id="codyan_legionaire_root" group_id="" type="Passive"
-          description="{=taom_cl_root_desc}Shieldwall grants +5% resistance and your formation holds firm against all odds."
+          description="{=taom_cl_root_desc}+5% resistance."
           icon_sprite="career_choice_cl_root">
     <PassiveEffect type="Resistance" magnitude="0.05" operation="Add" is_percentage="true" />
   </Choice>
@@ -4218,7 +4251,7 @@
   <!-- ======================================================================= -->
 
   <Choice id="balchoth_kan_root" group_id="" type="Passive"
-          description="{=taom_bk_root_desc}Unyielding grants +10% horse charge damage as your warband rides without mercy."
+          description="{=taom_bk_root_desc}+10% mount charge damage."
           icon_sprite="career_choice_bk_root">
     <PassiveEffect type="MountChargeDamage" magnitude="0.10" operation="Add" is_percentage="true" />
   </Choice>
@@ -4336,7 +4369,7 @@
   <!-- ======================================================================= -->
 
   <Choice id="dale_guardsman_root" group_id="" type="Passive"
-          description="{=taom_dale_guardsman_root_desc}Gate Hold grants +5% resistance and steadies the defenders."
+          description="{=taom_dale_guardsman_root_desc}+5% resistance."
           icon_sprite="career_choice_dale_guardsman_root">
     <PassiveEffect type="Resistance" magnitude="0.05" operation="Add" is_percentage="true" />
   </Choice>
@@ -4372,7 +4405,7 @@
     <Choice id="dale_guardsman_t1_b_p3" type="Passive" description="{=taom_dg2_t1_b_p3}+10% troop resistance." icon_sprite="career_choice_dg2_t1_b_p3">
       <PassiveEffect type="TroopResistance" magnitude="0.10" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="dale_guardsman_t1_b_p4" type="Passive" description="{=taom_dg2_t1_b_p4}+5% troop survival." icon_sprite="career_choice_dg2_t1_b_p4">
+    <Choice id="dale_guardsman_t1_b_p4" type="Passive" description="{=taom_dg2_t1_b_p4}-5% troop deaths." icon_sprite="career_choice_dg2_t1_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.05" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
@@ -4444,7 +4477,7 @@
     <Choice id="dale_guardsman_t3_b_p3" type="Passive" description="{=taom_dg2_t3_b_p3}+20% troop morale." icon_sprite="career_choice_dg2_t3_b_p3">
       <PassiveEffect type="TroopMorale" magnitude="0.20" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="dale_guardsman_t3_b_p4" type="Passive" description="{=taom_dg2_t3_b_p4}+15% troop survival." icon_sprite="career_choice_dg2_t3_b_p4">
+    <Choice id="dale_guardsman_t3_b_p4" type="Passive" description="{=taom_dg2_t3_b_p4}-15% troop deaths." icon_sprite="career_choice_dg2_t3_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.15" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
@@ -4454,7 +4487,7 @@
   <!-- ======================================================================= -->
 
   <Choice id="dale_marksman_root" group_id="" type="Passive"
-          description="{=taom_dale_marksman_root_desc}Black Arrow grants +5% ranged damage in honor of Bard the Bowman."
+          description="{=taom_dale_marksman_root_desc}+5% ranged damage."
           icon_sprite="career_choice_dale_marksman_root">
     <PassiveEffect type="Damage" magnitude="0.05" operation="Add" is_percentage="true" attack_type_mask="Ranged" />
   </Choice>
@@ -4690,7 +4723,7 @@
   <!-- ======================================================================= -->
 
   <Choice id="ironguard_root" group_id="" type="Passive"
-          description="{=taom_ironguard_root_desc}Mithril Bastion grants +5 health, dwarven craft protecting you."
+          description="{=taom_ironguard_root_desc}+5 max health."
           icon_sprite="career_choice_ironguard_root">
     <PassiveEffect type="Health" magnitude="5" operation="Add" />
   </Choice>
@@ -4726,7 +4759,7 @@
     <Choice id="ironguard_t1_b_p3" type="Passive" description="{=taom_ig_t1_b_p3}+10% troop resistance." icon_sprite="career_choice_ig_t1_b_p3">
       <PassiveEffect type="TroopResistance" magnitude="0.10" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="ironguard_t1_b_p4" type="Passive" description="{=taom_ig_t1_b_p4}+5% troop survival." icon_sprite="career_choice_ig_t1_b_p4">
+    <Choice id="ironguard_t1_b_p4" type="Passive" description="{=taom_ig_t1_b_p4}-5% troop deaths." icon_sprite="career_choice_ig_t1_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.05" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
@@ -4798,7 +4831,7 @@
     <Choice id="ironguard_t3_b_p3" type="Passive" description="{=taom_ig_t3_b_p3}+20% troop morale." icon_sprite="career_choice_ig_t3_b_p3">
       <PassiveEffect type="TroopMorale" magnitude="0.20" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="ironguard_t3_b_p4" type="Passive" description="{=taom_ig_t3_b_p4}+15% troop survival." icon_sprite="career_choice_ig_t3_b_p4">
+    <Choice id="ironguard_t3_b_p4" type="Passive" description="{=taom_ig_t3_b_p4}-15% troop deaths." icon_sprite="career_choice_ig_t3_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.15" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
@@ -4808,7 +4841,7 @@
   <!-- ======================================================================= -->
 
   <Choice id="crossbow_master_root" group_id="" type="Passive"
-          description="{=taom_crossbow_master_root_desc}Precision Barrage grants +5% ranged damage with masterwork bolts."
+          description="{=taom_crossbow_master_root_desc}+5% ranged damage."
           icon_sprite="career_choice_crossbow_master_root">
     <PassiveEffect type="Damage" magnitude="0.05" operation="Add" is_percentage="true" attack_type_mask="Ranged" />
   </Choice>
@@ -4926,7 +4959,7 @@
   <!-- ======================================================================= -->
 
   <Choice id="ram_rider_root" group_id="" type="Passive"
-          description="{=taom_ram_rider_root_desc}Mountain Charge grants +5% melee damage, the ram lowers its horns."
+          description="{=taom_ram_rider_root_desc}+5% melee damage."
           icon_sprite="career_choice_ram_rider_root">
     <PassiveEffect type="Damage" magnitude="0.05" operation="Add" is_percentage="true" attack_type_mask="Melee" />
   </Choice>
@@ -5044,7 +5077,7 @@
   <!-- ======================================================================= -->
 
   <Choice id="blade_dancer_root" group_id="" type="Passive"
-          description="{=taom_blade_dancer_root_desc}Starlight Weave grants +5% resistance and elven agility."
+          description="{=taom_blade_dancer_root_desc}+5% resistance."
           icon_sprite="career_choice_blade_dancer_root">
     <PassiveEffect type="Resistance" magnitude="0.05" operation="Add" is_percentage="true" />
   </Choice>
@@ -5080,7 +5113,7 @@
     <Choice id="blade_dancer_t1_b_p3" type="Passive" description="{=taom_bd_t1_b_p3}+10% troop resistance." icon_sprite="career_choice_bd_t1_b_p3">
       <PassiveEffect type="TroopResistance" magnitude="0.10" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="blade_dancer_t1_b_p4" type="Passive" description="{=taom_bd_t1_b_p4}+5% troop survival." icon_sprite="career_choice_bd_t1_b_p4">
+    <Choice id="blade_dancer_t1_b_p4" type="Passive" description="{=taom_bd_t1_b_p4}-5% troop deaths." icon_sprite="career_choice_bd_t1_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.05" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
@@ -5152,7 +5185,7 @@
     <Choice id="blade_dancer_t3_b_p3" type="Passive" description="{=taom_bd_t3_b_p3}+20% troop morale." icon_sprite="career_choice_bd_t3_b_p3">
       <PassiveEffect type="TroopMorale" magnitude="0.20" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="blade_dancer_t3_b_p4" type="Passive" description="{=taom_bd_t3_b_p4}+15% troop survival." icon_sprite="career_choice_bd_t3_b_p4">
+    <Choice id="blade_dancer_t3_b_p4" type="Passive" description="{=taom_bd_t3_b_p4}-15% troop deaths." icon_sprite="career_choice_bd_t3_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.15" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
@@ -5162,7 +5195,7 @@
   <!-- ======================================================================= -->
 
   <Choice id="elven_archer_root" group_id="" type="Passive"
-          description="{=taom_elven_archer_root_desc}Elven Sight grants +5% ranged damage with centuries of practice."
+          description="{=taom_elven_archer_root_desc}+5% ranged damage."
           icon_sprite="career_choice_elven_archer_root">
     <PassiveEffect type="Damage" magnitude="0.05" operation="Add" is_percentage="true" attack_type_mask="Ranged" />
   </Choice>
@@ -5398,13 +5431,13 @@
   <!-- ======================================================================= -->
 
   <Choice id="warden_root" group_id="" type="Passive"
-          description="{=taom_warden_root_desc}+5% resistance. When you invoke Nimrodel's Blessing, its waters heal you for 15% of your maximum health."
+          description="{=taom_warden_root_desc}+5% resistance. When you invoke Nimrodel's Blessing, its waters heal you."
           icon_sprite="career_choice_warden_root">
     <PassiveEffect type="Resistance" magnitude="0.05" operation="Add" is_percentage="true" />
   </Choice>
 
   <ChoiceGroup id="warden_t1_a" display_name="{=taom_career_grp_warden_t1_a}Border Strider" career_id="warden" tier="1">
-    <Choice id="warden_t1_a_key" type="Keystone" description="{=taom_wdn_t1_a_key}Nimrodel Blessing radius increased, empowering more warriors." icon_sprite="career_choice_wdn_t1_a_key">
+    <Choice id="warden_t1_a_key" type="Keystone" description="{=taom_wdn_t1_a_key}Nimrodel's Blessing radius increased, empowering more warriors." icon_sprite="career_choice_wdn_t1_a_key">
       <Mutations><Mutation target_id="warden_ability" property="Radius" calculator="flat" value="3" operation="Add" /></Mutations>
     </Choice>
     <Choice id="warden_t1_a_p1" type="Passive" description="{=taom_wdn_t1_a_p1}+8% melee damage." icon_sprite="career_choice_wdn_t1_a_p1">
@@ -5422,7 +5455,7 @@
   </ChoiceGroup>
 
   <ChoiceGroup id="warden_t1_b" display_name="{=taom_career_grp_warden_t1_b}Warden of Nimrodel" career_id="warden" tier="1">
-    <Choice id="warden_t1_b_key" type="Keystone" description="{=taom_wdn_t1_b_key}Nimrodel Blessing duration extended, fortifying the defense." icon_sprite="career_choice_wdn_t1_b_key">
+    <Choice id="warden_t1_b_key" type="Keystone" description="{=taom_wdn_t1_b_key}Nimrodel's Blessing duration extended, fortifying the defense." icon_sprite="career_choice_wdn_t1_b_key">
       <Mutations><Mutation target_id="warden_ability" property="Duration" calculator="flat" value="4" operation="Add" /></Mutations>
     </Choice>
     <Choice id="warden_t1_b_p1" type="Passive" description="{=taom_wdn_t1_b_p1}+8% resistance." icon_sprite="career_choice_wdn_t1_b_p1">
@@ -5434,7 +5467,7 @@
     <Choice id="warden_t1_b_p3" type="Passive" description="{=taom_wdn_t1_b_p3}+10% troop resistance." icon_sprite="career_choice_wdn_t1_b_p3">
       <PassiveEffect type="TroopResistance" magnitude="0.10" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="warden_t1_b_p4" type="Passive" description="{=taom_wdn_t1_b_p4}+5% troop survival." icon_sprite="career_choice_wdn_t1_b_p4">
+    <Choice id="warden_t1_b_p4" type="Passive" description="{=taom_wdn_t1_b_p4}-5% troop deaths." icon_sprite="career_choice_wdn_t1_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.05" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
@@ -5476,7 +5509,7 @@
   </ChoiceGroup>
 
   <ChoiceGroup id="warden_t3_a" display_name="{=taom_career_grp_warden_t3_a}Warden of the Golden Wood" career_id="warden" tier="3">
-    <Choice id="warden_t3_a_key" type="Keystone" description="{=taom_wdn_t3_a_key}Nimrodel Blessing radius greatly expanded, devastating power." icon_sprite="career_choice_wdn_t3_a_key">
+    <Choice id="warden_t3_a_key" type="Keystone" description="{=taom_wdn_t3_a_key}Nimrodel's Blessing radius greatly expanded, devastating power." icon_sprite="career_choice_wdn_t3_a_key">
       <Mutations><Mutation target_id="warden_ability" property="Radius" calculator="flat" value="5" operation="Add" /></Mutations>
     </Choice>
     <Choice id="warden_t3_a_p1" type="Passive" description="{=taom_wdn_t3_a_p1}+15% melee damage." icon_sprite="career_choice_wdn_t3_a_p1">
@@ -5506,7 +5539,7 @@
     <Choice id="warden_t3_b_p3" type="Passive" description="{=taom_wdn_t3_b_p3}+20% troop morale." icon_sprite="career_choice_wdn_t3_b_p3">
       <PassiveEffect type="TroopMorale" magnitude="0.20" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="warden_t3_b_p4" type="Passive" description="{=taom_wdn_t3_b_p4}+15% troop survival." icon_sprite="career_choice_wdn_t3_b_p4">
+    <Choice id="warden_t3_b_p4" type="Passive" description="{=taom_wdn_t3_b_p4}-15% troop deaths." icon_sprite="career_choice_wdn_t3_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.15" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
@@ -5516,7 +5549,7 @@
   <!-- ======================================================================= -->
 
   <Choice id="galadhrim_archer_root" group_id="" type="Passive"
-          description="{=taom_galadhrim_archer_root_desc}Silver Rain grants +5% ranged damage, arrows tipped in starlight."
+          description="{=taom_galadhrim_archer_root_desc}+5% ranged damage."
           icon_sprite="career_choice_galadhrim_archer_root">
     <PassiveEffect type="Damage" magnitude="0.05" operation="Add" is_percentage="true" attack_type_mask="Ranged" />
   </Choice>
@@ -5634,13 +5667,13 @@
   <!-- ======================================================================= -->
 
   <Choice id="sentinel_root" group_id="" type="Passive"
-          description="{=taom_sentinel_root_desc}Elanor Swiftness grants +5% melee damage and elven grace."
+          description="{=taom_sentinel_root_desc}+5% melee damage."
           icon_sprite="career_choice_sentinel_root">
     <PassiveEffect type="Damage" magnitude="0.05" operation="Add" is_percentage="true" attack_type_mask="Melee" />
   </Choice>
 
   <ChoiceGroup id="sentinel_t1_a" display_name="{=taom_career_grp_sentinel_t1_a}Outrider of Egladil" career_id="sentinel" tier="1">
-    <Choice id="sentinel_t1_a_key" type="Keystone" description="{=taom_snt_t1_a_key}Elanor Swiftness radius expanded, sweeping wider formations." icon_sprite="career_choice_snt_t1_a_key">
+    <Choice id="sentinel_t1_a_key" type="Keystone" description="{=taom_snt_t1_a_key}Elanor's Swiftness radius expanded, sweeping wider formations." icon_sprite="career_choice_snt_t1_a_key">
       <Mutations><Mutation target_id="sentinel_ability" property="Radius" calculator="flat" value="3" operation="Add" /></Mutations>
     </Choice>
     <Choice id="sentinel_t1_a_p1" type="Passive" description="{=taom_snt_t1_a_p1}+8% melee damage." icon_sprite="career_choice_snt_t1_a_p1">
@@ -5658,7 +5691,7 @@
   </ChoiceGroup>
 
   <ChoiceGroup id="sentinel_t1_b" display_name="{=taom_career_grp_sentinel_t1_b}Warden of Elanor" career_id="sentinel" tier="1">
-    <Choice id="sentinel_t1_b_key" type="Keystone" description="{=taom_snt_t1_b_key}Elanor Swiftness duration extended, maintaining momentum." icon_sprite="career_choice_snt_t1_b_key">
+    <Choice id="sentinel_t1_b_key" type="Keystone" description="{=taom_snt_t1_b_key}Elanor's Swiftness duration extended, maintaining momentum." icon_sprite="career_choice_snt_t1_b_key">
       <Mutations><Mutation target_id="sentinel_ability" property="Duration" calculator="flat" value="4" operation="Add" /></Mutations>
     </Choice>
     <Choice id="sentinel_t1_b_p1" type="Passive" description="{=taom_snt_t1_b_p1}+10% horse health." icon_sprite="career_choice_snt_t1_b_p1">
@@ -5712,7 +5745,7 @@
   </ChoiceGroup>
 
   <ChoiceGroup id="sentinel_t3_a" display_name="{=taom_career_grp_sentinel_t3_a}Lance of Laurelindórenan" career_id="sentinel" tier="3">
-    <Choice id="sentinel_t3_a_key" type="Keystone" description="{=taom_snt_t3_a_key}Elanor Swiftness radius greatly expanded, unstoppable impact." icon_sprite="career_choice_snt_t3_a_key">
+    <Choice id="sentinel_t3_a_key" type="Keystone" description="{=taom_snt_t3_a_key}Elanor's Swiftness radius greatly expanded, unstoppable impact." icon_sprite="career_choice_snt_t3_a_key">
       <Mutations><Mutation target_id="sentinel_ability" property="Radius" calculator="flat" value="5" operation="Add" /></Mutations>
     </Choice>
     <Choice id="sentinel_t3_a_p1" type="Passive" description="{=taom_snt_t3_a_p1}+18% melee damage." icon_sprite="career_choice_snt_t3_a_p1">
@@ -5788,7 +5821,7 @@
     <Choice id="shadow_walker_t1_b_p3" type="Passive" description="{=taom_shw_t1_b_p3}+10% troop resistance." icon_sprite="career_choice_shw_t1_b_p3">
       <PassiveEffect type="TroopResistance" magnitude="0.10" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="shadow_walker_t1_b_p4" type="Passive" description="{=taom_shw_t1_b_p4}+5% troop survival." icon_sprite="career_choice_shw_t1_b_p4">
+    <Choice id="shadow_walker_t1_b_p4" type="Passive" description="{=taom_shw_t1_b_p4}-5% troop deaths." icon_sprite="career_choice_shw_t1_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.05" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
@@ -5860,7 +5893,7 @@
     <Choice id="shadow_walker_t3_b_p3" type="Passive" description="{=taom_shw_t3_b_p3}+20% troop morale." icon_sprite="career_choice_shw_t3_b_p3">
       <PassiveEffect type="TroopMorale" magnitude="0.20" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="shadow_walker_t3_b_p4" type="Passive" description="{=taom_shw_t3_b_p4}+15% troop survival." icon_sprite="career_choice_shw_t3_b_p4">
+    <Choice id="shadow_walker_t3_b_p4" type="Passive" description="{=taom_shw_t3_b_p4}-15% troop deaths." icon_sprite="career_choice_shw_t3_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.15" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
@@ -5870,7 +5903,7 @@
   <!-- ======================================================================= -->
 
   <Choice id="silvan_archer_root" group_id="" type="Passive"
-          description="{=taom_silvan_archer_root_desc}Canopy Strike grants +5% ranged damage from the treetops."
+          description="{=taom_silvan_archer_root_desc}+5% ranged damage."
           icon_sprite="career_choice_silvan_archer_root">
     <PassiveEffect type="Damage" magnitude="0.05" operation="Add" is_percentage="true" attack_type_mask="Ranged" />
   </Choice>
@@ -5988,7 +6021,7 @@
   <!-- ======================================================================= -->
 
   <Choice id="elk_rider_root" group_id="" type="Passive"
-          description="{=taom_elk_rider_root_desc}Antler Crash grants +5% melee damage, the great elk charges."
+          description="{=taom_elk_rider_root_desc}+5% melee damage."
           icon_sprite="career_choice_elk_rider_root">
     <PassiveEffect type="Damage" magnitude="0.05" operation="Add" is_percentage="true" attack_type_mask="Melee" />
   </Choice>
@@ -6106,7 +6139,7 @@
   <!-- ======================================================================= -->
 
   <Choice id="uruk_berserker_root" group_id="" type="Passive"
-          description="{=taom_uruk_berserker_root_desc}Blood Rage grants +5 health, pain fuels your fury."
+          description="{=taom_uruk_berserker_root_desc}+5 max health."
           icon_sprite="career_choice_uruk_berserker_root">
     <PassiveEffect type="Health" magnitude="5" operation="Add" />
   </Choice>
@@ -6142,7 +6175,7 @@
     <Choice id="uruk_berserker_t1_b_p3" type="Passive" description="{=taom_ub_t1_b_p3}+10% troop resistance." icon_sprite="career_choice_ub_t1_b_p3">
       <PassiveEffect type="TroopResistance" magnitude="0.10" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="uruk_berserker_t1_b_p4" type="Passive" description="{=taom_ub_t1_b_p4}+5% troop survival." icon_sprite="career_choice_ub_t1_b_p4">
+    <Choice id="uruk_berserker_t1_b_p4" type="Passive" description="{=taom_ub_t1_b_p4}-5% troop deaths." icon_sprite="career_choice_ub_t1_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.05" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
@@ -6214,7 +6247,7 @@
     <Choice id="uruk_berserker_t3_b_p3" type="Passive" description="{=taom_ub_t3_b_p3}+20% troop morale." icon_sprite="career_choice_ub_t3_b_p3">
       <PassiveEffect type="TroopMorale" magnitude="0.20" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="uruk_berserker_t3_b_p4" type="Passive" description="{=taom_ub_t3_b_p4}+15% troop survival." icon_sprite="career_choice_ub_t3_b_p4">
+    <Choice id="uruk_berserker_t3_b_p4" type="Passive" description="{=taom_ub_t3_b_p4}-15% troop deaths." icon_sprite="career_choice_ub_t3_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.15" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
@@ -6224,7 +6257,7 @@
   <!-- ======================================================================= -->
 
   <Choice id="uruk_crossbow_root" group_id="" type="Passive"
-          description="{=taom_uruk_crossbow_root_desc}Iron Rain grants +5% ranged damage with Orthanc-forged bolts."
+          description="{=taom_uruk_crossbow_root_desc}+5% ranged damage."
           icon_sprite="career_choice_uruk_crossbow_root">
     <PassiveEffect type="Damage" magnitude="0.05" operation="Add" is_percentage="true" attack_type_mask="Ranged" />
   </Choice>
@@ -6496,7 +6529,7 @@
     <Choice id="cave_troll_master_t1_b_p3" type="Passive" description="{=taom_ctm_t1_b_p3}+10% troop resistance." icon_sprite="career_choice_ctm_t1_b_p3">
       <PassiveEffect type="TroopResistance" magnitude="0.10" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="cave_troll_master_t1_b_p4" type="Passive" description="{=taom_ctm_t1_b_p4}+5% troop survival." icon_sprite="career_choice_ctm_t1_b_p4">
+    <Choice id="cave_troll_master_t1_b_p4" type="Passive" description="{=taom_ctm_t1_b_p4}-5% troop deaths." icon_sprite="career_choice_ctm_t1_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.05" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
@@ -6568,7 +6601,7 @@
     <Choice id="cave_troll_master_t3_b_p3" type="Passive" description="{=taom_ctm_t3_b_p3}+20% troop morale." icon_sprite="career_choice_ctm_t3_b_p3">
       <PassiveEffect type="TroopMorale" magnitude="0.20" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="cave_troll_master_t3_b_p4" type="Passive" description="{=taom_ctm_t3_b_p4}+15% troop survival." icon_sprite="career_choice_ctm_t3_b_p4">
+    <Choice id="cave_troll_master_t3_b_p4" type="Passive" description="{=taom_ctm_t3_b_p4}-15% troop deaths." icon_sprite="career_choice_ctm_t3_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.15" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
@@ -6696,7 +6729,7 @@
   <!-- ======================================================================= -->
 
   <Choice id="warg_pack_leader_root" group_id="" type="Passive"
-          description="{=taom_warg_pack_leader_root_desc}Alpha Howl grants +5% melee damage and the pack hunts."
+          description="{=taom_warg_pack_leader_root_desc}+5% melee damage."
           icon_sprite="career_choice_warg_pack_leader_root">
     <PassiveEffect type="Damage" magnitude="0.05" operation="Add" is_percentage="true" attack_type_mask="Melee" />
   </Choice>
@@ -6850,7 +6883,7 @@
     <Choice id="shadow_warrior_t1_b_p3" type="Passive" description="{=taom_swr_t1_b_p3}+10% troop resistance." icon_sprite="career_choice_swr_t1_b_p3">
       <PassiveEffect type="TroopResistance" magnitude="0.10" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="shadow_warrior_t1_b_p4" type="Passive" description="{=taom_swr_t1_b_p4}+5% troop survival." icon_sprite="career_choice_swr_t1_b_p4">
+    <Choice id="shadow_warrior_t1_b_p4" type="Passive" description="{=taom_swr_t1_b_p4}-5% troop deaths." icon_sprite="career_choice_swr_t1_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.05" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
@@ -6922,7 +6955,7 @@
     <Choice id="shadow_warrior_t3_b_p3" type="Passive" description="{=taom_swr_t3_b_p3}+20% troop morale." icon_sprite="career_choice_swr_t3_b_p3">
       <PassiveEffect type="TroopMorale" magnitude="0.20" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="shadow_warrior_t3_b_p4" type="Passive" description="{=taom_swr_t3_b_p4}+15% troop survival." icon_sprite="career_choice_swr_t3_b_p4">
+    <Choice id="shadow_warrior_t3_b_p4" type="Passive" description="{=taom_swr_t3_b_p4}-15% troop deaths." icon_sprite="career_choice_swr_t3_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.15" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
@@ -6932,7 +6965,7 @@
   <!-- ======================================================================= -->
 
   <Choice id="necromancer_acolyte_root" group_id="" type="Passive"
-          description="{=taom_necromancer_acolyte_root_desc}Dark Bolt grants +5% ranged damage with necromantic energy."
+          description="{=taom_necromancer_acolyte_root_desc}+5% ranged damage."
           icon_sprite="career_choice_necromancer_acolyte_root">
     <PassiveEffect type="Damage" magnitude="0.05" operation="Add" is_percentage="true" attack_type_mask="Ranged" />
   </Choice>
@@ -7050,7 +7083,7 @@
   <!-- ======================================================================= -->
 
   <Choice id="fell_rider_root" group_id="" type="Passive"
-          description="{=taom_fell_rider_root_desc}Dread Charge grants +5% melee damage, shadow wreathing your mount."
+          description="{=taom_fell_rider_root_desc}+5% melee damage."
           icon_sprite="career_choice_fell_rider_root">
     <PassiveEffect type="Damage" magnitude="0.05" operation="Add" is_percentage="true" attack_type_mask="Melee" />
   </Choice>
@@ -7168,7 +7201,7 @@
   <!-- ======================================================================= -->
 
   <Choice id="corsair_boarder_root" group_id="" type="Passive"
-          description="{=taom_corsair_boarder_root_desc}Boarding Action grants +5% resistance in the close-quarters fray."
+          description="{=taom_corsair_boarder_root_desc}+5% resistance."
           icon_sprite="career_choice_corsair_boarder_root">
     <PassiveEffect type="Resistance" magnitude="0.05" operation="Add" is_percentage="true" />
   </Choice>
@@ -7204,7 +7237,7 @@
     <Choice id="corsair_boarder_t1_b_p3" type="Passive" description="{=taom_crb_t1_b_p3}+10% troop resistance." icon_sprite="career_choice_crb_t1_b_p3">
       <PassiveEffect type="TroopResistance" magnitude="0.10" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="corsair_boarder_t1_b_p4" type="Passive" description="{=taom_crb_t1_b_p4}+5% troop survival." icon_sprite="career_choice_crb_t1_b_p4">
+    <Choice id="corsair_boarder_t1_b_p4" type="Passive" description="{=taom_crb_t1_b_p4}-5% troop deaths." icon_sprite="career_choice_crb_t1_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.05" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
@@ -7276,17 +7309,17 @@
     <Choice id="corsair_boarder_t3_b_p3" type="Passive" description="{=taom_crb_t3_b_p3}+20% troop morale." icon_sprite="career_choice_crb_t3_b_p3">
       <PassiveEffect type="TroopMorale" magnitude="0.20" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="corsair_boarder_t3_b_p4" type="Passive" description="{=taom_crb_t3_b_p4}+15% troop survival." icon_sprite="career_choice_crb_t3_b_p4">
+    <Choice id="corsair_boarder_t3_b_p4" type="Passive" description="{=taom_crb_t3_b_p4}-15% troop deaths." icon_sprite="career_choice_crb_t3_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.15" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
 
   <!-- ======================================================================= -->
-  <!-- UMBAR - Corsair Crossbow (Ranged) -->
+  <!-- UMBAR - Corsair Marksman (Ranged) -->
   <!-- ======================================================================= -->
 
   <Choice id="corsair_crossbow_root" group_id="" type="Passive"
-          description="{=taom_corsair_crossbow_root_desc}Rigging Shot grants +5% ranged damage with steadied aim."
+          description="{=taom_corsair_crossbow_root_desc}+5% ranged damage."
           icon_sprite="career_choice_corsair_crossbow_root">
     <PassiveEffect type="Damage" magnitude="0.05" operation="Add" is_percentage="true" attack_type_mask="Ranged" />
   </Choice>
@@ -7555,7 +7588,7 @@
     <Choice id="goblin_troll_driver_t1_b_p3" type="Passive" description="{=taom_gtd_t1_b_p3}+10% troop resistance." icon_sprite="career_choice_ctm_t1_b_p3">
       <PassiveEffect type="TroopResistance" magnitude="0.10" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="goblin_troll_driver_t1_b_p4" type="Passive" description="{=taom_gtd_t1_b_p4}+5% troop survival." icon_sprite="career_choice_ctm_t1_b_p4">
+    <Choice id="goblin_troll_driver_t1_b_p4" type="Passive" description="{=taom_gtd_t1_b_p4}-5% troop deaths." icon_sprite="career_choice_ctm_t1_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.05" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
@@ -7627,7 +7660,7 @@
     <Choice id="goblin_troll_driver_t3_b_p3" type="Passive" description="{=taom_gtd_t3_b_p3}+20% troop morale." icon_sprite="career_choice_ctm_t3_b_p3">
       <PassiveEffect type="TroopMorale" magnitude="0.20" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="goblin_troll_driver_t3_b_p4" type="Passive" description="{=taom_gtd_t3_b_p4}+15% troop survival." icon_sprite="career_choice_ctm_t3_b_p4">
+    <Choice id="goblin_troll_driver_t3_b_p4" type="Passive" description="{=taom_gtd_t3_b_p4}-15% troop deaths." icon_sprite="career_choice_ctm_t3_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.15" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
@@ -7749,7 +7782,7 @@
 
   <!-- ═══ Goblin-town Warg Master (goblin) — cloned from warg_pack_leader ═══ -->
   <Choice id="goblin_warg_master_root" group_id="" type="Passive"
-          description="{=taom_goblin_warg_master_root_desc}Alpha Howl grants +5% melee damage and the pack hunts."
+          description="{=taom_goblin_warg_master_root_desc}+5% melee damage."
           icon_sprite="career_choice_warg_pack_leader_root">
     <PassiveEffect type="Damage" magnitude="0.05" operation="Add" is_percentage="true" attack_type_mask="Melee" />
   </Choice>
@@ -7900,7 +7933,7 @@
     <Choice id="misty_troll_goad_t1_b_p3" type="Passive" description="{=taom_mtg_t1_b_p3}+10% troop resistance." icon_sprite="career_choice_ctm_t1_b_p3">
       <PassiveEffect type="TroopResistance" magnitude="0.10" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="misty_troll_goad_t1_b_p4" type="Passive" description="{=taom_mtg_t1_b_p4}+5% troop survival." icon_sprite="career_choice_ctm_t1_b_p4">
+    <Choice id="misty_troll_goad_t1_b_p4" type="Passive" description="{=taom_mtg_t1_b_p4}-5% troop deaths." icon_sprite="career_choice_ctm_t1_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.05" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
@@ -7972,7 +8005,7 @@
     <Choice id="misty_troll_goad_t3_b_p3" type="Passive" description="{=taom_mtg_t3_b_p3}+20% troop morale." icon_sprite="career_choice_ctm_t3_b_p3">
       <PassiveEffect type="TroopMorale" magnitude="0.20" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="misty_troll_goad_t3_b_p4" type="Passive" description="{=taom_mtg_t3_b_p4}+15% troop survival." icon_sprite="career_choice_ctm_t3_b_p4">
+    <Choice id="misty_troll_goad_t3_b_p4" type="Passive" description="{=taom_mtg_t3_b_p4}-15% troop deaths." icon_sprite="career_choice_ctm_t3_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.15" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
@@ -8094,7 +8127,7 @@
 
   <!-- ═══ Misty Mountain Warg Chieftain (mistymountainorcs) — cloned from warg_pack_leader ═══ -->
   <Choice id="misty_warg_chieftain_root" group_id="" type="Passive"
-          description="{=taom_misty_warg_chieftain_root_desc}Alpha Howl grants +5% melee damage and the pack hunts."
+          description="{=taom_misty_warg_chieftain_root_desc}+5% melee damage."
           icon_sprite="career_choice_warg_pack_leader_root">
     <PassiveEffect type="Damage" magnitude="0.05" operation="Add" is_percentage="true" attack_type_mask="Melee" />
   </Choice>
@@ -8245,7 +8278,7 @@
     <Choice id="craig_pit_driver_t1_b_p3" type="Passive" description="{=taom_cpd_t1_b_p3}+10% troop resistance." icon_sprite="career_choice_ctm_t1_b_p3">
       <PassiveEffect type="TroopResistance" magnitude="0.10" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="craig_pit_driver_t1_b_p4" type="Passive" description="{=taom_cpd_t1_b_p4}+5% troop survival." icon_sprite="career_choice_ctm_t1_b_p4">
+    <Choice id="craig_pit_driver_t1_b_p4" type="Passive" description="{=taom_cpd_t1_b_p4}-5% troop deaths." icon_sprite="career_choice_ctm_t1_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.05" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
@@ -8317,7 +8350,7 @@
     <Choice id="craig_pit_driver_t3_b_p3" type="Passive" description="{=taom_cpd_t3_b_p3}+20% troop morale." icon_sprite="career_choice_ctm_t3_b_p3">
       <PassiveEffect type="TroopMorale" magnitude="0.20" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="craig_pit_driver_t3_b_p4" type="Passive" description="{=taom_cpd_t3_b_p4}+15% troop survival." icon_sprite="career_choice_ctm_t3_b_p4">
+    <Choice id="craig_pit_driver_t3_b_p4" type="Passive" description="{=taom_cpd_t3_b_p4}-15% troop deaths." icon_sprite="career_choice_ctm_t3_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.15" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
@@ -8439,7 +8472,7 @@
 
   <!-- ═══ Blue Craig Warg Master (bluecraig) — cloned from goblin_warg_master ═══ -->
   <Choice id="craig_warg_master_root" group_id="" type="Passive"
-          description="{=taom_craig_warg_master_root_desc}Alpha Howl grants +5% melee damage and the pack hunts."
+          description="{=taom_craig_warg_master_root_desc}+5% melee damage."
           icon_sprite="career_choice_warg_pack_leader_root">
     <PassiveEffect type="Damage" magnitude="0.05" operation="Add" is_percentage="true" attack_type_mask="Melee" />
   </Choice>
@@ -8554,7 +8587,7 @@
 
   <!-- ═══ Falathrim Blade-Dancer (lindon) — cloned from blade_dancer ═══ -->
   <Choice id="falathrim_blade_dancer_root" group_id="" type="Passive"
-          description="{=taom_falathrim_blade_dancer_root_desc}Starlight Weave grants +5% resistance and elven agility."
+          description="{=taom_falathrim_blade_dancer_root_desc}+5% resistance."
           icon_sprite="career_choice_blade_dancer_root">
     <PassiveEffect type="Resistance" magnitude="0.05" operation="Add" is_percentage="true" />
   </Choice>
@@ -8590,7 +8623,7 @@
     <Choice id="falathrim_blade_dancer_t1_b_p3" type="Passive" description="{=taom_fbd_t1_b_p3}+10% troop resistance." icon_sprite="career_choice_bd_t1_b_p3">
       <PassiveEffect type="TroopResistance" magnitude="0.10" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="falathrim_blade_dancer_t1_b_p4" type="Passive" description="{=taom_fbd_t1_b_p4}+5% troop survival." icon_sprite="career_choice_bd_t1_b_p4">
+    <Choice id="falathrim_blade_dancer_t1_b_p4" type="Passive" description="{=taom_fbd_t1_b_p4}-5% troop deaths." icon_sprite="career_choice_bd_t1_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.05" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
@@ -8662,14 +8695,14 @@
     <Choice id="falathrim_blade_dancer_t3_b_p3" type="Passive" description="{=taom_fbd_t3_b_p3}+20% troop morale." icon_sprite="career_choice_bd_t3_b_p3">
       <PassiveEffect type="TroopMorale" magnitude="0.20" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="falathrim_blade_dancer_t3_b_p4" type="Passive" description="{=taom_fbd_t3_b_p4}+15% troop survival." icon_sprite="career_choice_bd_t3_b_p4">
+    <Choice id="falathrim_blade_dancer_t3_b_p4" type="Passive" description="{=taom_fbd_t3_b_p4}-15% troop deaths." icon_sprite="career_choice_bd_t3_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.15" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
 
   <!-- ═══ Falathrim Sentinel (lindon) — cloned from elven_archer ═══ -->
   <Choice id="falathrim_sentinel_root" group_id="" type="Passive"
-          description="{=taom_falathrim_sentinel_root_desc}Elven Sight grants +5% ranged damage with centuries of practice."
+          description="{=taom_falathrim_sentinel_root_desc}+5% ranged damage."
           icon_sprite="career_choice_elven_archer_root">
     <PassiveEffect type="Damage" magnitude="0.05" operation="Add" is_percentage="true" attack_type_mask="Ranged" />
   </Choice>
@@ -10113,15 +10146,15 @@
       <PassiveEffect type="TroopUpgradeCost" magnitude="-0.10" operation="Add" is_percentage="true" />
     </Choice>
     <Choice id="knight_of_arthedain_t3_a_p4" type="Passive"
-            description="{=taom_koa_t3a_p4}-10% custom resource upgrade cost."
+            description="{=taom_koa_t3a_p4}-10% troop recruitment cost."
             icon_sprite="career_choice_kob_t3a_p4">
-      <PassiveEffect type="SpecialResourceUpgradeCostModifier" magnitude="-0.10" operation="Add" is_percentage="true" />
+      <PassiveEffect type="RecruitCost" magnitude="-0.10" />
     </Choice>
   </ChoiceGroup>
 
   <ChoiceGroup id="knight_of_arthedain_t3_b" display_name="{=taom_career_grp_knight_of_arthedain_t3_b}Charge of Fornost" career_id="knight_of_arthedain" tier="3">
     <Choice id="knight_of_arthedain_t3_b_key" type="Keystone"
-            description="{=taom_koa_t3b_key}Stampede radius and duration maximized — the charge of Fornost is unstoppable."
+            description="{=taom_koa_t3b_key}Stampede radius and duration maximized: the charge of Fornost is unstoppable."
             icon_sprite="career_choice_kob_t3b_key">
       <Mutations>
         <Mutation target_id="knight_of_arthedain_ability" property="Radius" calculator="flat" value="5" operation="Add" />
@@ -10676,15 +10709,15 @@
       <PassiveEffect type="TroopUpgradeCost" magnitude="-0.10" operation="Add" is_percentage="true" />
     </Choice>
     <Choice id="knight_of_cardolan_t3_a_p4" type="Passive"
-            description="{=taom_koc_t3a_p4}-10% custom resource upgrade cost."
+            description="{=taom_koc_t3a_p4}-10% troop recruitment cost."
             icon_sprite="career_choice_kob_t3a_p4">
-      <PassiveEffect type="SpecialResourceUpgradeCostModifier" magnitude="-0.10" operation="Add" is_percentage="true" />
+      <PassiveEffect type="RecruitCost" magnitude="-0.10" />
     </Choice>
   </ChoiceGroup>
 
   <ChoiceGroup id="knight_of_cardolan_t3_b" display_name="{=taom_career_grp_knight_of_cardolan_t3_b}Charge of Caras Gorthad" career_id="knight_of_cardolan" tier="3">
     <Choice id="knight_of_cardolan_t3_b_key" type="Keystone"
-            description="{=taom_koc_t3b_key}Stampede radius and duration maximized — the charge of Caras Gorthad is unstoppable."
+            description="{=taom_koc_t3b_key}Stampede radius and duration maximized: the charge of Caras Gorthad is unstoppable."
             icon_sprite="career_choice_kob_t3b_key">
       <Mutations>
         <Mutation target_id="knight_of_cardolan_ability" property="Radius" calculator="flat" value="5" operation="Add" />
@@ -11239,15 +11272,15 @@
       <PassiveEffect type="TroopUpgradeCost" magnitude="-0.10" operation="Add" is_percentage="true" />
     </Choice>
     <Choice id="rider_of_the_fells_t3_a_p4" type="Passive"
-            description="{=taom_rotf_t3a_p4}-10% custom resource upgrade cost."
+            description="{=taom_rotf_t3a_p4}-10% troop recruitment cost."
             icon_sprite="career_choice_kob_t3a_p4">
-      <PassiveEffect type="SpecialResourceUpgradeCostModifier" magnitude="-0.10" operation="Add" is_percentage="true" />
+      <PassiveEffect type="RecruitCost" magnitude="-0.10" />
     </Choice>
   </ChoiceGroup>
 
   <ChoiceGroup id="rider_of_the_fells_t3_b" display_name="{=taom_career_grp_rider_of_the_fells_t3_b}Charge of Cameth Brin" career_id="rider_of_the_fells" tier="3">
     <Choice id="rider_of_the_fells_t3_b_key" type="Keystone"
-            description="{=taom_rotf_t3b_key}Stampede radius and duration maximized — the charge of Cameth Brin is unstoppable."
+            description="{=taom_rotf_t3b_key}Stampede radius and duration maximized: the charge of Cameth Brin is unstoppable."
             icon_sprite="career_choice_kob_t3b_key">
       <Mutations>
         <Mutation target_id="rider_of_the_fells_ability" property="Radius" calculator="flat" value="5" operation="Add" />
@@ -11278,7 +11311,7 @@
 
   <!-- ═══ Warden of Thorin's Halls (eredluin), cloned from ironguard ═══ -->
   <Choice id="warden_of_thorins_halls_root" group_id="" type="Passive"
-          description="{=taom_warden_of_thorins_halls_root_desc}Bastion of the Halls grants +5 health, dwarven craft protecting you."
+          description="{=taom_warden_of_thorins_halls_root_desc}+5 max health."
           icon_sprite="career_choice_ironguard_root">
     <PassiveEffect type="Health" magnitude="5" operation="Add" />
   </Choice>
@@ -11314,7 +11347,7 @@
     <Choice id="warden_of_thorins_halls_t1_b_p3" type="Passive" description="{=taom_woth_t1_b_p3}+10% troop resistance." icon_sprite="career_choice_ig_t1_b_p3">
       <PassiveEffect type="TroopResistance" magnitude="0.10" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="warden_of_thorins_halls_t1_b_p4" type="Passive" description="{=taom_woth_t1_b_p4}+5% troop survival." icon_sprite="career_choice_ig_t1_b_p4">
+    <Choice id="warden_of_thorins_halls_t1_b_p4" type="Passive" description="{=taom_woth_t1_b_p4}-5% troop deaths." icon_sprite="career_choice_ig_t1_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.05" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
@@ -11386,14 +11419,14 @@
     <Choice id="warden_of_thorins_halls_t3_b_p3" type="Passive" description="{=taom_woth_t3_b_p3}+20% troop morale." icon_sprite="career_choice_ig_t3_b_p3">
       <PassiveEffect type="TroopMorale" magnitude="0.20" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="warden_of_thorins_halls_t3_b_p4" type="Passive" description="{=taom_woth_t3_b_p4}+15% troop survival." icon_sprite="career_choice_ig_t3_b_p4">
+    <Choice id="warden_of_thorins_halls_t3_b_p4" type="Passive" description="{=taom_woth_t3_b_p4}-15% troop deaths." icon_sprite="career_choice_ig_t3_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.15" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
 
   <!-- ═══ Mattock Hewer of Belegost (eredluin), cloned from ironguard ═══ -->
   <Choice id="hewer_of_belegost_root" group_id="" type="Passive"
-          description="{=taom_hewer_of_belegost_root_desc}Mattock Storm grants +5 health, the weight of the mattock behind you."
+          description="{=taom_hewer_of_belegost_root_desc}+5 max health."
           icon_sprite="career_choice_ironguard_root">
     <PassiveEffect type="Health" magnitude="5" operation="Add" />
   </Choice>
@@ -11429,7 +11462,7 @@
     <Choice id="hewer_of_belegost_t1_b_p3" type="Passive" description="{=taom_hob_t1_b_p3}+10% troop resistance." icon_sprite="career_choice_ig_t1_b_p3">
       <PassiveEffect type="TroopResistance" magnitude="0.10" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="hewer_of_belegost_t1_b_p4" type="Passive" description="{=taom_hob_t1_b_p4}+5% troop survival." icon_sprite="career_choice_ig_t1_b_p4">
+    <Choice id="hewer_of_belegost_t1_b_p4" type="Passive" description="{=taom_hob_t1_b_p4}-5% troop deaths." icon_sprite="career_choice_ig_t1_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.05" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
@@ -11501,14 +11534,14 @@
     <Choice id="hewer_of_belegost_t3_b_p3" type="Passive" description="{=taom_hob_t3_b_p3}+20% troop morale." icon_sprite="career_choice_ig_t3_b_p3">
       <PassiveEffect type="TroopMorale" magnitude="0.20" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="hewer_of_belegost_t3_b_p4" type="Passive" description="{=taom_hob_t3_b_p4}+15% troop survival." icon_sprite="career_choice_ig_t3_b_p4">
+    <Choice id="hewer_of_belegost_t3_b_p4" type="Passive" description="{=taom_hob_t3_b_p4}-15% troop deaths." icon_sprite="career_choice_ig_t3_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.15" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
 
   <!-- ═══ Firebeard Arbalester (eredluin), cloned from crossbow_master ═══ -->
   <Choice id="nogrod_arbalester_root" group_id="" type="Passive"
-          description="{=taom_nogrod_arbalester_root_desc}Firebeard Volley grants +5% ranged damage with masterwork bolts."
+          description="{=taom_nogrod_arbalester_root_desc}+5% ranged damage."
           icon_sprite="career_choice_crossbow_master_root">
     <PassiveEffect type="Damage" magnitude="0.05" operation="Add" is_percentage="true" attack_type_mask="Ranged" />
   </Choice>
@@ -11623,7 +11656,7 @@
 
   <!-- ═══ Axe-warden of Beorn's Hall (anduinvale), cloned from dale_guardsman ═══ -->
   <Choice id="axe_warden_of_beorns_hall_root" group_id="" type="Passive"
-          description="{=taom_axe_warden_of_beorns_hall_root_desc}Carrock Stand grants +5% resistance and steadies the defenders."
+          description="{=taom_axe_warden_of_beorns_hall_root_desc}+5% resistance."
           icon_sprite="career_choice_dale_guardsman_root">
     <PassiveEffect type="Resistance" magnitude="0.05" operation="Add" is_percentage="true" />
   </Choice>
@@ -11659,7 +11692,7 @@
     <Choice id="axe_warden_of_beorns_hall_t1_b_p3" type="Passive" description="{=taom_awbh_t1_b_p3}+10% troop resistance." icon_sprite="career_choice_dg2_t1_b_p3">
       <PassiveEffect type="TroopResistance" magnitude="0.10" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="axe_warden_of_beorns_hall_t1_b_p4" type="Passive" description="{=taom_awbh_t1_b_p4}+5% troop survival." icon_sprite="career_choice_dg2_t1_b_p4">
+    <Choice id="axe_warden_of_beorns_hall_t1_b_p4" type="Passive" description="{=taom_awbh_t1_b_p4}-5% troop deaths." icon_sprite="career_choice_dg2_t1_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.05" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
@@ -11731,14 +11764,14 @@
     <Choice id="axe_warden_of_beorns_hall_t3_b_p3" type="Passive" description="{=taom_awbh_t3_b_p3}+20% troop morale." icon_sprite="career_choice_dg2_t3_b_p3">
       <PassiveEffect type="TroopMorale" magnitude="0.20" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="axe_warden_of_beorns_hall_t3_b_p4" type="Passive" description="{=taom_awbh_t3_b_p4}+15% troop survival." icon_sprite="career_choice_dg2_t3_b_p4">
+    <Choice id="axe_warden_of_beorns_hall_t3_b_p4" type="Passive" description="{=taom_awbh_t3_b_p4}-15% troop deaths." icon_sprite="career_choice_dg2_t3_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.15" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
 
   <!-- ═══ Archer of Eastbank (anduinvale), cloned from dale_marksman ═══ -->
   <Choice id="archer_of_eastbank_root" group_id="" type="Passive"
-          description="{=taom_archer_of_eastbank_root_desc}Carrock Volley grants +5% ranged damage in honor of the Woodmen bowmen of the Vales."
+          description="{=taom_archer_of_eastbank_root_desc}+5% ranged damage."
           icon_sprite="career_choice_dale_marksman_root">
     <PassiveEffect type="Damage" magnitude="0.05" operation="Add" is_percentage="true" attack_type_mask="Ranged" />
   </Choice>
@@ -11968,7 +12001,7 @@
 
   <!-- ═══ Warden of the Forest Gate (angaladh), cloned from dale_guardsman ═══ -->
   <Choice id="warden_of_the_forest_gate_root" group_id="" type="Passive"
-          description="{=taom_warden_of_the_forest_gate_root_desc}Thornwall grants +5% resistance and steadies the defenders."
+          description="{=taom_warden_of_the_forest_gate_root_desc}+5% resistance."
           icon_sprite="career_choice_dale_guardsman_root">
     <PassiveEffect type="Resistance" magnitude="0.05" operation="Add" is_percentage="true" />
   </Choice>
@@ -12004,7 +12037,7 @@
     <Choice id="warden_of_the_forest_gate_t1_b_p3" type="Passive" description="{=taom_wfg_t1_b_p3}+10% troop resistance." icon_sprite="career_choice_dg2_t1_b_p3">
       <PassiveEffect type="TroopResistance" magnitude="0.10" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="warden_of_the_forest_gate_t1_b_p4" type="Passive" description="{=taom_wfg_t1_b_p4}+5% troop survival." icon_sprite="career_choice_dg2_t1_b_p4">
+    <Choice id="warden_of_the_forest_gate_t1_b_p4" type="Passive" description="{=taom_wfg_t1_b_p4}-5% troop deaths." icon_sprite="career_choice_dg2_t1_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.05" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
@@ -12076,14 +12109,14 @@
     <Choice id="warden_of_the_forest_gate_t3_b_p3" type="Passive" description="{=taom_wfg_t3_b_p3}+20% troop morale." icon_sprite="career_choice_dg2_t3_b_p3">
       <PassiveEffect type="TroopMorale" magnitude="0.20" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="warden_of_the_forest_gate_t3_b_p4" type="Passive" description="{=taom_wfg_t3_b_p4}+15% troop survival." icon_sprite="career_choice_dg2_t3_b_p4">
+    <Choice id="warden_of_the_forest_gate_t3_b_p4" type="Passive" description="{=taom_wfg_t3_b_p4}-15% troop deaths." icon_sprite="career_choice_dg2_t3_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.15" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
 
   <!-- ═══ Hewer of Ironwood Hall (angaladh), cloned from dale_guardsman ═══ -->
   <Choice id="hewer_of_ironwood_hall_root" group_id="" type="Passive"
-          description="{=taom_hewer_of_ironwood_hall_root_desc}Heartwood Storm grants +5% resistance and steadies the defenders."
+          description="{=taom_hewer_of_ironwood_hall_root_desc}+5% resistance."
           icon_sprite="career_choice_dale_guardsman_root">
     <PassiveEffect type="Resistance" magnitude="0.05" operation="Add" is_percentage="true" />
   </Choice>
@@ -12119,7 +12152,7 @@
     <Choice id="hewer_of_ironwood_hall_t1_b_p3" type="Passive" description="{=taom_hiwh_t1_b_p3}+10% troop resistance." icon_sprite="career_choice_dg2_t1_b_p3">
       <PassiveEffect type="TroopResistance" magnitude="0.10" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="hewer_of_ironwood_hall_t1_b_p4" type="Passive" description="{=taom_hiwh_t1_b_p4}+5% troop survival." icon_sprite="career_choice_dg2_t1_b_p4">
+    <Choice id="hewer_of_ironwood_hall_t1_b_p4" type="Passive" description="{=taom_hiwh_t1_b_p4}-5% troop deaths." icon_sprite="career_choice_dg2_t1_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.05" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
@@ -12191,14 +12224,14 @@
     <Choice id="hewer_of_ironwood_hall_t3_b_p3" type="Passive" description="{=taom_hiwh_t3_b_p3}+20% troop morale." icon_sprite="career_choice_dg2_t3_b_p3">
       <PassiveEffect type="TroopMorale" magnitude="0.20" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="hewer_of_ironwood_hall_t3_b_p4" type="Passive" description="{=taom_hiwh_t3_b_p4}+15% troop survival." icon_sprite="career_choice_dg2_t3_b_p4">
+    <Choice id="hewer_of_ironwood_hall_t3_b_p4" type="Passive" description="{=taom_hiwh_t3_b_p4}-15% troop deaths." icon_sprite="career_choice_dg2_t3_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.15" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
 
   <!-- ═══ Woodward of the Forest Road (angaladh), cloned from dale_marksman ═══ -->
   <Choice id="woodward_of_the_forest_road_root" group_id="" type="Passive"
-          description="{=taom_woodward_of_the_forest_road_root_desc}Ironwood Volley grants +5% ranged damage in honor of the woodwards of the Forest Road."
+          description="{=taom_woodward_of_the_forest_road_root_desc}+5% ranged damage."
           icon_sprite="career_choice_dale_marksman_root">
     <PassiveEffect type="Damage" magnitude="0.05" operation="Add" is_percentage="true" attack_type_mask="Ranged" />
   </Choice>
@@ -12313,7 +12346,7 @@
 
   <!-- ═══ Spear-warden of Vinewatch (dorwinion), cloned from dale_guardsman ═══ -->
   <Choice id="spear_warden_of_vinewatch_root" group_id="" type="Passive"
-          description="{=taom_spear_warden_of_vinewatch_root_desc}Terrace Wall grants +5% resistance and steadies the defenders."
+          description="{=taom_spear_warden_of_vinewatch_root_desc}+5% resistance."
           icon_sprite="career_choice_dale_guardsman_root">
     <PassiveEffect type="Resistance" magnitude="0.05" operation="Add" is_percentage="true" />
   </Choice>
@@ -12349,7 +12382,7 @@
     <Choice id="spear_warden_of_vinewatch_t1_b_p3" type="Passive" description="{=taom_swov_t1_b_p3}+10% troop resistance." icon_sprite="career_choice_dg2_t1_b_p3">
       <PassiveEffect type="TroopResistance" magnitude="0.10" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="spear_warden_of_vinewatch_t1_b_p4" type="Passive" description="{=taom_swov_t1_b_p4}+5% troop survival." icon_sprite="career_choice_dg2_t1_b_p4">
+    <Choice id="spear_warden_of_vinewatch_t1_b_p4" type="Passive" description="{=taom_swov_t1_b_p4}-5% troop deaths." icon_sprite="career_choice_dg2_t1_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.05" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
@@ -12421,14 +12454,14 @@
     <Choice id="spear_warden_of_vinewatch_t3_b_p3" type="Passive" description="{=taom_swov_t3_b_p3}+20% troop morale." icon_sprite="career_choice_dg2_t3_b_p3">
       <PassiveEffect type="TroopMorale" magnitude="0.20" operation="Add" is_percentage="true" />
     </Choice>
-    <Choice id="spear_warden_of_vinewatch_t3_b_p4" type="Passive" description="{=taom_swov_t3_b_p4}+15% troop survival." icon_sprite="career_choice_dg2_t3_b_p4">
+    <Choice id="spear_warden_of_vinewatch_t3_b_p4" type="Passive" description="{=taom_swov_t3_b_p4}-15% troop deaths." icon_sprite="career_choice_dg2_t3_b_p4">
       <PassiveEffect type="TroopSurvival" magnitude="0.15" operation="Add" is_percentage="true" />
     </Choice>
   </ChoiceGroup>
 
   <!-- ═══ Bowman of Redwater (dorwinion), cloned from dale_marksman ═══ -->
   <Choice id="bowman_of_redwater_root" group_id="" type="Passive"
-          description="{=taom_bowman_of_redwater_root_desc}Seagate Volley grants +5% ranged damage in honor of the bowmen of the Redwater."
+          description="{=taom_bowman_of_redwater_root_desc}+5% ranged damage."
           icon_sprite="career_choice_dale_marksman_root">
     <PassiveEffect type="Damage" magnitude="0.05" operation="Add" is_percentage="true" attack_type_mask="Ranged" />
   </Choice>
@@ -12658,7 +12691,7 @@
 
   <!-- ═══ Rider of Vidugard (southrhovanion), cloned from eotheod_windrider ═══ -->
   <Choice id="rider_of_vidugard_root" group_id="" type="Passive"
-          description="{=taom_rov_root_desc}Warcry of Vidugard grants +10% horse charge damage, summoning the thunder of the ancestors."
+          description="{=taom_rov_root_desc}+10% horse charge damage."
           icon_sprite="career_choice_eotheod_windrider_root">
     <PassiveEffects>
       <PassiveEffect type="MountChargeDamage" value="0.10" />
@@ -12887,10 +12920,10 @@
     </Choice>
     <Choice id="rider_of_vidugard_t3_a_p4" type="Passive"
             display_name="{=taom_rov_t3_a_p4}Glory of Rhovanion"
-            description="{=taom_rov_t3_a_p4_desc}Your deeds bring glory to Rhovanion. +12% battle renown gain."
+            description="{=taom_rov_t3_a_p4_desc}Your deeds bring glory to Rhovanion. +12% troop morale."
             icon_sprite="career_choice_ew_t3_a_p4">
       <PassiveEffects>
-        <PassiveEffect type="RenownGain" value="0.12" />
+        <PassiveEffect type="TroopMorale" value="0.12" />
       </PassiveEffects>
     </Choice>
   </ChoiceGroup>
@@ -12943,7 +12976,7 @@
 
   <!-- ═══ Marksman of Westmark (southrhovanion), cloned from marksman_of_aldburg ═══ -->
   <Choice id="marksman_of_westmark_root" group_id="" type="Passive"
-          description="{=taom_mow_root_desc}Light Fletching grants +5% ranged damage, making every shaft count."
+          description="{=taom_mow_root_desc}+5% ranged damage."
           icon_sprite="career_choice_marksman_of_aldburg_root">
     <PassiveEffects>
       <PassiveEffect type="Damage" attack_type_mask="Ranged" value="0.05" />
@@ -13457,10 +13490,10 @@
     </Choice>
     <Choice id="warden_of_wainwatch_t3_a_p4" type="Passive"
             display_name="{=taom_wwk_t3_a_p4}Defender's Glory"
-            description="{=taom_wwk_t3_a_p4_desc}Victory in defence brings great honour. +12% battle renown gain."
+            description="{=taom_wwk_t3_a_p4_desc}Victory in defence brings great honour. +12% troop morale."
             icon_sprite="career_choice_ws_t3_a_p4">
       <PassiveEffects>
-        <PassiveEffect type="RenownGain" value="0.12" />
+        <PassiveEffect type="TroopMorale" value="0.12" />
       </PassiveEffects>
     </Choice>
   </ChoiceGroup>

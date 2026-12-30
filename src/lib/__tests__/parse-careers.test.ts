@@ -48,10 +48,10 @@ describe('parseCareers', () => {
         }
       });
 
-      it('parses Captain of Osgiliath as a version-2 fork career', () => {
+      it('parses Captain of Osgiliath as a fork career of the build’s own tree version', () => {
         const captain = data.careers.find((c) => c.name === 'Captain of Osgiliath');
         expect(captain).toBeDefined();
-        expect(captain!.treeVersion).toBe(2);
+        expect(captain!.treeVersion).toBe(build === 'supporter' ? 3 : 2);
         expect(captain!.pointLevels).toEqual([1, 5, 10, 15, 20, 25]);
         const groups = captain!.tiers.flatMap((t) => t.groups);
         expect(groups).toHaveLength(6);

@@ -215,7 +215,7 @@ const date = (iso: string) =>
                   </span>
                   <span class="career-summary-right">
                     <span class="career-ability-preview">{career.ability.name}</span>
-                    {career.treeVersion === 2 && <span class="tree-badge">Forks (1 pick per group)</span>}
+                    {career.treeVersion > 1 && <span class="tree-badge">Forks (1 pick per group)</span>}
                   </span>
                 </summary>
 
