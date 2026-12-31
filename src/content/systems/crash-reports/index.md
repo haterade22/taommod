@@ -69,7 +69,7 @@ _Changed on December 29, 2026._
 - The launcher still takes the data named above out of the text before the send. The crash dump is not cleaned, and neither is a file that you attach on our Discord yourself: it is read as you send it. Names of players in the game can stand in a log.
 - What an AI model reads is sent to the company behind it. That company's own privacy terms apply there, also on how long the text is kept and whether it is used to train its models.
 - **What changed:** on December 28 we wrote here that, of the AI models, only Claude reads crash dumps, older reports, reports from the co-op tools and the text of your Discord messages; that our own program first cleans a file from Discord; and that Codex and Kimi join only after we have switched off the use of our texts for training there. That no longer holds. All five can read all of it, also what you sent us before this day.
-- The window of the co-op tools still says that only Team TAOM can open a report. That sentence is out of date; this page is right.
+- Before version 1.2.39 the window of the co-op tools said that only Team TAOM can open a report. That sentence is out of date; this page is right. Since version 1.2.39 the window names the AI models too.
 - Do you want your report removed? Give a moderator on our Discord your code, and we delete the report from our server and our PC. We cannot promise that the company behind an AI model deletes what it has read.
 
 ## Your disk gets space back

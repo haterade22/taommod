@@ -5,7 +5,7 @@ track: 'Battle'
 status: testing
 teaser: 'An army led by the computer now sees whether it is winning or losing, and each kingdom answers in its own way.'
 header: ./header.webp
-date: 2026-12-31
+date: 2026-12-29
 ---
 *From the Forge is our series on systems we are rebuilding: what a system did until now, what we did not like, and what we are making of it. Kingdom Minds is in the Tester Build since 28 December (v2.0.45). The pictures are from the game.*
 

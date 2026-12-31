@@ -91,13 +91,13 @@ Your courage is your own. Suppressing fire and dread do nothing to you. The effe
 
 ![Read the battle at a glance](./06_ui_card.webp)
 
-## In the works: Concussed
+## Concussed
 
-The next effect is on the anvil now. **Some blows hit so hard that a man does not know where he is.**
+This effect came after we wrote this letter, and it is in the Tester Build now. **Some blows hit so hard that a man does not know where he is.**
 
-A heavy mace to the head, or the fist of a troll, can **concuss** a soldier on foot. For a few seconds he is lost: he staggers, he does not attack, and every blow that lands on him does more. Then he comes back to himself, and for a short time he cannot be concussed again.
+A mace or a hammer to the head in the hands of shock infantry, or the fist of a troll, can **concuss** a soldier on foot. For three seconds he is lost: he staggers, he does not attack, and every blow that lands on him does 20% more. Then he comes back to himself, and for six seconds he cannot be concussed again.
 
-We also want a new animation for it: a soldier holding his head like he just took the hit of his life. That comes after the effect itself.
+**Still in the works:** a new animation for it, a soldier holding his head like he just took the hit of his life. Until then he staggers.
 
 ## Three things to try tonight
 

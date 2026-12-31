@@ -5,7 +5,7 @@ track: 'Kingdoms'
 status: public
 teaser: 'You can storm a castle while its title still belongs to your enemy. What a title is, what it gives, and how you win one.'
 header: ./header.webp
-date: 2027-01-08
+date: 2026-12-29
 ---
 *From the Forge is our series on systems we are rebuilding: what a system did until now, what we did not like, and what we are making of it. Titles are in the Public Build, the Development Build and the Tester Build, in single player. The pictures are from the game.*
 

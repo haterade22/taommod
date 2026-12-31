@@ -3,6 +3,16 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.11.4] — 31 Dec 2026 — Wrong facts corrected
+
+- Battle Status Effects: the page said that they are in no build. The first part is in the Tester Build since v2.0.45.2, off by default.
+- Status effects: Concussed is in the Tester Build; the page still called it the next effect.
+- Fighting styles and Troop roles: the counts of v2.0.45.3, the Dual Wielders, and the named lords with a technique of their own.
+- Rhûn and Harad: the page says whose techniques are in no build yet, because some of Gondor's are.
+- Co-op: the install page names Bannerlord 1.5.7. The Lamplight page leads to the Co-op Guide in place of its own older steps.
+- Crash reports: since v1.2.39 the co-op tools name the AI models that read a report.
+- Community: "supporters" in place of "donors". Three essays have the day they went up in place of a later one, and a test holds that.
+
 ## [4.11.3] — 31 Dec 2026 — The bot notice names the help tickets
 
 - The notice of our Discord reader bot says that the bot can read the help tickets, with the crash reports, logs and pictures

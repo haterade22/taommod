@@ -10,15 +10,15 @@ source: '2026-12-stats-and-battle-states/newsletter.md'
 ---
 Friends of the Free Peoples, and servants of the Shadow,
 
-This time we open the workshop door on two systems we are testing. Neither is in a build yet. Both are about the same thing: what you recruit, and what you bring to a fight, should change how the battle goes.
+This time we open the workshop door on two systems we are testing. The first, the new troop stats, is not in a build yet. The second, Battle Status Effects, has its first part in the Tester Build since version 2.0.45.2, off by default. Both are about the same thing: what you recruit, and what you bring to a fight, should change how the battle goes.
 
-*Everything below is work in progress. The numbers come from our own simulator, not from the game, and they can still change.*
+*Everything below is work in progress, as we designed it on 5 December. The numbers come from our own simulator, not from the game, and they can still change.*
 
 **The short version**
 - **In testing:** a new way to build troop skills, from four layers: **Kingdom, Culture, Fighting Style and Technique**. We tried it on all 188 troops of Gondor.
 - **In testing:** **techniques** for specialists, from Normal to Unique, and Unique techniques for great lords like Elrond and Boromir.
-- **In design:** **Battle Status Effects**: a meter for each side, and a state that can turn the battle, once.
-- **In design:** a signature state for **30 realms**, from Gondor's Perfect Cohesion to Erebor's Baruk Khazâd!
+- **First part in the Tester Build:** **Battle Status Effects**: a meter for each side, and a state that can turn the battle, once.
+- **In that first part:** a signature state for **30 realms**, from Gondor's Perfect Cohesion to Erebor's Baruk Khazâd!
 
 ## Balance & Troop Stats System
 
@@ -101,7 +101,7 @@ If the test holds up, the next steps are a second kingdom and a run in the game.
 
 ## Battle Status Effects
 
-*In design. Not in any build yet. The names are set; the numbers can still change.*
+*The first part is in the Tester Build since version 2.0.45.2: the two kinds of meter and the signature state of each of the 30 realms. It is off by default. To try it, open Mod Options, Battle Balance, Battle States, and turn on Enable Battle States. It works in field battles and sieges, not in co-op, and a message tells you when a state begins and ends. The meter on the battle screen, the smaller states and the six states that can come to any army are still in design. The numbers can still change.*
 
 Every battle has a moment where it turns. A line that should break holds. A charge lands at exactly the right time. Battle Status Effects give those moments a place in the game.
 
@@ -170,7 +170,7 @@ Six states can come to any army, whoever it fights for:
 
 ![The two meters, and the six states any army can reach](./11_bse_meters.webp)
 
-All 96 states have their names. When we build it, your battles will decide the numbers.
+All 96 states have their names. Your battles will decide the numbers.
 
 ### Your turn
 
