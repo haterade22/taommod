@@ -1,7 +1,7 @@
 {
-  "checkedOn": "2026-12-27",
-  "bannerlord": "1.5.7",
-  "taom": "2.0.42.3",
+  "checkedOn": "2026-12-30",
+  "bannerlord": "1.5.8 and 1.5.7",
+  "taom": "2.0.42.5",
   "reportsFrom": "2026-11-23",
   "patchPage": { "href": "https://minimalcash63.github.io/TAOM-MODS/", "date": "2026-12-08" },
   "statuses": {
@@ -60,7 +60,7 @@
     {
       "name": "RTS Camera and RTS Command",
       "status": "works",
-      "note": "Take the newest files for 1.5.7 from Nexus Mods. The Steam Workshop copy was old when a player looked on December 20.",
+      "note": "Take the newest files for your Bannerlord version from Nexus Mods. The Steam Workshop copy was old when a player looked on December 20.",
       "order": "Below TAOM",
       "source": ["players"]
     },
@@ -74,7 +74,7 @@
     {
       "name": "Retinues",
       "status": "works",
-      "note": "Use the libraries that TAOM brings. One player overwrote them with other copies and broke the setup. The community patch also has a switch for Retinues.",
+      "note": "Use the libraries that TAOM brings. One player overwrote them with other copies and broke the setup. The community patch also has a switch for Retinues. On a Tester Build of December 28, Retinues stopped working for one player.",
       "order": "Below TAOM",
       "source": ["players", "patch"]
     },
@@ -144,14 +144,14 @@
     {
       "name": "Limitless and other battle size mods",
       "status": "mixed",
-      "note": "Some players fight battles of thousands. One had crashes in sieges. It does not lift the limit of 1,000 in custom battles.",
+      "note": "Some players fight battles of thousands. One had crashes in sieges. For another, Limitless switched off TAOM’s guard against freezes in very large battles, and a battle froze. It does not lift the limit of 1,000 in custom battles.",
       "order": "Below TAOM",
       "source": ["players"]
     },
     {
       "name": "Improved Garrisons",
       "status": "mixed",
-      "note": "Version 4.3.1.0 works for one player. For another it crashed and broke the save. Copy your save first. The community patch has a switch for it.",
+      "note": "Version 4.3.1.0 works for one player. For another it crashed and broke the save, and a third found that it caused their trouble. Copy your save first. The community patch has a switch for it.",
       "order": "Below the patch",
       "source": ["players", "patch"]
     },
@@ -222,7 +222,7 @@
     {
       "name": "BLSE launcher",
       "status": "unknown",
-      "note": "One player could not use it with TAOM. Use the Bannerlord launcher.",
+      "note": "One player could not use it with TAOM, and one thinks that it caused their trouble. Use the Bannerlord launcher.",
       "order": "",
       "source": ["players"]
     }

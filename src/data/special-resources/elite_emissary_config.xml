@@ -3,11 +3,10 @@
      KeySettlements: where the emissary appears (verified against TAOM_Map/settlements.xml).
      CultureOffers: keyed by the settlement's CURRENT OWNER culture (so conquest flips the offerings).
      Prices live in special_resources/troop_resource_costs.xml (merchant_cost, times the emissary_price_multiplier of the troop's resource); a troop listed here
-     without a merchant_cost row is dropped + warned at load. Cultures that map to NO special resource
-     (lindon), that carry no offers yet (goblin, mistymountainorcs, bluecraig: War Spoils since #1081) or have no L36+ elites (dale/sturgia, dunland/empire, umbar, khand/
-     battania) are intentionally omitted — the option won't appear there.
+     without a merchant_cost row is dropped + warned at load. Every playable culture has offers
+     except arthedain: its troops cost no special resource (Mike, 2026-10-21, #963), so no price can stand here.
      See docs/features/elite-emissary.md. -->
-<EliteEmissary enabled="true">
+<EliteEmissary>
   <KeySettlements>
     <Settlement id="town_EW1" />       <!-- Minas Tirith (Gondor) -->
     <Settlement id="town_ES1" />       <!-- Barad Dûr (Mordor) -->
@@ -21,6 +20,23 @@
     <Settlement id="town_V1" />        <!-- Edoras (Rohan) -->
     <Settlement id="town_RU1" />       <!-- Mistrand (Rhun) -->
     <Settlement id="town_A1" />        <!-- Korb Taskral (Harad) -->
+    <Settlement id="town_S1" />        <!-- Dale -->
+    <Settlement id="town_DO2" />       <!-- Vineholm (Dorwinion) -->
+    <Settlement id="town_K1" />        <!-- Sturlurtsa Khand (Khand) -->
+    <Settlement id="town_EN2" />       <!-- Carreglyn (Dunland) -->
+    <Settlement id="town_U1" />        <!-- Umbar -->
+    <Settlement id="town_LN1" />       <!-- Mithlond (Lindon) -->
+    <Settlement id="town_GT1" />       <!-- Goblin Town -->
+    <Settlement id="town_MM1" />       <!-- Eastern Moria (Misty Mountains) -->
+    <Settlement id="town_GBC1" />      <!-- Blue Craig -->
+    <Settlement id="town_CA2" />       <!-- Caras Gorthad (Cardolan) -->
+    <Settlement id="town_RH1" />       <!-- Cameth Brin (Rhudaur) -->
+    <Settlement id="town_EL3" />       <!-- Thorin's Halls (Ered Luin) -->
+    <Settlement id="town_SRH2" />      <!-- Vidugard (South Rhovanion) -->
+    <Settlement id="town_AV1" />       <!-- Beorn's Hall (Anduin Vale) -->
+    <Settlement id="town_AND1" />      <!-- Woodmen-town (Angaladh) -->
+    <Settlement id="town_A6" />        <!-- Zajâna (Shaghana) -->
+    <Settlement id="town_A14" />       <!-- Damudûr (Abanissa) -->
   </KeySettlements>
 
   <CultureOffers>
@@ -146,6 +162,127 @@
       <!-- The only way a player gets either rider: neither is a volunteer (Mike, 2026-10-15). -->
       <Troop id="harad_elephant_rider" />
       <Troop id="harad_mumakil_rider" />
+      <Troop id="harad_serp_lancer" />
+      <Troop id="harad_serp_marksman" />
+      <Troop id="harad_pz_dune_cataphract" />
+    </Culture>
+
+    <Culture id="sturgia">
+      <Troop id="dale_kings_guard" />
+      <Troop id="dale_black_arrow_marksman" />
+      <Troop id="dale_lake_town_hearthguard" />
+      <Troop id="dale_master_crossbowman" />
+      <Troop id="dale_running_river_warden" />
+      <Troop id="erebor_noble_gate_warden" />
+      <Troop id="erebor_noble_shield_breaker" />
+      <Troop id="dorwinion_vineholm_guard" />
+    </Culture>
+
+    <Culture id="dorwinion">
+      <Troop id="dorwinion_vineholm_guard" />
+      <Troop id="dorwinion_vine_warden" />
+      <Troop id="dorwinion_vine_bow_master" />
+    </Culture>
+
+    <Culture id="battania">
+      <Troop id="loke_rim_gilded_champion" />
+      <Troop id="dragon_wrath_ash_knight" />
+      <Troop id="dragon_wrath_obsidian_knight" />
+      <Troop id="wainrider_swift_chariot" />
+    </Culture>
+
+    <Culture id="empire">
+      <Troop id="dunland_wolf_champion" />
+      <Troop id="dunland_ox_iron_wall" />
+      <Troop id="dunland_raven_master_ranger" />
+      <Troop id="dunland_bear_executioner" />
+      <Troop id="dunland_dragon_sniper" />
+      <Troop id="orthanc_warden" />
+      <Troop id="urukhai_nazg_hai" />
+    </Culture>
+
+    <Culture id="umbar">
+      <Troop id="umbar_elite_root0000" />
+      <Troop id="umbar_elite_root0001" />
+      <Troop id="mordor_num_vet_infantry" />
+      <Troop id="mordor_num_warden" />
+      <Troop id="mordor_num_temple_guard" />
+    </Culture>
+
+    <Culture id="lindon">
+      <Troop id="lindon_royal_guard" />
+      <Troop id="lindon_royal_knight" />
+      <Troop id="lindon_rider_of_himring" />
+      <Troop id="lindon_noldorin_lancer" />
+      <Troop id="lindon_high_captain" />
+      <Troop id="lindon_glorfindel_guard" />
+    </Culture>
+
+    <Culture id="goblin">
+      <Troop id="goblin_bolgs_ironfang" />
+      <Troop id="goblin_chosen_of_tharzog" />
+      <Troop id="goblin_guardian_of_the_tower" />
+      <Troop id="goblin_veteran_berserker" />
+    </Culture>
+
+    <Culture id="mistymountainorcs">
+      <Troop id="mistymountainorcs_bolgs_ironfang" />
+      <Troop id="goblin_chosen_of_tharzog" />
+      <Troop id="goblin_guardian_of_the_tower" />
+      <Troop id="goblin_veteran_berserker" />
+    </Culture>
+
+    <Culture id="bluecraig">
+      <Troop id="bluecraig_bolgs_ironfang" />
+      <Troop id="goblin_chosen_of_tharzog" />
+      <Troop id="goblin_guardian_of_the_tower" />
+      <Troop id="goblin_veteran_berserker" />
+    </Culture>
+
+    <Culture id="cardolan">
+      <Troop id="cardolan_kings_guard" />
+      <Troop id="cardolan_steel_bowman" />
+      <Troop id="cardolan_warden" />
+      <Troop id="cardolan_tharbad_bridge_guard" />
+    </Culture>
+
+    <Culture id="rhudaur">
+      <Troop id="rhudaur_lord_of_the_angle" />
+      <Troop id="rhudaur_ranger_captain" />
+      <Troop id="rhudaur_guard_captain" />
+    </Culture>
+
+    <Culture id="eredluin">
+      <Troop id="eredluin_kings_guard" />
+      <Troop id="eredluin_ironbound_warden" />
+      <Troop id="eredluin_halls_warden" />
+    </Culture>
+
+    <Culture id="southrhovanion">
+      <Troop id="southrhovanion_horse_lord" />
+      <Troop id="southrhovanion_rider_captain" />
+    </Culture>
+
+    <Culture id="anduinvale">
+      <Troop id="anduinvale_bear_warden" />
+      <Troop id="anduinvale_champion" />
+    </Culture>
+
+    <Culture id="angaladh">
+      <Troop id="angaladh_woodmen_guard" />
+      <Troop id="angaladh_forest_warden" />
+      <Troop id="angaladh_master_archer" />
+    </Culture>
+
+    <Culture id="shaghana">
+      <Troop id="harad_redserp_lancer" />
+      <Troop id="harad_redserp_marksman" />
+    </Culture>
+
+    <Culture id="abanissa">
+      <Troop id="harad_serp_lancer" />
+      <Troop id="harad_serp_marksman" />
+      <Troop id="harad_pz_dune_cataphract" />
     </Culture>
   </CultureOffers>
 </EliteEmissary>
