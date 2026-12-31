@@ -3,6 +3,11 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.11.1] — 31 Dec 2026 — The essays name the build that has the system
+
+- Troop roles, status effects, fighting styles and The Board Is Set are in the Tester Build since v2.0.44. The four essays said
+  Development Build, which is at v2.0.42.5 and does not have them. The December newsletter has a line on what its label means.
+
 ## [4.11.0] — 31 Dec 2026 — Features, careers and other mods match today's builds
 
 - The Features and Careers pages describe the Tester Build v2.0.45.3 of 30 December (they still showed v2.0.44).

@@ -2,7 +2,7 @@
 title: 'The Road Goes Ever On: December 2026'
 order: 16
 track: 'Monthly'
-status: development
+status: testing
 teaser: 'Everything we built in v2.0.42 and v2.0.43, and the work that comes in the December development build.'
 header: ./header.webp
 date: 2026-12-06
@@ -13,6 +13,8 @@ Friends of the Free Peoples, and servants of the Shadow,
 It has been a while. Our last newsletter went out in October, and the team has not stopped since. This issue covers everything we built in **v2.0.42 and v2.0.43**, the work that comes in the **December development build**, and a deep dive into the new battle systems. It is long on purpose. Bookmark it, and come back whenever you want the numbers.
 
 The public build stays at **v2.0.42**, and new builds come out as Development Builds for now. Everything marked **Development Build** is in v2.0.43 and in the development build around 11 December. The few items marked **Public** are in v2.0.42, for everyone.
+
+*Updated on 31 December: the Public Build and the Development Build are both at v2.0.42.5 today. The label Development Build below means the builds v2.0.43 and v2.0.44, which our testers have played.*
 
 *Updated on 3 December. The troop roles moved on since we first posted this: fewer and clearer roles, a mark for each of them, and blows that leave an effect on the man they hit. The pictures in Deep dives I to III are new. We also corrected a few lines: trolls are very hard to knock down, but they can fall; Mordor's Uruks bear the sun too; and the roles work in every battle outside the Training Grounds and tournaments.*
 
