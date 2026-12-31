@@ -29,6 +29,25 @@ describe('other mods page', () => {
     expect(page).toContain('TAOM gives almost every town, castle and village its own list of recruits');
   });
 
+  it('says how to play other mods without TAOM', () => {
+    const page = read('src/pages/mod-info/other-mods.astro').replace(/\s+/g, ' ');
+    const section = page.split('id="without-taom"')[1]?.split('</section>')[0] ?? '';
+    for (const id of ['TAOM', 'TAOM_Map', 'LOTRLOME_Armory', 'DualWield']) {
+      expect(section, id).toContain(`<code>${id}</code>`);
+    }
+    expect(section).toContain('Leave TAOM.Dependencies and its four entries ticked');
+    expect(section).toContain('reinstall TAOM before you play it again');
+  });
+
+  it('knows both names of the four library entries wherever a page quotes one', () => {
+    // Public Build v2.0.42.5 and Tester Builds from v2.0.45 name them differently.
+    for (const path of ['src/data/other-mods.json', 'src/pages/install.astro', 'src/pages/download.astro']) {
+      const text = read(path).replace(/\s+/g, ' ');
+      expect(text, path).toContain('provided by TAOM.Dependencies');
+      expect(text, path).toContain('provided by a Dependencies module');
+    }
+  });
+
   it('is linked from Mod Info and the Download page, and its own links exist', () => {
     for (const page of ['mod-info/index', 'download']) {
       expect(read(`src/pages/${page}.astro`), page).toContain('/mod-info/other-mods/');
