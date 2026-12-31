@@ -45,7 +45,7 @@ The launcher offers each crash until you send it or click **Not now**. A crash f
 - The TAOM log of the crashed game, and of the game before it
 - The game's own logs of the same session (rgl, errors and watchdog)
 - Four small files from the game's crash folder, such as the module list
-- Since launcher 2.2.26: lines from Windows' own record of the crashes and freezes of the game, at most five and at most seven days back. Each names the time, the file that failed, its version, the error code and the address. Up to five more lines say when the graphics driver failed. The Troubleshooting panel shows you these lines before you send
+- Since launcher 2.2.26: lines from Windows' own record of the crashes and freezes of the game, at most five and at most seven days back. A line about a crash names the time, the file that failed, its version, the error code and the address; a line about a freeze names only the time. Up to five more lines say when the graphics driver failed. The Troubleshooting panel shows you these lines before you send
 - A small copy of the crash dump
 
 The full crash dump is large: about 1.1 GB in our own test crash. The small copy keeps only the stack of each thread, which is the part we need to find the crash, and drops the rest. In that test the whole report was **1.9 MB**, and our tools still named the exact place of the crash from it.
