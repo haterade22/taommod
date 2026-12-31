@@ -2,14 +2,14 @@
 title: 'Every Soldier Has a Purpose: Troop Roles, Weights and Functions'
 order: 2
 track: 'Battle'
-status: development
+status: testing
 teaser: 'Every troop in TAOM now has a role: a weight (how heavy he is) and a function (what he is for).'
 header: ./header.webp
 date: 2026-12-06
 built: 2026-11-29
 source: '2026-12-roles-newsletter/newsletter.md'
 ---
-*A system deep dive. Everything here is in the Development Build (version 2.0.43 and later). The Public Build stays on 2.0.42 for now.*
+*A system deep dive. Everything here is in the Tester Build (version 2.0.44 and later). The Public Build and the Development Build do not have it yet.*
 
 For years, Bannerlord has known four kinds of soldier: infantry, archer, cavalry and horse archer. To the game, a Gondor spearman and an Uruk berserker were the same thing with different gear.
 

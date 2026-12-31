@@ -2,14 +2,14 @@
 title: 'The Board Is Set: Tactical Battles in Turns, on a Board of Hexes'
 order: 5
 track: 'Battle'
-status: next-development
+status: testing
 teaser: 'A tactical battle in turns, on a board of hexes laid over a real Bannerlord battlefield.'
 header: ./header.webp
 date: 2026-12-06
 built: 2026-12-04
 source: '2026-12-board-newsletter/newsletter.md'
 ---
-*A system deep dive. The Board Is Set comes in the next Development Build, and it is still in testing, so details can change before you play it. The public build stays on 2.0.42 for now.*
+*A system deep dive. The Board Is Set is in the Tester Build (version 2.0.44 and later). It is still in testing, so details can change. The Public Build and the Development Build do not have it yet.*
 
 "The board is set, and the pieces are moving." Gandalf said it, and now you can play it.
 
