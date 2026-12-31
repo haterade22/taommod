@@ -1439,6 +1439,7 @@
           "title": "Larger Battles",
           "summary": "Field battles and Custom Battles can start with more soldiers than the Battle Size option allows, counted in slots: a foot soldier takes one, a rider two.",
           "points": [
+            "Only a Battle Size of 400 (the game’s default) or 1000 is raised; any other size stays as you set it",
             "Up to 2,000 slots by default, and up to 20,000 when the engine holds more",
             "Host Size Limit raises the engine’s own limit of 2,040 people and mounts in one battle, in single player only. It is off by default; the highest values are experimental and can freeze a battle",
             "Lighten the Host, off by default: once a field battle reaches 1,500 people and mounts, six graphics options are lowered for that battle and come back when it ends",
@@ -1471,7 +1472,7 @@
         },
         {
           "title": "Battle Gear Loot",
-          "summary": "An optional loot rule, off by default: after a battle your side wins, the enemies your party beat drop the gear they fought in.",
+          "summary": "After a battle your side wins, the enemies your party beat drop the gear they fought in. On by default since v2.0.43; you can switch it off.",
           "points": [
             "Each weapon, armour piece, horse and harness drops on its own roll, 10% by default",
             "It replaces the usual random loot from fallen enemies; captured baggage, gold, prisoners and renown are unchanged",
@@ -1480,7 +1481,7 @@
           "settings": [
             {
               "name": "Enable Battle Gear Loot",
-              "default": "Off"
+              "default": "On"
             },
             {
               "name": "Gear Drop Chance (%)",
@@ -1489,7 +1490,18 @@
           ],
           "new": "v2.0.43",
           "public": {
-            "new": "v2.0.42.3"
+            "new": "v2.0.42.3",
+            "summary": "An optional loot rule, off by default: after a battle your side wins, the enemies your party beat drop the gear they fought in.",
+            "settings": [
+              {
+                "name": "Enable Battle Gear Loot",
+                "default": "Off"
+              },
+              {
+                "name": "Gear Drop Chance (%)",
+                "default": "10"
+              }
+            ]
           }
         }
       ]

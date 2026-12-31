@@ -13,6 +13,7 @@ or mod data, patches (2.5.1) are small fixes.
 - Corrected for the Tester Build: the new battle display, dwarf attacks, which peoples never rout, the Seat of Seeing's Delete key,
   hero abilities, troll blows, the warning before elite troops leave, the retired Mirkwood troops, enemy raids on refuges and
   Lighten the Host (both off by default), and staged sieges in towns.
+- Battle Gear Loot is on by default in the Tester Build (off in the Public Build); the page said off for both.
 - Role pictures on troop cards are in the Tester Build and no longer stand under Coming soon.
 - The page on other mods says that its player reports are from before Bannerlord 1.5.8, and has the newest reports on Limitless,
   Retinues, Improved Garrisons and BLSE.
