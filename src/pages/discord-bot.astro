@@ -379,14 +379,19 @@ const retention = [
             the testers' channels #tester-reports, #tester-chat, #tester-objectives (the channel and the forum) and
             #development-download
           </li>
+          <li>
+            the help tickets that you open with our staff, with everything written in them since they were opened; also
+            the tickets that were already open on December 30, 2026. The bot writes nothing in a ticket.
+          </li>
         </ul>
         <p>It also reads the suggestions and their vote counts. It never reads your DMs.</p>
         <h3>What it keeps</h3>
         <p>
           Your display name, your Discord user ID, your message, the channel or thread, the time, and links to your
-          attachments. If you attach a crash report or a log and ask for help, we can save that file to read it. It is
-          encrypted, deleted after 30 days, and deleted at once if you opt out. When you ask for help with access, it
-          can look up your roles on the server. It counts how many people hold a supporter role, without names.
+          attachments. If you attach a crash report, a log or a picture and ask for help, we can save that file to read
+          it. It is encrypted, deleted after 30 days, and deleted at once if you opt out. When you ask for help with
+          access, it can look up your roles on the server. It counts how many people hold a supporter role, without
+          names.
         </p>
         <h3>What we use it for</h3>
         <p>To find and repair faults, to answer questions, to decide what to build next, and to count wishes.</p>
@@ -454,8 +459,9 @@ const retention = [
         <h3>Changes</h3>
         <p>We list each change here. We used to post it in #faq on the Discord server too; that has stopped for now.</p>
         <p>
-          <strong>{assistantUpdated}:</strong> we added that answers to testers in #tester-reports can go out without a person's
-          check.
+          <strong>{assistantUpdated}:</strong> the bot can now read the help tickets, with the crash reports, logs and pictures
+          that you attach there. It keeps them by the same rules as the other channels. We also added that answers to testers
+          in #tester-reports can go out without a person's check.
         </p>
         <p>
           <strong>Dec 29, 2026:</strong> Gemini, Codex, Grok and Kimi can now read what Claude reads: the text of your messages,
