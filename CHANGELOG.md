@@ -3,6 +3,13 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.11.2] — 31 Dec 2026 — Crash reports: what Windows' own record adds
+
+- The page on crash reports lists the lines from Windows' crash record that the launcher sends since version 2.2.26. The launcher
+  showed them before each send; the page did not name them.
+- The Co-op Guide says at Plain TAOM that the server runs no other mods, so the host and all friends pick it.
+- The Co-op Guide has a new last step: no side quests in towns and villages is normal in co-op. The PDF is made again.
+
 ## [4.11.1] — 31 Dec 2026 — The essays name the build that has the system
 
 - Troop roles, status effects, fighting styles and The Board Is Set are in the Tester Build since v2.0.44. The four essays said
