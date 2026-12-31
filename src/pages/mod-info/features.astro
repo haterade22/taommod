@@ -1,7 +1,7 @@
 ---
 // The Features page. Its cards live in src/data/features.json (hand-written from the mod's code and the team's
 // Discord posts); the special resource tables are read from the mod's own files (src/lib/parse-special-resources.ts).
-// A switch at the top shows either the Public Build or the Development Build and Tester Build (each build's Bannerlord
+// A switch at the top shows either the Public Build or the Tester Build (each build's Bannerlord
 // version is in features.json): a card with "only": "supporter" is hidden in the public view, and a card's "public" fields replace its
 // own there.
 import { getCollection } from 'astro:content';
@@ -43,7 +43,7 @@ interface Section {
 const BUILDS: Build[] = ['public', 'supporter'];
 const BUILD_LABELS: Record<Build, string> = {
   public: STATUS_LABELS.public,
-  supporter: STATUS_LABELS.development,
+  supporter: STATUS_LABELS.testing,
 };
 const publishedEssaySlugs = new Set((await getCollection('systems')).map((entry) => entry.id));
 const builds = features.builds as Record<
@@ -93,7 +93,7 @@ const date = (iso: string) =>
 
 <BaseLayout
   title="Features"
-  description="Every gameplay system in TAOM for Bannerlord, in the Public Build and the Development Build: the War of the Ring, careers, enlistment, special resources, creatures, battle and more."
+  description="Every gameplay system in TAOM for Bannerlord, in the Public Build and the Tester Build: the War of the Ring, careers, enlistment, special resources, creatures, battle and more."
   hideNav={true}
   hideFooter={true}
   bodyClass="taom-features-body"
@@ -136,7 +136,7 @@ const date = (iso: string) =>
 
       <section class="build-panel" aria-label="Choose a build">
         <button class="build-switch" type="button" role="switch" aria-checked="false" data-build-switch>
-          <span class="visually-hidden">Show the Development Build instead of the Public Build</span>
+          <span class="visually-hidden">Show the Tester Build instead of the Public Build</span>
           {
             BUILDS.map((build) => (
               <span class="build-option" data-option={build} aria-hidden="true">
@@ -149,22 +149,21 @@ const date = (iso: string) =>
         <p class="build-note" data-build-only="public">
           The Public Build everyone can download: TAOM {builds.public.modVersion}, released {
             date(builds.public.released)
-          }.{' '}
+          }. The Development Build is TAOM {features.builds.development.modVersion} at the moment.{' '}
           {
             supporterExtra > 0
-              ? `The Development Build has ${supporterExtra} more features; switch above to see them.`
-              : 'The Development Build has the same features at the moment.'
+              ? `The Tester Build has ${supporterExtra} more features; switch above to see them.`
+              : 'The Tester Build has the same features at the moment.'
           }
         </p>
         <p class="build-note" data-build-only="supporter">
-          What is in the Development Build and Tester Build: TAOM {builds.supporter.modVersion}, released {
-            date(builds.supporter.released)
-          }.{' '}
+          What is in the Tester Build: TAOM {builds.supporter.modVersion}, released {date(builds.supporter.released)}.
+          The Development Build is TAOM {features.builds.development.modVersion} at the moment.{' '}
           {
             supporterExtra > 0 ? (
               <>
-                Cards marked <span class="status-badge supporter-badge">{STATUS_LABELS.development}</span> are not in
-                the Public Build yet.
+                Cards marked <span class="status-badge supporter-badge">{STATUS_LABELS.testing}</span> are not in the
+                Public Build yet.
               </>
             ) : (
               'The Public Build has the same features at the moment.'
@@ -230,7 +229,7 @@ const date = (iso: string) =>
                           <div class="feature-header">
                             <h3>{text.title}</h3>
                             {card.only === 'supporter' && (
-                              <span class="status-badge supporter-badge">{STATUS_LABELS.development}</span>
+                              <span class="status-badge supporter-badge">{STATUS_LABELS.testing}</span>
                             )}
                             {text.new && <span class="status-badge">New in {text.new}</span>}
                           </div>

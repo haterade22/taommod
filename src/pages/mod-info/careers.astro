@@ -11,7 +11,7 @@ import { STATUS_LABELS } from '../../lib/systems';
 const BUILDS: Build[] = ['public', 'supporter'];
 const BUILD_LABELS: Record<Build, string> = {
   public: STATUS_LABELS.public,
-  supporter: STATUS_LABELS.development,
+  supporter: STATUS_LABELS.testing,
 };
 const builds = features.builds as Record<
   Build,
@@ -40,7 +40,7 @@ const date = (iso: string) =>
 
 <BaseLayout
   title="Careers"
-  description="Every career in TAOM for Bannerlord across the Public Build and the Development Build: ranks, active abilities, root perks, passives, and keystones."
+  description="Every career in TAOM for Bannerlord across the Public Build and the Tester Build: ranks, active abilities, root perks, passives, and keystones."
   hideNav={true}
   hideFooter={true}
   bodyClass="taom-careers-body"
@@ -55,7 +55,7 @@ const date = (iso: string) =>
         let build = new URLSearchParams(location.search).get('build');
         // The address says development; 'supporter' is the page's own key, still read from old links.
         if (build === 'development') build = 'supporter';
-        // A link to a Development Build card (#dev-slug) opens that build when the address names none.
+        // A link to a Tester Build card (#dev-slug) opens that build when the address names none.
         if (build !== 'public' && build !== 'supporter' && location.hash.startsWith('#dev-')) build = 'supporter';
         if (build !== 'public' && build !== 'supporter') {
           try {
@@ -85,7 +85,7 @@ const date = (iso: string) =>
 
       <section class="build-panel" aria-label="Choose a build">
         <button class="build-switch" type="button" role="switch" aria-checked="false" data-build-switch>
-          <span class="visually-hidden">Show the Development Build instead of the Public Build</span>
+          <span class="visually-hidden">Show the Tester Build instead of the Public Build</span>
           {
             BUILDS.map((build) => (
               <span class="build-option" data-option={build} aria-hidden="true">
@@ -98,12 +98,12 @@ const date = (iso: string) =>
         <p class="build-note" data-build-only="public">
           Careers in the {BUILD_LABELS.public}: TAOM {builds.public.modVersion}, released {
             date(builds.public.released)
-          }.
+          }. The Development Build is TAOM {features.builds.development.modVersion} at the moment.
         </p>
         <p class="build-note" data-build-only="supporter">
-          Careers in the {BUILD_LABELS.supporter} and Tester Build: TAOM {builds.supporter.modVersion}, released {
+          Careers in the {BUILD_LABELS.supporter}: TAOM {builds.supporter.modVersion}, released {
             date(builds.supporter.released)
-          }.
+          }. The Development Build is TAOM {features.builds.development.modVersion} at the moment.
         </p>
       </section>
 

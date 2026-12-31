@@ -5,7 +5,9 @@ or mod data, patches (2.5.1) are small fixes.
 
 ## [4.11.0] — 31 Dec 2026 — Features, careers and other mods match today's builds
 
-- The Features and Careers pages describe the Tester Build v2.0.45 of 27 December (they still showed v2.0.44).
+- The Features and Careers pages describe the Tester Build v2.0.45.3 of 30 December (they still showed v2.0.44).
+- Both pages said "Development Build" for what only testers have. The switch and the badges now say Tester Build, and a line says
+  which version the Development Build has.
 - Corrected on the Features page for both builds: what moves the War Momentum score, when the raiding hosts ride and who sends
   them, how firmly an army keeps its siege target, which towns call you for aid, how many troops take more than one slot, and the
   Co-op card, which said that a co-op server does not work, that The Long Defeat can be played in co-op and that camps show there.
@@ -20,7 +22,7 @@ or mod data, patches (2.5.1) are small fixes.
 
 ### Mod data
 
-- Careers, abilities, special resources and the Elite Emissary's list of the Tester Build come from v2.0.45.
+- Careers, abilities, special resources and the Elite Emissary's list of the Tester Build come from v2.0.45.3.
 
 ## [4.10.14] — 30 Dec 2026 — The Public Build as a zip file
 

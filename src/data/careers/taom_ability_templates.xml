@@ -9,9 +9,9 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/ui/default"
                    tooltip="{=taom_ability_ranger_of_ithilien_tt}Spring a deadly ambush: you and allies within 50m gain +15% movement speed, +20% damage and +20% draw speed for 8s.">
-    <Own kind="ambush" shape="around" metres="20" who="archers" seconds="10" rest="30" ends="hit"
+    <Own kind="ambush" shape="around" metres="20" who="archers" seconds="10" rest="45" ends="hit"
          story="{=taom_ability_ranger_of_ithilien_story}The green-clad men of Ithilien wait in the fern, and their first arrow is the one that kills.">
-      <Allies missile_reduction="25" ranged_damage="25" aim_error="-15" />
+      <Allies missile_reduction="29" ranged_damage="29" aim_error="-17" />
     </Own>
   </AbilityTemplate>
 
@@ -21,9 +21,9 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_captain_of_osgiliath_tt}Rally your soldiers with iron discipline: you and allies within 50m gain +15% damage and +10% damage reduction for 8s.">
-    <Own kind="hold" shape="place" metres="15" who="foot" seconds="15" rest="40" ends="window"
+    <Own kind="hold" shape="place" metres="15" who="foot" seconds="15" rest="55" ends="window"
          story="{=taom_ability_captain_of_osgiliath_story}The ruins of Osgiliath are held street by street: this ground is yours, and nobody drives your men from it.">
-      <Allies damage_reduction="10" knockdown_resistance="100" block="25" never_flee="1" />
+      <Allies damage_reduction="10" knockdown_resistance="100" block="26" never_flee="1" />
     </Own>
   </AbilityTemplate>
 
@@ -33,7 +33,7 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_knight_of_belfalas_tt}Thunder forward with an unstoppable cavalry charge: you and allies within 50m gain +20% mount speed, +25% mount charge damage and +10% damage for 8s.">
-    <Own kind="ride" shape="around" metres="20" who="riders" seconds="8" rest="30" ends="window"
+    <Own kind="ride" shape="around" metres="20" who="riders" seconds="8" rest="40" ends="window"
          name="{=taom_ability_knight_of_belfalas_own_name}Swan-knights' Charge" story="{=taom_ability_knight_of_belfalas_story}The Swan-knights ride close, stirrup to stirrup, and no blow takes them from the saddle.">
       <Allies mount_speed="15" dismount_resistance="100" melee_damage="10" />
     </Own>
@@ -47,9 +47,9 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_black_uruk_captain_tt}Enter a blood-fuelled rage, inspiring nearby Black Uruks: you and allies within 50m gain +15% damage and +10% damage reduction for 8s.">
-    <Own kind="frenzy" shape="around" metres="20" who="foot" seconds="8" rest="30" ends="kills"
+    <Own kind="frenzy" shape="around" metres="20" who="foot" seconds="8" rest="60" ends="kills"
          story="{=taom_ability_black_uruk_captain_story}The Black Uruks have tasted blood, and each kill makes them want the next.">
-      <Allies swing_speed="10" damage_reduction="10" />
+      <Allies swing_speed="14" damage_reduction="14" />
     </Own>
   </AbilityTemplate>
 
@@ -59,10 +59,10 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/ui/default"
                    tooltip="{=taom_ability_mulkerhili_cultist_tt}Voice of the One: you and allies within 50m gain +15% movement speed, +20% damage and +20% draw speed for 8s.">
-    <Own kind="dread" shape="around" metres="20" who="none" seconds="8" rest="40" ends="window"
+    <Own kind="dread" shape="around" metres="20" who="none" seconds="8" rest="45" ends="window"
          story="{=taom_ability_mulkerhili_cultist_story}Your enemies hear the voice of the One, and their hands begin to shake.">
-      <Enemies swing_speed="-25" aim_error="65" />
-      <Once fear="28" />
+      <Enemies swing_speed="-27" aim_error="71" />
+      <Once fear="31" />
     </Own>
   </AbilityTemplate>
 
@@ -72,9 +72,9 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_snaga_rider_tt}Sneak-Creeping: you and allies within 50m gain +20% mount speed, +25% mount charge damage and +10% damage for 8s.">
-    <Own kind="ambush" shape="around" metres="20" who="riders" seconds="10" rest="30" ends="hit"
+    <Own kind="ambush" shape="around" metres="20" who="riders" seconds="10" rest="50" ends="hit"
          story="{=taom_ability_snaga_rider_story}A small Orc on a fast wolf: he comes from behind, strikes once and is gone.">
-      <Allies mount_speed="15" missile_reduction="20" melee_damage="20" />
+      <Allies mount_speed="20" missile_reduction="27" melee_damage="27" />
     </Own>
   </AbilityTemplate>
 
@@ -84,9 +84,9 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_olog_hai_warchief_tt}Strike with titanic force: you and allies within 50m gain +15% damage and +10% damage reduction for 10s.">
-    <Own kind="shatter" shape="ahead" metres="15" who="none" seconds="8" rest="30" ends="window"
+    <Own kind="shatter" shape="ahead" metres="15" who="none" seconds="8" rest="45" ends="window"
          story="{=taom_ability_olog_hai_warchief_story}One blow of the great hammer throws men to the ground and dents the mail on their backs.">
-      <Enemies damage_reduction="-15" />
+      <Enemies damage_reduction="-22" />
       <Once push="8" />
     </Own>
   </AbilityTemplate>
@@ -99,9 +99,9 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/ui/default"
                    tooltip="{=taom_ability_marksman_of_aldburg_tt}Nock a flight of swift light-fletch arrows: you and allies within 50m gain +15% movement speed, +20% damage and +20% draw speed for 8s.">
-    <Own kind="volley" shape="around" metres="20" who="archers" seconds="10" rest="30" ends="window"
+    <Own kind="volley" shape="around" metres="20" who="archers" seconds="10" rest="50" ends="window"
          story="{=taom_ability_marksman_of_aldburg_story}The bows of the Eastfold shoot light arrows, fast enough to go through mail.">
-      <Allies missile_speed="25" ranged_damage="40" />
+      <Allies missile_speed="29" ranged_damage="46" />
     </Own>
   </AbilityTemplate>
 
@@ -111,10 +111,10 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_eotheod_windrider_tt}Raise the ancient warcry of Eorl the Young: you and allies within 50m gain +20% mount speed, +25% mount charge damage and +10% damage for 8s.">
-    <Own kind="horn" shape="around" metres="30" who="all" seconds="10" rest="30" ends="window"
+    <Own kind="horn" shape="around" metres="30" who="all" seconds="10" rest="50" ends="window"
          story="{=taom_ability_eotheod_windrider_story}The warcry of Eorl the Young lifts every heart that hears it.">
-      <Allies mount_speed="30" move_speed="10" />
-      <Once lift="25" fear="6" />
+      <Allies mount_speed="36" move_speed="12" />
+      <Once lift="30" fear="7" />
     </Own>
   </AbilityTemplate>
 
@@ -124,11 +124,11 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_watchman_of_stangard_tt}Dig in with iron resolve: you and allies within 50m gain +15% damage and +10% damage reduction for 8s.">
-    <Own kind="hold" shape="aura" metres="15" who="all" seconds="12" rest="40" ends="window"
+    <Own kind="hold" shape="aura" metres="15" who="all" seconds="12" rest="55" ends="window"
          story="{=taom_ability_watchman_of_stangard_story}Plant your feet as on a wet deck: those who stand with you hold their ground.">
-      <Allies damage_reduction="20" knockback_resistance="100" />
-      <Lead choice="watchman_of_stangard_t1_a_key" best="riders"><Once heal="2" /></Lead>
-      <Lead choice="watchman_of_stangard_t1_b_key" best="foot"><Allies block="12.5" /></Lead>
+      <Allies damage_reduction="23" knockback_resistance="100" />
+      <Lead choice="watchman_of_stangard_t1_a_key" best="riders"><Once heal="2.5" /></Lead>
+      <Lead choice="watchman_of_stangard_t1_b_key" best="foot"><Allies block="20" /></Lead>
     </Own>
   </AbilityTemplate>
 
@@ -140,9 +140,9 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_avanc_luth_raider_tt}Howl a Dunlending war-cry into the fray: you and allies within 50m gain +15% damage and +10% damage reduction for 8s.">
-    <Own kind="frenzy" shape="around" metres="20" who="foot" seconds="8" rest="30" ends="window"
+    <Own kind="frenzy" shape="around" metres="20" who="foot" seconds="8" rest="45" ends="window"
          story="{=taom_ability_avanc_luth_raider_story}The raiders of Avanc-lúth run at the foe with axes high and shields forgotten.">
-      <Allies move_speed="20" melee_damage="30" damage_reduction="-10" />
+      <Allies move_speed="22" melee_damage="33" damage_reduction="-10" />
     </Own>
   </AbilityTemplate>
 
@@ -152,12 +152,12 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/ui/default"
                    tooltip="{=taom_ability_wolfskin_hunter_tt}Hunt through the mists: you and allies within 50m gain +15% movement speed, +20% damage and +20% draw speed for 8s.">
-    <Own kind="mark" shape="mark" metres="60" who="archers" seconds="15" rest="30" ends="next"
+    <Own kind="mark" shape="mark" metres="60" who="archers" seconds="15" rest="60" ends="next"
          story="{=taom_ability_wolfskin_hunter_story}You point at your prey, and the hunt does not end until it lies in the grass.">
-      <Allies move_speed="15" ranged_damage="35" />
-      <Enemies damage_reduction="-60" move_speed="-15" />
-      <Lead choice="wolfskin_hunter_t1_a_key" best="riders"><Once heal="1.5" /></Lead>
-      <Lead choice="wolfskin_hunter_t1_b_key" best="archers"><Allies missile_reduction="10" /></Lead>
+      <Allies move_speed="21" ranged_damage="48" />
+      <Enemies damage_reduction="-60" move_speed="-21" />
+      <Lead choice="wolfskin_hunter_t1_a_key" best="riders"><Once heal="4.5" /></Lead>
+      <Lead choice="wolfskin_hunter_t1_b_key" best="archers"><Allies missile_reduction="13.5" /></Lead>
     </Own>
   </AbilityTemplate>
 
@@ -167,11 +167,11 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_clanguard_rider_tt}Lead your warpack in a coordinated charge: you and allies within 50m gain +20% mount speed, +25% mount charge damage and +10% damage for 8s.">
-    <Own kind="ride" shape="around" metres="20" who="riders" seconds="10" rest="30" ends="hit"
+    <Own kind="ride" shape="around" metres="20" who="riders" seconds="10" rest="50" ends="hit"
          story="{=taom_ability_clanguard_rider_story}In at the gallop, one hard blow from each rider, and out again.">
-      <Allies acceleration="40" melee_damage="30" />
-      <Lead choice="clanguard_rider_t1_a_key" best="riders"><Allies block="30" /></Lead>
-      <Lead choice="clanguard_rider_t1_b_key" best="archers"><Enemies swing_speed="-7" /></Lead>
+      <Allies acceleration="60" melee_damage="49" />
+      <Lead choice="clanguard_rider_t1_a_key" best="riders"><Allies block="49" /></Lead>
+      <Lead choice="clanguard_rider_t1_b_key" best="archers"><Enemies swing_speed="-11.5" /></Lead>
     </Own>
   </AbilityTemplate>
 
@@ -183,10 +183,10 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_blademaster_of_ren_tt}Execute a precise sequence of blows: you and allies within 50m gain +15% damage and +10% damage reduction for 8s.">
-    <Own kind="mark" shape="mark" metres="20" who="foot" seconds="10" rest="30" ends="next"
+    <Own kind="mark" shape="mark" metres="20" who="foot" seconds="10" rest="50" ends="next"
          name="{=taom_ability_blademaster_of_ren_own_name}Open His Guard" story="{=taom_ability_blademaster_of_ren_story}You have watched this man fight, and now you show your warriors where his guard is open.">
-      <Allies swing_speed="20" />
-      <Enemies parry="-55" block="-55" />
+      <Allies swing_speed="24" />
+      <Enemies parry="-60" block="-60" />
     </Own>
   </AbilityTemplate>
 
@@ -196,11 +196,11 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/ui/default"
                    tooltip="{=taom_ability_steppe_bowmaster_tt}Loose a sustained storm of arrows: you and allies within 50m gain +15% movement speed, +20% damage and +20% draw speed for 8s.">
-    <Own kind="volley" shape="around" metres="20" who="riders" seconds="10" rest="30" ends="window"
+    <Own kind="volley" shape="around" metres="20" who="riders" seconds="10" rest="50" ends="window"
          story="{=taom_ability_steppe_bowmaster_story}Your riders shoot from the saddle and are never where the answer falls.">
-      <Allies draw_speed="40" missile_speed="15" mount_speed="30" />
-      <Lead choice="steppe_bowmaster_t1_a_key" best="riders"><Allies damage_reduction="5.6" /></Lead>
-      <Lead choice="steppe_bowmaster_t1_b_key" best="archers"><Enemies swing_speed="-11" /></Lead>
+      <Allies draw_speed="44" missile_speed="17" mount_speed="33" />
+      <Lead choice="steppe_bowmaster_t1_a_key" best="riders"><Allies damage_reduction="9" /></Lead>
+      <Lead choice="steppe_bowmaster_t1_b_key" best="archers"><Enemies swing_speed="-17" /></Lead>
     </Own>
   </AbilityTemplate>
 
@@ -210,10 +210,10 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_chariot_warlord_tt}Lead a brutal shock charge through the enemy line: you and allies within 50m gain +20% mount speed, +25% mount charge damage and +10% damage for 8s.">
-    <Own kind="shatter" shape="ahead" metres="15" who="riders" seconds="8" rest="30" ends="window"
+    <Own kind="shatter" shape="ahead" metres="15" who="riders" seconds="8" rest="45" ends="window"
          story="{=taom_ability_chariot_warlord_story}Make way or be broken: the chariots go straight through the line ahead.">
-      <Allies mount_speed="25" />
-      <Enemies block="-50" />
+      <Allies mount_speed="33" />
+      <Enemies block="-60" />
       <Once push="5" />
     </Own>
   </AbilityTemplate>
@@ -226,10 +226,10 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_tribesman_of_jelut_tt}Rally the tribesmen of Jelut: you and allies within 50m gain +15% damage and +10% damage reduction for 8s.">
-    <Own kind="venom" shape="around" metres="20" who="foot" seconds="10" rest="30" ends="hit"
+    <Own kind="venom" shape="around" metres="20" who="foot" seconds="10" rest="50" ends="hit"
          story="{=taom_ability_tribesman_of_jelut_story}The blades of Jelut are wet with venom, and a scratch goes on hurting.">
-      <Allies move_speed="15" />
-      <OnHit poison="1 1.5 6" />
+      <Allies move_speed="17" />
+      <OnHit poison="1.25 1.5 6" />
     </Own>
   </AbilityTemplate>
 
@@ -239,10 +239,10 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/ui/default"
                    tooltip="{=taom_ability_pezarsani_javelineer_tt}Unleash a blazing javelin barrage: you and allies within 50m gain +15% movement speed, +20% damage and +20% draw speed for 8s.">
-    <Own kind="volley" shape="around" metres="20" who="archers" seconds="8" rest="30" ends="window"
+    <Own kind="volley" shape="around" metres="20" who="archers" seconds="8" rest="45" ends="window"
          story="{=taom_ability_pezarsani_javelineer_story}A hail of javelins falls, and the horses it strikes run no more.">
-      <Allies ranged_damage="45" />
-      <OnHit slow="20 20 4" />
+      <Allies ranged_damage="51" />
+      <OnHit slow="23 23 4" />
     </Own>
   </AbilityTemplate>
 
@@ -252,7 +252,7 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_mahud_beast_rider_tt}Echoes of Mûmakan: you and allies within 50m gain +20% mount speed, +25% mount charge damage and +10% damage for 8s.">
-    <Own kind="dread" shape="ahead" metres="20" who="riders" seconds="8" rest="40" ends="window"
+    <Own kind="dread" shape="ahead" metres="20" who="riders" seconds="8" rest="45" ends="window"
          story="{=taom_ability_mahud_beast_rider_story}The great beasts of the Mahûd call, and those ahead of you hear what is coming.">
       <Allies knockdown_resistance="100" knockback_resistance="100" melee_damage="30" />
       <Once fear="14" />
@@ -276,11 +276,11 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_codyan_legionaire_tt}Lock shields in legionary formation: you and allies within 50m gain +15% damage and +10% damage reduction for 8s.">
-    <Own kind="hold" shape="aura" metres="15" who="shields" seconds="12" rest="40" ends="window"
+    <Own kind="hold" shape="aura" metres="15" who="shields" seconds="12" rest="55" ends="window"
          story="{=taom_ability_codyan_legionaire_story}Lock shields and walk: the legion is slow, and very hard to hurt.">
-      <Allies block="30" missile_reduction="20" damage_reduction="10" move_speed="-20" />
+      <Allies block="35" missile_reduction="23" damage_reduction="12" move_speed="-20" />
       <Lead choice="codyan_legionaire_t1_a_key" best="foot"><Enemies swing_speed="-9" /></Lead>
-      <Lead choice="codyan_legionaire_t1_b_key" best="riders"><OnHit sunder="4.4 13.2 8" /></Lead>
+      <Lead choice="codyan_legionaire_t1_b_key" best="riders"><OnHit sunder="4 12 8" /></Lead>
     </Own>
   </AbilityTemplate>
 
@@ -290,12 +290,12 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/ui/default"
                    tooltip="{=taom_ability_lokhas_drus_marksman_tt}Loose specially-hardened Rhûnish arrows: you and allies within 50m gain +15% movement speed, +20% damage and +20% draw speed for 8s.">
-    <Own kind="volley" shape="around" metres="20" who="archers" seconds="10" rest="30" ends="window"
+    <Own kind="volley" shape="around" metres="20" who="archers" seconds="10" rest="50" ends="window"
          story="{=taom_ability_lokhas_drus_marksman_story}The hardened heads of Lôkhas Drûs ruin the plate they strike.">
-      <Allies ranged_damage="20" />
-      <OnHit sunder="7 20 10" />
-      <Lead choice="lokhas_drus_marksman_t3_a_key" best="archers"><Allies draw_speed="13.2" reload_speed="13.2" /></Lead>
-      <Lead choice="lokhas_drus_marksman_t3_b_key" best="riders"><OnHit sunder="2.8 8.4 8" /></Lead>
+      <Allies ranged_damage="26" />
+      <OnHit sunder="9 26 10" />
+      <Lead choice="lokhas_drus_marksman_t3_a_key" best="archers"><Allies draw_speed="13" reload_speed="13" /></Lead>
+      <Lead choice="lokhas_drus_marksman_t3_b_key" best="riders"><OnHit sunder="4.7 14 8" /></Lead>
     </Own>
   </AbilityTemplate>
 
@@ -305,14 +305,14 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_balchoth_kan_tt}Invoke the iron discipline of the Balchoth: you and allies within 50m gain +20% mount speed, +25% mount charge damage and +10% damage for 8s.">
-    <Own kind="horn" shape="around" metres="25" who="riders" seconds="10" rest="40" ends="window"
+    <Own kind="horn" shape="around" metres="25" who="riders" seconds="10" rest="50" ends="window"
          story="{=taom_ability_balchoth_kan_story}The Kân rides at the front, and no rider of the Balchoth turns before he does.">
-      <Allies dismount_resistance="100" damage_reduction="25" never_flee="1" />
-      <Once lift="19" />
+      <Allies dismount_resistance="100" damage_reduction="27" never_flee="1" />
+      <Once lift="21" />
       <Lead choice="balchoth_kan_t1_a_key" best="riders"><Once heal="2.5" /></Lead>
-      <Lead choice="balchoth_kan_t1_b_key" best="archers"><Enemies swing_speed="-14" /></Lead>
-      <Lead choice="balchoth_kan_t3_a_key" best="riders"><Allies melee_damage="8.4" ranged_damage="8.4" /></Lead>
-      <Lead choice="balchoth_kan_t3_b_key" best="foot"><OnHit bleed="0.2 0.7 5" /></Lead>
+      <Lead choice="balchoth_kan_t1_b_key" best="archers"><Enemies swing_speed="-15.5" /></Lead>
+      <Lead choice="balchoth_kan_t3_a_key" best="riders"><Allies melee_damage="9" ranged_damage="9" /></Lead>
+      <Lead choice="balchoth_kan_t3_b_key" best="archers"><OnHit bleed="0.32 1.2 5" /></Lead>
     </Own>
   </AbilityTemplate>
 
@@ -324,9 +324,9 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_dale_guardsman_tt}Plant your feet and hold the gate: you and allies within 50m gain +15% damage and +10% damage reduction for 8s.">
-    <Own kind="hold" shape="place" metres="15" who="foot" seconds="14" rest="40" ends="window"
+    <Own kind="hold" shape="place" metres="15" who="foot" seconds="14" rest="55" ends="window"
          story="{=taom_ability_dale_guardsman_story}The Guard of Dale holds the gate with the sword: turn the blow, then answer it.">
-      <Allies parry="30" melee_damage="10" never_flee="1" />
+      <Allies parry="34" melee_damage="11" never_flee="1" />
     </Own>
   </AbilityTemplate>
 
@@ -336,9 +336,9 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/ui/default"
                    tooltip="{=taom_ability_dale_marksman_tt}Channel the legacy of Bard the Bowman: you and allies within 50m gain +15% movement speed, +20% damage and +20% draw speed for 8s.">
-    <Own kind="mark" shape="mark" metres="80" who="archers" seconds="10" rest="30" ends="next"
+    <Own kind="mark" shape="mark" metres="80" who="archers" seconds="10" rest="50" ends="next"
          story="{=taom_ability_dale_marksman_story}Bard found the one bare place on the Dragon; you show your archers where to look.">
-      <Allies ranged_damage="45" />
+      <Allies ranged_damage="57" />
       <Enemies damage_reduction="-60" />
     </Own>
   </AbilityTemplate>
@@ -349,9 +349,9 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_dale_outrider_tt}Spur your horse along familiar roads: you and allies within 50m gain +20% mount speed, +25% mount charge damage and +10% damage for 8s.">
-    <Own kind="ride" shape="around" metres="25" who="riders" seconds="15" rest="30" ends="window"
+    <Own kind="ride" shape="around" metres="25" who="riders" seconds="15" rest="60" ends="window"
          story="{=taom_ability_dale_outrider_story}The outriders know the long roads, and no arrow is quick enough to stop them there.">
-      <Allies mount_speed="30" acceleration="30" missile_reduction="25" />
+      <Allies mount_speed="34" acceleration="34" missile_reduction="28" />
     </Own>
   </AbilityTemplate>
 
@@ -363,9 +363,9 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_ironguard_tt}Invoke the strength of dwarven craft: you and allies within 50m gain +15% damage and +10% damage reduction for 8s.">
-    <Own kind="ward" shape="aura" metres="15" who="all" seconds="10" rest="30" ends="window"
+    <Own kind="ward" shape="aura" metres="15" who="all" seconds="10" rest="50" ends="window"
          story="{=taom_ability_ironguard_story}Dwarven mail turns arrow and stone, and those who stand close to you stand behind it.">
-      <Allies missile_reduction="60" damage_reduction="20" knockdown_resistance="100" />
+      <Allies missile_reduction="60" damage_reduction="29" knockdown_resistance="100" />
     </Own>
   </AbilityTemplate>
 
@@ -375,9 +375,9 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/ui/default"
                    tooltip="{=taom_ability_crossbow_master_tt}Load masterwork dwarven bolts: you and allies within 50m gain +15% movement speed, +20% damage and +20% draw speed for 8s. A crossbow does not reload faster.">
-    <Own kind="volley" shape="around" metres="20" who="archers" seconds="10" rest="30" ends="window"
+    <Own kind="volley" shape="around" metres="20" who="archers" seconds="10" rest="50" ends="window"
          story="{=taom_ability_crossbow_master_story}Load, aim, loose: the drill of the Mountain wastes no breath and no bolt.">
-      <Allies reload_speed="10" aim_error="-30" />
+      <Allies reload_speed="12" aim_error="-35" />
     </Own>
   </AbilityTemplate>
 
@@ -387,13 +387,13 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_ram_rider_tt}Drive your war-ram forward: you and allies within 50m gain +20% mount speed, +25% mount charge damage and +10% damage for 8s.">
-    <Own kind="break" shape="ahead" metres="15" who="riders" seconds="8" rest="30" ends="window"
+    <Own kind="break" shape="ahead" metres="15" who="riders" seconds="8" rest="45" ends="window"
          story="{=taom_ability_ram_rider_story}The rams of Erebor lower their horns, and horses learn to fear them.">
-      <Allies knockback_resistance="100" mount_speed="30" />
-      <Enemies riders_only="true" mount_speed="-50" />
+      <Allies knockback_resistance="100" mount_speed="36" />
+      <Enemies riders_only="true" mount_speed="-55" />
       <Once push="8" />
-      <Lead choice="ram_rider_t3_a_key" best="foot"><OnHit bleed="0.2 0.7 5" /></Lead>
-      <Lead choice="ram_rider_t3_b_key" best="riders"><OnHit sunder="4.4 13.2 8" /></Lead>
+      <Lead choice="ram_rider_t3_a_key" best="foot"><OnHit bleed="0.34 1.2 5" /></Lead>
+      <Lead choice="ram_rider_t3_b_key" best="riders"><OnHit sunder="7.6 22.8 8" /></Lead>
     </Own>
   </AbilityTemplate>
 
@@ -405,9 +405,9 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_blade_dancer_tt}Enter a graceful Noldor combat trance: you and allies within 50m gain +15% damage and +10% damage reduction for 8s.">
-    <Own kind="dance" shape="around" metres="20" who="foot" seconds="8" rest="30" ends="window"
+    <Own kind="dance" shape="around" metres="20" who="foot" seconds="8" rest="45" ends="window"
          story="{=taom_ability_blade_dancer_story}The blades of Imladris flow round the enemy's stroke and find the gap behind it.">
-      <Allies parry="25" move_speed="15" swing_speed="10" />
+      <Allies parry="32" move_speed="19" swing_speed="13" />
     </Own>
   </AbilityTemplate>
 
@@ -417,9 +417,9 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/ui/default"
                    tooltip="{=taom_ability_elven_archer_tt}Focus ancient elven perception: you and allies within 50m gain +15% movement speed, +20% damage and +20% draw speed for 8s.">
-    <Own kind="volley" shape="around" metres="20" who="archers" seconds="12" rest="30" ends="window"
+    <Own kind="volley" shape="around" metres="20" who="archers" seconds="12" rest="55" ends="window"
          story="{=taom_ability_elven_archer_story}Elven eyes see far, and an Elven arrow seldom lands beside the mark.">
-      <Allies aim_error="-30" draw_speed="10" />
+      <Allies aim_error="-34" draw_speed="11" />
     </Own>
   </AbilityTemplate>
 
@@ -429,12 +429,12 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_rivendell_knight_tt}Ride with the valor of the Last Alliance: you and allies within 50m gain +20% mount speed, +25% mount charge damage and +10% damage for 8s.">
-    <Own kind="horn" shape="around" metres="25" who="all" seconds="10" rest="40" ends="window"
+    <Own kind="horn" shape="around" metres="25" who="all" seconds="10" rest="50" ends="window"
          story="{=taom_ability_rivendell_knight_story}Elves and Men fight side by side again, as they did in the Last Alliance.">
-      <Allies melee_damage="20" damage_reduction="10" />
-      <Once lift="15" />
+      <Allies melee_damage="25" damage_reduction="13" />
+      <Once lift="19" />
       <Lead choice="rivendell_knight_t1_a_key" best="riders"><Once heal="2.5" /></Lead>
-      <Lead choice="rivendell_knight_t1_b_key" best="archers"><Enemies swing_speed="-13" /></Lead>
+      <Lead choice="rivendell_knight_t1_b_key" best="archers"><Enemies swing_speed="-15" /></Lead>
     </Own>
   </AbilityTemplate>
 
@@ -446,7 +446,7 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_warden_tt}Invoke the waters of Nimrodel: heal 15% of your maximum health, and you and allies within 50m gain +15% damage and +10% damage reduction for 8s.">
-    <Own kind="mend" shape="around" metres="20" who="wounded" seconds="8" rest="40" ends="window"
+    <Own kind="mend" shape="around" metres="20" who="wounded" seconds="8" rest="45" ends="window"
          story="{=taom_ability_warden_story}The water of Nimrodel washes pain and weariness from those who are hurt.">
       <Allies knockback_resistance="100" />
       <Once heal="7" free="1" />
@@ -459,9 +459,9 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/ui/default"
                    tooltip="{=taom_ability_galadhrim_archer_tt}Loose a volley of silver-tipped arrows: you and allies within 50m gain +15% movement speed, +20% damage and +20% draw speed for 8s.">
-    <Own kind="rain" shape="point" metres="15" who="none" seconds="8" rest="30" ends="window"
+    <Own kind="rain" shape="point" metres="15" who="none" seconds="8" rest="45" ends="window"
          story="{=taom_ability_galadhrim_archer_story}Silver arrows fall on the ground you choose, and nobody there lifts his head for long.">
-      <Enemies missile_reduction="-35" swing_speed="-15" />
+      <Enemies missile_reduction="-47" swing_speed="-20" />
     </Own>
   </AbilityTemplate>
 
@@ -471,12 +471,12 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_sentinel_tt}Channel the grace of the Golden Wood: you and allies within 50m gain +20% mount speed, +25% mount charge damage and +10% damage for 8s.">
-    <Own kind="ride" shape="aura" metres="20" who="riders" seconds="10" rest="30" ends="window"
+    <Own kind="ride" shape="aura" metres="20" who="riders" seconds="10" rest="50" ends="window"
          story="{=taom_ability_sentinel_story}Swift and silent, your riders pass under golden leaves, and the arrows meant for them come too late.">
-      <Allies mount_speed="30" missile_reduction="25" />
-      <Enemies aim_error="45" />
-      <Lead choice="sentinel_t1_a_key" best="riders"><Allies damage_reduction="5.6" /></Lead>
-      <Lead choice="sentinel_t1_b_key" best="archers"><Enemies swing_speed="-11" /></Lead>
+      <Allies mount_speed="32" missile_reduction="27" />
+      <Enemies aim_error="49" />
+      <Lead choice="sentinel_t1_a_key" best="riders"><Allies damage_reduction="10" /></Lead>
+      <Lead choice="sentinel_t1_b_key" best="archers"><Enemies swing_speed="-20" /></Lead>
     </Own>
   </AbilityTemplate>
 
@@ -488,13 +488,13 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_shadow_walker_tt}Forest Cloak: you and allies within 50m gain +15% damage and +10% damage reduction for 8s.">
-    <Own kind="ambush" shape="aura" metres="15" who="foot" seconds="12" rest="30" ends="hit"
+    <Own kind="ambush" shape="aura" metres="15" who="foot" seconds="12" rest="55" ends="hit"
          story="{=taom_ability_shadow_walker_story}The forest hides you and those who walk with you, until the first blow.">
-      <Allies missile_reduction="35" melee_damage="30" />
-      <Lead choice="shadow_walker_t1_a_key" best="riders"><Once heal="2" /></Lead>
-      <Lead choice="shadow_walker_t1_b_key" best="foot"><Allies block="17.5" /></Lead>
-      <Lead choice="shadow_walker_t3_a_key" best="foot"><Allies swing_speed="18" /></Lead>
-      <Lead choice="shadow_walker_t3_b_key" best="riders"><Enemies mount_speed="-24.5" /></Lead>
+      <Allies missile_reduction="45" melee_damage="38" />
+      <Lead choice="shadow_walker_t1_a_key" best="riders"><Once heal="2.5" /></Lead>
+      <Lead choice="shadow_walker_t1_b_key" best="foot"><Allies block="22.5" /></Lead>
+      <Lead choice="shadow_walker_t3_a_key" best="foot"><Allies swing_speed="23" /></Lead>
+      <Lead choice="shadow_walker_t3_b_key" best="riders"><Enemies mount_speed="-31.5" /></Lead>
     </Own>
   </AbilityTemplate>
 
@@ -504,9 +504,9 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/ui/default"
                    tooltip="{=taom_ability_silvan_archer_tt}Fire from an elevated woodland vantage: you and allies within 50m gain +15% movement speed, +20% damage and +20% draw speed for 8s.">
-    <Own kind="volley" shape="place" metres="15" who="archers" seconds="14" rest="30" ends="window"
+    <Own kind="volley" shape="place" metres="15" who="archers" seconds="14" rest="55" ends="window"
          story="{=taom_ability_silvan_archer_story}You choose the stand, and your archers shoot from it as if from a tree-top.">
-      <Allies draw_speed="10" ranged_damage="10" missile_reduction="20" />
+      <Allies draw_speed="14" ranged_damage="14" missile_reduction="28" />
     </Own>
   </AbilityTemplate>
 
@@ -516,10 +516,10 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_elk_rider_tt}Lower the great antlers and charge: you and allies within 50m gain +20% mount speed, +25% mount charge damage and +10% damage for 8s.">
-    <Own kind="shatter" shape="ahead" metres="15" who="riders" seconds="8" rest="30" ends="window"
+    <Own kind="shatter" shape="ahead" metres="15" who="riders" seconds="8" rest="45" ends="window"
          story="{=taom_ability_elk_rider_story}The great elk lowers his antlers, and the front rank is thrown aside.">
-      <Allies knockback_resistance="100" melee_damage="15" mount_speed="10" />
-      <Enemies move_speed="-25" />
+      <Allies knockback_resistance="100" melee_damage="19" mount_speed="13" />
+      <Enemies move_speed="-32" />
       <Once push="4" />
     </Own>
   </AbilityTemplate>
@@ -532,9 +532,9 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_uruk_berserker_tt}Enter an Uruk-hai berserk frenzy: you and allies within 50m gain +15% damage and +10% damage reduction for 8s.">
-    <Own kind="frenzy" shape="around" metres="20" who="foot" seconds="8" rest="30" ends="kills"
+    <Own kind="frenzy" shape="around" metres="20" who="foot" seconds="8" rest="60" ends="kills"
          story="{=taom_ability_uruk_berserker_story}Uruk-hai blood runs hot: your men strike harder and feel no blow, and they pay for it in wounds.">
-      <Allies melee_damage="30" shrug_off="1" damage_reduction="-15" />
+      <Allies melee_damage="31" shrug_off="1" damage_reduction="-15" />
     </Own>
   </AbilityTemplate>
 
@@ -544,9 +544,9 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/ui/default"
                    tooltip="{=taom_ability_uruk_crossbow_tt}Unleash a barrage of Orthanc-forged bolts: you and allies within 50m gain +15% movement speed, +20% damage and +20% draw speed for 8s. A crossbow does not reload faster.">
-    <Own kind="volley" shape="place" metres="15" who="archers" seconds="14" rest="30" ends="window"
+    <Own kind="volley" shape="place" metres="15" who="archers" seconds="14" rest="55" ends="window"
          story="{=taom_ability_uruk_crossbow_story}The forges of Isengard send iron without pause, and your crossbows hold their ground behind it.">
-      <Allies reload_speed="20" missile_reduction="25" />
+      <Allies reload_speed="30" missile_reduction="37" />
     </Own>
   </AbilityTemplate>
 
@@ -556,11 +556,11 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_warg_scout_tt}Pack Howl: you and allies within 50m gain +20% mount speed, +25% mount charge damage and +10% damage for 8s.">
-    <Own kind="dread" shape="around" metres="20" who="riders" seconds="8" rest="40" ends="window"
+    <Own kind="dread" shape="around" metres="20" who="riders" seconds="8" rest="45" ends="window"
          story="{=taom_ability_warg_scout_story}The pack howls, men lose heart, and their horses will not go near.">
-      <Allies mount_speed="35" />
-      <Enemies riders_only="true" mount_speed="-50" />
-      <Once fear="27" />
+      <Allies mount_speed="32" />
+      <Enemies riders_only="true" mount_speed="-45" />
+      <Once fear="25" />
     </Own>
   </AbilityTemplate>
 
@@ -572,11 +572,11 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_cave_troll_master_tt}Whip your trolls into a frenzy: you and allies within 50m gain +15% damage and +10% damage reduction for 8s.">
-    <Own kind="frenzy" shape="around" metres="20" who="all" seconds="8" rest="30" ends="window"
+    <Own kind="frenzy" shape="around" metres="20" who="all" seconds="8" rest="45" ends="window"
          story="{=taom_ability_cave_troll_master_story}Your whip is worse than anything the enemy can do, so they go forward.">
-      <Allies melee_damage="20" eagerness="40" never_flee="1" />
-      <Lead choice="cave_troll_master_t3_a_key" best="riders"><Enemies mount_speed="-24.5" /></Lead>
-      <Lead choice="cave_troll_master_t3_b_key" best="foot"><Enemies damage_reduction="-4.8" /></Lead>
+      <Allies melee_damage="22" eagerness="44" never_flee="1" />
+      <Lead choice="cave_troll_master_t3_a_key" best="riders"><Enemies mount_speed="-37" /></Lead>
+      <Lead choice="cave_troll_master_t3_b_key" best="archers"><Enemies damage_reduction="-5.5" /></Lead>
     </Own>
   </AbilityTemplate>
 
@@ -586,10 +586,10 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/ui/default"
                    tooltip="{=taom_ability_goblin_sniper_tt}Loose a volley of goblin arrows: you and allies within 50m gain +15% movement speed, +20% damage and +20% draw speed for 8s.">
-    <Own kind="venom" shape="around" metres="20" who="archers" seconds="10" rest="30" ends="hit"
+    <Own kind="venom" shape="around" metres="20" who="archers" seconds="10" rest="50" ends="hit"
          story="{=taom_ability_goblin_sniper_story}The dart need only scratch; the poison does the rest.">
-      <Allies aim_error="-20" missile_speed="10" />
-      <OnHit poison="0.75 1 6" />
+      <Allies aim_error="-27" missile_speed="14" />
+      <OnHit poison="1 1.5 6" />
     </Own>
   </AbilityTemplate>
 
@@ -599,11 +599,9 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_warg_pack_leader_tt}Assert dominance with a thundering pack-howl: you and allies within 50m gain +20% mount speed, +25% mount charge damage and +10% damage for 8s.">
-    <Own kind="frenzy" shape="around" metres="20" who="riders" seconds="8" rest="30" ends="kills"
+    <Own kind="frenzy" shape="around" metres="20" who="riders" seconds="8" rest="60" ends="kills"
          story="{=taom_ability_warg_pack_leader_story}The wolves smell blood, and every kill makes the pack run on.">
-      <Allies mount_speed="15" melee_damage="10" eagerness="30" />
-      <Lead choice="warg_pack_leader_t1_a_key" best="riders"><Allies damage_reduction="5.6" /></Lead>
-      <Lead choice="warg_pack_leader_t1_b_key" best="archers"><Enemies swing_speed="-9" /></Lead>
+      <Allies mount_speed="21" melee_damage="14" eagerness="43" />
     </Own>
   </AbilityTemplate>
 
@@ -615,10 +613,10 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_shadow_warrior_tt}Draw on the shadows of Dol Guldur: you and allies within 50m gain +15% damage and +10% damage reduction for 8s.">
-    <Own kind="drain" shape="around" metres="20" who="foot" seconds="10" rest="30" ends="window"
+    <Own kind="drain" shape="around" metres="20" who="foot" seconds="10" rest="50" ends="window"
          story="{=taom_ability_shadow_warrior_story}The shadow of Dol Guldur feeds your men with the life they take.">
-      <Enemies swing_speed="-10" />
-      <OnHit drain="25" />
+      <Enemies swing_speed="-14" />
+      <OnHit drain="35" />
     </Own>
   </AbilityTemplate>
 
@@ -628,9 +626,9 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/ui/default"
                    tooltip="{=taom_ability_necromancer_acolyte_tt}Dark Bolt: you and allies within 50m gain +15% movement speed, +20% damage and +20% draw speed for 8s.">
-    <Own kind="dread" shape="point" metres="15" who="none" seconds="8" rest="40" ends="window"
+    <Own kind="dread" shape="point" metres="18" who="none" seconds="8" rest="45" ends="window"
          name="{=taom_ability_necromancer_acolyte_own_name}Falling Darkness" story="{=taom_ability_necromancer_acolyte_story}Darkness falls where you point, and hands go weak inside it.">
-      <Enemies swing_speed="-15" aim_error="35" damage_reduction="-10" />
+      <Enemies swing_speed="-15" aim_error="36" damage_reduction="-10" />
       <Once fear="8" />
     </Own>
   </AbilityTemplate>
@@ -641,9 +639,9 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_fell_rider_tt}Charge wreathed in shadow: you and allies within 50m gain +20% mount speed, +25% mount charge damage and +10% damage for 8s.">
-    <Own kind="dread" shape="ahead" metres="15" who="riders" seconds="8" rest="40" ends="window"
+    <Own kind="dread" shape="ahead" metres="15" who="riders" seconds="8" rest="45" ends="window"
          story="{=taom_ability_fell_rider_story}Men ahead of you break before the first lance has touched them.">
-      <Allies mount_speed="40" />
+      <Allies mount_speed="39" />
       <Enemies move_speed="-10" />
       <Once fear="17" />
     </Own>
@@ -657,9 +655,9 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_corsair_boarder_tt}Launch a brutal boarding assault: you and allies within 50m gain +15% damage and +10% damage reduction for 8s.">
-    <Own kind="ambush" shape="around" metres="20" who="foot" seconds="8" rest="30" ends="hit"
+    <Own kind="ambush" shape="around" metres="20" who="foot" seconds="8" rest="45" ends="hit"
          story="{=taom_ability_corsair_boarder_story}Over the rail and into them: the first blow decides who holds the deck.">
-      <Allies move_speed="25" melee_damage="25" knockback_resistance="100" />
+      <Allies move_speed="31" melee_damage="31" knockback_resistance="100" />
     </Own>
   </AbilityTemplate>
 
@@ -669,9 +667,9 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/ui/default"
                    tooltip="{=taom_ability_corsair_crossbow_tt}Fire from a stable corsair stance: you and allies within 50m gain +15% movement speed, +20% damage and +20% draw speed for 8s.">
-    <Own kind="mark" shape="mark" metres="70" who="archers" seconds="12" rest="30" ends="next"
+    <Own kind="mark" shape="mark" metres="70" who="archers" seconds="12" rest="55" ends="next"
          story="{=taom_ability_corsair_crossbow_story}You name one man on the enemy's deck, and every crossbow turns to him.">
-      <Allies reload_speed="45" />
+      <Allies reload_speed="64" />
       <Enemies missile_reduction="-60" />
     </Own>
   </AbilityTemplate>
@@ -682,10 +680,10 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_corsair_captain_tt}Rally your crew with promises of plunder: you and allies within 50m gain +20% mount speed, +25% mount charge damage and +10% damage for 8s.">
-    <Own kind="horn" shape="around" metres="20" who="all" seconds="10" rest="40" ends="kills"
+    <Own kind="horn" shape="around" metres="20" who="all" seconds="10" rest="65" ends="kills"
          story="{=taom_ability_corsair_captain_story}Every dead man has a purse, and your crew fights on for the next one.">
-      <Allies melee_damage="20" eagerness="25" />
-      <Once lift="18" />
+      <Allies melee_damage="27" eagerness="34" />
+      <Once lift="24" />
     </Own>
   </AbilityTemplate>
 
@@ -695,9 +693,9 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_goblin_troll_driver_tt}Whip your warriors into a frenzy: you and allies within 50m gain +15% damage and +10% damage reduction for 8s.">
-    <Own kind="frenzy" shape="around" metres="20" who="foot" seconds="8" rest="30" ends="window"
+    <Own kind="frenzy" shape="around" metres="20" who="foot" seconds="8" rest="45" ends="window"
          story="{=taom_ability_goblin_troll_driver_story}Many, fast and careless: they strike before they think of their own skins.">
-      <Allies swing_speed="30" move_speed="15" damage_reduction="-10" />
+      <Allies swing_speed="34" move_speed="17" damage_reduction="-10" />
     </Own>
   </AbilityTemplate>
   <AbilityTemplate id="goblin_tunnel_stalker_ability"
@@ -706,10 +704,10 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/ui/default"
                    tooltip="{=taom_ability_goblin_tunnel_stalker_tt}Loose a volley of goblin arrows: you and allies within 50m gain +15% movement speed, +20% damage and +20% draw speed for 8s.">
-    <Own kind="venom" shape="around" metres="20" who="archers" seconds="10" rest="30" ends="window"
+    <Own kind="venom" shape="around" metres="20" who="archers" seconds="10" rest="50" ends="window"
          name="{=taom_ability_goblin_tunnel_stalker_own_name}Tunnel Venom" story="{=taom_ability_goblin_tunnel_stalker_story}They shoot from the dark with poisoned heads, and few arrows find them there.">
-      <Allies missile_reduction="15" />
-      <OnHit poison="0.75 1.5 4" />
+      <Allies missile_reduction="23" />
+      <OnHit poison="1.25 2.5 4" />
     </Own>
   </AbilityTemplate>
   <AbilityTemplate id="goblin_warg_master_ability"
@@ -718,10 +716,10 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_goblin_warg_master_tt}Assert dominance with a thundering pack-howl: you and allies within 50m gain +20% mount speed, +25% mount charge damage and +10% damage for 8s.">
-    <Own kind="venom" shape="around" metres="20" who="riders" seconds="8" rest="30" ends="window"
+    <Own kind="venom" shape="around" metres="20" who="riders" seconds="8" rest="45" ends="window"
          name="{=taom_ability_goblin_warg_master_own_name}Open Wounds" story="{=taom_ability_goblin_warg_master_story}Your wolves are hungry, and the wounds they leave do not close.">
-      <Allies eagerness="40" mount_speed="10" />
-      <OnHit bleed="0.5 1.5 5" />
+      <Allies eagerness="48" mount_speed="12" />
+      <OnHit bleed="0.5 2 5" />
     </Own>
   </AbilityTemplate>
   <AbilityTemplate id="misty_troll_goad_ability"
@@ -730,12 +728,12 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_misty_troll_goad_tt}Whip your warriors into a frenzy: you and allies within 50m gain +15% damage and +10% damage reduction for 8s.">
-    <Own kind="horn" shape="around" metres="20" who="foot" seconds="10" rest="40" ends="window"
+    <Own kind="horn" shape="around" metres="20" who="foot" seconds="10" rest="50" ends="window"
          name="{=taom_ability_misty_troll_goad_own_name}Drums in the Deep" story="{=taom_ability_misty_troll_goad_story}Drums, drums in the deep: your Orcs strike in time, and the enemy counts the beats.">
       <Allies swing_speed="25" />
       <Once fear="14" />
       <Lead choice="misty_troll_goad_t1_a_key" best="riders"><Once heal="2.5" /></Lead>
-      <Lead choice="misty_troll_goad_t1_b_key" best="foot"><Enemies melee_damage="-5.6" /></Lead>
+      <Lead choice="misty_troll_goad_t1_b_key" best="foot"><Enemies melee_damage="-5.5" /></Lead>
     </Own>
   </AbilityTemplate>
   <AbilityTemplate id="misty_deep_marksman_ability"
@@ -744,10 +742,10 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/ui/default"
                    tooltip="{=taom_ability_misty_deep_marksman_tt}Loose a volley of goblin arrows: you and allies within 50m gain +15% movement speed, +20% damage and +20% draw speed for 8s.">
-    <Own kind="ambush" shape="around" metres="20" who="archers" seconds="14" rest="30" ends="hit"
+    <Own kind="ambush" shape="around" metres="20" who="archers" seconds="14" rest="55" ends="hit"
          name="{=taom_ability_misty_deep_marksman_own_name}Out of the Dark" story="{=taom_ability_misty_deep_marksman_story}Few arrows find a mark in the dark of the deep places, and yours come out of it.">
-      <Allies ranged_damage="30" />
-      <Enemies aim_error="30" />
+      <Allies ranged_damage="36" />
+      <Enemies aim_error="36" />
     </Own>
   </AbilityTemplate>
   <AbilityTemplate id="misty_warg_chieftain_ability"
@@ -756,10 +754,10 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_misty_warg_chieftain_tt}Assert dominance with a thundering pack-howl: you and allies within 50m gain +20% mount speed, +25% mount charge damage and +10% damage for 8s.">
-    <Own kind="mark" shape="mark" metres="40" who="riders" seconds="12" rest="30" ends="next"
+    <Own kind="mark" shape="mark" metres="40" who="riders" seconds="12" rest="55" ends="next"
          name="{=taom_ability_misty_warg_chieftain_own_name}Run It Down" story="{=taom_ability_misty_warg_chieftain_story}You choose one, and the whole pack runs it down.">
-      <Allies mount_speed="30" />
-      <Enemies move_speed="-25" mount_speed="-50" damage_reduction="-30" />
+      <Allies mount_speed="35" />
+      <Enemies move_speed="-29" mount_speed="-55" damage_reduction="-35" />
     </Own>
   </AbilityTemplate>
 
@@ -769,14 +767,14 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_craig_pit_driver_tt}Whip your warriors into a frenzy: you and allies within 50m gain +15% damage and +10% damage reduction for 8s.">
-    <Own kind="venom" shape="around" metres="20" who="foot" seconds="8" rest="30" ends="window"
+    <Own kind="venom" shape="around" metres="20" who="foot" seconds="8" rest="45" ends="window"
          story="{=taom_ability_craig_pit_driver_story}Pit fighters cut to make a man bleed, and then they wait.">
-      <Allies eagerness="30" move_speed="10" />
-      <OnHit bleed="0.75 2 5" />
-      <Lead choice="craig_pit_driver_t1_a_key" best="riders"><Once heal="1.5" /></Lead>
-      <Lead choice="craig_pit_driver_t1_b_key" best="archers"><Enemies melee_damage="-4.8" /></Lead>
-      <Lead choice="craig_pit_driver_t3_a_key" best="foot"><Allies swing_speed="4.8" /></Lead>
-      <Lead choice="craig_pit_driver_t3_b_key" best="riders"><Enemies mount_speed="-21" /></Lead>
+      <Allies eagerness="34" move_speed="11" />
+      <OnHit bleed="0.75 2.5 5" />
+      <Lead choice="craig_pit_driver_t1_a_key" best="riders"><Once heal="2.5" /></Lead>
+      <Lead choice="craig_pit_driver_t1_b_key" best="foot"><Enemies melee_damage="-8.5" /></Lead>
+      <Lead choice="craig_pit_driver_t3_a_key" best="foot"><Allies swing_speed="5.5" /></Lead>
+      <Lead choice="craig_pit_driver_t3_b_key" best="riders"><Enemies mount_speed="-24" /></Lead>
     </Own>
   </AbilityTemplate>
   <AbilityTemplate id="craig_crag_stalker_ability"
@@ -785,9 +783,9 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/ui/default"
                    tooltip="{=taom_ability_craig_crag_stalker_tt}Loose a volley of goblin arrows: you and allies within 50m gain +15% movement speed, +20% damage and +20% draw speed for 8s.">
-    <Own kind="snare" shape="point" metres="15" who="none" seconds="12" rest="40" ends="window"
+    <Own kind="snare" shape="point" metres="15" who="none" seconds="12" rest="55" ends="window"
          name="{=taom_ability_craig_crag_stalker_own_name}Loose Stones" story="{=taom_ability_craig_crag_stalker_story}Loose stones and hidden stakes: nobody hurries across the ground you prepared.">
-      <Enemies move_speed="-35" mount_speed="-45" damage_reduction="-10" />
+      <Enemies move_speed="-45" mount_speed="-55" damage_reduction="-13" />
     </Own>
   </AbilityTemplate>
   <AbilityTemplate id="craig_warg_master_ability"
@@ -796,10 +794,10 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_craig_warg_master_tt}Assert dominance with a thundering pack-howl: you and allies within 50m gain +20% mount speed, +25% mount charge damage and +10% damage for 8s.">
-    <Own kind="break" shape="around" metres="20" who="riders" seconds="8" rest="30" ends="window"
+    <Own kind="break" shape="around" metres="20" who="riders" seconds="8" rest="45" ends="window"
          name="{=taom_ability_craig_warg_master_own_name}Horse-Eaters" story="{=taom_ability_craig_warg_master_story}Your wolves go for the horses first; the riders come later.">
-      <Allies melee_damage="25" swing_speed="15" dismount_resistance="100" />
-      <Enemies riders_only="true" mount_speed="-25" />
+      <Allies melee_damage="35" swing_speed="21" dismount_resistance="100" />
+      <Enemies riders_only="true" mount_speed="-35" />
     </Own>
   </AbilityTemplate>
   <AbilityTemplate id="falathrim_blade_dancer_ability"
@@ -808,13 +806,13 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_falathrim_blade_dancer_tt}Enter a graceful Noldor combat trance: you and allies within 50m gain +15% damage and +10% damage reduction for 8s.">
-    <Own kind="dance" shape="around" metres="20" who="foot" seconds="10" rest="30" ends="window"
+    <Own kind="dance" shape="around" metres="20" who="foot" seconds="10" rest="50" ends="window"
          name="{=taom_ability_falathrim_blade_dancer_own_name}Ebb and Flow" story="{=taom_ability_falathrim_blade_dancer_story}You move as the tide does, back and forth, and no blow lands where you were.">
-      <Allies parry="35" knockback_resistance="100" move_speed="15" />
-      <Lead choice="falathrim_blade_dancer_t1_a_key" best="riders"><OnHit drain="8.4" /></Lead>
-      <Lead choice="falathrim_blade_dancer_t1_b_key" best="foot"><Enemies swing_speed="-7" /></Lead>
-      <Lead choice="falathrim_blade_dancer_t3_a_key" best="riders"><Once heal="1.5" /></Lead>
-      <Lead choice="falathrim_blade_dancer_t3_b_key" best="foot"><Allies swing_speed="4.8" /></Lead>
+      <Allies parry="47" knockback_resistance="100" move_speed="20" />
+      <Lead choice="falathrim_blade_dancer_t1_a_key" best="riders"><OnHit drain="11.5" /></Lead>
+      <Lead choice="falathrim_blade_dancer_t1_b_key" best="foot"><Enemies swing_speed="-9.5" /></Lead>
+      <Lead choice="falathrim_blade_dancer_t3_a_key" best="riders"><Once heal="2" /></Lead>
+      <Lead choice="falathrim_blade_dancer_t3_b_key" best="foot"><Allies swing_speed="6.5" /></Lead>
     </Own>
   </AbilityTemplate>
   <AbilityTemplate id="falathrim_sentinel_ability"
@@ -823,9 +821,9 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/ui/default"
                    tooltip="{=taom_ability_falathrim_sentinel_tt}Focus ancient elven perception: you and allies within 50m gain +15% movement speed, +20% damage and +20% draw speed for 8s.">
-    <Own kind="ward" shape="around" metres="20" who="archers" seconds="12" rest="30" ends="window"
+    <Own kind="ward" shape="around" metres="20" who="archers" seconds="12" rest="55" ends="window"
          name="{=taom_ability_falathrim_sentinel_own_name}Watch on the Havens" story="{=taom_ability_falathrim_sentinel_story}The watch on the Havens sees the arrow come, and sends a faster one back.">
-      <Allies missile_speed="20" missile_reduction="20" aim_error="-20" />
+      <Allies missile_speed="28" missile_reduction="28" aim_error="-28" />
     </Own>
   </AbilityTemplate>
   <AbilityTemplate id="falathrim_mariner_ability"
@@ -834,14 +832,14 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_falathrim_mariner_tt}Ride with the valor of the Last Alliance: you and allies within 50m gain +20% mount speed, +25% mount charge damage and +10% damage for 8s.">
-    <Own kind="free" shape="around" metres="25" who="all" seconds="8" rest="30" ends="window"
+    <Own kind="free" shape="around" metres="25" who="all" seconds="8" rest="45" ends="window"
          name="{=taom_ability_falathrim_mariner_own_name}Wind from the Sea" story="{=taom_ability_falathrim_mariner_story}A wind from the Sea blows over your men, and poison and fear go with it.">
-      <Allies move_speed="10" damage_reduction="15" />
-      <Once free="2" lift="13" />
-      <Lead choice="falathrim_mariner_t1_a_key" best="archers"><Enemies swing_speed="-8" /></Lead>
-      <Lead choice="falathrim_mariner_t1_b_key" best="riders"><Allies block="27.5" /></Lead>
-      <Lead choice="falathrim_mariner_t3_a_key" best="riders"><Allies melee_damage="7.2" ranged_damage="7.2" /></Lead>
-      <Lead choice="falathrim_mariner_t3_b_key" best="foot"><OnHit bleed="0.2 0.5 5" /></Lead>
+      <Allies move_speed="15" damage_reduction="22" />
+      <Once free="2" lift="19" />
+      <Lead choice="falathrim_mariner_t1_a_key" best="archers"><Enemies swing_speed="-12" /></Lead>
+      <Lead choice="falathrim_mariner_t1_b_key" best="riders"><Allies block="41" /></Lead>
+      <Lead choice="falathrim_mariner_t3_a_key" best="riders"><Allies melee_damage="10.5" ranged_damage="10.5" /></Lead>
+      <Lead choice="falathrim_mariner_t3_b_key" best="archers"><OnHit bleed="0.5 1.3 5" /></Lead>
     </Own>
   </AbilityTemplate>
 
@@ -851,12 +849,12 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_shaghana_zajana_tribesman_tt}Rally the tribesmen of Shaghâna: you and allies within 50m gain +15% damage and +10% damage reduction for 8s.">
-    <Own kind="venom" shape="around" metres="20" who="foot" seconds="8" rest="30" ends="kills"
+    <Own kind="venom" shape="around" metres="20" who="foot" seconds="8" rest="60" ends="kills"
          story="{=taom_ability_shaghana_zajana_tribesman_story}Serpent venom is on every blade, and each kill keeps it wet.">
-      <Allies eagerness="30" />
-      <OnHit poison="0.75 1.5 5" />
-      <Lead choice="shaghana_zajana_tribesman_t1_a_key" best="foot"><Enemies swing_speed="-7" /></Lead>
-      <Lead choice="shaghana_zajana_tribesman_t1_b_key" best="riders"><Enemies damage_reduction="-4.8" /></Lead>
+      <Allies eagerness="38" />
+      <OnHit poison="1 2 5" />
+      <Lead choice="shaghana_zajana_tribesman_t1_a_key" best="foot"><Enemies swing_speed="-11" /></Lead>
+      <Lead choice="shaghana_zajana_tribesman_t1_b_key" best="riders"><Enemies damage_reduction="-6" /></Lead>
     </Own>
   </AbilityTemplate>
   <AbilityTemplate id="shaghana_chatak_javelineer_ability"
@@ -865,9 +863,9 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/ui/default"
                    tooltip="{=taom_ability_shaghana_chatak_javelineer_tt}Unleash a blazing javelin barrage: you and allies within 50m gain +15% movement speed, +20% damage and +20% draw speed for 8s.">
-    <Own kind="volley" shape="around" metres="20" who="archers" seconds="10" rest="30" ends="hit"
+    <Own kind="volley" shape="around" metres="20" who="archers" seconds="10" rest="50" ends="hit"
          story="{=taom_ability_shaghana_chatak_javelineer_story}Your men run in, and one great cast leaves every hand.">
-      <Allies ranged_damage="55" move_speed="20" />
+      <Allies ranged_damage="70" move_speed="29" />
     </Own>
   </AbilityTemplate>
   <AbilityTemplate id="shaghana_beast_rider_ability"
@@ -876,14 +874,14 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_shaghana_beast_rider_tt}Horns of Mûmakan: you and allies within 50m gain +20% mount speed, +25% mount charge damage and +10% damage for 8s.">
-    <Own kind="horn" shape="aura" metres="15" who="riders" seconds="10" rest="40" ends="window"
+    <Own kind="horn" shape="aura" metres="15" who="riders" seconds="10" rest="50" ends="window"
          story="{=taom_ability_shaghana_beast_rider_story}Nothing stops those who ride beside the beast.">
-      <Allies shrug_off="1" knockdown_resistance="100" damage_reduction="25" />
-      <Once lift="13" />
+      <Allies shrug_off="1" knockdown_resistance="100" damage_reduction="26" />
+      <Once lift="14" />
       <Lead choice="shaghana_beast_rider_t1_a_key" best="riders"><Once heal="2.5" /></Lead>
-      <Lead choice="shaghana_beast_rider_t1_b_key" best="archers"><Enemies swing_speed="-14" /></Lead>
-      <Lead choice="shaghana_beast_rider_t3_a_key" best="riders"><Allies melee_damage="8.4" ranged_damage="8.4" /></Lead>
-      <Lead choice="shaghana_beast_rider_t3_b_key" best="foot"><OnHit bleed="0.2 0.7 5" /></Lead>
+      <Lead choice="shaghana_beast_rider_t1_b_key" best="archers"><Enemies swing_speed="-15" /></Lead>
+      <Lead choice="shaghana_beast_rider_t3_a_key" best="riders"><Allies melee_damage="9" ranged_damage="9" /></Lead>
+      <Lead choice="shaghana_beast_rider_t3_b_key" best="archers"><OnHit bleed="0.32 1.1 5" /></Lead>
     </Own>
   </AbilityTemplate>
   <AbilityTemplate id="abanissa_house_guard_ability"
@@ -892,9 +890,9 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_abanissa_house_guard_tt}Ivory-Ward Blades: you and allies within 50m gain +15% damage and +10% damage reduction for 8s.">
-    <Own kind="ward" shape="around" metres="20" who="foot" seconds="10" rest="30" ends="window"
+    <Own kind="ward" shape="around" metres="20" who="foot" seconds="10" rest="50" ends="window"
          story="{=taom_ability_abanissa_house_guard_story}The ivory ward turns arrows away and keeps the heart steady.">
-      <Allies missile_reduction="60" melee_damage="20" never_flee="1" />
+      <Allies missile_reduction="60" melee_damage="24" never_flee="1" />
     </Own>
   </AbilityTemplate>
   <AbilityTemplate id="abanissa_jiret_javelineer_ability"
@@ -903,12 +901,12 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/ui/default"
                    tooltip="{=taom_ability_abanissa_jiret_javelineer_tt}Unleash a blazing javelin barrage: you and allies within 50m gain +15% movement speed, +20% damage and +20% draw speed for 8s.">
-    <Own kind="volley" shape="around" metres="20" who="archers" seconds="8" rest="30" ends="hit"
+    <Own kind="volley" shape="around" metres="20" who="archers" seconds="8" rest="45" ends="hit"
          story="{=taom_ability_abanissa_jiret_javelineer_story}The heavy javelins of Jîret split the mail they strike, and the next blow goes deeper.">
-      <Allies ranged_damage="30" move_speed="15" />
-      <OnHit sunder="4 15 8" />
-      <Lead choice="abanissa_jiret_javelineer_t3_a_key" best="riders"><OnHit bleed="0.3 0.9 5" /></Lead>
-      <Lead choice="abanissa_jiret_javelineer_t3_b_key" best="archers"><Allies aim_error="-15" /></Lead>
+      <Allies ranged_damage="37" move_speed="18" />
+      <OnHit sunder="5 18 8" />
+      <Lead choice="abanissa_jiret_javelineer_t3_a_key" best="foot"><OnHit bleed="0.6 1.8 5" /></Lead>
+      <Lead choice="abanissa_jiret_javelineer_t3_b_key" best="archers"><Allies aim_error="-18.5" /></Lead>
     </Own>
   </AbilityTemplate>
   <AbilityTemplate id="abanissa_ivory_rider_ability"
@@ -917,10 +915,10 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_abanissa_ivory_rider_tt}Tusk-Thunder of Mûmakan: you and allies within 50m gain +20% mount speed, +25% mount charge damage and +10% damage for 8s.">
-    <Own kind="shatter" shape="around" metres="20" who="riders" seconds="8" rest="30" ends="window"
+    <Own kind="shatter" shape="around" metres="20" who="riders" seconds="8" rest="45" ends="window"
          story="{=taom_ability_abanissa_ivory_rider_story}The ground shakes under the great beast, and men near it cannot keep their feet.">
-      <Allies melee_damage="15" />
-      <Enemies swing_speed="-15" />
+      <Allies melee_damage="21" />
+      <Enemies swing_speed="-21" />
       <Once push="5" />
     </Own>
   </AbilityTemplate>
@@ -931,11 +929,11 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/ui/default"
                    tooltip="{=taom_ability_ranger_of_the_north_tt}Spring a deadly ambush: you and allies within 50m gain +15% movement speed, +20% damage and +20% draw speed for 8s.">
-    <Own kind="ambush" shape="around" metres="20" who="all" seconds="12" rest="30" ends="hit"
+    <Own kind="ambush" shape="around" metres="20" who="all" seconds="12" rest="55" ends="hit"
          name="{=taom_ability_ranger_of_the_north_own_name}Into the Wild" story="{=taom_ability_ranger_of_the_north_story}The wild hides all who walk with a Ranger, until the moment they strike.">
-      <Allies missile_reduction="25" melee_damage="25" move_speed="15" />
-      <Lead choice="ranger_of_the_north_t3_a_key" best="archers"><Once heal="1.5" /></Lead>
-      <Lead choice="ranger_of_the_north_t3_b_key" best="foot"><Allies block="17.5" /></Lead>
+      <Allies missile_reduction="47" melee_damage="47" move_speed="28" />
+      <Lead choice="ranger_of_the_north_t3_a_key" best="archers"><Once heal="3" /></Lead>
+      <Lead choice="ranger_of_the_north_t3_b_key" best="foot"><Allies block="33" /></Lead>
     </Own>
   </AbilityTemplate>
   <AbilityTemplate id="warden_of_fornost_ability"
@@ -944,12 +942,10 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_warden_of_fornost_tt}Rally your soldiers with iron discipline: you and allies within 50m gain +15% damage and +10% damage reduction for 8s.">
-    <Own kind="ward" shape="place" metres="15" who="foot" seconds="15" rest="30" ends="window"
+    <Own kind="ward" shape="place" metres="15" who="foot" seconds="15" rest="60" ends="window"
          name="{=taom_ability_warden_of_fornost_own_name}Walls of Fornost" story="{=taom_ability_warden_of_fornost_story}Where you stand, there stand the walls of Fornost.">
-      <Allies missile_reduction="65" damage_reduction="15" />
-      <Once lift="9" />
-      <Lead choice="warden_of_fornost_t3_a_key" best="riders"><Once heal="2" /></Lead>
-      <Lead choice="warden_of_fornost_t3_b_key" best="foot"><Allies block="10" /></Lead>
+      <Allies missile_reduction="65" damage_reduction="19" />
+      <Once lift="12" />
     </Own>
   </AbilityTemplate>
   <AbilityTemplate id="knight_of_arthedain_ability"
@@ -958,12 +954,12 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_knight_of_arthedain_tt}Thunder forward with an unstoppable cavalry charge: you and allies within 50m gain +20% mount speed, +25% mount charge damage and +10% damage for 8s.">
-    <Own kind="free" shape="around" metres="20" who="riders" seconds="10" rest="30" ends="window"
+    <Own kind="free" shape="around" metres="20" who="riders" seconds="10" rest="50" ends="window"
          name="{=taom_ability_knight_of_arthedain_own_name}Unafraid" story="{=taom_ability_knight_of_arthedain_story}The fear of the Witch-king has no hold on the knights of Arthedain.">
-      <Allies mount_speed="15" damage_reduction="10" never_flee="1" />
+      <Allies mount_speed="18" damage_reduction="12" never_flee="1" />
       <Once free="1" />
-      <Lead choice="knight_of_arthedain_t3_a_key" best="riders"><OnHit sunder="3.2 9.6 8" /></Lead>
-      <Lead choice="knight_of_arthedain_t3_b_key" best="archers"><OnHit bleed="0.3 0.9 5" /></Lead>
+      <Lead choice="knight_of_arthedain_t3_a_key" best="riders"><OnHit sunder="3.89 11.7 8" /></Lead>
+      <Lead choice="knight_of_arthedain_t3_b_key" best="archers"><OnHit bleed="0.36 1.1 5" /></Lead>
     </Own>
   </AbilityTemplate>
 
@@ -973,9 +969,9 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/ui/default"
                    tooltip="{=taom_ability_bowman_of_minhiriath_tt}Spring a deadly ambush: you and allies within 50m gain +15% movement speed, +20% damage and +20% draw speed for 8s.">
-    <Own kind="ambush" shape="place" metres="15" who="archers" seconds="10" rest="30" ends="window"
+    <Own kind="ambush" shape="place" metres="15" who="archers" seconds="10" rest="50" ends="window"
          name="{=taom_ability_bowman_of_minhiriath_own_name}Among the Reeds" story="{=taom_ability_bowman_of_minhiriath_story}The reeds of Minhiriath hide your bowmen, and they take their time to aim.">
-      <Allies missile_reduction="40" aim_error="-20" />
+      <Allies missile_reduction="54" aim_error="-27" />
     </Own>
   </AbilityTemplate>
   <AbilityTemplate id="warden_of_tyrn_gorthad_ability"
@@ -984,13 +980,13 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_warden_of_tyrn_gorthad_tt}Rally your soldiers with iron discipline: you and allies within 50m gain +15% damage and +10% damage reduction for 8s.">
-    <Own kind="dread" shape="place" metres="15" who="foot" seconds="12" rest="40" ends="window"
+    <Own kind="dread" shape="place" metres="15" who="foot" seconds="12" rest="55" ends="window"
          name="{=taom_ability_warden_of_tyrn_gorthad_own_name}Chill of the Barrows" story="{=taom_ability_warden_of_tyrn_gorthad_story}The cold of the Barrows lies on this ground, and it slows all who come against you.">
       <Allies damage_reduction="20" />
       <Enemies move_speed="-20" />
       <Once fear="15" />
-      <Lead choice="warden_of_tyrn_gorthad_t3_a_key" best="foot"><Enemies damage_reduction="-4.8" /></Lead>
-      <Lead choice="warden_of_tyrn_gorthad_t3_b_key" best="riders"><Once heal="2.5" /></Lead>
+      <Lead choice="warden_of_tyrn_gorthad_t3_a_key" best="foot"><Enemies damage_reduction="-5.5" /></Lead>
+      <Lead choice="warden_of_tyrn_gorthad_t3_b_key" best="riders"><Once heal="3" /></Lead>
     </Own>
   </AbilityTemplate>
   <AbilityTemplate id="knight_of_cardolan_ability"
@@ -999,10 +995,10 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_knight_of_cardolan_tt}Thunder forward with an unstoppable cavalry charge: you and allies within 50m gain +20% mount speed, +25% mount charge damage and +10% damage for 8s.">
-    <Own kind="break" shape="around" metres="20" who="riders" seconds="8" rest="30" ends="window"
+    <Own kind="break" shape="around" metres="20" who="riders" seconds="8" rest="50" ends="window"
          name="{=taom_ability_knight_of_cardolan_own_name}Lances Low" story="{=taom_ability_knight_of_cardolan_story}Lances low: the knights of Cardolan leave empty saddles behind them.">
-      <Allies melee_damage="25" dismount_resistance="100" />
-      <Enemies riders_only="true" mount_speed="-30" dismount_resistance="-50" />
+      <Allies melee_damage="36" dismount_resistance="100" />
+      <Enemies riders_only="true" mount_speed="-44" dismount_resistance="-50" />
     </Own>
   </AbilityTemplate>
   <AbilityTemplate id="ranger_of_the_angle_ability"
@@ -1011,10 +1007,10 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/ui/default"
                    tooltip="{=taom_ability_ranger_of_the_angle_tt}Spring a deadly ambush: you and allies within 50m gain +15% movement speed, +20% damage and +20% draw speed for 8s.">
-    <Own kind="mark" shape="mark" metres="50" who="all" seconds="12" rest="30" ends="next"
+    <Own kind="mark" shape="mark" metres="50" who="all" seconds="12" rest="55" ends="next"
          name="{=taom_ability_ranger_of_the_angle_own_name}Find the Weak Spot" story="{=taom_ability_ranger_of_the_angle_story}You know where a Troll is weak, and where any other foe is too.">
-      <Allies melee_damage="35" />
-      <Enemies damage_reduction="-35" swing_speed="-30" />
+      <Allies melee_damage="99" />
+      <Enemies damage_reduction="-40" swing_speed="-40" />
     </Own>
   </AbilityTemplate>
   <AbilityTemplate id="captain_of_cameth_brin_ability"
@@ -1023,13 +1019,13 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_captain_of_cameth_brin_tt}Rally your soldiers with iron discipline: you and allies within 50m gain +15% damage and +10% damage reduction for 8s.">
-    <Own kind="hold" shape="aura" metres="15" who="foot" seconds="12" rest="40" ends="window"
+    <Own kind="hold" shape="aura" metres="15" who="foot" seconds="12" rest="55" ends="window"
          name="{=taom_ability_captain_of_cameth_brin_own_name}The Tower Stands" story="{=taom_ability_captain_of_cameth_brin_story}The tower of Cameth Brin stands where its captain stands.">
-      <Allies knockdown_resistance="100" knockback_resistance="100" melee_damage="10" damage_reduction="10" />
+      <Allies knockdown_resistance="100" knockback_resistance="100" melee_damage="9" damage_reduction="9" />
       <Lead choice="captain_of_cameth_brin_t1_a_key" best="riders"><Once heal="2.5" /></Lead>
-      <Lead choice="captain_of_cameth_brin_t1_b_key" best="foot"><Allies swing_speed="4.8" /></Lead>
-      <Lead choice="captain_of_cameth_brin_t3_a_key" best="riders"><OnHit drain="9.6" /></Lead>
-      <Lead choice="captain_of_cameth_brin_t3_b_key" best="foot"><Enemies swing_speed="-7" /></Lead>
+      <Lead choice="captain_of_cameth_brin_t1_b_key" best="foot"><Allies swing_speed="4.5" /></Lead>
+      <Lead choice="captain_of_cameth_brin_t3_a_key" best="riders"><OnHit drain="9" /></Lead>
+      <Lead choice="captain_of_cameth_brin_t3_b_key" best="foot"><Enemies swing_speed="-6.5" /></Lead>
     </Own>
   </AbilityTemplate>
   <AbilityTemplate id="rider_of_the_fells_ability"
@@ -1038,9 +1034,9 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_rider_of_the_fells_tt}Thunder forward with an unstoppable cavalry charge: you and allies within 50m gain +20% mount speed, +25% mount charge damage and +10% damage for 8s.">
-    <Own kind="ride" shape="ahead" metres="15" who="riders" seconds="8" rest="30" ends="kills"
+    <Own kind="ride" shape="ahead" metres="15" who="riders" seconds="8" rest="70" ends="kills"
          name="{=taom_ability_rider_of_the_fells_own_name}Ride Them Down" story="{=taom_ability_rider_of_the_fells_story}Each man ridden down opens the way to the next.">
-      <Allies mount_speed="15" melee_damage="15" />
+      <Allies mount_speed="21" melee_damage="21" />
       <Once push="3" />
     </Own>
   </AbilityTemplate>
@@ -1051,9 +1047,9 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_warden_of_thorins_halls_tt}Invoke the strength of the mountain halls: you and allies within 50m gain +15% damage and +10% damage reduction for 8s.">
-    <Own kind="hold" shape="place" metres="15" who="shields" seconds="14" rest="40" ends="window"
+    <Own kind="hold" shape="place" metres="15" who="shields" seconds="14" rest="55" ends="window"
          story="{=taom_ability_warden_of_thorins_halls_story}The gate of Thorin's Halls has been given into your keeping, and it stays shut.">
-      <Allies block="20" knockback_resistance="100" damage_reduction="10" />
+      <Allies block="22" knockback_resistance="100" damage_reduction="11" />
     </Own>
   </AbilityTemplate>
   <AbilityTemplate id="hewer_of_belegost_ability"
@@ -1062,10 +1058,10 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_hewer_of_belegost_tt}Swing the great mattock with your kin: you and allies within 50m gain +15% damage and +10% damage reduction for 8s.">
-    <Own kind="shatter" shape="around" metres="20" who="foot" seconds="8" rest="30" ends="window"
+    <Own kind="shatter" shape="around" metres="20" who="foot" seconds="8" rest="45" ends="window"
          story="{=taom_ability_hewer_of_belegost_story}The mattocks of Belegost break the mail first and the man after it.">
-      <Allies swing_speed="10" />
-      <OnHit sunder="8 25 8" />
+      <Allies swing_speed="12" />
+      <OnHit sunder="10 30 8" />
     </Own>
   </AbilityTemplate>
   <AbilityTemplate id="nogrod_arbalester_ability"
@@ -1074,10 +1070,10 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/ui/default"
                    tooltip="{=taom_ability_nogrod_arbalester_tt}Load bolts forged in Nogrod: you and allies within 50m gain +15% movement speed, +20% damage and +20% draw speed for 8s. A crossbow does not reload faster.">
-    <Own kind="volley" shape="around" metres="20" who="archers" seconds="10" rest="30" ends="window"
+    <Own kind="volley" shape="around" metres="20" who="archers" seconds="10" rest="50" ends="window"
          story="{=taom_ability_nogrod_arbalester_story}The bolts of Nogrod leave wounds that do not stop bleeding.">
-      <Allies reload_speed="10" />
-      <OnHit bleed="0.75 1.5 6" />
+      <Allies reload_speed="15" />
+      <OnHit bleed="1 2 6" />
     </Own>
   </AbilityTemplate>
 
@@ -1087,10 +1083,10 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_axe_warden_of_beorns_hall_tt}Plant your feet and hold the ford: you and allies within 50m gain +15% damage and +10% damage reduction for 8s.">
-    <Own kind="mend" shape="place" metres="15" who="foot" seconds="12" rest="40" ends="window"
+    <Own kind="mend" shape="place" metres="15" who="foot" seconds="12" rest="55" ends="window"
          story="{=taom_ability_axe_warden_of_beorns_hall_story}The strength of the Carrock comes back into tired arms, and the axes rise again.">
       <Allies knockdown_resistance="100" />
-      <Once heal="8" />
+      <Once heal="10" />
     </Own>
   </AbilityTemplate>
   <AbilityTemplate id="archer_of_eastbank_ability"
@@ -1099,9 +1095,9 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/ui/default"
                    tooltip="{=taom_ability_archer_of_eastbank_tt}Loose the arrows of the Woodmen: you and allies within 50m gain +15% movement speed, +20% damage and +20% draw speed for 8s.">
-    <Own kind="volley" shape="aura" metres="18" who="archers" seconds="10" rest="30" ends="window"
+    <Own kind="volley" shape="aura" metres="18" who="archers" seconds="10" rest="50" ends="window"
          story="{=taom_ability_archer_of_eastbank_story}The Woodmen shoot on the move, and their short bows are never empty for long.">
-      <Allies draw_speed="25" ranged_damage="15" move_speed="20" />
+      <Allies draw_speed="31" ranged_damage="19" move_speed="25" />
     </Own>
   </AbilityTemplate>
   <AbilityTemplate id="rider_of_the_vales_ability"
@@ -1110,12 +1106,12 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_rider_of_the_vales_tt}Spur your horse along the Vale roads: you and allies within 50m gain +20% mount speed, +25% mount charge damage and +10% damage for 8s.">
-    <Own kind="mend" shape="around" metres="20" who="riders" seconds="10" rest="40" ends="window"
+    <Own kind="mend" shape="around" metres="20" who="riders" seconds="10" rest="50" ends="window"
          name="{=taom_ability_rider_of_the_vales_own_name}Safe Home" story="{=taom_ability_rider_of_the_vales_story}You have promised every rider that he will see his home again.">
       <Allies dismount_resistance="100" />
-      <Once heal="7" />
-      <Lead choice="rider_of_the_vales_t1_a_key" best="riders"><Once heal="2.5" /></Lead>
-      <Lead choice="rider_of_the_vales_t1_b_key" best="archers"><Enemies swing_speed="-10" /></Lead>
+      <Once heal="9" />
+      <Lead choice="rider_of_the_vales_t1_a_key" best="riders"><Once heal="3" /></Lead>
+      <Lead choice="rider_of_the_vales_t1_b_key" best="archers"><Enemies swing_speed="-13" /></Lead>
     </Own>
   </AbilityTemplate>
   <AbilityTemplate id="warden_of_the_forest_gate_ability"
@@ -1124,10 +1120,10 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_warden_of_the_forest_gate_tt}Set your spear in the path and hold the line: you and allies within 50m gain +15% damage and +10% damage reduction for 8s.">
-    <Own kind="snare" shape="place" metres="15" who="foot" seconds="14" rest="40" ends="window"
+    <Own kind="snare" shape="place" metres="15" who="foot" seconds="14" rest="55" ends="window"
          story="{=taom_ability_warden_of_the_forest_gate_story}Thorns lie on the path, and your spears wait behind them.">
-      <Allies block="30" />
-      <Enemies move_speed="-30" mount_speed="-50" />
+      <Allies block="36" />
+      <Enemies move_speed="-36" mount_speed="-55" />
     </Own>
   </AbilityTemplate>
   <AbilityTemplate id="hewer_of_ironwood_hall_ability"
@@ -1136,9 +1132,9 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_hewer_of_ironwood_hall_tt}Swing the great axe with your kin: you and allies within 50m gain +15% damage and +10% damage reduction for 8s.">
-    <Own kind="frenzy" shape="around" metres="20" who="foot" seconds="8" rest="30" ends="kills"
+    <Own kind="frenzy" shape="around" metres="20" who="foot" seconds="8" rest="60" ends="kills"
          story="{=taom_ability_hewer_of_ironwood_hall_story}One tree, then the next: the axe does not rest while there is work.">
-      <Allies swing_speed="20" knockback_resistance="100" />
+      <Allies swing_speed="29" knockback_resistance="100" />
     </Own>
   </AbilityTemplate>
   <AbilityTemplate id="woodward_of_the_forest_road_ability"
@@ -1147,10 +1143,10 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/ui/default"
                    tooltip="{=taom_ability_woodward_of_the_forest_road_tt}Loose the arrows of the woodwards: you and allies within 50m gain +15% movement speed, +20% damage and +20% draw speed for 8s.">
-    <Own kind="snare" shape="place" metres="15" who="archers" seconds="14" rest="40" ends="window"
+    <Own kind="snare" shape="place" metres="15" who="archers" seconds="14" rest="55" ends="window"
          name="{=taom_ability_woodward_of_the_forest_road_own_name}Root and Arrow" story="{=taom_ability_woodward_of_the_forest_road_story}Roots catch the feet, and arrows find those who stumble.">
-      <Allies ranged_damage="40" />
-      <Enemies move_speed="-15" />
+      <Allies ranged_damage="44" />
+      <Enemies move_speed="-16" />
     </Own>
   </AbilityTemplate>
 
@@ -1160,14 +1156,12 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_spear_warden_of_vinewatch_tt}Set your spear and hold the terrace wall: you and allies within 50m gain +15% damage and +10% damage reduction for 8s.">
-    <Own kind="break" shape="place" metres="15" who="foot" seconds="15" rest="30" ends="window"
+    <Own kind="break" shape="place" metres="15" who="foot" seconds="15" rest="60" ends="window"
          story="{=taom_ability_spear_warden_of_vinewatch_story}Your spears stand like a terrace wall, and no horse climbs it.">
-      <Allies damage_reduction="10" knockdown_resistance="100" />
-      <Enemies riders_only="true" mount_speed="-35" />
+      <Allies damage_reduction="16" knockdown_resistance="100" />
+      <Enemies riders_only="true" mount_speed="-55" />
       <Lead choice="spear_warden_of_vinewatch_t1_a_key" best="riders"><Once heal="2" /></Lead>
-      <Lead choice="spear_warden_of_vinewatch_t1_b_key" best="foot"><Allies block="10" /></Lead>
-      <Lead choice="spear_warden_of_vinewatch_t3_a_key" best="foot"><Allies swing_speed="4.8" /></Lead>
-      <Lead choice="spear_warden_of_vinewatch_t3_b_key" best="riders"><Enemies mount_speed="-31.5" /></Lead>
+      <Lead choice="spear_warden_of_vinewatch_t1_b_key" best="foot"><Allies block="13" /></Lead>
     </Own>
   </AbilityTemplate>
   <AbilityTemplate id="bowman_of_redwater_ability"
@@ -1176,10 +1170,10 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/ui/default"
                    tooltip="{=taom_ability_bowman_of_redwater_tt}Loose the arrows of the Redwater bowmen: you and allies within 50m gain +15% movement speed, +20% damage and +20% draw speed for 8s.">
-    <Own kind="mend" shape="around" metres="20" who="archers" seconds="10" rest="40" ends="window"
+    <Own kind="mend" shape="around" metres="20" who="archers" seconds="10" rest="50" ends="window"
          name="{=taom_ability_bowman_of_redwater_own_name}Red Wine of Dorwinion" story="{=taom_ability_bowman_of_redwater_story}A mouthful of the red wine of Dorwinion, and the bows come up again.">
-      <Allies draw_speed="10" />
-      <Once heal="8" />
+      <Allies draw_speed="11" />
+      <Once heal="9" />
     </Own>
   </AbilityTemplate>
   <AbilityTemplate id="river_rider_of_seagate_ability"
@@ -1188,9 +1182,9 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_river_rider_of_seagate_tt}Spur your horse along the river roads: you and allies within 50m gain +20% mount speed, +25% mount charge damage and +10% damage for 8s.">
-    <Own kind="ward" shape="aura" metres="15" who="riders" seconds="12" rest="30" ends="window"
+    <Own kind="ward" shape="aura" metres="15" who="riders" seconds="12" rest="55" ends="window"
          story="{=taom_ability_river_rider_of_seagate_story}Ride hard along the river, and the arrows from the far bank fall behind you.">
-      <Allies mount_speed="30" missile_reduction="55" />
+      <Allies mount_speed="35" missile_reduction="60" />
     </Own>
   </AbilityTemplate>
   <AbilityTemplate id="rider_of_vidugard_ability"
@@ -1199,12 +1193,12 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_rider_of_vidugard_tt}Raise the warcry of the horse-lords: you and allies within 50m gain +20% mount speed, +25% mount charge damage and +10% damage for 8s.">
-    <Own kind="horn" shape="ahead" metres="20" who="riders" seconds="10" rest="40" ends="window"
+    <Own kind="horn" shape="ahead" metres="20" who="riders" seconds="10" rest="50" ends="window"
          story="{=taom_ability_rider_of_vidugard_story}The warcry of the horse-lords goes over the grass, and every rider answers it.">
-      <Allies acceleration="30" melee_damage="20" />
-      <Enemies block="-25" />
-      <Lead choice="rider_of_vidugard_t1_a_key" best="riders"><Allies block="35" /></Lead>
-      <Lead choice="rider_of_vidugard_t1_b_key" best="archers"><Enemies melee_damage="-5.6" /></Lead>
+      <Allies acceleration="32" melee_damage="21" />
+      <Enemies block="-27" />
+      <Lead choice="rider_of_vidugard_t1_a_key" best="riders"><Allies block="45" /></Lead>
+      <Lead choice="rider_of_vidugard_t1_b_key" best="archers"><Enemies melee_damage="-9" /></Lead>
     </Own>
   </AbilityTemplate>
   <AbilityTemplate id="marksman_of_westmark_ability"
@@ -1213,14 +1207,12 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/ui/default"
                    tooltip="{=taom_ability_marksman_of_westmark_tt}Nock a flight of swift light-fletch arrows: you and allies within 50m gain +15% movement speed, +20% damage and +20% draw speed for 8s.">
-    <Own kind="break" shape="around" metres="20" who="archers" seconds="10" rest="30" ends="window"
+    <Own kind="break" shape="around" metres="20" who="archers" seconds="10" rest="50" ends="window"
          name="{=taom_ability_marksman_of_westmark_own_name}Shoot the Horses" story="{=taom_ability_marksman_of_westmark_story}Your archers aim at the horses, as their fathers did against the Wainriders.">
-      <Allies missile_speed="25" ranged_damage="25" />
-      <Enemies riders_only="true" mount_speed="-25" />
-      <Lead choice="marksman_of_westmark_t1_a_key" best="archers"><Allies missile_reduction="10" /></Lead>
-      <Lead choice="marksman_of_westmark_t1_b_key" best="riders"><Allies damage_reduction="3.2" /></Lead>
-      <Lead choice="marksman_of_westmark_t3_a_key" best="archers"><Allies draw_speed="9.6" reload_speed="9.6" /></Lead>
-      <Lead choice="marksman_of_westmark_t3_b_key" best="riders"><OnHit sunder="3.6 10.8 8" /></Lead>
+      <Allies missile_speed="30" ranged_damage="30" />
+      <Enemies riders_only="true" mount_speed="-30" />
+      <Lead choice="marksman_of_westmark_t3_a_key" best="archers"><Allies draw_speed="11.5" reload_speed="11.5" /></Lead>
+      <Lead choice="marksman_of_westmark_t3_b_key" best="riders"><OnHit sunder="6 18 8" /></Lead>
     </Own>
   </AbilityTemplate>
   <AbilityTemplate id="warden_of_wainwatch_ability"
@@ -1229,10 +1221,10 @@
                    particle_effect="psys_game_sparkle_a"
                    sound_effect="event:/alerts/horns/attack"
                    tooltip="{=taom_ability_warden_of_wainwatch_tt}Dig in with iron resolve: you and allies within 50m gain +15% damage and +10% damage reduction for 8s.">
-    <Own kind="break" shape="aura" metres="15" who="all" seconds="12" rest="30" ends="window"
+    <Own kind="break" shape="aura" metres="15" who="all" seconds="12" rest="55" ends="window"
          name="{=taom_ability_warden_of_wainwatch_own_name}The Long Watch" story="{=taom_ability_warden_of_wainwatch_story}Wagons and riders come and go, and the watch stays.">
-      <Allies knockdown_resistance="100" never_flee="1" damage_reduction="15" />
-      <Enemies riders_only="true" mount_speed="-30" />
+      <Allies knockdown_resistance="100" never_flee="1" damage_reduction="22" />
+      <Enemies riders_only="true" mount_speed="-45" />
     </Own>
   </AbilityTemplate>
 

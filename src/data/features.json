@@ -1,6 +1,9 @@
 {
   "updatedAt": "2026-12-30",
   "builds": {
+    "development": {
+      "modVersion": "v2.0.42.5"
+    },
     "public": {
       "label": "Public",
       "game": "Bannerlord 1.5.8 and 1.5.7",
@@ -10,10 +13,10 @@
       "modOptionsCount": "500+"
     },
     "supporter": {
-      "label": "Development",
+      "label": "Tester",
       "game": "Bannerlord 1.5.7",
-      "modVersion": "v2.0.45",
-      "released": "2026-12-27",
+      "modVersion": "v2.0.45.3",
+      "released": "2026-12-30",
       "careerCount": 91,
       "modOptionsCount": "600+"
     }
@@ -561,7 +564,7 @@
           "title": "Troop Weight",
           "summary": "In the base game every soldier takes one party slot. In TAOM powerful units take more, so you cannot field an army of nothing but legends. Evil realms lean on numbers, good realms on quality.",
           "points": [
-            "241 troops take more than one slot: elites take 2, or 3 from level 41",
+            "About 240 troops take more than one slot: elites take 2, or 3 from level 41",
             "Dol Guldur’s warg riders and Gundabad’s dire wolf riders 2, hill trolls and spider riders 4, a war elephant 12 (the beast and its two archers), a mûmak 20",
             "Most 3-slot troops are elves, dwarves, Black Númenóreans and Khamûl's guard; Rohan, Dale and Dunland have none",
             "Your party count shows the weighted total everywhere you see it",
@@ -577,7 +580,7 @@
           ],
           "public": {
             "points": [
-              "206 troops take more than one slot: elites take 2, or 3 from level 41",
+              "Over 200 troops take more than one slot: elites take 2, or 3 from level 41",
               "Dol Guldur’s warg riders and Gundabad’s dire wolf riders 2, hill trolls and spider riders 4, a war elephant 12 (the beast and its two archers), a mûmak 20",
               "Most 3-slot troops are elves, dwarves, Black Númenóreans and Khamûl's guard; Rohan, Dale, Dunland and Rhûn have none",
               "Your party count shows the weighted total everywhere you see it",
@@ -1767,7 +1770,7 @@
           "title": "Smaller Touches",
           "summary": "A few more ways to deal with lords, companions and the lists.",
           "points": [
-            "Gift troops to a friendly lord through a donate screen",
+            "Gift troops to a lord of another realm who is not your enemy: he must lead a party, stand outside your clan and kingdom, and not be on the other side of the war",
             "Ask a lord who knows you where his clan’s lands are, and see them on your map",
             "Mercenary clans stay with a kingdom for at least 30 days",
             "On the clan screen, unhappy companions are tinted red before they leave, and each child’s age is shown",
@@ -2035,7 +2038,7 @@
         },
         {
           "title": "Markets and Caravans",
-          "summary": "Town markets refill their gold toward a higher target (25,000 instead of 10,000), so drained markets recover. Caravans travel further, trade across the endless war and carry fuller loads.",
+          "summary": "Town markets refill their gold toward a higher target (25,000 instead of 10,000), so drained markets recover. Caravans travel further, keep trading with their own side and with neutral realms through the endless war, and carry fuller loads.",
           "points": [
             "Garrison food is corrected so elite garrisons do not starve their towns",
             "Caravan guards earn a regular wage, not the 1.5× mercenary wage: a Gondor escort of 70 men costs about 488 gold a day instead of 732. This goes for AI caravans too",
@@ -2328,6 +2331,7 @@
             "points": []
           },
           "points": [
+            "Each visit to the main menu plays the Sauron video or one of the battle clips, by chance",
             "The main menu shows news cards in black and gold"
           ]
         },
