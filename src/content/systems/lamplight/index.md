@@ -3,14 +3,14 @@ title: 'A Design for the Co-op Tools'
 order: 14
 track: 'Tools'
 status: tools
-teaser: 'Lamplight on Stone, a design for the co-op tools, and how to play co-op today, step by step.'
+teaser: "Lamplight on Stone, a design for the co-op tools, and what each part of today's tools does."
 header: ./header.webp
 date: 2026-12-06
 source: '2026-12-systems/text/3-lamplight.md'
 ---
 Friends of the Free Peoples, and servants of the Shadow,
 
-This one shows a design. It is in no release of the co-op tools, so the tools you download look different. Now that they are ours to look after, we drew a look for them that belongs to TAOM. We call it **Lamplight on Stone**. After the design, this letter shows how to play co-op today, step by step.
+This one shows a design. It is in no release of the co-op tools, so the tools you download look different. Now that they are ours to look after, we drew a look for them that belongs to TAOM. We call it **Lamplight on Stone**. After the design, this letter shows what each part of today's tools does, and where the steps for co-op are.
 
 **The short version**
 - **A design, in no release:** a new look for the Client Launcher and the Server Tool
@@ -18,7 +18,7 @@ This one shows a design. It is in no release of the co-op tools, so the tools yo
 - Solid cards that you can read over every background picture
 - Clear colour marks for ready, problem, information and warning
 - The same buttons in the same places. Nothing to learn again
-- **For everyone today:** how to host a game and how to join a friend, one click at a time
+- **For everyone today:** what each part of the two tools does, and the way to the Co-op Guide
 
 ![compare](./01_lamplight_compare.webp)
 
@@ -39,36 +39,11 @@ The tools let you pick a background picture, such as Minas Tirith. We tried colo
 
 ## How to play co-op
 
-You can play co-op today, with the tools you have now. Here is every step, one click at a time.
+You can play co-op today, with the tools you have now. The [Co-op Guide](/coop-guide/) has every step with a picture, for the host and for his friends, and we keep it up to date. Co-op needs Bannerlord 1.5.7, and the guide says which TAOM, Coop and tools go with it.
+
+This picture shows what each part of the two tools does:
 
 ![map](./04_coop_tools_numbered.webp)
-
-### Host a game
-
-1. Start the TAOM Launcher. Scroll down to **CO-OP** and click **Host a server**. The first time, the launcher gets the Server Tool for you.
-2. The Server Tool opens. The first time, **Get your server ready** at the top shows three steps. A tick marks each one you finished.
-3. Make a campaign: click **Launch game**. Start a new TAOM campaign, save it, and close the game.
-4. Click **Saves** on the left. Under **Pick that save**, choose your save. If it says **Single player copy**, click **Name server copy**. Your own save stays as it is.
-5. Under **Prepare the server**, click **Prepare server**. The first time, the tool asks for the folder of the Coop server. No Coop server yet? Click **Guides** on the left, then **Getting started**: it says where to get one. Wait for the message that starts **TAOM is on the server now.**
-6. Click **Dashboard** on the left, then **Start server**. The first time, read the server terms and click **I accept** if you agree. Wait until it says **Server is ready. Players can join now.** This usually takes 1 to 10 minutes, and about 20 on a slow PC.
-7. Click **Copy invite** and paste it to your friends in Discord. The invite never holds the password, so tell them the password yourself.
-8. Want to play too? Start **Join a friend** and use the address in the **This PC** line.
-9. When you finish, click **Stop server**, then **OK**. The tool saves your campaign first.
-
-Want a password? Click **Settings** on the left, type it under **Password**, then click **Save settings**.
-
-![host](./05_host_a_game.webp)
-
-### Join a friend
-
-1. Start the TAOM Launcher. Scroll down to **CO-OP** and click **Join a friend**. The first time, the launcher gets the Client Launcher for you.
-2. The Client Launcher opens on **Play**. Look at **Made for**: three green ticks mean your versions fit. If **NEXT STEP** shows a problem, fix it first.
-3. Under **Join**, click **Direct**. Type the **Address**, **Port** and **Password** that your host gives you.
-4. Click **Connect**. The game starts and joins your host. When it works, the mark at the top right says **In game**.
-
-Does your host use Steam lobby? Click **Steam lobby** in place of Direct, and type your host's Steam name.
-
-![join](./06_join_a_friend.webp)
 
 ### When something goes wrong
 

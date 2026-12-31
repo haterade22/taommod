@@ -12,7 +12,7 @@ Friends of the Free Peoples, and servants of the Shadow,
 
 This newsletter is about **techniques** again, this time for **Harad**. A technique is what the soldiers of one troop line do best: the spears of the Red Serpent, the bows of Shaghâna, the camels of Pezarsan. Harad is the third kingdom with a technique design, after Gondor and Rhûn. Each technique has a name, a rarity, some skill points and one to three small traits.
 
-*Status: in design. Techniques are not in any build yet, and nothing here is final. Every test result below comes from our battle simulator.*
+*Status: in design. Harad's techniques are not in any build yet, and nothing here is final. Every test result below comes from our battle simulator.*
 
 **The short version**
 - **13 techniques** for **5 troop lines** of Harad, carried by 28 of its 54 troops

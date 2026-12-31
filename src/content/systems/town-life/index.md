@@ -5,7 +5,7 @@ track: 'War and campaign'
 status: testing
 teaser: 'Some visits to a town now bring a short story and a choice, and you see what each answer costs before you pick.'
 header: ./header.webp
-date: 2027-01-03
+date: 2026-12-29
 ---
 *From the Forge is our series on systems we are rebuilding: what a system did until now, what we did not like, and what we are making of it. The events in towns are in the Tester Build since 28 December (v2.0.45). The pictures are from the game.*
 

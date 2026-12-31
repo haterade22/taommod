@@ -12,7 +12,7 @@ Friends of the Free Peoples, and servants of the Shadow,
 
 This newsletter is about **techniques** again, this time for **Rhûn**. A technique is what the soldiers of one troop line do best: the obsidian warbows of the Dragon-Wrath, the maces of the Loke-Rim, the chariots of the Wainriders. Rhûn is the second kingdom with a technique design, after Gondor. Each technique has a name, a rarity, some skill points and one to three small traits.
 
-*Status: in design. Techniques are not in any build yet, and nothing here is final. Every test result below comes from our battle simulator.*
+*Status: in design. Rhûn's techniques are not in any build yet, and nothing here is final. Every test result below comes from our battle simulator.*
 
 **The short version**
 - **26 techniques** for **12 troop lines** of Rhûn, carried by 57 of its 120 troops

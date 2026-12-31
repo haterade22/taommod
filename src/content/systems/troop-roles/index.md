@@ -13,7 +13,7 @@ source: '2026-12-roles-newsletter/newsletter.md'
 
 For years, Bannerlord has known four kinds of soldier: infantry, archer, cavalry and horse archer. To the game, a Gondor spearman and an Uruk berserker were the same thing with different gear.
 
-That is over. **Every one of the 1,140 troops in TAOM now has a role, the 11 beasts (trolls among them) included.** The role is two things put together: a **weight** (how heavy he is) and a **function** (what he is for). A "Heavy Shock Infantry" is a different soldier from a "Light Skirmisher", and he fights like it.
+That is over. **Every one of the more than 1,200 troops in TAOM now has a role, the trolls and the other beasts included.** The role is two things put together: a **weight** (how heavy he is) and a **function** (what he is for). A "Heavy Shock Infantry" is a different soldier from a "Light Skirmisher", and he fights like it.
 
 This letter is about that system: how it works, what it does in battle, and how you see it on your screen.
 
@@ -21,7 +21,7 @@ This letter is about that system: how it works, what it does in battle, and how 
 
 ## The functions: what a soldier is for
 
-A function is the job a soldier does on the field. There are 19 of them in use today, and each one has its own strengths.
+A function is the job a soldier does on the field. There are 20 of them in use today, and each one has its own strengths.
 
 **On foot**
 - **Melee Infantry:** the backbone. Sword and shield, steady and reliable.
@@ -29,6 +29,7 @@ A function is the job a soldier does on the field. There are 19 of them in use t
 - **Shieldbearers:** the men who hold when the line bends. Their shields turn arrows aside, and in a Shield Wall or a Square no horse rides them down from the front.
 - **Shock Infantry:** two-handed weapons, or a big weapon and no shield. They hit hardest when they run into the enemy, and they break shields.
 - **Berserkers:** the rarest and the wildest. Their blows open wounds that keep bleeding.
+- **Dual Wielders** (since version 2.0.45): a blade or an axe in each hand. A strong attack that opens bleeding wounds, but no protection from arrows.
 - **Skirmishers:** throwers who harry and wear the enemy down.
 
 **At range**
@@ -43,7 +44,7 @@ A function is the job a soldier does on the field. There are 19 of them in use t
 
 **The heavy and the strange**
 - **Charioteers:** the chariots. Massive damage, and their wheels throw men off their feet.
-- **Machinery:** a new function, ready for the war machines of the Dwarves. Big damage, hard to control, and prone to breaking.
+- **Machinery:** a function that is ready for the war machines of the Dwarves; no troop has it yet. Big damage, hard to control, and prone to breaking.
 - **Beasts:** trolls, great spiders and their kin. They fear nothing and they never run.
 
 **The leaders**

@@ -13,13 +13,13 @@ Friends of the Free Peoples, and servants of the Shadow,
 
 This newsletter is about one new system: **Fighting Styles** and **Ways of War**. Almost every soldier in Tales From the Age of Men now fights in a style of his own, and every people has a way of war that all its soldiers share. Both sit on top of the troop roles you met in December.
 
-*Status: in the Tester Build (version 2.0.44 and later). The Public Build and the Development Build do not have it yet. Every strength number below comes from our battle simulator, and a few of them can still change.*
+*Status: in the Tester Build (version 2.0.44 and later). The Public Build and the Development Build do not have it yet. The numbers of styles and troops are those of version 2.0.45.3; the pictures and the test results are from the first version, of 6 December. Every strength number below comes from our battle simulator, and a few of them can still change.*
 
 **The short version**
-- **46 fighting styles** in five rarities, from Normal to Unique, on 1,129 troops
+- **60 fighting styles** in five rarities, from Normal to Unique, on 1,235 troops
 - **17 ways of war**, one for every people, always on
 - Rage that grows: some styles hit harder as the man bleeds, and the hardest of them **never rout**
-- **18 Unique styles** for the 36 Unique troops, each style made for a few of them
+- **18 Unique styles** for the 37 Unique troops, each style made for a few of them
 - Small on purpose: every row tested in **2,000 simulated fights**
 - One switch in Mod Options, on by default
 
@@ -50,13 +50,13 @@ The dwarves got all three of their words. Their rage grows as they get hurt. The
 
 Every troop with a style carries exactly one, picked for his role, his people and his tier. The rarity tells you how rare the style is and how strong: a Normal style is a small push, a Unique style is the strongest we allow.
 
-- **Normal** (520 troops, 8 styles): the line, the bow and the saddle. **Steady** spearmen and shieldbearers take 3% less damage from every blow; **Brawlers** hit 3% harder.
-- **Uncommon** (225 troops, 6 styles): trained men. **Shield Drill**, **Lance Drill**, **Keen Arrow**, and **Rage**, which wakes up below 60% health.
-- **Rare** (184 troops, 5 styles): veterans. **Ironhide**, **Shield Breaker**, **Deadeye Volley**, and **Blood-Fury** for the berserkers.
-- **Legendary** (164 troops, 9 styles): the elites of each people. **Controlled Rage** for the dwarves, **Elven Bladework** and **Elven Starbow**, **Wall of the Tower** for Gondor's shield elites, **Black Gate Fury**, **Eorlingas Thunder** and more.
-- **Unique** (36 troops, 18 styles): one style for each small band of legends. More on them below.
+- **Normal** (534 troops, 8 styles): the line, the bow and the saddle. **Steady** spearmen and shieldbearers take 3% less damage from every blow; **Brawlers** hit 3% harder.
+- **Uncommon** (256 troops, 8 styles): trained men. **Shield Drill**, **Lance Drill**, **Keen Arrow**, and **Rage**, which wakes up below 60% health.
+- **Rare** (229 troops, 13 styles): veterans. **Ironhide**, **Shield Breaker**, **Deadeye Volley**, and **Blood-Fury** for the berserkers.
+- **Legendary** (179 troops, 13 styles): the elites of each people. **Controlled Rage** for the dwarves, **Elven Bladework** and **Elven Starbow**, **Wall of the Tower** for Gondor's shield elites, **Black Gate Fury**, **Eorlingas Thunder** and more.
+- **Unique** (37 troops, 18 styles): one style for each small band of legends. More on them below.
 
-Who gets what: a soldier gets his style and his people's way of war. Heroes, commanders, captains and siege machines get the way of war but no style. The 11 beasts (trolls, great spiders and the Bear-warden) get neither: they already fight like nothing else on the field.
+Who gets what: a soldier gets his style and his people's way of war. Heroes get the way of war but no style, except 23 named lords such as Galadriel, Elrond and Boromir, who fight with a technique of their own. The beasts (trolls, great spiders and the Bear-warden) get neither: they already fight like nothing else on the field.
 
 The specialist tiers from December multiply a role's bonuses for a kingdom's troops (x1.15 up to x1.75). A style does not grow with them: it adds its own few percent once, on top of the troop's role, whatever else he carries.
 
@@ -74,7 +74,7 @@ No style costs a man any defence. An early idea did: a rage that lowered his gua
 
 ![The Unique styles of the Free Peoples and the troops that carry them](./04_unique_free.webp)
 
-36 troops carry a Unique style, and there are 18 of those styles, so each one belongs to one, two or a handful of troops. They are the same troops that carry the Unique specialty of their kingdom.
+37 troops carry a Unique style, and there are 18 of those styles, so each one belongs to one, two or a handful of troops. They are the same troops that carry the Unique specialty of their kingdom.
 
 - The Palace Guard of Mirkwood fights **Ultra Efficient**: it ignores 4% of every man's armour and hits 5% harder. That is the brief's own phrase, given to the one troop who earns it.
 - Erebor's Royal Warden and the King's Guard of Thorin's Halls are **Oathbound**: +6% melee damage, 3% less damage taken, and another +12% below half health.
@@ -134,7 +134,7 @@ We want an edge, not a decider. A Unique fighter should win more of his duels; y
 - Each people's own rules for ground, night and sieges, shown under its way of war in the encyclopedia.
 - Tuning, once you have played it.
 
-One question for you: Legendary styles are on 164 troops, about one in seven. Too many, or just right? And which style do you want to see in that hundred against a hundred? Tell us in the comments.
+One question for you: Legendary styles are on 179 troops, about one in seven. Too many, or just right? And which style do you want to see in that hundred against a hundred? Tell us in the comments.
 
 ## The bigger picture
 
