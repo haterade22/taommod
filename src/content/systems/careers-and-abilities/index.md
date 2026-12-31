@@ -21,7 +21,7 @@ Under 91 careers there were only three effects:
 | **With the bow** | 15% more speed on foot, 20% more damage, a 20% faster draw |
 | **On horseback** | a mount that is 20% faster, a charge that hits 25% harder, 10% more damage |
 
-The ability is ready when the battle begins. It lasts 8 seconds (10 for the Olog-hai Warchief) and then rests for 30. This is how it still works in the Public Build and the Development Build, in co-op, and in the Tester Build when you bring the old effects back in Mod Options. One career had a little more in the Tester Builds before v2.0.45: the Warden's ability also healed 15% of the hero's health.
+The ability is ready when the battle begins. It lasts 8 seconds (10 for the Olog-hai Warchief) and then rests for 30. This is how it still works in the Public Build and the Development Build, and in the Tester Build when you bring the old effects back in Mod Options. One career had a little more in the Tester Builds before v2.0.45: the Warden's ability also healed 15% of the hero's health.
 
 ## What we did not like
 
@@ -56,7 +56,7 @@ What stayed the same:
 - **The strength is a little below that of the old effects for most careers.** We measured all 91 in simulated battles. None is more than a tenth stronger than the old effects, so that no career becomes the only right choice.
 - **Your points in the career tree keep counting.**
 - **An option brings the old effects back** for those who like them better: A Career's Own Ability, in Mod Options.
-- **In a co-op game the old effects still play.**
+- **In co-op each career has its own ability too**, since v2.0.45.3.
 
 ## What we have not tried yet
 
