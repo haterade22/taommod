@@ -8,6 +8,7 @@ or mod data, patches (2.5.1) are small fixes.
 - The page on crash reports lists the lines from Windows' crash record that the launcher sends since version 2.2.26. The launcher
   showed them before each send; the page did not name them.
 - The Co-op Guide says at Plain TAOM that the server runs no other mods, so the host and all friends pick it.
+- The Co-op Guide has a new last step: no side quests in towns and villages is normal in co-op. The PDF is made again.
 
 ## [4.11.1] — 31 Dec 2026 — The essays name the build that has the system
 
