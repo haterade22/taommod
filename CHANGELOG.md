@@ -3,6 +3,11 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.11.3] — 31 Dec 2026 — The bot notice names the help tickets
+
+- The notice of our Discord reader bot says that the bot can read the help tickets, with the crash reports, logs and pictures
+  attached there, keeps them by the same rules as the other channels, and writes nothing in a ticket.
+
 ## [4.11.2] — 31 Dec 2026 — Crash reports: what Windows' own record adds
 
 - The page on crash reports lists the lines from Windows' crash record that the launcher sends since version 2.2.26. The launcher

@@ -35,6 +35,14 @@ describe('who reads a crash report', () => {
     expect(botPage).toContain('/systems/crash-reports/#who-reads-your-report');
   });
 
+  it('the notice names the help tickets before the bot reads them all', () => {
+    const reads = botPage.slice(botPage.indexOf('<h3>What it reads</h3>'), botPage.indexOf('<h3>What it keeps</h3>'));
+    const changes = botPage.slice(botPage.indexOf('<h3>Changes</h3>'));
+    expect(reads).toContain('help tickets');
+    expect(reads).toContain('The bot writes nothing in a ticket');
+    expect(changes).toContain('the bot can now read the help tickets');
+  });
+
   it('the promise on training names the bot it is about, because the page describes two', () => {
     expect(botPage).toContain('The data of The Great Eye is never sold, used for advertising, used to train AI models');
     expect(botPage).toContain('These are two different bots with different rules.');
