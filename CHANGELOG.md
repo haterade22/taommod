@@ -3,6 +3,11 @@
 Every update to taommod.com, newest first. Major versions (3.0.0) are redesigns, minor versions (3.1.0) add features
 or mod data, patches (2.5.1) are small fixes.
 
+## [4.11.5] — 1 Jan 2027 — News: the progress report of December 23 to 29
+
+- The News page has the report of 23 to 29 December: night brightness, more women among the wanderers, buttons for five and ten in supply
+  orders, and the kings of Arnor.
+
 ## [4.11.4] — 31 Dec 2026 — Wrong facts corrected
 
 - Battle Status Effects: the page said that they are in no build. The first part is in the Tester Build since v2.0.45.2, off by default.
